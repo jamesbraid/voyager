@@ -1,14 +1,14 @@
 /* generated from devices/sc/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 89ce7846f26fd566b7c475d2dcfe95762d0b08c56fc2d0da243a116e94ab78e4 */
 /* scan converter registers (clip rectangles, scissors, Hi-Z enable) of the R300
  * and R350 3D engine */
 /* Names are R300_SC_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_SC_REGS_H
-#define HW_SGI_GPU_R300_SC_REGS_H
+#ifndef HW_R300_SC_REGS_H
+#define HW_R300_SC_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -61,4 +61,4 @@ FIELD(R300_SC_SCISSOR1, XS1, 0, 13) /* established */
 REG32(R300_SC_SCREENDOOR, 0x43e8) /* established */
 FIELD(R300_SC_SCREENDOOR, SCREENDOOR, 0, 24) /* established */
 
-#endif /* HW_SGI_GPU_R300_SC_REGS_H */
+#endif /* HW_R300_SC_REGS_H */

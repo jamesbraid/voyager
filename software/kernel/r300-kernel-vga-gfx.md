@@ -118,7 +118,7 @@ call structure are established.
 ### The 0x64nn table (`firegl_ioctl`)
 
 101 slots of 16 bytes (handler, an "authenticated client required" word and a "privilege required" word); a slot of 0 is rejected
-with -22. **All 42 named handlers sit at the same numbers as the 6.5.30 table** ([ioctls inventory](../../generated/inventory/ioctls.tsv)); the
+with -22. **All 42 named handlers sit at the same numbers as the 6.5.30 table** ([ioctls inventory](../../generated/inventory/ioctls.jsonl)); the
 seven handlers that table lacks names for are `firegl_version` (0x00), `firegl_kernel_info` (0x50), `firegl_verify_area` (0x51),
 `firegl_query_hw_caps` (0x54), `firegl_modify_ldt` (0x55), `firegl_set_block_mode` (0x5a) and `firegl_enable_stereo` (0x62), all
 **established** by the relocation at the slot (the 6.5.30 inventory lists only the named ones; whether they exist there is **unknown**). Calls

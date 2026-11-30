@@ -57,7 +57,7 @@ This closes the open question about `__R300TCLInsertIndirectBuffer`.
   disable, address-space and increment controls, source and destination endian-swap fields, byte count), or take one
   descriptor through three registers (`CP_GUI_SRC_ADDR` 0x720, `CP_GUI_DST_ADDR` 0x724, `CP_GUI_COMMAND` 0x728, and the
   `CP_VID_*` set at 0x7c4 to 0x7cc). **Unknown** whether IRIX uses it: none of the 440 offsets the kernel object and X
-  module reach is in those ranges ([generated/inventory/mmio.tsv](../../generated/inventory/mmio.tsv)); the DRI driver's
+  module reach is in those ranges ([generated/inventory/mmio.jsonl](../../generated/inventory/mmio.jsonl)); the DRI driver's
   constant scan was not matched against them. The generated [cp](../../devices/cp/registers.md) table holds the registers.
 - **Reset.** **Software expectation** (Linux `r300_asic_reset`; the source warns the CP reset can lock the host) and
   **established** for the shape (R5xx 5.8, printed page 24: stop the queue, pulse the CP bit of the reset register, restore

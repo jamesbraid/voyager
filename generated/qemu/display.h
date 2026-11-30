@@ -1,13 +1,14 @@
 /* generated from devices/display/registers.toml by defs-gen - do not edit,
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
-/* input sha256 826a0462250b9b22e39916b1dc2e64676d2c247917aba8ef8dee5fc9e2c9f965 */
+/* defs-gen 5 */
+/* input sha256 3dc546e3cb9a0fd9744ded730211ff9dd68f51f8bf1ac7c278b41844a5b2c766 */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
-/* Names are R300_DISPLAY_*; name source: imported-unchecked. */
-#ifndef HW_SGI_GPU_R300_DISPLAY_REGS_H
-#define HW_SGI_GPU_R300_DISPLAY_REGS_H
+/* Names are R300_DISPLAY_*; name source: public (public Linux radeon and Mesa
+ * R300 register headers, and the AMD R3xx 3D register guide). */
+#ifndef HW_R300_DISPLAY_REGS_H
+#define HW_R300_DISPLAY_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -269,24 +270,35 @@ REG32(R300_DISPLAY_SUBPIC_CNTL, 0x540) /* established */
 REG32(R300_DISPLAY_CP_RB_BASE, 0x700) /* inferred */
 
 REG32(R300_DISPLAY_CP_RB_CNTL, 0x704) /* inferred */
+#define R300_DISPLAY_CP_RB_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_DISPLAY_CP_RB_CNTL, RB_NO_UPDATE, 27, 1) /* established */
 FIELD(R300_DISPLAY_CP_RB_CNTL, MAX_FETCH, 18, 2) /* established */
 FIELD(R300_DISPLAY_CP_RB_CNTL, BUF_SWAP, 16, 2) /* established */
+#define R300_DISPLAY_CP_RB_CNTL_BUF_SWAP_NONE 0 /* inferred */
+#define R300_DISPLAY_CP_RB_CNTL_BUF_SWAP_SWAP_16 1 /* inferred */
+#define R300_DISPLAY_CP_RB_CNTL_BUF_SWAP_SWAP_32 2 /* inferred */
+#define R300_DISPLAY_CP_RB_CNTL_BUF_SWAP_SWAP_HALF_DWORD 3 /* inferred */
 FIELD(R300_DISPLAY_CP_RB_CNTL, RB_BLKSZ, 8, 6) /* established */
 FIELD(R300_DISPLAY_CP_RB_CNTL, RB_BUFSZ, 0, 6) /* established */
 
 REG32(R300_DISPLAY_CP_RB_RPTR_ADDR, 0x70c) /* inferred */
+#define R300_DISPLAY_CP_RB_RPTR_ADDR_RESET 0x0u /* inferred */
 FIELD(R300_DISPLAY_CP_RB_RPTR_ADDR, RB_RPTR_SWAP, 0, 2) /* inferred */
 
 REG32(R300_DISPLAY_CP_RB_RPTR, 0x710) /* inferred */
 
 REG32(R300_DISPLAY_CP_RB_WPTR, 0x714) /* inferred */
+#define R300_DISPLAY_CP_RB_WPTR_RESET 0x0u /* inferred */
 
 REG32(R300_DISPLAY_CP_RB_WPTR_DELAY, 0x718) /* inferred */
+#define R300_DISPLAY_CP_RB_WPTR_DELAY_RESET 0x0u /* inferred */
 FIELD(R300_DISPLAY_CP_RB_WPTR_DELAY, PRE_WRITE_TIMER, 0, 28) /* inferred */
 
 REG32(R300_DISPLAY_CP_CSQ_CNTL, 0x740) /* inferred */
+#define R300_DISPLAY_CP_CSQ_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_DISPLAY_CP_CSQ_CNTL, CSQ_MODE, 28, 4) /* established */
+#define R300_DISPLAY_CP_CSQ_CNTL_CSQ_MODE_PRIDIS_INDDIS 0 /* inferred */
+#define R300_DISPLAY_CP_CSQ_CNTL_CSQ_MODE_PRIBM_INDBM 8 /* inferred */
 FIELD(R300_DISPLAY_CP_CSQ_CNTL, CSQ_CNT_INDIRECT, 8, 8) /* inferred */
 FIELD(R300_DISPLAY_CP_CSQ_CNTL, CSQ_CNT_PRIMARY, 0, 8) /* inferred */
 
@@ -312,6 +324,7 @@ FIELD(R300_DISPLAY_CP_STAT, MWU_BUSY, 1, 1) /* inferred */
 FIELD(R300_DISPLAY_CP_STAT, MRU_BUSY, 0, 1) /* inferred */
 
 REG32(R300_DISPLAY_CP_ME_CNTL, 0x7d0) /* inferred */
+#define R300_DISPLAY_CP_ME_CNTL_RESET 0x40000000u /* inferred */
 
 REG32(R300_DISPLAY_CP_ME_RAM_ADDR, 0x7d4) /* inferred */
 FIELD(R300_DISPLAY_CP_ME_RAM_ADDR, RAM_ADDR, 0, 8) /* inferred */
@@ -407,8 +420,15 @@ FIELD(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, DC_FREE, 2, 2) /* established */
 FIELD(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, DC_FLUSH, 0, 2) /* established */
 
 REG32(R300_DISPLAY_GB_TILE_CONFIG, 0x4018) /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_RESET 0x11u /* established */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, TILE_SIZE, 4, 2) /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_8 0 /* inferred */
+#define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_16 1 /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_32 2 /* inferred */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, PIPE_COUNT, 1, 3) /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_RV300 0 /* inferred */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R300 3 /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R420 7 /* inferred */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, ENABLE, 0, 1) /* established */
 
 REG32(R300_DISPLAY_GA_SOFT_RESET, 0x429c) /* established */
@@ -437,4 +457,4 @@ FIELD(R300_DISPLAY_PM4_TYPE3_HDR, OPCODE, 8, 8) /* inferred */
 #define R300_DISPLAY_PM4_OPCODE_CP_SET_SCISSORS 0x1eu /* inferred */
 #define R300_DISPLAY_PM4_OPCODE_NOP 0x10u /* inferred */
 
-#endif /* HW_SGI_GPU_R300_DISPLAY_REGS_H */
+#endif /* HW_R300_DISPLAY_REGS_H */

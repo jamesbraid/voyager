@@ -5,6 +5,8 @@ title = "display, interrupt and engine registers of the R3xx-class FireGL boards
 doc = "Display, interrupt and engine registers of the R3xx-class FireGL boards."
 from = "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
 public_from = ["public Linux radeon", "public Radeon packet"]
+name_source = "public"
+name_cite = "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide"
 
 [registers.clock_cntl_index]
 offset = 0x8

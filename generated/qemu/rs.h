@@ -1,13 +1,13 @@
 /* generated from devices/rs/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 edb28dd4e62253a48534c96dbcd487bceba38c394a9adcbf775935987876084e */
 /* rasteriser interpolator registers of the R300 and R350 3D engine */
 /* Names are R300_RS_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_RS_REGS_H
-#define HW_SGI_GPU_R300_RS_REGS_H
+#ifndef HW_R300_RS_REGS_H
+#define HW_R300_RS_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -46,4 +46,4 @@ FIELD(R300_RS_INST, TEX_ADDR, 6, 5) /* established */
 FIELD(R300_RS_INST, TEX_CN, 3, 3) /* established */
 FIELD(R300_RS_INST, TEX_ID, 0, 3) /* established */
 
-#endif /* HW_SGI_GPU_R300_RS_REGS_H */
+#endif /* HW_R300_RS_REGS_H */

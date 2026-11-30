@@ -1,7 +1,7 @@
 /* generated from devices/rb3d/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 9bbc7124c5c41069a98513ea953dc08a33aaca0f429eb5e4385d8eaaedbf9edb */
 /* colour buffer registers of the R300 and R350 3D engine */
 #ifndef R300_RB3D_GEN_H

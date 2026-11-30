@@ -4,6 +4,8 @@ title = "per-pipe select and Z-buffer registers of the R3xx-class FireGL boards"
 doc = "Per-pipe destination select, occlusion counters and the hierarchical Z RAM of the R3xx-class boards. The chip has two pixel pipes; the registers below decide which of them a write reaches."
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 public_from = ["AMD Radeon R3xx 3D Register Reference"]
+name_source = "public"
+name_cite = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 
 [registers.su_reg_dest]
 offset = 0x42c8

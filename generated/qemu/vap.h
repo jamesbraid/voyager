@@ -1,14 +1,14 @@
 /* generated from devices/vap/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 3b8ae7410ab910f79ca79ae8117cfa7efcb514eb7342b7158f00fc0bf00e96e0 */
 /* vertex array processor and programmable vertex shader registers of the R300
  * and R350 3D engine */
 /* Names are R300_VAP_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_VAP_REGS_H
-#define HW_SGI_GPU_R300_VAP_REGS_H
+#ifndef HW_R300_VAP_REGS_H
+#define HW_R300_VAP_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -400,4 +400,4 @@ REG32(R300_VAP_VTX_ST_POS_0_Z_3, 0x24a8) /* established */
 
 REG32(R300_VAP_VTX_ST_END_OF_PKT, 0x24ac) /* established */
 
-#endif /* HW_SGI_GPU_R300_VAP_REGS_H */
+#endif /* HW_R300_VAP_REGS_H */

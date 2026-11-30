@@ -1,14 +1,14 @@
 /* generated from devices/crtc/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 8de5d72a19c60f074396ab93989685d8a6b14d2556e8c6fa2415d67524c77b30 */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 /* Names are R300_CRTC_*; name source: public (Linux
  * drivers/gpu/drm/radeon/radeon_reg.h). */
-#ifndef HW_SGI_GPU_R300_CRTC_REGS_H
-#define HW_SGI_GPU_R300_CRTC_REGS_H
+#ifndef HW_R300_CRTC_REGS_H
+#define HW_R300_CRTC_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -88,4 +88,4 @@ REG32(R300_CRTC_DISP_PWR_MAN, 0xd08) /* inferred */
 
 REG32(R300_CRTC_DISP_OUTPUT_CNTL, 0xd64) /* inferred */
 
-#endif /* HW_SGI_GPU_R300_CRTC_REGS_H */
+#endif /* HW_R300_CRTC_REGS_H */

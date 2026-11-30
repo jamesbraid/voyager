@@ -1,13 +1,13 @@
 /* generated from devices/rb3d/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 9bbc7124c5c41069a98513ea953dc08a33aaca0f429eb5e4385d8eaaedbf9edb */
 /* colour buffer registers of the R300 and R350 3D engine */
 /* Names are R300_RB3D_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_RB3D_REGS_H
-#define HW_SGI_GPU_R300_RB3D_REGS_H
+#ifndef HW_R300_RB3D_REGS_H
+#define HW_R300_RB3D_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -110,4 +110,4 @@ REG32(R300_RB3D_AARESOLVE_CTL, 0x4e88) /* established */
 FIELD(R300_RB3D_AARESOLVE_CTL, AARESOLVE_GAMMA, 1, 1) /* established */
 FIELD(R300_RB3D_AARESOLVE_CTL, AARESOLVE_MODE, 0, 1) /* established */
 
-#endif /* HW_SGI_GPU_R300_RB3D_REGS_H */
+#endif /* HW_R300_RB3D_REGS_H */

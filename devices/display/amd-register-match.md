@@ -1,7 +1,7 @@
 # Register offsets against AMD's published references
 
 Every register offset that `fglrx.o` and `fglrx_drv.so` reach through the register aperture
-([registers.md](bit-layouts.md), [inventory/mmio.tsv](../../generated/inventory/mmio.tsv)), looked up in two AMD documents. The
+([registers.md](bit-layouts.md), [inventory/mmio.jsonl](../../generated/inventory/mmio.jsonl)), looked up in two AMD documents. The
 full result, one row per offset, is [amd-register-match.tsv](amd-register-match.tsv): the earlier name, the AMD
 register, its offset and aperture, width, access, field layout, page, and a verdict.
 
@@ -20,7 +20,7 @@ Both are listed in [sources/INDEX.md](../../references/documents/INDEX.md).
 
 ## How a row was matched
 
-The offset of each of the 201 rows of `mmio.tsv` was looked up in the R3xx document (an offset inside one of its
+The offset of each of the 201 rows of `mmio.jsonl` was looked up in the R3xx document (an offset inside one of its
 register ranges) and in the M56 document (a register at the same offset in `HIDEC`, `VIPDEC`, `DISPDEC`,
 `MCDEC` or `CGDEC`), and the earlier name was looked up by name in both. The access sites were then read against
 the field layout in the disassembly of `fglrx_drv.so`, with the routines named in [registers.md](bit-layouts.md).
@@ -129,7 +129,7 @@ facts about M56's layout and none of them changes an earlier name.
 0x294, 0x878, 0x87c, 0x880, 0x884, 0x1700 and 0x26ac are in none of the documents. Searched by offset and by name: the R3xx guide, the M56 reference
 and every revision of the R5xx *Acceleration* guide held (1.1 to 1.5; only 1.5 was used for the tables above, the older ones were searched for these offsets and
 for the packet opcodes and found the same), and the Linux, Mesa, xf86-video-ati (6.8.2 and 6.14.6), radeonhd and avivo headers. The R5xx guide gives its
-`MMReg` offsets only for the CP, 3D and related blocks, so the 2D engine and cache registers in `mmio.tsv` (0x1404 to 0x16e8, 0x3428, 0x342c) and 0x1c3c
+`MMReg` offsets only for the CP, 3D and related blocks, so the 2D engine and cache registers in `mmio.jsonl` (0x1404 to 0x16e8, 0x3428, 0x342c) and 0x1c3c
 are not in it either: it describes the 2D engine through the type-3 packet fields (for example `GUI_CONTROL`, which sets `DP_GUI_MASTER_CNTL`, printed pages 35
 and 36), and the register offsets of that block come only from the public headers. Where those placed an unnamed offset beside named ones the entry in
 [registers.md](bit-layouts.md) says so: 0x878 to 0x884 are the unnamed gap of the TV-encoder block, 0x294 sits in the flat-panel and TMDS group, and 0x1700

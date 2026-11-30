@@ -1,0 +1,174 @@
+{
+  "elf_images": 60,
+  "families": {
+    "424f103a44ac4b5b": 12,
+    "4fc0962e69e85c06": 12,
+    "eb593bbca36477a1": 12
+  },
+  "images": 84,
+  "key": "9f93fe352fda3dfa297ec39f48bb630f2b4f0fa5e03049ab44478aaccf06168a",
+  "parts": {
+    "config": "fb49f59d1fe3ab2f4cf00623f116d861e9d974646a3edbbe12a6a2a8f724fd60",
+    "families": "55aec65df27bae0a212f110c7731720b05994509750a3f15bd3f93db32558bdc",
+    "inputs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "manifest": "f460183ba5ef2e0d3a51a38138fa0887c0ebf7a929b85a4ef7380976fad2b88a",
+    "schema": 1,
+    "tool": "5e01ece926e4a87b3b6d4fd065d7388fa1a60daa05f809e21da1357754b912c7",
+    "toolchain": "GNU objdump (GNU Binutils for Debian) 2.44; dwarfdump /usr/bin/dwarfdump [Mar 24 2025 07:54:16 (libdwarf 1.11.1 dwarfdump 1.11.1)]; pyelftools 0.32"
+  },
+  "resolved_sites": 8869,
+  "root_files": 68,
+  "rows": {
+    "binaries": 84,
+    "functions": 67350,
+    "ioctls": 75,
+    "mmio": 440,
+    "spec-registers": 207,
+    "tokens": 0,
+    "ucode": 0
+  },
+  "schema": 1,
+  "scope_report": [
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "MIPS CPU exception vectors, TLB refill and maintenance, user-fault and FPU emulation: generic kernel code with no graphics register, token or ioctl use",
+      "rows": 144,
+      "rule": 1
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "CPU cache and branch-predictor maintenance primitives: generic kernel code with no graphics register, token or ioctl use",
+      "rows": 84,
+      "rule": 2
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "C library, memory copy, user-access and checksum routines: generic kernel code with no graphics register, token or ioctl use",
+      "rows": 80,
+      "rule": 3
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "Kernel atomics, locks, interrupt-priority-level helpers, timers, clocks and scheduler hooks: generic kernel code with no graphics register, token or ioctl use",
+      "rows": 204,
+      "rule": 4
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "Hardware performance counters (R1x000, memory directory, I/O): CPU and platform measurement, no graphics register, token or ioctl use",
+      "rows": 84,
+      "rule": 5
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "Platform error logging, memory and directory error handling, poison and page-protection bookkeeping, NMI and crash-dump support: platform code with no graphics register, token or ioctl use",
+      "rows": 217,
+      "rule": 6
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "Router, NUMAlink and node-board topology discovery, inventory and diagnostics: platform code with no graphics register, token or ioctl use",
+      "rows": 271,
+      "rule": 7
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/kernel.o",
+      "reason": "Flash PROM, CFI flash, PROM log and NVRAM dictionary access: firmware storage code with no graphics register, token or ioctl use",
+      "rows": 73,
+      "rule": 8
+    },
+    {
+      "binaries": "usr/X11R6/lib/modules/dri/fglrx_dri.so, usr/X11R6/lib/modules/dri/fglrx_dri64.so, usr/X11R6/lib/modules/extensions/fglrx_glx.so",
+      "reason": "Software OpenGL in the ATI driver: display-list recording and playback, no-op extension placeholders, pixel span, image-format conversion and texel extraction run on the host CPU and touch no board register, token or ioctl",
+      "rows": 3222,
+      "rule": 9
+    },
+    {
+      "binaries": "usr/X11R6/lib/modules/dri/fglrx_dri.so, usr/X11R6/lib/modules/dri/fglrx_dri64.so, usr/X11R6/lib/modules/extensions/fglrx_glx.so",
+      "reason": "OpenGL API entry points and immediate-mode dispatch wrappers (glFoo, __glim_Foo for the variants other than R300): thin argument-forwarding layer with no chip state of its own; the R300-named variants and the R100- and R200-named variants stay in scope",
+      "rows": 10845,
+      "rule": 10
+    },
+    {
+      "binaries": "usr/X11R6/lib/modules/dri/fglrx_dri.so, usr/X11R6/lib/modules/dri/fglrx_dri64.so, usr/X11R6/lib/modules/extensions/fglrx_glx.so",
+      "reason": "Host-CPU software rendering and geometry pipeline (clipping, transform, vertex assembly and copy, span stores, non-native copies, convolution, feedback, evaluators): no chip register or command-packet emission; a function is excluded only by these name families",
+      "rows": 2052,
+      "rule": 11
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/pcibr.o",
+      "reason": "Bridge ASIC register accessors (one get or set routine per register field): they belong to the bridge chip, not to the R300 or R350 board behind it, and no board register, token or ioctl is reached here; the attach, mapping, interrupt and DMA routines stay in scope",
+      "rows": 105,
+      "rule": 12
+    },
+    {
+      "binaries": "usr/X11R6/bin/XFree86",
+      "reason": "Generic X server core (protocol dispatch, fonts, Xkb, XDMCP, authorisation, mi and fb rendering, input, extensions): no graphics register, token or ioctl use; the PCI, int10, DRI and video-memory routines stay in scope",
+      "rows": 2780,
+      "rule": 13
+    },
+    {
+      "binaries": "usr/X11R6/lib/modules/extensions/libglx.so",
+      "reason": "Generic GLX protocol decoding and byte-swapping in the X server: dispatch and request-size tables with no board-specific state; no graphics register, token or ioctl use",
+      "rows": 714,
+      "rule": 14
+    },
+    {
+      "binaries": "usr/X11R6/lib/modules/extensions/libGLcore.so",
+      "reason": "Software OpenGL core in the X server (indirect rendering): immediate-mode, display-list, span and pixel code runs on the host CPU; no graphics register, token or ioctl use",
+      "rows": 3217,
+      "rule": 15
+    },
+    {
+      "binaries": "usr/gfx/arch/IP35VOYAGER/libgl.so, usr/gfx/arch/IP35VOYAGER32/libgl.so",
+      "reason": "IRIS GL compatibility layer over OpenGL: legacy API translation in user space with no board-specific state; no graphics register, token or ioctl use",
+      "rows": 7623,
+      "rule": 16
+    },
+    {
+      "binaries": "usr/gfx/arch/IP35VOYAGER/libGL.so, usr/gfx/arch/IP35VOYAGER32/libGL.so, usr/gfx/arch/IP35VOYAGER64/libGL.so, usr/gfx/arch/IP35VOYAGER/libGLcore.so",
+      "reason": "OpenGL client entry points and GLX request marshalling: thin dispatch and protocol encoding; the board attach, pipe and drawable routines stay in scope",
+      "rows": 5197,
+      "rule": 17
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/vga.a(ops.o), usr/cpu/sysgen/IP35boot/vga.a(ops2.o), usr/cpu/sysgen/IP35boot/vga.a(fpu.o), usr/cpu/sysgen/IP35boot/vga.a(prim_ops.o), usr/cpu/sysgen/IP35boot/vga.a(debug.o), usr/X11R6/lib/modules/libint10.so, usr/diags/SG/bin/biosemu",
+      "reason": "Public x86 emulator core used to run the option ROM (opcode handlers, ALU primitives, operand decoding): generic instruction interpretation, the same code as the public X server module; the I/O, memory and interrupt hooks and the BIOS set-up stay in scope",
+      "rows": 1171,
+      "rule": 18
+    },
+    {
+      "binaries": "usr/cpu/sysgen/IP35boot/vga.a(decode.o)",
+      "reason": "Public x86 emulator operand decoding: generic instruction interpretation; the execute and halt entry points stay in scope",
+      "rows": 26,
+      "rule": 19
+    },
+    {
+      "binaries": "usr/diags/SG/bin/olsg",
+      "reason": "Generic C library random-number and GLU helpers linked into the diagnostic: no graphics register, token or ioctl use",
+      "rows": 34,
+      "rule": 20
+    },
+    {
+      "binaries": "usr/gfx/sgcombine",
+      "reason": "Motif/ViewKit user-interface classes and callbacks of the combine tool, plus its symbol-database file code: no graphics register, token or ioctl use; the format-file, query and command-line routines stay in scope",
+      "rows": 367,
+      "rule": 21
+    }
+  ],
+  "sha256": {
+    "binaries.jsonl": "87f3a62902e72c8c2ff86392095b7dbe9ca97bbf1076d7d8a936203d8b427c38",
+    "families-check.jsonl": "9b72e024f57b844293191d71b9c921eeafaf20bb2161f4dfae6e300065b0e6c3",
+    "functions.jsonl": "17b562deb7db7780e01e49f6b2b5ebcb3e31ed3708406f2218513231dee206c9",
+    "ioctls.jsonl": "1960f0ce3c957e9a5209102bc907d087aa8761c4622586715759a7d2d329a137",
+    "mmio.jsonl": "6fa86646951dad3ebcffdc5ad2dea6c87cbbed8b4c0d0ae42e69d909310cb5a5",
+    "spec-registers.jsonl": "92c0aadd4120eaafb83f4ec6a501cd00bc69ea35a4ecdd4ca90a3aaf9f152b8e",
+    "tokens.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ucode.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "truncated": [],
+  "unresolved_by_window": {
+    "mmio": 37
+  },
+  "unresolved_sites": 37
+}

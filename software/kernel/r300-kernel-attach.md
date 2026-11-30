@@ -105,7 +105,7 @@ interrupt and vsync code, `CRTC_GEN_CNTL` and `CRTC2_GEN_CNTL` (0x50 and 0x3f8) 
 and `RBBM_STATUS` (0xe40) reads in the idle waits. The names are by offset against the public headers (**software
 expectation**); 0x130 is **unknown**. In particular the kernel object contains **no** clock or PLL write, no memory-controller
 register write, no `CP_RB_BASE`/`CP_RB_CNTL` ring set-up, no microcode load, and no `RBBM_SOFT_RESET` (0xf0) write. The search is
-a pattern match, so its completeness is **inferred**; [the generated register inventory](../../generated/inventory/mmio.tsv)
+a pattern match, so its completeness is **inferred**; [the generated register inventory](../../generated/inventory/mmio.jsonl)
 reached the same four kernel-object rows for 6.5.30.
 
 Who does program them, in the patch build (spot-checked in the patch's `fglrx_drv.so`, **established** for the cited routines):

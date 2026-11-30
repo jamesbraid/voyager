@@ -1,0 +1,438 @@
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":0,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":1,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":2,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":3,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":4,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":5,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":6,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":7,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":8,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":9,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":10,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":11,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":12,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":13,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":14,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":15,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":16,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":17,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":18,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":19,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":20,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":21,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":22,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":23,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":24,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":25,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":26,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":27,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":28,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":29,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":30,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":31,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":32,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":33,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":34,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":35,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":36,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":37,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":38,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":39,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":40,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":41,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":42,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrxo","grade":"located","row":43,"section":"`fglrx.o`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":44,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":45,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":46,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":47,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":48,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":49,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":50,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":51,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":52,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":53,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":54,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":55,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":56,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":57,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":58,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":59,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":60,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":61,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":62,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":63,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":64,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":65,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":66,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":67,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":68,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":69,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":70,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":71,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":72,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":73,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":74,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":75,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":76,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":77,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":78,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":79,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":80,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":81,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":82,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":83,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":84,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":85,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":86,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":87,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":88,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":89,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":90,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":91,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":92,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":93,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":94,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":95,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":96,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":97,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":98,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":99,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":100,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":101,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":102,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":103,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":104,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":105,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":106,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":107,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":108,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":109,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":110,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":111,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":112,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":113,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":114,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":115,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":116,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":117,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":118,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":119,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#bit-layouts","grade":"named-only","row":120,"section":"Bit layouts","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#bit-layouts","grade":"named-only","row":121,"section":"Bit layouts","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#bit-layouts","grade":"named-only","row":122,"section":"Bit layouts","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#bit-layouts","grade":"named-only","row":123,"section":"Bit layouts","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":124,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":127,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":128,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":129,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":130,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":131,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":132,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":133,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":134,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":135,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":136,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":137,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":138,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":139,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":140,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":141,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":142,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":143,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":144,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":145,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":146,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":147,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":148,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":149,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":150,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":151,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":152,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":153,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":154,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":155,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":156,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":157,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":158,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":159,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":160,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":161,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":162,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":163,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":164,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":165,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":166,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":167,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":168,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":169,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":170,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":171,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":172,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":173,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":174,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":175,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":176,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":177,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":178,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":179,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":180,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":181,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":182,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":183,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":184,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":185,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":186,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":187,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":188,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":189,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":190,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":191,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":192,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":193,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":194,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":195,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":196,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":197,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":198,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":199,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":200,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":201,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":202,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":203,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":204,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":205,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":206,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":207,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word","grade":"understood","row":208,"section":"`3D_DRAW_VBUF` (0x28) and `3D_DRAW_INDX_2` (0x36): the VF_CNTL word","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":209,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":210,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":211,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":212,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":213,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":214,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":215,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":216,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":217,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":218,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":219,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":220,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":221,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":222,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":223,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":224,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":225,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":226,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":227,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":228,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":229,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":230,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":231,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":232,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":233,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":234,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":235,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":236,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":237,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":238,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":239,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":240,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":241,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":242,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":243,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":244,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":245,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":246,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":247,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":248,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":249,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":250,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":251,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":252,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":253,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":254,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":255,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":256,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":257,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":258,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":259,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":260,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":261,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":262,"section":"Texture units (TX)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":263,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":264,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":265,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":266,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":267,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":268,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":269,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":270,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":271,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":272,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":273,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":274,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":275,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":276,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":277,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":278,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":279,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":280,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":281,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":282,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":283,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":284,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":285,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":286,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":287,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":288,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":289,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":290,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":291,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":292,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":293,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":294,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":295,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":296,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":297,"section":"Rasterizer (RS)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":298,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":299,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":300,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":301,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":302,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":303,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":304,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":305,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":306,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":307,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":308,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":309,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":310,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":311,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"software/model-contract/r300-stream-clip-scissor.md#3-the-3d-scissor-registers","grade":"understood","row":312,"section":"3. The 3D scissor registers","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":313,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":314,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":315,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":316,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":317,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":318,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":319,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":320,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":321,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":322,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":323,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":324,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":325,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":326,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":327,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":328,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":329,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":330,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":331,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":332,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":333,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":334,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":335,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":336,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":337,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":338,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":339,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":340,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":341,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":342,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":343,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":344,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":345,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":346,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":347,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":348,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":349,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":350,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":351,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":352,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":353,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":354,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":355,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":356,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":357,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":358,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":359,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":360,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":361,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":362,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":363,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":364,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":365,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":366,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":367,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":368,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":369,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":370,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":371,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":372,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":373,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":374,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":375,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":376,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":377,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":378,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":379,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":380,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":381,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":382,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":383,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":384,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":385,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":386,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":387,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":388,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":389,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":390,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":391,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":392,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":393,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":394,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":395,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":396,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":397,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":398,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":399,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":400,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":401,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":402,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":403,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":404,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":405,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":406,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":407,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":408,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":409,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":410,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":411,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":412,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":413,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":414,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":415,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":416,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":417,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":418,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":419,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":420,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":421,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":422,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":423,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":424,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":425,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":426,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":427,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":428,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":429,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":430,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":431,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":432,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":433,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":434,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":435,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":436,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":437,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":438,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":439,"section":"Z buffer (ZB)","state":"Done"}

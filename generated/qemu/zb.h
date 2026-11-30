@@ -1,13 +1,13 @@
 /* generated from devices/zb/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 eed73ffdc42030ce14850ecd8ff9b1a241d2c785d53276b348bfbdff9a247780 */
 /* Z buffer and hierarchical Z registers of the R300 and R350 3D engine */
 /* Names are R300_ZB_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_ZB_REGS_H
-#define HW_SGI_GPU_R300_ZB_REGS_H
+#ifndef HW_R300_ZB_REGS_H
+#define HW_R300_ZB_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -78,4 +78,4 @@ REG32(R300_ZB_DEPTHXY_OFFSET, 0x4f60) /* established */
 FIELD(R300_ZB_DEPTHXY_OFFSET, DEPTHY_OFFSET, 17, 11) /* established */
 FIELD(R300_ZB_DEPTHXY_OFFSET, DEPTHX_OFFSET, 1, 11) /* established */
 
-#endif /* HW_SGI_GPU_R300_ZB_REGS_H */
+#endif /* HW_R300_ZB_REGS_H */

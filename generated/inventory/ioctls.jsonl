@@ -1,0 +1,75 @@
+{"_names":["drm_getunique"],"binaries":1,"evidence":"table","example":"","handler":"drm_getunique","hex":"0x1","number":1,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_getmagic"],"binaries":1,"evidence":"table","example":"","handler":"drm_getmagic","hex":"0x2","number":2,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_irq_busid"],"binaries":1,"evidence":"table","example":"","handler":"drm_irq_busid","hex":"0x3","number":3,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_setunique"],"binaries":1,"evidence":"table","example":"","handler":"drm_setunique","hex":"0x10","number":16,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_authmagic"],"binaries":1,"evidence":"table","example":"","handler":"drm_authmagic","hex":"0x11","number":17,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_addmap"],"binaries":1,"evidence":"table","example":"","handler":"drm_addmap","hex":"0x15","number":21,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_rmmap"],"binaries":1,"evidence":"table","example":"","handler":"drm_rmmap","hex":"0x1b","number":27,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_addctx"],"binaries":1,"evidence":"table","example":"","handler":"firegl_addctx","hex":"0x20","number":32,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_rmctx"],"binaries":1,"evidence":"table","example":"","handler":"firegl_rmctx","hex":"0x21","number":33,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_modctx"],"binaries":1,"evidence":"table","example":"","handler":"firegl_modctx","hex":"0x22","number":34,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_getctx"],"binaries":1,"evidence":"table","example":"","handler":"firegl_getctx","hex":"0x23","number":35,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_switch_context"],"binaries":1,"evidence":"table","example":"","handler":"firegl_switch_context","hex":"0x24","number":36,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_noop"],"binaries":1,"evidence":"table","example":"","handler":"firegl_noop","hex":"0x25","number":37,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_resctx"],"binaries":1,"evidence":"table","example":"","handler":"firegl_resctx","hex":"0x26","number":38,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_adddraw"],"binaries":1,"evidence":"table","example":"","handler":"drm_adddraw","hex":"0x27","number":39,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_rmdraw"],"binaries":1,"evidence":"table","example":"","handler":"drm_rmdraw","hex":"0x28","number":40,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_lock"],"binaries":1,"evidence":"table","example":"","handler":"firegl_lock","hex":"0x2a","number":42,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_unlock"],"binaries":1,"evidence":"table","example":"","handler":"firegl_unlock","hex":"0x2b","number":43,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_alloc_bufs"],"binaries":1,"evidence":"table","example":"","handler":"firegl_alloc_bufs","hex":"0x40","number":64,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_free_bufs"],"binaries":1,"evidence":"table","example":"","handler":"firegl_free_bufs","hex":"0x41","number":65,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_alloc_mutex"],"binaries":1,"evidence":"table","example":"","handler":"firegl_alloc_mutex","hex":"0x46","number":70,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_free_mutex"],"binaries":1,"evidence":"table","example":"","handler":"firegl_free_mutex","hex":"0x47","number":71,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_register_texture"],"binaries":1,"evidence":"table","example":"","handler":"firegl_register_texture","hex":"0x48","number":72,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_unregister_texture"],"binaries":1,"evidence":"table","example":"","handler":"firegl_unregister_texture","hex":"0x49","number":73,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_enable_auth"],"binaries":1,"evidence":"table","example":"","handler":"firegl_enable_auth","hex":"0x4a","number":74,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_lock_memory"],"binaries":1,"evidence":"table","example":"","handler":"firegl_lock_memory","hex":"0x4b","number":75,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_unlock_memory"],"binaries":1,"evidence":"table","example":"","handler":"firegl_unlock_memory","hex":"0x4c","number":76,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_flush_cache"],"binaries":1,"evidence":"table","example":"","handler":"firegl_flush_cache","hex":"0x4d","number":77,"senders":"","table":"firegl ioctl"}
+{"_names":["drm_rmmap"],"binaries":1,"evidence":"table","example":"","handler":"drm_rmmap","hex":"0x4f","number":79,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_cp_init"],"binaries":1,"evidence":"table","example":"","handler":"firegl_cp_init","hex":"0x53","number":83,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_bufmeminfo"],"binaries":1,"evidence":"table","example":"","handler":"firegl_bufmeminfo","hex":"0x56","number":86,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_get_lockid"],"binaries":1,"evidence":"table","example":"","handler":"firegl_get_lockid","hex":"0x57","number":87,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_set_cap_ipc_lock"],"binaries":1,"evidence":"table","example":"","handler":"firegl_set_cap_ipc_lock","hex":"0x58","number":88,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_restore_cap"],"binaries":1,"evidence":"table","example":"","handler":"firegl_restore_cap","hex":"0x59","number":89,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_umm_init"],"binaries":1,"evidence":"table","example":"","handler":"firegl_umm_init","hex":"0x5b","number":91,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_wait_for_vertical_retrace"],"binaries":1,"evidence":"table","example":"","handler":"firegl_wait_for_vertical_retrace","hex":"0x5c","number":92,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_install_irq"],"binaries":1,"evidence":"table","example":"","handler":"firegl_install_irq","hex":"0x5d","number":93,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_vs_stereo_swap"],"binaries":1,"evidence":"table","example":"","handler":"firegl_vs_stereo_swap","hex":"0x5e","number":94,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_vs_validate"],"binaries":1,"evidence":"table","example":"","handler":"firegl_vs_validate","hex":"0x5f","number":95,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_modify_buf"],"binaries":1,"evidence":"table","example":"","handler":"firegl_modify_buf","hex":"0x60","number":96,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_sync_dacs"],"binaries":1,"evidence":"table","example":"","handler":"firegl_sync_dacs","hex":"0x61","number":97,"senders":"","table":"firegl ioctl"}
+{"_names":["firegl_cp_resume"],"binaries":1,"evidence":"table","example":"","handler":"firegl_cp_resume","hex":"0x64","number":100,"senders":"","table":"firegl ioctl"}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_FlushCache","handler":"","hex":"0x2000644d","number":536896589,"senders":"firegl_FlushCache","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_SyncDacs","handler":"","hex":"0x20006461","number":536896609,"senders":"firegl_SyncDacs","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_CPResume","handler":"","hex":"0x20006464","number":536896612,"senders":"firegl_CPResume","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_AllocMutex","handler":"","hex":"0x40046446","number":1074029638,"senders":"firegl_AllocMutex","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_GetLockID","handler":"","hex":"0x40046457","number":1074029655,"senders":"firegl_GetLockID","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_SetCapIpcLock","handler":"","hex":"0x40046458","number":1074029656,"senders":"firegl_SetCapIpcLock","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_GetAGPCapPtr","handler":"","hex":"0x400c6452","number":1074553938,"senders":"firegl_GetAGPCapPtr;firegl_GetAGPCommand;firegl_GetAGPStatus","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_QueryHwCaps","handler":"","hex":"0x40106454","number":1074816084,"senders":"firegl_QueryHwCaps","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_ModuleParm","handler":"","hex":"0x8000644e","number":2147509326,"senders":"firegl_ModuleParm","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_FreeMutex","handler":"","hex":"0x80046447","number":2147771463,"senders":"firegl_FreeMutex","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_UnregisterTexture","handler":"","hex":"0x80046449","number":2147771465,"senders":"firegl_UnregisterTexture","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_EnableAuthentication","handler":"","hex":"0x8004644a","number":2147771466,"senders":"firegl_EnableAuthentication","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_RestoreCap","handler":"","hex":"0x80046459","number":2147771481,"senders":"firegl_RestoreCap","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_SetBlockMode","handler":"","hex":"0x8004645a","number":2147771482,"senders":"firegl_SetBlockMode","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_EnableStereo","handler":"","hex":"0x80046462","number":2147771490,"senders":"firegl_EnableStereo","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_AGPAcquire","handler":"","hex":"0x80046463","number":2147771491,"senders":"firegl_AGPAcquire","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_LockHardware","handler":"","hex":"0x8008642a","number":2148033578,"senders":"firegl_LockHardware","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_UnlockHardware","handler":"","hex":"0x8008642b","number":2148033579,"senders":"firegl_UnlockHardware","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_RegisterTexture","handler":"","hex":"0x80086448","number":2148033608,"senders":"firegl_RegisterTexture","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_VerifyArea","handler":"","hex":"0x80106451","number":2148557905,"senders":"firegl_VerifyArea","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_ModifyBuffer","handler":"","hex":"0x80106460","number":2148557920,"senders":"firegl_ModifyBuffer","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_UnlockPages","handler":"","hex":"0x8014644c","number":2148820044,"senders":"firegl_UnlockPages","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_FreeBuffer","handler":"","hex":"0x80186441","number":2149082177,"senders":"firegl_FreeBuffer;firegl_FreeBufferAdvanced","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_InitUMM","handler":"","hex":"0x8018645b","number":2149082203,"senders":"firegl_InitUMM","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_InitCP","handler":"","hex":"0x80206453","number":2149606483,"senders":"firegl_InitCP","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_RmMap","handler":"","hex":"0x8028644f","number":2150130767,"senders":"firegl_RmMap","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_AgpLockPages","handler":"","hex":"0x80686445","number":2154325061,"senders":"firegl_AgpLockPages","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_InitIrq","handler":"","hex":"0xc008645d","number":3221775453,"senders":"firegl_InitIrq","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_modify_ldt","handler":"","hex":"0xc0106455","number":3222299733,"senders":"firegl_modify_ldt","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_LockPages","handler":"","hex":"0xc014644b","number":3222561867,"senders":"firegl_LockPages","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_AllocBuffer","handler":"","hex":"0xc0186440","number":3222824000,"senders":"firegl_AllocBuffer;firegl_AllocBufferAtPhysicalAddress;firegl_AllocCache","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_GetMemInfo","handler":"","hex":"0xc0206456","number":3223348310,"senders":"firegl_GetMemInfo","table":""}
+{"_names":[],"binaries":1,"evidence":"constant","example":"usr/X11R6/lib/modules/irix/libfglrxdrm.so:firegl_GetKernelInfo","handler":"","hex":"0xc0246450","number":3223610448,"senders":"firegl_GetKernelInfo","table":""}

@@ -1,13 +1,13 @@
 /* generated from devices/cp/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 292f6629f6377b5166461499fbd6206ddb0589ceeaf9ddb855fae73fe3716ed5 */
 /* command processor registers of the R3xx-class FireGL boards */
 /* Names are R300_CP_*; name source: public (AMD Radeon R5xx Acceleration,
  * revision 1.5). */
-#ifndef HW_SGI_GPU_R300_CP_REGS_H
-#define HW_SGI_GPU_R300_CP_REGS_H
+#ifndef HW_R300_CP_REGS_H
+#define HW_R300_CP_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -111,4 +111,4 @@ REG32(R300_CP_CSQ_APER_INDIRECT, 0x1300) /* established */
 #define R300_CP_CSQ_APER_INDIRECT_STRIDE 0x4
 FIELD(R300_CP_CSQ_APER_INDIRECT, CP_CSQ_APER_INDIRECT, 0, 32) /* established */
 
-#endif /* HW_SGI_GPU_R300_CP_REGS_H */
+#endif /* HW_R300_CP_REGS_H */

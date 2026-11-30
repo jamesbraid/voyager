@@ -1,13 +1,13 @@
 /* generated from devices/su/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 27e3a56aa0329a5f09ed7dc6f590fcc82a75e49b2b88a9c924ec399bc0eb3377 */
 /* setup unit registers of the R300 and R350 3D engine */
 /* Names are R300_SU_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_SU_REGS_H
-#define HW_SGI_GPU_R300_SU_REGS_H
+#ifndef HW_R300_SU_REGS_H
+#define HW_R300_SU_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -72,4 +72,4 @@ REG32(R300_SU_DEPTH_SCALE, 0x42c0) /* established */
 REG32(R300_SU_DEPTH_OFFSET, 0x42c4) /* established */
 FIELD(R300_SU_DEPTH_OFFSET, OFFSET, 0, 32) /* established */
 
-#endif /* HW_SGI_GPU_R300_SU_REGS_H */
+#endif /* HW_R300_SU_REGS_H */

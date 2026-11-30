@@ -1,13 +1,13 @@
 /* generated from devices/ga/registers.toml by defs-gen - do not edit, change
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
-/* defs-gen 4 */
+/* defs-gen 5 */
 /* input sha256 b474daa9d295799fe8f5e5ddf58374b9d80cdb167b2acb0dfa77d323e342828f */
 /* geometry assembly registers of the R300 and R350 3D engine */
 /* Names are R300_GA_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
-#ifndef HW_SGI_GPU_R300_GA_REGS_H
-#define HW_SGI_GPU_R300_GA_REGS_H
+#ifndef HW_R300_GA_REGS_H
+#define HW_R300_GA_REGS_H
 
 #include "hw/core/registerfields.h"
 
@@ -96,4 +96,4 @@ FIELD(R300_GA_FOG_SCALE, VALUE, 0, 32) /* established */
 REG32(R300_GA_FOG_OFFSET, 0x4298) /* established */
 FIELD(R300_GA_FOG_OFFSET, VALUE, 0, 32) /* established */
 
-#endif /* HW_SGI_GPU_R300_GA_REGS_H */
+#endif /* HW_R300_GA_REGS_H */
