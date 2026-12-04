@@ -84,7 +84,7 @@
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":83,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":84,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":85,"section":"Graphics backend (GB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":86,"section":"Registers read in full","state":"Done"}
+{"doc":"software/model-contract/r300-acceptance-set.md#2-registers-touched-before-the-first-command","grade":"understood","row":86,"section":"2. Registers touched before the first command","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":87,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":88,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":89,"section":"Graphics backend (GB)","state":"To do"}
