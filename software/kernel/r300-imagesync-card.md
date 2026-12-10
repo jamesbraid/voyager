@@ -145,3 +145,5 @@ driver's register accessors `FGLRXReadRegister` and `FGLRXWriteRegister` on the 
 - The 6.5.22 `is1.o` was read for `is1_reg`, `is1_attach` (outline), `is1_intr` and the sizes of the others; a routine-by-routine diff with the 6.5.30 reading is not done.
 - Bit meanings of `is1_control`, `video_format`, `vert_ctrl`, `pfd_control` and `is1_status`, the card's BAR size, the DB9 pin-out and the identity of the PLL part are unknown;
   see the proposals in [open-questions.md](../../questions/open-questions.md#imagesync-capture-proposals).
+- The diagnostics read bit 0 of 0x5c and 0x3fc as the R300 heads' vertical blank ([olsg-sync-tests.md](../diagnostics/olsg-sync-tests.md)). Those are head registers, not card registers, so 0x5c stays unknown here.
+- No shipped object is known to program the R300 capture unit or any video input, and the card carries no pixels. That came from a string and symbol search reported to this repository, which this page has not repeated; it is unverified.

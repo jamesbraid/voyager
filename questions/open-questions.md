@@ -157,3 +157,10 @@ repository owner's approval first, and its reads must be read-only and exclude r
   an external source, plus the PCI configuration and BAR size probe the diagnostic's configuration dump already prints. User effort: two states of the card.
 - [missing-release-or-binary] **The video test's golden CRC files** (`/usr/diags/SG/data/Simple_Video_Gold_data`, `Vertical_Ramp_Gold_data`, `Horizontal_Ramp_Gold_data`) are not in patch SG0005448 or any held file.
   Next: find the installable product that carries `usr/diags/SG/data` on the 6.5.22 or 6.5.30 media or an Onyx4 diagnostics patch, and read the three files. No hardware is needed.
+
+## Peer audit items with no settled answer (2026-12-09)
+
+- **R300 occlusion counts and Hi-Z host access.** No page on main covers them (a grep of the repository finds none). A peer answer cites AMD documents for their register layout, but no such document is in this checkout, so the layout is unverified. Next route: the R300 register documents in the Library, read for the occlusion and Hi-Z blocks, then a page under `devices/display/`.
+- **Bridge topology under the Onyx4.** Whether the R300 sits directly on the XIO bridge or behind a PCI-to-PCI bridge is unknown. [r300-kernel-topology.md](../software/kernel/r300-kernel-topology.md) lists it as open. The indirect-buffer jump is only a CP register field in [devices/cp/registers.md](../devices/cp/registers.md); no packet layout for it is on main. Next route: the kernel's bridge-attach path in `onyx4-bus-attach.md`, then the CP packet decode.
+- **Digital-output source and compositor presence on ImageSync.** The values 0x284 and 0x288 (bits 11:10) and the compositor's presence are on no page. The 0x284 in [kernel-bus-objects.md](../software/kernel/kernel-bus-objects.md) is a bridge offset, not a card register. Next route: the card-register writes in the ImageSync driver, `is1.o`, read in full.
+- **Vertical blank on the ImageSync card.** The card page keeps 0x5c unknown. The diagnostics' 0x5c and 0x3fc vertical blank belongs to the R300 heads ([olsg-sync-tests.md](../software/diagnostics/olsg-sync-tests.md)), so a model must not treat them as card registers.
