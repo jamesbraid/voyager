@@ -2373,12 +2373,12 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":6634,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6637,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6665,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6691,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":6691,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6694,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6704,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":6705,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":6738,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6744,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":6744,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6745,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":6751,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":6756,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
@@ -2390,6 +2390,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6788,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6791,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6793,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":6938,"section":"2.1 Order of events","state":"To do"}
 {"doc":"references/binaries.md#opengl-libraries","grade":"named-only","row":7080,"section":"OpenGL libraries","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":7194,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":7212,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -10021,12 +10022,12 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":19488,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19491,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19519,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19545,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":19545,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19548,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19558,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":19559,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":19592,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19598,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":19598,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19599,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":19605,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":19610,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
@@ -10038,6 +10039,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19642,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19645,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19647,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":19792,"section":"2.1 Order of events","state":"To do"}
 {"doc":"references/binaries.md#opengl-libraries","grade":"named-only","row":19934,"section":"OpenGL libraries","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":20048,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":20066,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -18248,12 +18250,12 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":32921,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32924,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32952,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32978,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":32978,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32981,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32991,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":32992,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":33025,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33031,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":33031,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33032,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":33038,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":33043,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
@@ -18265,6 +18267,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33075,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33078,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33080,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":33225,"section":"2.1 Order of events","state":"To do"}
 {"doc":"references/binaries.md#opengl-libraries","grade":"named-only","row":33367,"section":"OpenGL libraries","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":33481,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33499,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -24266,12 +24269,12 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42497,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42545,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42586,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42612,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":42612,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42615,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42625,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":42626,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":42659,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42665,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":42665,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42666,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":42672,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":42677,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
@@ -24283,6 +24286,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42709,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42712,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42714,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":42718,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libGLcore.so.md#readings-usrx11r6libmodulesextensionslibglcoreso","grade":"located","row":43039,"section":"Readings: `usr/X11R6/lib/modules/extensions/libGLcore.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libGLcore.so.md#readings-usrx11r6libmodulesextensionslibglcoreso","grade":"located","row":43040,"section":"Readings: `usr/X11R6/lib/modules/extensions/libGLcore.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libGLcore.so.md#readings-usrx11r6libmodulesextensionslibglcoreso","grade":"located","row":43041,"section":"Readings: `usr/X11R6/lib/modules/extensions/libGLcore.so`","state":"Partial"}
@@ -26930,7 +26934,7 @@
 {"doc":"software/ucode/readings/usr-diags-SG-bin-biosemu-roles-haiku.md#role-readings-usrdiagssgbinbiosemu","grade":"understood","row":50107,"section":"Role readings: `usr/diags/SG/bin/biosemu`","state":"Done"}
 {"doc":"software/ucode/readings/usr-diags-SG-bin-biosemu-roles-haiku.md#role-readings-usrdiagssgbinbiosemu","grade":"understood","row":50108,"section":"Role readings: `usr/diags/SG/bin/biosemu`","state":"Done"}
 {"doc":"software/ucode/readings/usr-diags-SG-bin-biosemu-roles-haiku.md#role-readings-usrdiagssgbinbiosemu","grade":"understood","row":50109,"section":"Role readings: `usr/diags/SG/bin/biosemu`","state":"Done"}
-{"doc":"references/binaries.md#board-tools","grade":"named-only","row":50110,"section":"Board tools","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#the-r300-and-r350-3d-command-stream-under-linux-radeon-and-mesa-what-the-kernel-lets-through-and-what-mesa-sends","grade":"named-only","row":50110,"section":"The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends","state":"To do"}
 {"doc":"software/ucode/readings/usr-diags-SG-bin-biosemu.md#readings-usrdiagssgbinbiosemu","grade":"located","row":50111,"section":"Readings: `usr/diags/SG/bin/biosemu`","state":"Partial"}
 {"doc":"software/ucode/readings/usr-diags-SG-bin-biosemu.md#readings-usrdiagssgbinbiosemu","grade":"located","row":50112,"section":"Readings: `usr/diags/SG/bin/biosemu`","state":"Partial"}
 {"doc":"software/ucode/readings/usr-diags-SG-bin-biosemu.md#readings-usrdiagssgbinbiosemu","grade":"located","row":50113,"section":"Readings: `usr/diags/SG/bin/biosemu`","state":"Partial"}
@@ -27237,7 +27241,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"named-only","row":50786,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":50788,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":50789,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
-{"doc":"references/binaries.md#board-tools","grade":"named-only","row":50790,"section":"Board tools","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#the-r300-and-r350-3d-command-stream-under-linux-radeon-and-mesa-what-the-kernel-lets-through-and-what-mesa-sends","grade":"named-only","row":50790,"section":"The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":50791,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":50792,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":50793,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
@@ -29352,14 +29356,14 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":52916,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-sg2flash.md#readings-usrgfxvoyagerbinsg2flash","grade":"located","row":52917,"section":"Readings: `usr/gfx/VOYAGER/bin/sg2flash`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-sg2flash.md#readings-usrgfxvoyagerbinsg2flash","grade":"understood","row":52918,"section":"Readings: `usr/gfx/VOYAGER/bin/sg2flash`","state":"Done"}
-{"doc":"references/binaries.md#board-tools","grade":"named-only","row":52919,"section":"Board tools","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#the-r300-and-r350-3d-command-stream-under-linux-radeon-and-mesa-what-the-kernel-lets-through-and-what-mesa-sends","grade":"named-only","row":52919,"section":"The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-sg2flash.md#readings-usrgfxvoyagerbinsg2flash","grade":"located","row":52920,"section":"Readings: `usr/gfx/VOYAGER/bin/sg2flash`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-sg2flash.md#readings-usrgfxvoyagerbinsg2flash","grade":"located","row":52921,"section":"Readings: `usr/gfx/VOYAGER/bin/sg2flash`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":52922,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-vpm.md#readings-usrgfxvoyagerbinvpm","grade":"located","row":52923,"section":"Readings: `usr/gfx/VOYAGER/bin/vpm`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":52924,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-vpm.md#readings-usrgfxvoyagerbinvpm","grade":"located","row":52925,"section":"Readings: `usr/gfx/VOYAGER/bin/vpm`","state":"Partial"}
-{"doc":"references/binaries.md#board-tools","grade":"named-only","row":52926,"section":"Board tools","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#the-r300-and-r350-3d-command-stream-under-linux-radeon-and-mesa-what-the-kernel-lets-through-and-what-mesa-sends","grade":"named-only","row":52926,"section":"The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-vpm.md#readings-usrgfxvoyagerbinvpm","grade":"located","row":52927,"section":"Readings: `usr/gfx/VOYAGER/bin/vpm`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-vpm.md#readings-usrgfxvoyagerbinvpm","grade":"located","row":52928,"section":"Readings: `usr/gfx/VOYAGER/bin/vpm`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-VOYAGER-bin-vpm.md#readings-usrgfxvoyagerbinvpm","grade":"located","row":52929,"section":"Readings: `usr/gfx/VOYAGER/bin/vpm`","state":"Partial"}
@@ -29991,12 +29995,12 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53713,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53761,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53802,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53828,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":53828,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53831,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53841,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":53842,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":53875,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53881,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":53881,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53882,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":53888,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libglx.so.md#readings-usrx11r6libmodulesextensionslibglxso","grade":"named-only","row":53893,"section":"Readings: `usr/X11R6/lib/modules/extensions/libglx.so`","state":"To do"}
@@ -30008,6 +30012,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53925,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53928,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53930,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":54111,"section":"2.1 Order of events","state":"To do"}
 {"doc":"","grade":"named-only","row":55183,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55361,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55539,"section":"","state":"To do"}
@@ -30077,6 +30082,7 @@
 {"doc":"","grade":"named-only","row":58578,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58584,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58588,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58950,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":59508,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":59736,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libGL.so.md#readings-usrgfxarchip35voyager32libglso","grade":"located","row":60099,"section":"Readings: `usr/gfx/arch/IP35VOYAGER32/libGL.so`","state":"Partial"}
@@ -30453,6 +30459,7 @@
 {"doc":"","grade":"named-only","row":64988,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64994,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64998,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":65360,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":65918,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66146,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER64-libGL.so.md#readings-usrgfxarchip35voyager64libglso","grade":"located","row":66509,"section":"Readings: `usr/gfx/arch/IP35VOYAGER64/libGL.so`","state":"Partial"}
@@ -30765,7 +30772,7 @@
 {"doc":"software/diagnostics/readings/usr-gfx-sgcombine.md#readings-usrgfxsgcombine","grade":"located","row":66952,"section":"Readings: `usr/gfx/sgcombine`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-sgcombine.md#readings-usrgfxsgcombine","grade":"located","row":66953,"section":"Readings: `usr/gfx/sgcombine`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-sgcombine.md#readings-usrgfxsgcombine","grade":"located","row":66954,"section":"Readings: `usr/gfx/sgcombine`","state":"Partial"}
-{"doc":"references/binaries.md#board-tools","grade":"named-only","row":66955,"section":"Board tools","state":"To do"}
+{"doc":"software/linux-sn2/r300-3d-stream.md#the-r300-and-r350-3d-command-stream-under-linux-radeon-and-mesa-what-the-kernel-lets-through-and-what-mesa-sends","grade":"named-only","row":66955,"section":"The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-gfx-sgcombine.md#readings-usrgfxsgcombine","grade":"located","row":66956,"section":"Readings: `usr/gfx/sgcombine`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-sgcombine.md#readings-usrgfxsgcombine","grade":"located","row":66957,"section":"Readings: `usr/gfx/sgcombine`","state":"Partial"}
 {"doc":"software/diagnostics/readings/usr-gfx-sgcombine.md#readings-usrgfxsgcombine","grade":"located","row":67267,"section":"Readings: `usr/gfx/sgcombine`","state":"Partial"}
