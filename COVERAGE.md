@@ -59,7 +59,7 @@ Cross-workspace role check: compared 241 entries with the entries of kona and od
 
 Family entries: 3. 36 candidate function rows match their entry's byte pattern and are understood by it; 0 do not and keep the status the documents give them ([families.jsonl](generated/inventory/families.jsonl)).
 
-Inputs (also in [summary.json](generated/inventory/summary.json)): root manifest f460183ba5ef2e0d, 68 files; sibling kona 4f7b988ce39e; sibling odsy 33759fbe9aeb.
+Inputs (also in [summary.json](generated/inventory/summary.json)): root manifest f460183ba5ef2e0d, 68 files; sibling kona 4f7b988ce39e; sibling odsy 5d2837251a1c.
 
 Function rows rejected as ambiguous, at most To do: 519 whose name is defined in several compilation units, 17 whose address another name shares (a row can be in both).
 
