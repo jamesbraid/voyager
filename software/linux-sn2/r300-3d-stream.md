@@ -45,8 +45,8 @@ the header: type 0 (register write, with the one-register flag `1<<15`), type 2 
 type 1 and anything else is refused. A packet that would end past the IB is refused.
 
 **Type 0.** `r100_cs_parse_packet0` (`r100.c:1399-1442`) tests each register against a bitmap whose bit is **set for the
-registers that need a check** and clear for the safe ones. `mkregtable` starts every bit set and clears the bit of each
-register named in `reg_srcs/r300`, so *the safe registers are exactly the ones in that file* (`mkregtable.c:169-186`, verified by
+registers that need a check** and clear for the safe ones. `mkregtable` starts every bit set and toggles (XOR) the bit of each
+register named in `reg_srcs/r300` (a clear, since the file has no duplicates), so *the safe registers are exactly the ones in that file* (`mkregtable.c:169-186`, verified by
 reading it). A register whose bit is set goes to `r300_packet0_check` (`r300.c:635-1179`). It accepts only the ones its
 `switch` names; anything else prints "Forbidden register" and the CS fails with `-EINVAL` (`:1171-1178`). A register beyond
 the table's end (`reg_srcs/r300` line 1 gives the last offset, `0x4f60`; the range test is `r100.c:1416-1423`) fails. For a
@@ -83,12 +83,12 @@ packets below. `COLORPITCHn` and `ZB_DEPTHPITCH` need one only without `RADEON_C
 kernel leaves the tile bits as sent and Mesa's trailing NOP is an ordinary NOP (`r300.c:787-806, 872-891`). *Without* the flag
 the kernel overwrites bits 18:16 of those registers from the buffer's tiling flags.
 
-**Type 3.** `r300_packet3_check` (`r300.c:1181-1287`) accepts only: `NOP 0x10`; `3D_LOAD_VBPNTR 0x2f` (array count
+**Type 3.** `r300_packet3_check` (`r300.c:1181-1287`) accepts only these twelve opcodes: `NOP 0x10`; `3D_LOAD_VBPNTR 0x2f` (array count
 `value & 0x1f`, at most 16, each array followed by a reloc NOP, `r100.c:1335-1397`); `INDX_BUFFER 0x33`; `3D_DRAW_IMMD 0x29`,
 `3D_DRAW_IMMD_2 0x35` (PRIM_WALK must be 3; embedded dwords must equal `VAP_VTX_SIZE * vertices`); `3D_DRAW_VBUF 0x28`/`_2 0x34`;
 `3D_DRAW_INDX 0x2a`/`_2 0x36`; `3D_CLEAR_HIZ 0x37` and `3D_CLEAR_ZMASK 0x32` (Hyper-Z owner only); `3D_CLEAR_CMASK 0x38`
-(CMASK owner only). Every other opcode, including `0x1e SET_SCISSORS`, `0x26 WAIT_FOR_IDLE` and the four opcodes the Onyx4 driver
-sends that have no public name, is refused. Established.
+(CMASK owner only). Every other opcode is refused, including `0x1e` and `0x26` (the kernel has no names for them; they are what the Onyx4 driver
+sends as scissor and wait-for-idle) and the four unnamed Onyx4 opcodes. Opcode values: `r100d.h:46-56`, `r300d.h:57`. Established.
 
 **State tracking before a draw** (`r100_cs_track_check`, `r100.c:2272-2407`, with the defaults of `r100_cs_track_clear`,
 `:2409-2470`): the checker starts with colour buffers 4, depth **enabled**, no buffer bound, maximum Y 4096. So a draw is refused
@@ -99,7 +99,7 @@ array draw needs each array's buffer to hold `esize * (nverts-1)` dwords (PRIM_W
 
 ### 1.3 What userspace may and may not send
 
-May: every register in the safe table; the tracked registers above with legal values; the nine opcodes above; type-2 filler;
+May: every register in the safe table; the tracked registers above with legal values; the twelve opcodes above; type-2 filler;
 any number of relocations. May not: `GB_TILE_CONFIG`, `GA_ENHANCE`, `DST_PIPE_CONFIG`, `ISYNC_CNTL`, `GEN_INT_STATUS`, the scratch
 registers, `CP_*`, `HOST_PATH_CNTL` (these belong to the kernel's own ring writes), Hyper-Z and fast fill without the ioctl, the
 `2098..20ac` viewport offsets, `SET_SCISSORS`, `WAIT_FOR_IDLE`. A stream written the IRIX way (`2098`, `SET_SCISSORS`) is therefore
@@ -113,7 +113,8 @@ not a Linux stream even where the chip would take it.
   go idle), `RB3D_DSTCACHE_CTLSTAT = DC_FLUSH (2)`, `ZB_ZCACHE_CTLSTAT = ZC_FLUSH (1)`, `WAIT_UNTIL = 3D_IDLECLEAN | 2D_IDLECLEAN |
   DMA_GUI_IDLE` (`0x30000 | 0x200`), two writes of `HOST_PATH_CNTL (0x130)` (read-buffer invalidate, then restore), the sequence
   number to the fence's scratch register, and `GEN_INT_STATUS = SW_INT_FIRE (1<<26)`.
-- Every fence emit queues the lockup work at `HZ/2` (`radeon_fence_emit`, `radeon_fence.c:133-156`; `radeon.h:131`). The work
+- Every fence emit arms the lockup work at `HZ/2` (`radeon_fence_emit`, `radeon_fence.c:133-156`; `radeon.h:131`); arming is a no-op while
+  the work is already pending (`radeon_fence_schedule_check`, `:112-121`). The work
   re-reads the sequence and wakes waiters (`radeon_fence_check_lockup`, `:267-308`). With no interrupt that work is the
   only wake-up, so a waiter learns of completion on the next half-second tick (`radeon_fence_default_wait`, `:1010-1050`:
   `schedule_timeout`).
@@ -155,11 +156,12 @@ Everything below is for this scene. The values are quoted from the code or compu
 ### 2.1 Order of events
 
 1. `glClear` -> `r300_clear` (`r300_blit.c:222-467`). On R350 Hyper-Z is off (`r300_blit.c:302-304`: needs `is_r500` or
-   `RADEON_HYPERZ=1`), CMASK needs an MSAA buffer, and CBZB (the colour clear through Z) needs a macro-tiled buffer
-   (`r300_texture_desc.c:316`). So the clear goes to `util_blitter_clear` (`:387-393`). The blitter binds a pass-through vertex
+   `RADEON_HYPERZ=1`) and CMASK needs an MSAA buffer. CBZB (a macro-tiled colour buffer) changes only the depth clear value and
+   the size, not the method (`:373-384`). So every linear or macro-tiled non-MSAA buffer is cleared by `util_blitter_clear`
+   (`:387-393`); the draw is skipped only for an MSAA buffer that was granted CMASK access (`:341-370`). The blitter binds a pass-through vertex
    shader and a fragment shader that outputs a constant (the colour sits in fragment constant 0), then calls
    `r300_blitter_draw_rectangle` (`r300_render.c:1241-1352`): **one `PRIM_POINTS` vertex at the rectangle centre with a point size of
-   the whole rectangle**.
+   the whole rectangle**; a rectangle larger than `R300_POINTSIZE_MAX` (`0xffff / 6` pixels) falls back to a quad (`r300_render.c:1264-1272`).
 2. `glDrawArrays(GL_TRIANGLES, 0, 3)` -> `r300_draw_vbo` (`r300_render.c:865-939`). Three vertices of 7 dwords is 21 <= `IMMD_DWORDS`
    (32), so it takes the **immediate path**, `3D_DRAW_IMMD_2` with the vertices inside the packet
    (`r300_draw_arrays_immediate`, `:321-385`). More than 32 dwords takes `LOAD_VBPNTR` + `DRAW_VBUF_2` (`r300_draw_arrays`, `:707-747`).
@@ -200,7 +202,7 @@ All offsets are bytes in the register window. "Triangle" and "clear" columns are
 | 20 | `rs_block_state` | `2180 VAP_VTX_STATE_CNTL = 0x5555`, `2184 VAP_VSM_VTX_ASSM = 0x5` (position + colour); `2090 VAP_OUT_VTX_FMT_0 = 0x3` (position + colour 0), `2094 = 0`; `4008 GB_ENABLE = 0`; `4310 RS_IP_0 = 0` (colour pointer 0, RGBA); `4300 RS_COUNT = 0x00040080` (one colour, high-res enable), `4304 RS_INST_COUNT = 0`; `4330 RS_INST_0 = 0x00004000` (colour 0 to fragment register 0). The clear's pass-through shader exports a generic, so its block has `RS_COUNT = 0x00040004` and a texture-coordinate slot instead | `:896-948`, `r300_state_derived.c:293-639` |
 | 21 | `rs_state` (27 dw) | `2140 VAP_CNTL_STATUS = 0`; `221c VAP_CLIP_CNTL = 0xc000` (user-plane clip as a triangle fan, no planes); `421c GA_POINT_SIZE = 0x00060006`; `4230 GA_POINT_MINMAX = 0x00060006`, `4234 GA_LINE_CNTL = 0x00020006`; `42b4 SU_POLY_OFFSET_ENABLE = 0`, `42b8 SU_CULL_MODE = 0` (front CCW, no culling); `4238 GA_LINE_STIPPLE_CONFIG = 0`; `4260 GA_LINE_STIPPLE_VALUE = 0`; `4288 GA_POLY_MODE = 0`; `428c GA_ROUND_MODE = 1`; `43d0 SC_CLIP_RULE = 0xaaaa`; `4200 GA_POINT_S0..T1` = 0, 0, 1.0, 0 | `:879-893`, `r300_state.c:1442-1632` |
 | 22 | `fb_state_pipelined` (8 dw) | `46a4 US_OUT_FMT_0 = 0x00001b00` (C0 from B, C1 G, C2 R, C3 A, 8 bits), `46a8/46ac/46b0 US_OUT_FMT_1..3 = 0xf`; `4010 GB_MSPOS0 = 0x66666666`, `4014 GB_MSPOS1 = 0x06666666` | `:621-699`, `r300_texture.c:648-740` |
-| 23 | `fs` | `4600 US_CONFIG = 0`; `4604 US_PIXSIZE = 0` (highest temporary); `4608 US_CODE_OFFSET = 0`; `4610 US_CODE_ADDR_0..3`: the single node is stored right-aligned in `US_CODE_ADDR_3 = 0x00400000` (ALU 0..0, no texture, `RGBA_OUT`) and slots 0-2 are 0; `48c0 US_ALU_RGB_INST_0`, `46c0 US_ALU_RGB_ADDR_0`, `49c0 US_ALU_ALPHA_INST_0`, `47c0 US_ALU_ALPHA_ADDR_0` (below); `4bd8 FG_DEPTH_SRC = 0`; `46b4 US_W_FMT = 0` | `r300_fs.c:240-360`, `r300_fragprog_emit.c:466-495` |
+| 23 | `fs` | `4600 US_CONFIG = 0`; `4604 US_PIXSIZE = 0` (highest temporary); `4608 US_CODE_OFFSET = 0`; `4610 US_CODE_ADDR_0..3`: the single node is stored right-aligned in `US_CODE_ADDR_3 = 0x00400000` (hand-computed from the field macros: ALU 0..0, no texture, `RGBA_OUT`) and slots 0-2 are 0; `48c0 US_ALU_RGB_INST_0`, `46c0 US_ALU_RGB_ADDR_0`, `49c0 US_ALU_ALPHA_INST_0`, `47c0 US_ALU_ALPHA_ADDR_0` (below); `4bd8 FG_DEPTH_SRC = 0`; `46b4 US_W_FMT = 0` | `r300_fs.c:240-360`, `compiler/r300_fragprog_emit.c:466-495` |
 | 24 | `fs_rc_constant_state`, `fs_constants` | none for the triangle. The clear's shader reads constant 0: `4c00 US_ALU_CONST_R_0 = 0x003c9999`, `4c04 G = 0x003d9999`, `4c08 B = 0x003e3333`, `4c0c A = 0x003f0000` (the colour as 24-bit floats, `pack_float24`, `:215-244`) | `:254-286` |
 | 25 | `vs_constants` | `22d4 VAP_PVS_CONST_CNTL = 0` | `:1279-1328` |
 | 26 | `texture_cache_inval` | `4100 TX_INVALTAGS = 0` | `:1427-1434` |
