@@ -244,6 +244,7 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_GEN_CNTL"
+doc = "Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt polarity with bit 9. On an R350 the level does not decide connection."
 
 [registers.fp_h_sync_strt_wid]
 offset = 0x2c4

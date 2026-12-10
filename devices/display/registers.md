@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3dc546e3cb9a0fd9744ded730211ff9dd68f51f8bf1ac7c278b41844a5b2c766 -->
+<!-- input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 -->
 
 # display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 
@@ -126,6 +126,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `gen_int_cntl`
 
+Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads GEN_INT_STATUS to see them.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31 | `viddma` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
@@ -186,6 +188,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `crtc_gen_cntl`
 
+Linux's posted-card test reads bit 25 here and in CRTC2_GEN_CNTL to decide whether the card is already posted.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 26 | `crtc_disp_req_en_b` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
@@ -208,6 +212,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `dac_cntl`
 
+Linux's primary-DAC load detect sets CMP_EN (bit 3) and reads CMP_OUTPUT (bit 7). Its mode set sets 8BIT_EN (bit 8), which the IRIX VBE services report clear.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:24 | `dac_mask_all` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
@@ -225,6 +231,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 0 | `crtc_vblank_cur` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 
 ### Register `dac_cntl2`
+
+Linux's TV-DAC load detect sets DAC2_CMP_EN (bit 7) and reads DAC2_CMP_OUT_B (bit 10).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -260,6 +268,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 0 | `soft_reset_cp` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 
 ### Register `config_memsize`
+
+Linux's posted-card test treats a non-zero value as posted, and writes 8 MiB back when it reads zero.
 
 ### Register `mem_cntl`
 
@@ -297,6 +307,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 0 | `pad0` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 
 ### Register `gpiopad_a`
+
+Linux's TV-DAC test sets bit 0 for the DVI-I analog path and clears it for S-video.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -359,6 +371,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 9 | `crtc_xy_mode_en` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 
 ### Register `display_base_addr`
+
+Linux writes 0 here at each mode set, which is the VRAM start on SN2.
 
 ### Register `crtc_more_cntl`
 

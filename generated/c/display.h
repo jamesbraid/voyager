@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3dc546e3cb9a0fd9744ded730211ff9dd68f51f8bf1ac7c278b41844a5b2c766 */
+/* input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 #ifndef VOYAGER_GEN_H
@@ -53,6 +53,10 @@
  * shipped graphics driver */
 #define VOYAGER_BIOS_7_SCRATCH_OFFSET                0x2cu /* inferred */
 
+/*
+ * Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads
+ * GEN_INT_STATUS to see them.
+ */
 /* gen_int_cntl: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
@@ -214,6 +218,10 @@
 #define VOYAGER_GEN_INT_STATUS_CRTC_VBLANK_STAT_MASK 0x1u
 #define VOYAGER_GEN_INT_STATUS_CRTC_VBLANK_STAT_INPLACE (VOYAGER_GEN_INT_STATUS_CRTC_VBLANK_STAT_MASK << VOYAGER_GEN_INT_STATUS_CRTC_VBLANK_STAT_SHIFT)
 
+/*
+ * Linux's posted-card test reads bit 25 here and in CRTC2_GEN_CNTL to decide
+ * whether the card is already posted.
+ */
 /* crtc_gen_cntl: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the
  * shipped graphics driver */
@@ -260,6 +268,11 @@
 #define VOYAGER_CRTC_EXT_CNTL_CRTC_CRT_ON_MASK       0x1u
 #define VOYAGER_CRTC_EXT_CNTL_CRTC_CRT_ON_INPLACE (VOYAGER_CRTC_EXT_CNTL_CRTC_CRT_ON_MASK << VOYAGER_CRTC_EXT_CNTL_CRTC_CRT_ON_SHIFT)
 
+/*
+ * Linux's primary-DAC load detect sets CMP_EN (bit 3) and reads CMP_OUTPUT (bit
+ * 7). Its mode set sets 8BIT_EN (bit 8), which the IRIX VBE services report
+ * clear.
+ */
 /* dac_cntl: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
@@ -294,6 +307,10 @@
 #define VOYAGER_CRTC_STATUS_CRTC_VBLANK_CUR_MASK     0x1u
 #define VOYAGER_CRTC_STATUS_CRTC_VBLANK_CUR_INPLACE (VOYAGER_CRTC_STATUS_CRTC_VBLANK_CUR_MASK << VOYAGER_CRTC_STATUS_CRTC_VBLANK_CUR_SHIFT)
 
+/*
+ * Linux's TV-DAC load detect sets DAC2_CMP_EN (bit 7) and reads DAC2_CMP_OUT_B
+ * (bit 10).
+ */
 /* dac_cntl2: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
@@ -369,6 +386,10 @@
 #define VOYAGER_RBBM_SOFT_RESET_SOFT_RESET_CP_MASK   0x1u
 #define VOYAGER_RBBM_SOFT_RESET_SOFT_RESET_CP_INPLACE (VOYAGER_RBBM_SOFT_RESET_SOFT_RESET_CP_MASK << VOYAGER_RBBM_SOFT_RESET_SOFT_RESET_CP_SHIFT)
 
+/*
+ * Linux's posted-card test treats a non-zero value as posted, and writes 8 MiB
+ * back when it reads zero.
+ */
 /* config_memsize: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the
  * shipped graphics driver */
@@ -435,6 +456,10 @@
 #define VOYAGER_GPIOPAD_MASK_PAD0_MASK               0x1u
 #define VOYAGER_GPIOPAD_MASK_PAD0_INPLACE (VOYAGER_GPIOPAD_MASK_PAD0_MASK << VOYAGER_GPIOPAD_MASK_PAD0_SHIFT)
 
+/*
+ * Linux's TV-DAC test sets bit 0 for the DVI-I analog path and clears it for
+ * S-video.
+ */
 /* gpiopad_a: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
@@ -549,6 +574,9 @@
 #define VOYAGER_CRTC_OFFSET_CNTL_CRTC_XY_MODE_EN_MASK 0x1u
 #define VOYAGER_CRTC_OFFSET_CNTL_CRTC_XY_MODE_EN_INPLACE (VOYAGER_CRTC_OFFSET_CNTL_CRTC_XY_MODE_EN_MASK << VOYAGER_CRTC_OFFSET_CNTL_CRTC_XY_MODE_EN_SHIFT)
 
+/*
+ * Linux writes 0 here at each mode set, which is the VRAM start on SN2.
+ */
 /* display_base_addr: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the
  * shipped graphics driver */

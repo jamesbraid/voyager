@@ -81,6 +81,10 @@ All **software expectation**. The pinned `r300_pci_ids.h` lists these IDs under 
   and 9, plus a software interrupt through a scratch-register write; the display path is not needed to run GL.
 - **Fences.** Scratch registers written from the ring with write-back to memory (`SCRATCH_ADDR`, `SCRATCH_UMSK`).
 
+The probe, connector detection, DDC, mode set and card interrupt paths for an R350 under this kernel are in
+[radeon-r350-probe-and-modeset.md](radeon-r350-probe-and-modeset.md); this page keeps the command-stream and
+microcode side.
+
 ## What the Mesa r300 driver expects (Gallium r300g and the classic r300 DRI driver)
 
 Mesa 20.3.5 `src/gallium/drivers/r300/` (read: `r300_emit.c`, `r300_reg.h`, `r300_screen.c`, `compiler/r300_fragprog_emit.c`,

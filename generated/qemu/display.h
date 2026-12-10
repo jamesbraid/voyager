@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3dc546e3cb9a0fd9744ded730211ff9dd68f51f8bf1ac7c278b41844a5b2c766 */
+/* input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 /* Names are R300_DISPLAY_*; name source: public (public Linux radeon and Mesa

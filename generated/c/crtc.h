@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8de5d72a19c60f074396ab93989685d8a6b14d2556e8c6fa2415d67524c77b30 */
+/* input sha256 623284649430e2572365944ef14a69a416f4ea37aae2dcc87bd8d10810a8cf06 */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 #ifndef R300_CRTC_GEN_H
@@ -63,6 +63,11 @@
  * RADEON_CUR_CLR1 */
 #define R300_CRTC_CUR_CLR1_OFFSET                    0x270u /* inferred */
 
+/*
+ * Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets
+ * interrupt polarity with bit 9. On an R350 the level does not decide
+ * connection.
+ */
 /* fp_gen_cntl: rw32, reset unknown; Linux drivers/gpu/drm/radeon/radeon_reg.h,
  * RADEON_FP_GEN_CNTL */
 #define R300_CRTC_FP_GEN_CNTL_OFFSET                 0x284u /* inferred */

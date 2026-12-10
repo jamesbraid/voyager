@@ -2,7 +2,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3dc546e3cb9a0fd9744ded730211ff9dd68f51f8bf1ac7c278b41844a5b2c766 -->
+<!-- input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 -->
 <genxml unit="display" prefix="VOYAGER" title="display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver">
   <doc>Display, interrupt and engine registers of the R3xx-class FireGL boards.</doc>
   <enum name="cp_rb_cntl_buf_swap">
@@ -42,6 +42,7 @@
   <struct name="BIOS_7_SCRATCH" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x2c" access="rw" reset="unknown">
   </struct>
   <struct name="GEN_INT_CNTL" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x40" access="rw" reset="unknown">
+    <doc>Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads GEN_INT_STATUS to see them.</doc>
     <field name="viddma" start="31" size="1" type="uint" grade="inferred"/>
     <field name="guidma" start="30" size="1" type="uint" grade="inferred"/>
     <field name="dvi_i2c_int" start="29" size="1" type="uint" grade="inferred"/>
@@ -96,6 +97,7 @@
     <field name="crtc_vblank_stat" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="CRTC_GEN_CNTL" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x50" access="rw" reset="unknown">
+    <doc>Linux's posted-card test reads bit 25 here and in CRTC2_GEN_CNTL to decide whether the card is already posted.</doc>
     <field name="crtc_disp_req_en_b" start="26" size="1" type="uint" grade="established"/>
     <field name="crtc_en" start="25" size="1" type="uint" grade="established"/>
     <field name="crtc_ext_disp_en" start="24" size="1" type="uint" grade="inferred"/>
@@ -112,6 +114,7 @@
     <field name="crtc_crt_on" start="15" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="DAC_CNTL" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x58" access="rw" reset="unknown">
+    <doc>Linux's primary-DAC load detect sets CMP_EN (bit 3) and reads CMP_OUTPUT (bit 7). Its mode set sets 8BIT_EN (bit 8), which the IRIX VBE services report clear.</doc>
     <field name="dac_mask_all" start="24" size="8" type="uint" grade="inferred"/>
     <field name="dac_pdwn" start="15" size="1" type="uint" grade="inferred"/>
     <field name="dac_vga_adr_en" start="13" size="1" type="uint" grade="inferred"/>
@@ -124,6 +127,7 @@
     <field name="crtc_vblank_cur" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DAC_CNTL2" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x7c" access="rw" reset="unknown">
+    <doc>Linux's TV-DAC load detect sets DAC2_CMP_EN (bit 7) and reads DAC2_CMP_OUT_B (bit 10).</doc>
     <field name="dac2_cmp_en" start="7" size="1" type="uint" grade="inferred"/>
     <field name="dac2_palette_acc_ctl" start="5" size="1" type="uint" grade="established"/>
     <field name="dac2_dac2_clk_sel" start="1" size="1" type="uint" grade="inferred"/>
@@ -158,6 +162,7 @@
     </test>
   </struct>
   <struct name="CONFIG_MEMSIZE" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0xf8" access="rw" reset="unknown">
+    <doc>Linux's posted-card test treats a non-zero value as posted, and writes 8 MiB back when it reads zero.</doc>
   </struct>
   <struct name="MEM_CNTL" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x140" access="rw" reset="unknown">
   </struct>
@@ -183,6 +188,7 @@
     <field name="pad0" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="GPIOPAD_A" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x19c" access="rw" reset="unknown">
+    <doc>Linux's TV-DAC test sets bit 0 for the DVI-I analog path and clears it for S-video.</doc>
     <field name="pad0" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="GPIOPAD_EN" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x1a0" access="rw" reset="unknown">
@@ -230,6 +236,7 @@
     </test>
   </struct>
   <struct name="DISPLAY_BASE_ADDR" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x23c" access="rw" reset="unknown">
+    <doc>Linux writes 0 here at each mode set, which is the VRAM start on SN2.</doc>
   </struct>
   <struct name="CRTC_MORE_CNTL" size="4" grade="established" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x27c" access="rw" reset="unknown">
     <field name="crtc_v_cutoff_active_en" start="5" size="1" type="uint" grade="inferred"/>

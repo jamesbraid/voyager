@@ -57,6 +57,7 @@ offset = 0x40
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads GEN_INT_STATUS to see them."
 
 [registers.gen_int_cntl.fields]
 viddma = { bits = [31, 31], grade = "inferred" }
@@ -123,6 +124,7 @@ offset = 0x50
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux's posted-card test reads bit 25 here and in CRTC2_GEN_CNTL to decide whether the card is already posted."
 
 [registers.crtc_gen_cntl.fields]
 crtc_disp_req_en_b = { bits = [26, 26], grade = "established" }
@@ -151,6 +153,7 @@ offset = 0x58
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux's primary-DAC load detect sets CMP_EN (bit 3) and reads CMP_OUTPUT (bit 7). Its mode set sets 8BIT_EN (bit 8), which the IRIX VBE services report clear."
 
 [registers.dac_cntl.fields]
 dac_mask_all = { bits = [31, 24], grade = "inferred" }
@@ -175,6 +178,7 @@ offset = 0x7c
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux's TV-DAC load detect sets DAC2_CMP_EN (bit 7) and reads DAC2_CMP_OUT_B (bit 10)."
 
 [registers.dac_cntl2.fields]
 dac2_cmp_en = { bits = [7, 7], grade = "inferred" }
@@ -223,6 +227,7 @@ offset = 0xf8
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux's posted-card test treats a non-zero value as posted, and writes 8 MiB back when it reads zero."
 
 [registers.mem_cntl]
 offset = 0x140
@@ -292,6 +297,7 @@ offset = 0x19c
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux's TV-DAC test sets bit 0 for the DVI-I analog path and clears it for S-video."
 
 [registers.gpiopad_a.fields]
 pad0 = { bits = [0, 0], grade = "inferred" }
@@ -395,6 +401,7 @@ offset = 0x23c
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Linux writes 0 here at each mode set, which is the VRAM start on SN2."
 
 [registers.crtc_more_cntl]
 offset = 0x27c

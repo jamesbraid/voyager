@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3dc546e3cb9a0fd9744ded730211ff9dd68f51f8bf1ac7c278b41844a5b2c766
+// input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6
 // display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -77,7 +77,7 @@ pub mod bios_7_scratch {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2c;
 }
-/// (inferred)
+/// Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads GEN_INT_STATUS to see them. (inferred)
 pub mod gen_int_cntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x40;
@@ -587,7 +587,7 @@ pub mod gen_int_status {
         }
     }
 }
-/// (inferred)
+/// Linux's posted-card test reads bit 25 here and in CRTC2_GEN_CNTL to decide whether the card is already posted. (inferred)
 pub mod crtc_gen_cntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x50;
@@ -717,7 +717,7 @@ pub mod crtc_ext_cntl {
         }
     }
 }
-/// (inferred)
+/// Linux's primary-DAC load detect sets CMP_EN (bit 3) and reads CMP_OUTPUT (bit 7). Its mode set sets 8BIT_EN (bit 8), which the IRIX VBE services repor (inferred)
 pub mod dac_cntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x58;
@@ -807,7 +807,7 @@ pub mod crtc_status {
         }
     }
 }
-/// (inferred)
+/// Linux's TV-DAC load detect sets DAC2_CMP_EN (bit 7) and reads DAC2_CMP_OUT_B (bit 10). (inferred)
 pub mod dac_cntl2 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x7c;
@@ -1022,7 +1022,7 @@ pub mod rbbm_soft_reset {
         }
     }
 }
-/// (inferred)
+/// Linux's posted-card test treats a non-zero value as posted, and writes 8 MiB back when it reads zero. (inferred)
 pub mod config_memsize {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf8;
@@ -1137,7 +1137,7 @@ pub mod gpiopad_mask {
         }
     }
 }
-/// (inferred)
+/// Linux's TV-DAC test sets bit 0 for the DVI-I analog path and clears it for S-video. (inferred)
 pub mod gpiopad_a {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x19c;
@@ -1382,7 +1382,7 @@ pub mod crtc_offset_cntl {
         }
     }
 }
-/// (inferred)
+/// Linux writes 0 here at each mode set, which is the VRAM start on SN2. (inferred)
 pub mod display_base_addr {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x23c;

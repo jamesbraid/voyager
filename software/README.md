@@ -40,6 +40,7 @@
 | Page | Title | Summary |
 |---|---|---|
 | [prism-driving.md](linux-sn2/prism-driving.md) | The R300 and R350 under Linux on SGI Prism (SN2) | What a Linux guest on a Silicon Graphics Prism asks of the same ATI chip, from public Linux and Mesa source and the... |
+| [radeon-r350-probe-and-modeset.md](linux-sn2/radeon-r350-probe-and-modeset.md) | Linux radeon on the R350 under SGI Prism: probe, connectors and mode set | What the Linux `radeon` DRM driver does with an AGP R350 (FireGL X2, PCI `1002:4e4b`) on an SGI Prism (SN2): the... |
 
 ## model-contract
 

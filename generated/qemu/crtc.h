@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8de5d72a19c60f074396ab93989685d8a6b14d2556e8c6fa2415d67524c77b30 */
+/* input sha256 623284649430e2572365944ef14a69a416f4ea37aae2dcc87bd8d10810a8cf06 */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 /* Names are R300_CRTC_*; name source: public (Linux

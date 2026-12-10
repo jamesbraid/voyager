@@ -1,7 +1,7 @@
 // @generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8de5d72a19c60f074396ab93989685d8a6b14d2556e8c6fa2415d67524c77b30
+// input sha256 623284649430e2572365944ef14a69a416f4ea37aae2dcc87bd8d10810a8cf06
 // second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -72,7 +72,7 @@ pub mod cur_clr1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x270;
 }
-/// (inferred)
+/// Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt polarity with bit 9. On an R350 the level does not decide connection. (inferred)
 pub mod fp_gen_cntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x284;
