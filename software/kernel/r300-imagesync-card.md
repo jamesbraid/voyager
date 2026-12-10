@@ -53,7 +53,7 @@ access. All are 32-bit. **Established** that the offset and name pair is the dia
 | 0x34 | `is1_int_enab` | Written in step with the mask: both with 0x3b in the diagnostic's vertical test and 0x27 in its swap-ready tests (below). The kernel writes 0x3f to clear it, then restores. |
 | 0x40 | PLL control | Indexed read and write port to the PLL chip, below. |
 | 0x44, 0x48, 0x4c | PLL map words | Three words that program PLL registers 0 to 7 and a command byte. |
-| 0x5c | (kernel only) | `is1_update_format` stores the format request's word at +0x200 here; **unknown**. |
+| 0x5c | (kernel only) | `is1_update_format` stores the format request's word at +0x200 here; **unknown**. The diagnostics read 0x5c as an R300 head status register, not this one (inferred; see below). |
 | 0x60 | sync status | Read by the kernel. Bit 2 is returned to X as "genlock achieved" (ioctl 10006). Low three bits equal to 7 end the post-resync countdown ("PLL locked", **inferred** from the countdown and the message). |
 | 0x74 | hsync detect | Kernel `is1_hsync_discovery` writes 0x2a, waits 2 ms and reads: bit 0 set means the card sees horizontal sync from the pipe just enabled; it then stores the value back with bit 1 cleared (**established** for the sequence; the meaning is **inferred**). |
 | 0x78 / 0x7c | swap sample | Second-generation / first-generation swap-sample register, written only when the value changed: bits 15:0 from the format request, plus bit 16 (second generation, from a request flag) and bit 17 (second generation, set while any pipe is bound) (**established**). |
@@ -145,5 +145,5 @@ driver's register accessors `FGLRXReadRegister` and `FGLRXWriteRegister` on the 
 - The 6.5.22 `is1.o` was read for `is1_reg`, `is1_attach` (outline), `is1_intr` and the sizes of the others; a routine-by-routine diff with the 6.5.30 reading is not done.
 - Bit meanings of `is1_control`, `video_format`, `vert_ctrl`, `pfd_control` and `is1_status`, the card's BAR size, the DB9 pin-out and the identity of the PLL part are unknown;
   see the proposals in [open-questions.md](../../questions/open-questions.md#imagesync-capture-proposals).
-- The diagnostics read bit 0 of 0x5c and 0x3fc as the R300 heads' vertical blank ([olsg-sync-tests.md](../diagnostics/olsg-sync-tests.md)). Those are head registers, not card registers, so 0x5c stays unknown here.
+- The diagnostics read bit 0 of 0x5c (always) and 0x3fc (through findcrtcstatusreg, selector 1) as the R300 heads' vertical blank ([olsg-sync-tests.md](../diagnostics/olsg-sync-tests.md)). Those are R300 head registers, not card registers (inferred until a public register map confirms it), so 0x5c stays unknown here.
 - No shipped object is known to program the R300 capture unit or any video input, and the card carries no pixels. That came from a string and symbol search reported to this repository, which this page has not repeated; it is unverified.

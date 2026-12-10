@@ -43,31 +43,30 @@ interrupt), registers a user-level interrupt handler on the card's `intr` vertex
 
 All **established** for the control flow; the register meanings are the public Radeon names by offset (**software expectation**).
 
-- **DAC CRC** (`collect_dac_crc`, olsgsys 0x10013d20): reads `CRTC_GEN_CNTL` (0x50; bit 1 tells interlaced) and the two signature registers
+- **DAC CRC** (`collect_dac_crc`, olsgsys 0x10013a44): reads `CRTC_GEN_CNTL` (0x50; bit 1 tells interlaced) and the two signature registers
   0xd18 and 0xd1c; clears bits 18 to 20 of 0x58 (DAC control: stop and clear the CRC), sets bits 19 and 20, waits two or three vertical blanks and one more,
   reads 0xd18 and 0xd1c again, and builds the colour CRC from them: bits 9:0 of 0xd18 (blue), bits 25:16 of 0xd18 (green) and bits 9:0 of 0xd1c (red) packed into
   one word, the "control CRC" being bits 21:16 of 0xd1c; for an interlaced mode it takes a second field and sums. It restores 0x58 at the end. A model must
   compute a per-frame CRC of the displayed pixels per channel into 0xd18 and 0xd1c while 0x58 enables it. The CRC polynomial and what it covers (active pixels only?) are **unknown**.
-- **Vertical blank** (`waitforvblank` 0x10013758, `waitforvblankst` 0x100138e4, `findcrtcstatusreg` 0x100147a4): bit 0 of the status register (0x5c for the first head, 0x3fc for the second) must go
-  high and low in real time: each wait naps one tick up to 100 times for the edge and counts a failure if none comes. Which status register belongs to the DVI path is chosen from
-  bits 11:10 of 0x284 (first digital output) or 0x288 (second): 0 and 2 select the first head, 1 the second, 3 consults bits 13:12 of 0xd64.
+- **Vertical blank** (`waitforvblank` 0x1001347c, `waitforvblankst` 0x10013608, `findcrtcstatusreg` 0x100144d4): bit 0 of the status register must go high and low in real time: each wait naps one tick up to 100 times for the edge and counts a failure if none comes.
+  `waitforvblankst` always reads 0x5c. 0x3fc comes only through `findcrtcstatusreg`, whose selector is taken from bits 11:10 of 0x284 (first digital output) or 0x288 (second): selector 1 gives 0x3fc, 0 and 2 give 0x5c, and 3 consults bits 13:12 of 0xd64. The 0x3fc register is an R300 head register, not a card register (inferred until a public register map confirms it).
 - **Video test** (`TEST_video`, subtests "Simple Video", "Vertical Ramp", "Horizontal Ramp"; mask from `VIDEOSUBTESTMASK`): draws each image through X, collects the DAC CRC and compares it with
   a golden value looked up by video format (a table `crcBuckets`, "Looking for CRC bucket for format %dx%d"; the golden files `/usr/diags/SG/data/Simple_Video_Gold_data`, `Vertical_Ramp_Gold_data`,
   `Horizontal_Ramp_Gold_data`). Mismatches are counted over a window of loops and reported with the pipe, not at once. The golden files are **not in the patch** and are
   not in the held files, so the values are **unknown**; a model can only pass this test by reproducing the real chip's rasterisation and scan-out exactly, or by the model supplying its
   own golden set. A TMDS CRC (a digital-output CRC enabled through 0x284 bit 6 and 0x294 bit 30, with variants for 0x288 and 0x2d0/0x2d4 for the LVDS outputs) is also
   collected for formats that support it and **a result of 0 is ignored** ("TMDS probably not enabled").
-- **Swap test** (`TEST_swap`, olsgsys 0x1000d578; configuration `swap_pipeSetup` loads a 1280x1024 format and joins every pipe to one swap group and one barrier, binding with `glXJoinSwapGroupSGIX`
+- **Swap test** (`TEST_swap`, olsgsys 0x1000cb48; configuration `swap_pipeSetup` loads a 1280x1024 format and joins every pipe to one swap group and one barrier, binding with `glXJoinSwapGroupSGIX`
   and `glXBindSwapBarrierSGIX`): for a sweep of angles below 360 (the step was not read) it draws a distinct image on pipes 0 to N-2 in turn, calls `glXSwapBuffers` on each (`swap_buffers`: swap, `glXWaitGL`, one second), waits five
   seconds and reads the DAC CRC. **A pipe that has swapped must not yet display the new image** (its CRC must equal the pre-image CRC: "obeyed swap-rdy"; a changed CRC is "swaped prematurely"). The last pipe's swap
   must change its CRC, and then **every** pipe's CRC must equal that new image ("Pipe %d did not swap"). So the barrier must hold displayed pixels of all pipes until the last pipe's swap request, and
-  release them together. `TEST_swap2` (0x1000db58) repeats this from several threads with start and between delays from the `startDelay` and `btwDelay` settings, loading a format per screen to match its
+  release them together. `TEST_swap2` (0x1000d490) repeats this from several threads with start and between delays from the `startDelay` and `btwDelay` settings, loading a format per screen to match its
   managed area. **Established.**
-- **Sync test** (`TEST_sync`, `sync_thread` 0x1000f780, `barrier` 0x1000fc54, `draw_thread`): one thread per pipe loads the 1280x1024 60 Hz format, draws and swaps in a loop until an alarm
+- **Sync test** (`TEST_sync`, `sync_thread` 0x1000f48c, `barrier` 0x1000fc54, `draw_thread`): one thread per pipe loads the 1280x1024 60 Hz format, draws and swaps in a loop until an alarm
   (`SYNC_PERIOD` seconds) fires and counts frames per pipe; the test passes when the counts for the two pipes are equal ("Agp0 frame = %d, Agp1 frame = %d"; else "Sync mechanism failed!").
-  A second variant (`TEST_sync2`) runs the vertical-blank collection of both pipes in lockstep through a condition-variable barrier. Equal counts need the swap barrier (or frame lock) to block
+  A second variant (`TEST_sync2`, 0x1000f530) runs the vertical-blank collection of both pipes in lockstep through a condition-variable barrier. Equal counts need the swap barrier (or frame lock) to block
   each pipe's swap until its partner is ready (**inferred**: the test has no other sync primitive).
-- **Discovery** (`TEST_discovery`, `printIS1` 0x10009ec8): prints the ImageSync registers at 0x00 to 0x34; the register labels are the table in the card page. Reads only.
+- **Discovery** (`TEST_discovery`, `printIS1` 0x100090c0): prints the ImageSync registers at 0x00 to 0x34; the register labels are the table in the card page. Reads only.
 
 ## What a model must do to pass
 
