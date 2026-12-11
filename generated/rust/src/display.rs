@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e
+// input sha256 de642fe3442770257daa8058302ef302dcc3ec9a2bcb31597ae40d5657e54b4c
 // display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -1027,6 +1027,31 @@ pub mod config_memsize {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf8;
 }
+/// Host data path control. On the R350 and later Linux sets bit 23 at probe so the chip reports twice the aperture size as accessible video memory; the C (inferred)
+pub mod host_path_cntl {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x130;
+    pub mod hdp_read_buffer_invalidate { // bits 27:27, inferred
+        pub const SHIFT: u32 = 27;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod hdp_aper_cntl { // bits 23:23, inferred
+        pub const SHIFT: u32 = 23;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// (inferred)
 pub mod mem_cntl {
     pub const WIDTH: u32 = 32;
@@ -1186,6 +1211,36 @@ pub mod mdgpio_a {
 pub mod mdgpio_en {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1b0;
+}
+/// Memory controller indirect index of the R420 and later. Linux installs it as the MC accessor for the family and no code on the R420 path calls it. The (inferred)
+pub mod mc_ind_index {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x1f8;
+    pub mod mc_ind_wr_en { // bits 8:8, inferred
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod mc_ind_addr { // bits 6:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x7f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Memory controller indirect data port of the R420 and later; reads the register named by MC_IND_INDEX, a write with the write enable set stores. (inferred)
+pub mod mc_ind_data {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x1fc;
 }
 /// (established)
 pub mod crtc_h_total_disp {
@@ -2543,6 +2598,16 @@ pub mod unnamed_0f10 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0xf10;
 }
+/// Register-window mirror of the AGP capability status word at configuration offset 0x5c. Linux reads it only for chips up to the RV350, ORs in the AGP 3 (inferred)
+pub mod agp_status {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xf5c;
+}
+/// Register-window mirror of the AGP capability command word at configuration offset 0x60. Linux does not write it through the window. (inferred)
+pub mod agp_command {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0xf60;
+}
 /// (inferred)
 pub mod dst_offset {
     pub const WIDTH: u32 = 32;
@@ -2675,6 +2740,31 @@ pub mod vap_cntl_status {
     pub mod vc_swap { // bits 1:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// 2D destination cache mode. Linux sets the auto-flush enable and the ignore-PE disable at pipe start-up, with a read-modify-write on the R420 and a pla (inferred)
+pub mod rb2d_dstcache_mode {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x3428;
+    pub mod dc_disable_ignore_pe { // bits 17:17, inferred
+        pub const SHIFT: u32 = 17;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod dc_autoflush_enable { // bits 8:8, inferred
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -3312,13 +3402,15 @@ pub mod gb_tile_config {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const RV300: u32 = 0; // inferred
+        pub const RV300: u32 = 0; // established
         pub const R300: u32 = 3; // established
-        pub const R420: u32 = 7; // inferred
+        pub const R420_3P: u32 = 6; // established
+        pub const R420: u32 = 7; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Rv300,
             R300,
+            R4203p,
             R420,
             Other(u32),
         }
@@ -3327,6 +3419,7 @@ pub mod gb_tile_config {
                 match v {
                     0 => Self::Rv300,
                     3 => Self::R300,
+                    6 => Self::R4203p,
                     7 => Self::R420,
                     _ => Self::Other(v),
                 }
@@ -3335,6 +3428,7 @@ pub mod gb_tile_config {
                 match self {
                     Self::Rv300 => 0,
                     Self::R300 => 3,
+                    Self::R4203p => 6,
                     Self::R420 => 7,
                     Self::Other(v) => v,
                 }
@@ -3547,6 +3641,13 @@ mod tests {
         assert_eq!(gb_tile_config::enable::get(0x17), 1);
         assert_eq!(gb_tile_config::pipe_count::get(0x17), 3);
         assert_eq!(gb_tile_config::tile_size::get(0x17), 1);
+    }
+
+    #[test]
+    fn gb_tile_config_1f() {
+        assert_eq!(gb_tile_config::enable::get(0x1f), 1);
+        assert_eq!(gb_tile_config::pipe_count::get(0x1f), 7);
+        assert_eq!(gb_tile_config::tile_size::get(0x1f), 1);
     }
 
     #[test]

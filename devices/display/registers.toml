@@ -887,9 +887,10 @@ bits = [3, 1]
 grade = "established"
 
 [registers.gb_tile_config.fields.pipe_count.enums]
-rv300 = { value = 0, grade = "inferred" }
+rv300 = { value = 0, grade = "established" }
 r300 = { value = 3, grade = "established" }
-r420 = { value = 7, grade = "inferred" }
+r420_3p = { value = 6, grade = "established" }
+r420 = { value = 7, grade = "established" }
 
 [registers.gb_tile_config.fields.subpixel]
 bits = [16, 16]
@@ -902,6 +903,11 @@ one_sixteenth = { value = 1, grade = "established" }
 [[registers.gb_tile_config.tests]]
 value = 0x17
 expect = { enable = 1, pipe_count = 3, tile_size = 1 }
+
+# R420 with four pipes, as Linux r420_pipes_init writes it
+[[registers.gb_tile_config.tests]]
+value = 0x1f
+expect = { enable = 1, pipe_count = 7, tile_size = 1 }
 
 [registers.gb_enable]
 offset = 0x4008
@@ -1063,6 +1069,66 @@ grade = "established"
 
 [registers.ga_soft_reset.fields]
 soft_reset_count = { bits = [15, 0], grade = "established" }
+
+[registers.host_path_cntl]
+offset = 0x130
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux radeon drm driver, radeon_reg.h (RADEON_HOST_PATH_CNTL) and r100_get_accessible_vram"
+doc = "Host data path control. On the R350 and later Linux sets bit 23 at probe so the chip reports twice the aperture size as accessible video memory; the CP packets that follow a fence write bit 27 and then restore the saved value."
+
+[registers.host_path_cntl.fields]
+hdp_aper_cntl = { bits = [23, 23], grade = "inferred" }
+hdp_read_buffer_invalidate = { bits = [27, 27], grade = "inferred" }
+
+[registers.mc_ind_index]
+offset = 0x1f8
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux radeon drm driver, r420d.h (R_0001F8_MC_IND_INDEX) and r420_mc_rreg, r420_mc_wreg"
+doc = "Memory controller indirect index of the R420 and later. Linux installs it as the MC accessor for the family and no code on the R420 path calls it. The registers behind it are not named in any source read."
+
+[registers.mc_ind_index.fields]
+mc_ind_addr = { bits = [6, 0], grade = "inferred" }
+mc_ind_wr_en = { bits = [8, 8], grade = "inferred" }
+
+[registers.mc_ind_data]
+offset = 0x1fc
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux radeon drm driver, r420d.h (R_0001FC_MC_IND_DATA)"
+doc = "Memory controller indirect data port of the R420 and later; reads the register named by MC_IND_INDEX, a write with the write enable set stores."
+
+[registers.rb2d_dstcache_mode]
+offset = 0x3428
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux radeon drm driver, r500_reg.h (R300_RB2D_DSTCACHE_MODE) and r420_pipes_init"
+doc = "2D destination cache mode. Linux sets the auto-flush enable and the ignore-PE disable at pipe start-up, with a read-modify-write on the R420 and a plain write on the R300 and R350. The command checker does not list it."
+
+[registers.rb2d_dstcache_mode.fields]
+dc_autoflush_enable = { bits = [8, 8], grade = "inferred" }
+dc_disable_ignore_pe = { bits = [17, 17], grade = "inferred" }
+
+[registers.agp_status]
+offset = 0xf5c
+access = "r"
+width = 32
+grade = "inferred"
+from = "Linux radeon drm driver, radeon_reg.h (RADEON_AGP_STATUS, a mirror of the AGP capability status word) and radeon_agp_init"
+doc = "Register-window mirror of the AGP capability status word at configuration offset 0x5c. Linux reads it only for chips up to the RV350, ORs in the AGP 3.0 bit and masks it with the bridge mode; the R420 path uses the bridge mode alone."
+
+[registers.agp_command]
+offset = 0xf60
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux radeon drm driver, radeon_reg.h (RADEON_AGP_COMMAND)"
+doc = "Register-window mirror of the AGP capability command word at configuration offset 0x60. Linux does not write it through the window."
 
 [words.PM4_TYPE0_HDR]
 width = 32

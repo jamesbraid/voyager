@@ -43,6 +43,7 @@
 | [r300-3d-stream.md](linux-sn2/r300-3d-stream.md) | The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends | What a Linux `radeon` DRM client may send to an AGP R350 (FireGL X2, PCI `1002:4e4b`) through the command-stream... |
 | [r300-points.md](linux-sn2/r300-points.md) | R300 and R350 points: size, sprites, texture stuffing and the readback blit | How the R300 and R350 draw a `POINTS` primitive, written so a model can implement the point draws Mesa's `r300`... |
 | [r300-tiling.md](linux-sn2/r300-tiling.md) | R300 and R350 tiled surfaces: colour, depth and texture layouts, scan-out, and what is hardware against what is declared | What the three 3D units (colour buffer, Z buffer, texture sampler) and the display controller do with the tile bits... |
+| [r420-delta.md](linux-sn2/r420-delta.md) | The R420 delta: what Linux radeon and Mesa's r300 driver need from a FireGL X3-256 (1002:4a4d), against the R350 | What an engine that already runs the R350 streams of Linux `radeon` and Mesa's `r300` Gallium driver has to add to... |
 | [radeon-r350-probe-and-modeset.md](linux-sn2/radeon-r350-probe-and-modeset.md) | Linux radeon on the R350 under SGI Prism: probe, connectors and mode set | What the Linux `radeon` DRM driver does with an AGP R350 (FireGL X2, PCI `1002:4e4b`) on an SGI Prism (SN2): the... |
 
 ## model-contract

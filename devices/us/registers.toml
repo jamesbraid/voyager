@@ -3,7 +3,7 @@ prefix = "R300_US"
 title = "fragment shader (unified shader) registers of the R300 and R350 3D engine"
 doc = "Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated."
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
-public_from = ["AMD Radeon R3xx 3D Register Reference", "Mesa 20.3.5 r300 driver"]
+public_from = ["AMD Radeon R3xx 3D Register Reference", "Mesa 20.3.5 r300 driver", "AMD Radeon R5xx Acceleration"]
 name_source = "public"
 name_cite = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 
@@ -104,6 +104,8 @@ tex_start = { bits = [16, 12], grade = "established" }
 tex_size = { bits = [21, 17], grade = "established" }
 rgba_out = { bits = [22, 22], grade = "established" }
 w_out = { bits = [23, 23], grade = "established" }
+tex_start_msb = { bits = [27, 24], grade = "inferred" }
+tex_size_msb = { bits = [31, 28], grade = "inferred" }
 
 [registers.code_offset]
 offset = 0x4608
@@ -117,6 +119,8 @@ alu_offset = { bits = [5, 0], grade = "established" }
 alu_size = { bits = [12, 6], grade = "established" }
 tex_offset = { bits = [17, 13], grade = "established" }
 tex_size = { bits = [23, 18], grade = "established" }
+tex_offset_msb = { bits = [27, 24], grade = "inferred" }
+tex_end_msb = { bits = [31, 28], grade = "inferred" }
 
 [registers.config]
 offset = 0x4600
@@ -171,6 +175,8 @@ dst_addr = { bits = [10, 6], grade = "established" }
 tex_id = { bits = [14, 11], grade = "established" }
 inst = { bits = [17, 15], grade = "established" }
 omod = { bits = [18, 18], grade = "established" }
+src_addr_msb = { bits = [19, 19], grade = "inferred" }
+dst_addr_msb = { bits = [20, 20], grade = "inferred" }
 
 [registers.w_fmt]
 offset = 0x46b4
@@ -230,3 +236,55 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70"
 
 [registers.alu_const_r.fields]
 kr = { bits = [23, 0], grade = "established" }
+
+[registers.code_bank]
+offset = 0x46b8
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420"
+doc = "R420 only. Selects which 64 ALU and 32 texture instruction slots the US_ALU_* and US_TEX_INST registers address, so a program of up to 512 ALU and 512 texture instructions is written through the same 64 and 32 register slots. Bit 4 turns on the R390 mode (512 ALU instructions and 64 temporaries); Mesa writes it with the bank number in bits 3:0 for a program that needs the mode and 0 otherwise."
+
+[registers.code_bank.fields]
+bank = { bits = [3, 0], grade = "inferred" }
+r390_mode_enable = { bits = [4, 4], grade = "inferred" }
+
+[registers.code_ext]
+offset = 0x46bc
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
+doc = "R420 only. The three high bits of each node's ALU start and size, and of the program's ALU offset and size, so those values are nine bits wide with the low six bits in US_CODE_OFFSET and US_CODE_ADDR_n. Mesa writes 0 for a program that does not use the R390 mode, because the register affects shaders even then."
+
+[registers.code_ext.fields]
+alu_offset_msb = { bits = [2, 0], grade = "inferred" }
+alu_size_msb = { bits = [5, 3], grade = "inferred" }
+alu_start0_msb = { bits = [8, 6], grade = "inferred" }
+alu_size0_msb = { bits = [11, 9], grade = "inferred" }
+alu_start1_msb = { bits = [14, 12], grade = "inferred" }
+alu_size1_msb = { bits = [17, 15], grade = "inferred" }
+alu_start2_msb = { bits = [20, 18], grade = "inferred" }
+alu_size2_msb = { bits = [23, 21], grade = "inferred" }
+alu_start3_msb = { bits = [26, 24], grade = "inferred" }
+alu_size3_msb = { bits = [29, 27], grade = "inferred" }
+
+[registers.alu_ext_addr]
+offset = 0x4ac0
+access = "rw"
+width = 32
+count = 64
+stride = 0x4
+grade = "inferred"
+from = "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
+doc = "R420 only. One word per ALU instruction slot of the selected bank: the sixth bit of the three RGB and three alpha source addresses and of the two destination addresses, which lets an instruction name temporaries 32 to 63. Mesa writes it only in the R390 mode."
+
+[registers.alu_ext_addr.fields]
+rgb_src0_msb = { bits = [0, 0], grade = "inferred" }
+rgb_src1_msb = { bits = [1, 1], grade = "inferred" }
+rgb_src2_msb = { bits = [2, 2], grade = "inferred" }
+rgb_dst_msb = { bits = [3, 3], grade = "inferred" }
+alpha_src0_msb = { bits = [4, 4], grade = "inferred" }
+alpha_src1_msb = { bits = [5, 5], grade = "inferred" }
+alpha_src2_msb = { bits = [6, 6], grade = "inferred" }
+alpha_dst_msb = { bits = [7, 7], grade = "inferred" }

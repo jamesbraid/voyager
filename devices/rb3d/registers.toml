@@ -3,7 +3,7 @@ prefix = "R300_RB3D"
 title = "colour buffer registers of the R300 and R350 3D engine"
 doc = "Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated."
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
-public_from = ["AMD Radeon R3xx 3D Register Reference", "Mesa 20.3.5 r300 driver"]
+public_from = ["AMD Radeon R3xx 3D Register Reference", "Mesa 20.3.5 r300 driver", "AMD Radeon R5xx Acceleration"]
 name_source = "public"
 name_cite = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 
@@ -295,3 +295,35 @@ grade = "inferred"
 from = "Mesa 20.3.5 r300 driver, r300_reg.h, R300_RB3D_CMASK_RDINDEX"
 name_source = "public"
 name_cite = "Mesa 20.3.5 r300 driver, r300_reg.h"
+
+[registers.discard_src_pixel_lte_threshold]
+offset = 0x4ea0
+access = "rw"
+width = 32
+reset = 0x0
+reset_grade = "inferred"
+grade = "inferred"
+from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
+doc = "Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read."
+
+[registers.discard_src_pixel_lte_threshold.fields]
+blue = { bits = [7, 0], grade = "inferred" }
+green = { bits = [15, 8], grade = "inferred" }
+red = { bits = [23, 16], grade = "inferred" }
+alpha = { bits = [31, 24], grade = "inferred" }
+
+[registers.discard_src_pixel_gte_threshold]
+offset = 0x4ea4
+access = "rw"
+width = 32
+reset = 0xffffffff
+reset_grade = "inferred"
+grade = "inferred"
+from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
+doc = "Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip."
+
+[registers.discard_src_pixel_gte_threshold.fields]
+blue = { bits = [7, 0], grade = "inferred" }
+green = { bits = [15, 8], grade = "inferred" }
+red = { bits = [23, 16], grade = "inferred" }
+alpha = { bits = [31, 24], grade = "inferred" }

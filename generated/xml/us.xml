@@ -2,7 +2,7 @@
 <!-- generated from devices/us/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 80becab3c0b740e55268ba2bbbe58a6b232c7a30e094a0abfae67f17f4dc7017 -->
+<!-- input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 -->
 <genxml unit="us" prefix="R300_US" title="fragment shader (unified shader) registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <struct name="CONFIG" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66" register="yes" offset="0x4600" access="rw" reset="unknown">
@@ -13,12 +13,16 @@
     <field name="pix_size" start="0" size="5" type="uint" grade="established"/>
   </struct>
   <struct name="CODE_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66" register="yes" offset="0x4608" access="rw" reset="unknown">
+    <field name="tex_end_msb" start="28" size="4" type="uint" grade="inferred"/>
+    <field name="tex_offset_msb" start="24" size="4" type="uint" grade="inferred"/>
     <field name="tex_size" start="18" size="6" type="uint" grade="established"/>
     <field name="tex_offset" start="13" size="5" type="uint" grade="established"/>
     <field name="alu_size" start="6" size="7" type="uint" grade="established"/>
     <field name="alu_offset" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="CODE_ADDR" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66" register="yes" offset="0x4610" access="rw" count="4" stride="4" reset="unknown">
+    <field name="tex_size_msb" start="28" size="4" type="uint" grade="inferred"/>
+    <field name="tex_start_msb" start="24" size="4" type="uint" grade="inferred"/>
     <field name="w_out" start="23" size="1" type="uint" grade="established"/>
     <field name="rgba_out" start="22" size="1" type="uint" grade="established"/>
     <field name="tex_size" start="17" size="5" type="uint" grade="established"/>
@@ -27,6 +31,8 @@
     <field name="alu_start" start="0" size="6" type="uint" grade="established"/>
   </struct>
   <struct name="TEX_INST" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68" register="yes" offset="0x4620" access="rw" count="32" stride="4" reset="unknown">
+    <field name="dst_addr_msb" start="20" size="1" type="uint" grade="inferred"/>
+    <field name="src_addr_msb" start="19" size="1" type="uint" grade="inferred"/>
     <field name="omod" start="18" size="1" type="uint" grade="established"/>
     <field name="inst" start="15" size="3" type="uint" grade="established"/>
     <field name="tex_id" start="11" size="4" type="uint" grade="established"/>
@@ -44,6 +50,24 @@
   <struct name="W_FMT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69" register="yes" offset="0x46b4" access="rw" reset="unknown">
     <field name="w_src" start="2" size="1" type="uint" grade="established"/>
     <field name="w_fmt" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="CODE_BANK" size="4" grade="inferred" register="yes" offset="0x46b8" access="rw" reset="unknown">
+    <doc>R420 only. Selects which 64 ALU and 32 texture instruction slots the US_ALU_* and US_TEX_INST registers address, so a program of up to 512 ALU and 512 texture instructions is written through the same 64 and 32 register slots. Bit 4 turns on the R390 mode (512 ALU instructions and 64 temporaries); Mesa writes it with the bank number in bits 3:0 for a program that needs the mode and 0 otherwise.</doc>
+    <field name="r390_mode_enable" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="bank" start="0" size="4" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="CODE_EXT" size="4" grade="inferred" register="yes" offset="0x46bc" access="rw" reset="unknown">
+    <doc>R420 only. The three high bits of each node's ALU start and size, and of the program's ALU offset and size, so those values are nine bits wide with the low six bits in US_CODE_OFFSET and US_CODE_ADDR_n. Mesa writes 0 for a program that does not use the R390 mode, because the register affects shaders even then.</doc>
+    <field name="alu_size3_msb" start="27" size="3" type="uint" grade="inferred"/>
+    <field name="alu_start3_msb" start="24" size="3" type="uint" grade="inferred"/>
+    <field name="alu_size2_msb" start="21" size="3" type="uint" grade="inferred"/>
+    <field name="alu_start2_msb" start="18" size="3" type="uint" grade="inferred"/>
+    <field name="alu_size1_msb" start="15" size="3" type="uint" grade="inferred"/>
+    <field name="alu_start1_msb" start="12" size="3" type="uint" grade="inferred"/>
+    <field name="alu_size0_msb" start="9" size="3" type="uint" grade="inferred"/>
+    <field name="alu_start0_msb" start="6" size="3" type="uint" grade="inferred"/>
+    <field name="alu_size_msb" start="3" size="3" type="uint" grade="inferred"/>
+    <field name="alu_offset_msb" start="0" size="3" type="uint" grade="inferred"/>
   </struct>
   <struct name="ALU_RGB_ADDR" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 61" register="yes" offset="0x46c0" access="rw" count="64" stride="4" reset="unknown">
     <field name="target" start="29" size="2" type="uint" grade="established"/>
@@ -89,6 +113,17 @@
     <field name="sel_b" start="7" size="5" type="uint" grade="established"/>
     <field name="mod_a" start="5" size="2" type="uint" grade="established"/>
     <field name="sel_a" start="0" size="5" type="uint" grade="established"/>
+  </struct>
+  <struct name="ALU_EXT_ADDR" size="4" grade="inferred" register="yes" offset="0x4ac0" access="rw" count="64" stride="4" reset="unknown">
+    <doc>R420 only. One word per ALU instruction slot of the selected bank: the sixth bit of the three RGB and three alpha source addresses and of the two destination addresses, which lets an instruction name temporaries 32 to 63. Mesa writes it only in the R390 mode.</doc>
+    <field name="alpha_dst_msb" start="7" size="1" type="uint" grade="inferred"/>
+    <field name="alpha_src2_msb" start="6" size="1" type="uint" grade="inferred"/>
+    <field name="alpha_src1_msb" start="5" size="1" type="uint" grade="inferred"/>
+    <field name="alpha_src0_msb" start="4" size="1" type="uint" grade="inferred"/>
+    <field name="rgb_dst_msb" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="rgb_src2_msb" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="rgb_src1_msb" start="1" size="1" type="uint" grade="inferred"/>
+    <field name="rgb_src0_msb" start="0" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="ALU_CONST_R" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70" register="yes" offset="0x4c00" access="rw" count="32" stride="16" reset="unknown">
     <field name="kr" start="0" size="24" type="uint" grade="established"/>

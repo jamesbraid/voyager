@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e */
+/* input sha256 de642fe3442770257daa8058302ef302dcc3ec9a2bcb31597ae40d5657e54b4c */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 #ifndef VOYAGER_GEN_H
@@ -395,6 +395,21 @@
  * shipped graphics driver */
 #define VOYAGER_CONFIG_MEMSIZE_OFFSET                0xf8u /* inferred */
 
+/*
+ * Host data path control. On the R350 and later Linux sets bit 23 at probe so
+ * the chip reports twice the aperture size as accessible video memory; the CP
+ * packets that follow a fence write bit 27 and then restore the saved value.
+ */
+/* host_path_cntl: rw32, reset unknown */
+#define VOYAGER_HOST_PATH_CNTL_OFFSET                0x130u /* inferred */
+/* inferred */
+#define VOYAGER_HOST_PATH_CNTL_HDP_READ_BUFFER_INVALIDATE_SHIFT 27
+#define VOYAGER_HOST_PATH_CNTL_HDP_READ_BUFFER_INVALIDATE_MASK 0x1u
+#define VOYAGER_HOST_PATH_CNTL_HDP_READ_BUFFER_INVALIDATE_INPLACE (VOYAGER_HOST_PATH_CNTL_HDP_READ_BUFFER_INVALIDATE_MASK << VOYAGER_HOST_PATH_CNTL_HDP_READ_BUFFER_INVALIDATE_SHIFT)
+#define VOYAGER_HOST_PATH_CNTL_HDP_APER_CNTL_SHIFT   23 /* inferred */
+#define VOYAGER_HOST_PATH_CNTL_HDP_APER_CNTL_MASK    0x1u
+#define VOYAGER_HOST_PATH_CNTL_HDP_APER_CNTL_INPLACE (VOYAGER_HOST_PATH_CNTL_HDP_APER_CNTL_MASK << VOYAGER_HOST_PATH_CNTL_HDP_APER_CNTL_SHIFT)
+
 /* mem_cntl: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
@@ -495,6 +510,27 @@
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
 #define VOYAGER_MDGPIO_EN_OFFSET                     0x1b0u /* inferred */
+
+/*
+ * Memory controller indirect index of the R420 and later. Linux installs it as
+ * the MC accessor for the family and no code on the R420 path calls it. The
+ * registers behind it are not named in any source read.
+ */
+/* mc_ind_index: rw32, reset unknown */
+#define VOYAGER_MC_IND_INDEX_OFFSET                  0x1f8u /* inferred */
+#define VOYAGER_MC_IND_INDEX_MC_IND_WR_EN_SHIFT      8 /* inferred */
+#define VOYAGER_MC_IND_INDEX_MC_IND_WR_EN_MASK       0x1u
+#define VOYAGER_MC_IND_INDEX_MC_IND_WR_EN_INPLACE (VOYAGER_MC_IND_INDEX_MC_IND_WR_EN_MASK << VOYAGER_MC_IND_INDEX_MC_IND_WR_EN_SHIFT)
+#define VOYAGER_MC_IND_INDEX_MC_IND_ADDR_SHIFT       0 /* inferred */
+#define VOYAGER_MC_IND_INDEX_MC_IND_ADDR_MASK        0x7fu
+#define VOYAGER_MC_IND_INDEX_MC_IND_ADDR_INPLACE (VOYAGER_MC_IND_INDEX_MC_IND_ADDR_MASK << VOYAGER_MC_IND_INDEX_MC_IND_ADDR_SHIFT)
+
+/*
+ * Memory controller indirect data port of the R420 and later; reads the
+ * register named by MC_IND_INDEX, a write with the write enable set stores.
+ */
+/* mc_ind_data: rw32, reset unknown */
+#define VOYAGER_MC_IND_DATA_OFFSET                   0x1fcu /* inferred */
 
 /* crtc_h_total_disp: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the
@@ -1042,6 +1078,22 @@
  * graphics driver */
 #define VOYAGER_UNNAMED_0F10_OFFSET                  0xf10u /* inferred */
 
+/*
+ * Register-window mirror of the AGP capability status word at configuration
+ * offset 0x5c. Linux reads it only for chips up to the RV350, ORs in the AGP
+ * 3.0 bit and masks it with the bridge mode; the R420 path uses the bridge mode
+ * alone.
+ */
+/* agp_status: r32, reset unknown */
+#define VOYAGER_AGP_STATUS_OFFSET                    0xf5cu /* inferred */
+
+/*
+ * Register-window mirror of the AGP capability command word at configuration
+ * offset 0x60. Linux does not write it through the window.
+ */
+/* agp_command: rw32, reset unknown */
+#define VOYAGER_AGP_COMMAND_OFFSET                   0xf60u /* inferred */
+
 /* dst_offset: w32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
  * graphics driver */
@@ -1132,6 +1184,20 @@
 #define VOYAGER_VAP_CNTL_STATUS_VC_SWAP_SHIFT        0 /* established */
 #define VOYAGER_VAP_CNTL_STATUS_VC_SWAP_MASK         0x3u
 #define VOYAGER_VAP_CNTL_STATUS_VC_SWAP_INPLACE (VOYAGER_VAP_CNTL_STATUS_VC_SWAP_MASK << VOYAGER_VAP_CNTL_STATUS_VC_SWAP_SHIFT)
+
+/*
+ * 2D destination cache mode. Linux sets the auto-flush enable and the ignore-PE
+ * disable at pipe start-up, with a read-modify-write on the R420 and a plain
+ * write on the R300 and R350. The command checker does not list it.
+ */
+/* rb2d_dstcache_mode: rw32, reset unknown */
+#define VOYAGER_RB2D_DSTCACHE_MODE_OFFSET            0x3428u /* inferred */
+#define VOYAGER_RB2D_DSTCACHE_MODE_DC_DISABLE_IGNORE_PE_SHIFT 17 /* inferred */
+#define VOYAGER_RB2D_DSTCACHE_MODE_DC_DISABLE_IGNORE_PE_MASK 0x1u
+#define VOYAGER_RB2D_DSTCACHE_MODE_DC_DISABLE_IGNORE_PE_INPLACE (VOYAGER_RB2D_DSTCACHE_MODE_DC_DISABLE_IGNORE_PE_MASK << VOYAGER_RB2D_DSTCACHE_MODE_DC_DISABLE_IGNORE_PE_SHIFT)
+#define VOYAGER_RB2D_DSTCACHE_MODE_DC_AUTOFLUSH_ENABLE_SHIFT 8 /* inferred */
+#define VOYAGER_RB2D_DSTCACHE_MODE_DC_AUTOFLUSH_ENABLE_MASK 0x1u
+#define VOYAGER_RB2D_DSTCACHE_MODE_DC_AUTOFLUSH_ENABLE_INPLACE (VOYAGER_RB2D_DSTCACHE_MODE_DC_AUTOFLUSH_ENABLE_MASK << VOYAGER_RB2D_DSTCACHE_MODE_DC_AUTOFLUSH_ENABLE_SHIFT)
 
 /* rb2d_dstcache_ctlstat: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the
@@ -1295,9 +1361,10 @@
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_SHIFT      1 /* established */
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_MASK       0x7u
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_INPLACE (VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_MASK << VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_SHIFT)
-#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_RV300      0 /* inferred */
+#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_RV300      0 /* established */
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R300       3 /* established */
-#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R420       7 /* inferred */
+#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R420_3P    6 /* established */
+#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R420       7 /* established */
 #define VOYAGER_GB_TILE_CONFIG_ENABLE_SHIFT          0 /* established */
 #define VOYAGER_GB_TILE_CONFIG_ENABLE_MASK           0x1u
 #define VOYAGER_GB_TILE_CONFIG_ENABLE_INPLACE (VOYAGER_GB_TILE_CONFIG_ENABLE_MASK << VOYAGER_GB_TILE_CONFIG_ENABLE_SHIFT)

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e",
+ "input_sha256": "de642fe3442770257daa8058302ef302dcc3ec9a2bcb31597ae40d5657e54b4c",
  "schema": "defs-flat/1",
  "source": "devices/display/registers.toml",
  "profile": "public",
@@ -1079,6 +1079,35 @@
   {
    "unit": "display",
    "kind": "register",
+   "name": "host_path_cntl",
+   "offset": 304,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "host_path_cntl.hdp_read_buffer_invalidate",
+   "hi": 27,
+   "lo": 27,
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "host_path_cntl.hdp_aper_cntl",
+   "hi": 23,
+   "lo": 23,
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
    "name": "mem_cntl",
    "offset": 320,
    "access": "rw",
@@ -1352,6 +1381,48 @@
    "reset": "unknown",
    "grade": "inferred",
    "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
+   "name": "mc_ind_index",
+   "offset": 504,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "mc_ind_index.mc_ind_wr_en",
+   "hi": 8,
+   "lo": 8,
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "mc_ind_index.mc_ind_addr",
+   "hi": 6,
+   "lo": 0,
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
+   "name": "mc_ind_data",
+   "offset": 508,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
   },
   {
    "unit": "display",
@@ -2933,6 +3004,32 @@
   {
    "unit": "display",
    "kind": "register",
+   "name": "agp_status",
+   "offset": 3932,
+   "access": "r",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
+   "name": "agp_command",
+   "offset": 3936,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
    "name": "dst_offset",
    "offset": 5124,
    "access": "w",
@@ -3188,6 +3285,35 @@
    "lo": 0,
    "grade": "established",
    "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
+   "name": "rb2d_dstcache_mode",
+   "offset": 13352,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "rb2d_dstcache_mode.dc_disable_ignore_pe",
+   "hi": 17,
+   "lo": 17,
+   "grade": "inferred"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "rb2d_dstcache_mode.dc_autoflush_enable",
+   "hi": 8,
+   "lo": 8,
+   "grade": "inferred"
   },
   {
    "unit": "display",
@@ -3759,7 +3885,7 @@
    "kind": "enum_value",
    "name": "gb_tile_config.pipe_count.rv300",
    "value": 0,
-   "grade": "inferred",
+   "grade": "established",
    "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
   },
   {
@@ -3773,9 +3899,17 @@
   {
    "unit": "display",
    "kind": "enum_value",
+   "name": "gb_tile_config.pipe_count.r420_3p",
+   "value": 6,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
    "name": "gb_tile_config.pipe_count.r420",
    "value": 7,
-   "grade": "inferred",
+   "grade": "established",
    "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
   },
   {

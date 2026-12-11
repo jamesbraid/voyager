@@ -1,7 +1,7 @@
 // @generated from devices/us/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 80becab3c0b740e55268ba2bbbe58a6b232c7a30e094a0abfae67f17f4dc7017
+// input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90
 // fragment shader (unified shader) registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -51,6 +51,26 @@ pub mod pixsize {
 pub mod code_offset {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4608;
+    pub mod tex_end_msb { // bits 31:28, inferred
+        pub const SHIFT: u32 = 28;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod tex_offset_msb { // bits 27:24, inferred
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod tex_size { // bits 23:18, established
         pub const SHIFT: u32 = 18;
         pub const MASK: u32 = 0x3f;
@@ -98,6 +118,26 @@ pub mod code_addr {
     pub const OFFSET: u64 = 0x4610;
     pub const COUNT: u32 = 4;
     pub const STRIDE: u64 = 4;
+    pub mod tex_size_msb { // bits 31:28, inferred
+        pub const SHIFT: u32 = 28;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod tex_start_msb { // bits 27:24, inferred
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod w_out { // bits 23:23, established
         pub const SHIFT: u32 = 23;
         pub const MASK: u32 = 0x1;
@@ -165,6 +205,26 @@ pub mod tex_inst {
     pub const OFFSET: u64 = 0x4620;
     pub const COUNT: u32 = 32;
     pub const STRIDE: u64 = 4;
+    pub mod dst_addr_msb { // bits 20:20, inferred
+        pub const SHIFT: u32 = 20;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod src_addr_msb { // bits 19:19, inferred
+        pub const SHIFT: u32 = 19;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod omod { // bits 18:18, established
         pub const SHIFT: u32 = 18;
         pub const MASK: u32 = 0x1;
@@ -302,6 +362,136 @@ pub mod w_fmt {
     pub mod w_fmt { // bits 1:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// R420 only. Selects which 64 ALU and 32 texture instruction slots the US_ALU_* and US_TEX_INST registers address, so a program of up to 512 ALU and 512 (inferred)
+pub mod code_bank {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x46b8;
+    pub mod r390_mode_enable { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod bank { // bits 3:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// R420 only. The three high bits of each node's ALU start and size, and of the program's ALU offset and size, so those values are nine bits wide with th (inferred)
+pub mod code_ext {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x46bc;
+    pub mod alu_size3_msb { // bits 29:27, inferred
+        pub const SHIFT: u32 = 27;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_start3_msb { // bits 26:24, inferred
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_size2_msb { // bits 23:21, inferred
+        pub const SHIFT: u32 = 21;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_start2_msb { // bits 20:18, inferred
+        pub const SHIFT: u32 = 18;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_size1_msb { // bits 17:15, inferred
+        pub const SHIFT: u32 = 15;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_start1_msb { // bits 14:12, inferred
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_size0_msb { // bits 11:9, inferred
+        pub const SHIFT: u32 = 9;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_start0_msb { // bits 8:6, inferred
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_size_msb { // bits 5:3, inferred
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x7;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alu_offset_msb { // bits 2:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x7;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }
@@ -700,6 +890,93 @@ pub mod alu_alpha_inst {
     pub mod sel_a { // bits 4:0, established
         pub const SHIFT: u32 = 0;
         pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// R420 only. One word per ALU instruction slot of the selected bank: the sixth bit of the three RGB and three alpha source addresses and of the two dest (inferred)
+pub mod alu_ext_addr {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x4ac0;
+    pub const COUNT: u32 = 64;
+    pub const STRIDE: u64 = 4;
+    pub mod alpha_dst_msb { // bits 7:7, inferred
+        pub const SHIFT: u32 = 7;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alpha_src2_msb { // bits 6:6, inferred
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alpha_src1_msb { // bits 5:5, inferred
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod alpha_src0_msb { // bits 4:4, inferred
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rgb_dst_msb { // bits 3:3, inferred
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rgb_src2_msb { // bits 2:2, inferred
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rgb_src1_msb { // bits 1:1, inferred
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rgb_src0_msb { // bits 0:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
         pub const fn get(v: u32) -> u32 {
             (v >> SHIFT) & MASK
         }

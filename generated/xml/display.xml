@@ -2,7 +2,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e -->
+<!-- input sha256 de642fe3442770257daa8058302ef302dcc3ec9a2bcb31597ae40d5657e54b4c -->
 <genxml unit="display" prefix="VOYAGER" title="display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver">
   <doc>Display, interrupt and engine registers of the R3xx-class FireGL boards.</doc>
   <enum name="cp_rb_cntl_buf_swap">
@@ -65,9 +65,10 @@
     <value name="size_32" value="2" grade="inferred"/>
   </enum>
   <enum name="gb_tile_config_pipe_count">
-    <value name="rv300" value="0" grade="inferred"/>
+    <value name="rv300" value="0" grade="established"/>
     <value name="r300" value="3" grade="established"/>
-    <value name="r420" value="7" grade="inferred"/>
+    <value name="r420_3p" value="6" grade="established"/>
+    <value name="r420" value="7" grade="established"/>
   </enum>
   <struct name="CLOCK_CNTL_INDEX" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x8" access="rw" reset="unknown">
     <field name="pll_div_sel" start="8" size="2" type="uint" grade="inferred"/>
@@ -208,6 +209,11 @@
   <struct name="CONFIG_MEMSIZE" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0xf8" access="rw" reset="unknown">
     <doc>Linux's posted-card test treats a non-zero value as posted, and writes 8 MiB back when it reads zero.</doc>
   </struct>
+  <struct name="HOST_PATH_CNTL" size="4" grade="inferred" register="yes" offset="0x130" access="rw" reset="unknown">
+    <doc>Host data path control. On the R350 and later Linux sets bit 23 at probe so the chip reports twice the aperture size as accessible video memory; the CP packets that follow a fence write bit 27 and then restore the saved value.</doc>
+    <field name="hdp_read_buffer_invalidate" start="27" size="1" type="uint" grade="inferred"/>
+    <field name="hdp_aper_cntl" start="23" size="1" type="uint" grade="inferred"/>
+  </struct>
   <struct name="MEM_CNTL" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x140" access="rw" reset="unknown">
   </struct>
   <struct name="MC_FB_LOCATION" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x148" access="rw" reset="unknown">
@@ -245,6 +251,14 @@
   <struct name="MDGPIO_A" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x1ac" access="rw" reset="unknown">
   </struct>
   <struct name="MDGPIO_EN" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x1b0" access="rw" reset="unknown">
+  </struct>
+  <struct name="MC_IND_INDEX" size="4" grade="inferred" register="yes" offset="0x1f8" access="rw" reset="unknown">
+    <doc>Memory controller indirect index of the R420 and later. Linux installs it as the MC accessor for the family and no code on the R420 path calls it. The registers behind it are not named in any source read.</doc>
+    <field name="mc_ind_wr_en" start="8" size="1" type="uint" grade="inferred"/>
+    <field name="mc_ind_addr" start="0" size="7" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="MC_IND_DATA" size="4" grade="inferred" register="yes" offset="0x1fc" access="rw" reset="unknown">
+    <doc>Memory controller indirect data port of the R420 and later; reads the register named by MC_IND_INDEX, a write with the write enable set stores.</doc>
   </struct>
   <struct name="CRTC_H_TOTAL_DISP" size="4" grade="established" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x200" access="rw" reset="unknown">
     <field name="crtc_h_disp" start="16" size="9" type="uint" grade="inferred"/>
@@ -448,6 +462,12 @@
   </struct>
   <struct name="UNNAMED_0F10" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0xf10" access="r" reset="unknown">
   </struct>
+  <struct name="AGP_STATUS" size="4" grade="inferred" register="yes" offset="0xf5c" access="r" reset="unknown">
+    <doc>Register-window mirror of the AGP capability status word at configuration offset 0x5c. Linux reads it only for chips up to the RV350, ORs in the AGP 3.0 bit and masks it with the bridge mode; the R420 path uses the bridge mode alone.</doc>
+  </struct>
+  <struct name="AGP_COMMAND" size="4" grade="inferred" register="yes" offset="0xf60" access="rw" reset="unknown">
+    <doc>Register-window mirror of the AGP capability command word at configuration offset 0x60. Linux does not write it through the window.</doc>
+  </struct>
   <struct name="DST_OFFSET" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x1404" access="w" reset="unknown">
   </struct>
   <struct name="DST_PITCH" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x1408" access="w" reset="unknown">
@@ -482,6 +502,11 @@
     <field name="busy_mid" start="11" size="1" type="uint" grade="inferred"/>
     <field name="pvs_bypass" start="8" size="1" type="uint" grade="established"/>
     <field name="vc_swap" start="0" size="2" type="uint" grade="established"/>
+  </struct>
+  <struct name="RB2D_DSTCACHE_MODE" size="4" grade="inferred" register="yes" offset="0x3428" access="rw" reset="unknown">
+    <doc>2D destination cache mode. Linux sets the auto-flush enable and the ignore-PE disable at pipe start-up, with a read-modify-write on the R420 and a plain write on the R300 and R350. The command checker does not list it.</doc>
+    <field name="dc_disable_ignore_pe" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="dc_autoflush_enable" start="8" size="1" type="uint" grade="inferred"/>
   </struct>
   <struct name="RB2D_DSTCACHE_CTLSTAT" size="4" grade="inferred" from="public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver" register="yes" offset="0x342c" access="rw" reset="unknown">
     <field name="dc_busy" start="31" size="1" type="uint" grade="established"/>
@@ -560,6 +585,11 @@
     <test value="0x17" kind="vector">
       <expect field="enable" value="1"/>
       <expect field="pipe_count" value="3"/>
+      <expect field="tile_size" value="1"/>
+    </test>
+    <test value="0x1f" kind="vector">
+      <expect field="enable" value="1"/>
+      <expect field="pipe_count" value="7"/>
       <expect field="tile_size" value="1"/>
     </test>
   </struct>

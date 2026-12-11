@@ -1,7 +1,7 @@
 <!-- generated from devices/ga/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b474daa9d295799fe8f5e5ddf58374b9d80cdb167b2acb0dfa77d323e342828f -->
+<!-- input sha256 b9c598629a89c3d0c64208fe69efc00bdd0895372abcbb6456bb054fefeb386b -->
 
 # geometry assembly registers of the R300 and R350 3D engine
 
@@ -119,6 +119,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 3 | `reg_nostall` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 20 |  |
+| 2 | `reg_readwrite` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 20 |  |
 | 1 | `fastsync_cntl` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 20 |  |
 | 0 | `deadlock_cntl` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 20 |  |
 

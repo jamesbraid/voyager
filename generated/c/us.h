@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 80becab3c0b740e55268ba2bbbe58a6b232c7a30e094a0abfae67f17f4dc7017 */
+/* input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 */
 /* fragment shader (unified shader) registers of the R300 and R350 3D engine */
 #ifndef R300_US_GEN_H
 #define R300_US_GEN_H
@@ -30,6 +30,12 @@
 /* code_offset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 66 */
 #define R300_US_CODE_OFFSET_OFFSET                   0x4608u /* established */
+#define R300_US_CODE_OFFSET_TEX_END_MSB_SHIFT        28 /* inferred */
+#define R300_US_CODE_OFFSET_TEX_END_MSB_MASK         0xfu
+#define R300_US_CODE_OFFSET_TEX_END_MSB_INPLACE (R300_US_CODE_OFFSET_TEX_END_MSB_MASK << R300_US_CODE_OFFSET_TEX_END_MSB_SHIFT)
+#define R300_US_CODE_OFFSET_TEX_OFFSET_MSB_SHIFT     24 /* inferred */
+#define R300_US_CODE_OFFSET_TEX_OFFSET_MSB_MASK      0xfu
+#define R300_US_CODE_OFFSET_TEX_OFFSET_MSB_INPLACE (R300_US_CODE_OFFSET_TEX_OFFSET_MSB_MASK << R300_US_CODE_OFFSET_TEX_OFFSET_MSB_SHIFT)
 #define R300_US_CODE_OFFSET_TEX_SIZE_SHIFT           18 /* established */
 #define R300_US_CODE_OFFSET_TEX_SIZE_MASK            0x3fu
 #define R300_US_CODE_OFFSET_TEX_SIZE_INPLACE (R300_US_CODE_OFFSET_TEX_SIZE_MASK << R300_US_CODE_OFFSET_TEX_SIZE_SHIFT)
@@ -48,6 +54,12 @@
 #define R300_US_CODE_ADDR_OFFSET                     0x4610u /* established */
 #define R300_US_CODE_ADDR_COUNT                      4
 #define R300_US_CODE_ADDR_STRIDE                     4
+#define R300_US_CODE_ADDR_TEX_SIZE_MSB_SHIFT         28 /* inferred */
+#define R300_US_CODE_ADDR_TEX_SIZE_MSB_MASK          0xfu
+#define R300_US_CODE_ADDR_TEX_SIZE_MSB_INPLACE (R300_US_CODE_ADDR_TEX_SIZE_MSB_MASK << R300_US_CODE_ADDR_TEX_SIZE_MSB_SHIFT)
+#define R300_US_CODE_ADDR_TEX_START_MSB_SHIFT        24 /* inferred */
+#define R300_US_CODE_ADDR_TEX_START_MSB_MASK         0xfu
+#define R300_US_CODE_ADDR_TEX_START_MSB_INPLACE (R300_US_CODE_ADDR_TEX_START_MSB_MASK << R300_US_CODE_ADDR_TEX_START_MSB_SHIFT)
 #define R300_US_CODE_ADDR_W_OUT_SHIFT                23 /* established */
 #define R300_US_CODE_ADDR_W_OUT_MASK                 0x1u
 #define R300_US_CODE_ADDR_W_OUT_INPLACE (R300_US_CODE_ADDR_W_OUT_MASK << R300_US_CODE_ADDR_W_OUT_SHIFT)
@@ -72,6 +84,12 @@
 #define R300_US_TEX_INST_OFFSET                      0x4620u /* established */
 #define R300_US_TEX_INST_COUNT                       32
 #define R300_US_TEX_INST_STRIDE                      4
+#define R300_US_TEX_INST_DST_ADDR_MSB_SHIFT          20 /* inferred */
+#define R300_US_TEX_INST_DST_ADDR_MSB_MASK           0x1u
+#define R300_US_TEX_INST_DST_ADDR_MSB_INPLACE (R300_US_TEX_INST_DST_ADDR_MSB_MASK << R300_US_TEX_INST_DST_ADDR_MSB_SHIFT)
+#define R300_US_TEX_INST_SRC_ADDR_MSB_SHIFT          19 /* inferred */
+#define R300_US_TEX_INST_SRC_ADDR_MSB_MASK           0x1u
+#define R300_US_TEX_INST_SRC_ADDR_MSB_INPLACE (R300_US_TEX_INST_SRC_ADDR_MSB_MASK << R300_US_TEX_INST_SRC_ADDR_MSB_SHIFT)
 #define R300_US_TEX_INST_OMOD_SHIFT                  18 /* established */
 #define R300_US_TEX_INST_OMOD_MASK                   0x1u
 #define R300_US_TEX_INST_OMOD_INPLACE (R300_US_TEX_INST_OMOD_MASK << R300_US_TEX_INST_OMOD_SHIFT)
@@ -121,6 +139,63 @@
 #define R300_US_W_FMT_W_FMT_SHIFT                    0 /* established */
 #define R300_US_W_FMT_W_FMT_MASK                     0x3u
 #define R300_US_W_FMT_W_FMT_INPLACE (R300_US_W_FMT_W_FMT_MASK << R300_US_W_FMT_W_FMT_SHIFT)
+
+/*
+ * R420 only. Selects which 64 ALU and 32 texture instruction slots the US_ALU_*
+ * and US_TEX_INST registers address, so a program of up to 512 ALU and 512
+ * texture instructions is written through the same 64 and 32 register slots.
+ * Bit 4 turns on the R390 mode (512 ALU instructions and 64 temporaries); Mesa
+ * writes it with the bank number in bits 3:0 for a program that needs the mode
+ * and 0 otherwise.
+ */
+/* code_bank: rw32, reset unknown */
+#define R300_US_CODE_BANK_OFFSET                     0x46b8u /* inferred */
+#define R300_US_CODE_BANK_R390_MODE_ENABLE_SHIFT     4 /* inferred */
+#define R300_US_CODE_BANK_R390_MODE_ENABLE_MASK      0x1u
+#define R300_US_CODE_BANK_R390_MODE_ENABLE_INPLACE (R300_US_CODE_BANK_R390_MODE_ENABLE_MASK << R300_US_CODE_BANK_R390_MODE_ENABLE_SHIFT)
+#define R300_US_CODE_BANK_BANK_SHIFT                 0 /* inferred */
+#define R300_US_CODE_BANK_BANK_MASK                  0xfu
+#define R300_US_CODE_BANK_BANK_INPLACE (R300_US_CODE_BANK_BANK_MASK << R300_US_CODE_BANK_BANK_SHIFT)
+
+/*
+ * R420 only. The three high bits of each node's ALU start and size, and of the
+ * program's ALU offset and size, so those values are nine bits wide with the
+ * low six bits in US_CODE_OFFSET and US_CODE_ADDR_n. Mesa writes 0 for a
+ * program that does not use the R390 mode, because the register affects shaders
+ * even then.
+ */
+/* code_ext: rw32, reset unknown */
+#define R300_US_CODE_EXT_OFFSET                      0x46bcu /* inferred */
+#define R300_US_CODE_EXT_ALU_SIZE3_MSB_SHIFT         27 /* inferred */
+#define R300_US_CODE_EXT_ALU_SIZE3_MSB_MASK          0x7u
+#define R300_US_CODE_EXT_ALU_SIZE3_MSB_INPLACE (R300_US_CODE_EXT_ALU_SIZE3_MSB_MASK << R300_US_CODE_EXT_ALU_SIZE3_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_START3_MSB_SHIFT        24 /* inferred */
+#define R300_US_CODE_EXT_ALU_START3_MSB_MASK         0x7u
+#define R300_US_CODE_EXT_ALU_START3_MSB_INPLACE (R300_US_CODE_EXT_ALU_START3_MSB_MASK << R300_US_CODE_EXT_ALU_START3_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_SIZE2_MSB_SHIFT         21 /* inferred */
+#define R300_US_CODE_EXT_ALU_SIZE2_MSB_MASK          0x7u
+#define R300_US_CODE_EXT_ALU_SIZE2_MSB_INPLACE (R300_US_CODE_EXT_ALU_SIZE2_MSB_MASK << R300_US_CODE_EXT_ALU_SIZE2_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_START2_MSB_SHIFT        18 /* inferred */
+#define R300_US_CODE_EXT_ALU_START2_MSB_MASK         0x7u
+#define R300_US_CODE_EXT_ALU_START2_MSB_INPLACE (R300_US_CODE_EXT_ALU_START2_MSB_MASK << R300_US_CODE_EXT_ALU_START2_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_SIZE1_MSB_SHIFT         15 /* inferred */
+#define R300_US_CODE_EXT_ALU_SIZE1_MSB_MASK          0x7u
+#define R300_US_CODE_EXT_ALU_SIZE1_MSB_INPLACE (R300_US_CODE_EXT_ALU_SIZE1_MSB_MASK << R300_US_CODE_EXT_ALU_SIZE1_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_START1_MSB_SHIFT        12 /* inferred */
+#define R300_US_CODE_EXT_ALU_START1_MSB_MASK         0x7u
+#define R300_US_CODE_EXT_ALU_START1_MSB_INPLACE (R300_US_CODE_EXT_ALU_START1_MSB_MASK << R300_US_CODE_EXT_ALU_START1_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_SIZE0_MSB_SHIFT         9 /* inferred */
+#define R300_US_CODE_EXT_ALU_SIZE0_MSB_MASK          0x7u
+#define R300_US_CODE_EXT_ALU_SIZE0_MSB_INPLACE (R300_US_CODE_EXT_ALU_SIZE0_MSB_MASK << R300_US_CODE_EXT_ALU_SIZE0_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_START0_MSB_SHIFT        6 /* inferred */
+#define R300_US_CODE_EXT_ALU_START0_MSB_MASK         0x7u
+#define R300_US_CODE_EXT_ALU_START0_MSB_INPLACE (R300_US_CODE_EXT_ALU_START0_MSB_MASK << R300_US_CODE_EXT_ALU_START0_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_SIZE_MSB_SHIFT          3 /* inferred */
+#define R300_US_CODE_EXT_ALU_SIZE_MSB_MASK           0x7u
+#define R300_US_CODE_EXT_ALU_SIZE_MSB_INPLACE (R300_US_CODE_EXT_ALU_SIZE_MSB_MASK << R300_US_CODE_EXT_ALU_SIZE_MSB_SHIFT)
+#define R300_US_CODE_EXT_ALU_OFFSET_MSB_SHIFT        0 /* inferred */
+#define R300_US_CODE_EXT_ALU_OFFSET_MSB_MASK         0x7u
+#define R300_US_CODE_EXT_ALU_OFFSET_MSB_INPLACE (R300_US_CODE_EXT_ALU_OFFSET_MSB_MASK << R300_US_CODE_EXT_ALU_OFFSET_MSB_SHIFT)
 
 /* alu_rgb_addr: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 61 */
@@ -256,6 +331,41 @@
 #define R300_US_ALU_ALPHA_INST_SEL_A_SHIFT           0 /* established */
 #define R300_US_ALU_ALPHA_INST_SEL_A_MASK            0x1fu
 #define R300_US_ALU_ALPHA_INST_SEL_A_INPLACE (R300_US_ALU_ALPHA_INST_SEL_A_MASK << R300_US_ALU_ALPHA_INST_SEL_A_SHIFT)
+
+/*
+ * R420 only. One word per ALU instruction slot of the selected bank: the sixth
+ * bit of the three RGB and three alpha source addresses and of the two
+ * destination addresses, which lets an instruction name temporaries 32 to 63.
+ * Mesa writes it only in the R390 mode.
+ */
+/* alu_ext_addr: rw32, reset unknown */
+#define R300_US_ALU_EXT_ADDR_OFFSET                  0x4ac0u /* inferred */
+#define R300_US_ALU_EXT_ADDR_COUNT                   64
+#define R300_US_ALU_EXT_ADDR_STRIDE                  4
+#define R300_US_ALU_EXT_ADDR_ALPHA_DST_MSB_SHIFT     7 /* inferred */
+#define R300_US_ALU_EXT_ADDR_ALPHA_DST_MSB_MASK      0x1u
+#define R300_US_ALU_EXT_ADDR_ALPHA_DST_MSB_INPLACE (R300_US_ALU_EXT_ADDR_ALPHA_DST_MSB_MASK << R300_US_ALU_EXT_ADDR_ALPHA_DST_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC2_MSB_SHIFT    6 /* inferred */
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC2_MSB_MASK     0x1u
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC2_MSB_INPLACE (R300_US_ALU_EXT_ADDR_ALPHA_SRC2_MSB_MASK << R300_US_ALU_EXT_ADDR_ALPHA_SRC2_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC1_MSB_SHIFT    5 /* inferred */
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC1_MSB_MASK     0x1u
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC1_MSB_INPLACE (R300_US_ALU_EXT_ADDR_ALPHA_SRC1_MSB_MASK << R300_US_ALU_EXT_ADDR_ALPHA_SRC1_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC0_MSB_SHIFT    4 /* inferred */
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC0_MSB_MASK     0x1u
+#define R300_US_ALU_EXT_ADDR_ALPHA_SRC0_MSB_INPLACE (R300_US_ALU_EXT_ADDR_ALPHA_SRC0_MSB_MASK << R300_US_ALU_EXT_ADDR_ALPHA_SRC0_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_RGB_DST_MSB_SHIFT       3 /* inferred */
+#define R300_US_ALU_EXT_ADDR_RGB_DST_MSB_MASK        0x1u
+#define R300_US_ALU_EXT_ADDR_RGB_DST_MSB_INPLACE (R300_US_ALU_EXT_ADDR_RGB_DST_MSB_MASK << R300_US_ALU_EXT_ADDR_RGB_DST_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_RGB_SRC2_MSB_SHIFT      2 /* inferred */
+#define R300_US_ALU_EXT_ADDR_RGB_SRC2_MSB_MASK       0x1u
+#define R300_US_ALU_EXT_ADDR_RGB_SRC2_MSB_INPLACE (R300_US_ALU_EXT_ADDR_RGB_SRC2_MSB_MASK << R300_US_ALU_EXT_ADDR_RGB_SRC2_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_RGB_SRC1_MSB_SHIFT      1 /* inferred */
+#define R300_US_ALU_EXT_ADDR_RGB_SRC1_MSB_MASK       0x1u
+#define R300_US_ALU_EXT_ADDR_RGB_SRC1_MSB_INPLACE (R300_US_ALU_EXT_ADDR_RGB_SRC1_MSB_MASK << R300_US_ALU_EXT_ADDR_RGB_SRC1_MSB_SHIFT)
+#define R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_SHIFT      0 /* inferred */
+#define R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_MASK       0x1u
+#define R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_INPLACE (R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_MASK << R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_SHIFT)
 
 /* alu_const_r: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 70 */

@@ -203,7 +203,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":204,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":205,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":206,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":207,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"software/linux-sn2/r420-delta.md#24-pipes-tiling-registers-and-the-6-vertex-engines","grade":"understood","row":207,"section":"2.4 Pipes, tiling registers and the 6 vertex engines","state":"Done"}
 {"doc":"software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word","grade":"understood","row":208,"section":"`3D_DRAW_VBUF` (0x28) and `3D_DRAW_INDX_2` (0x36): the VF_CNTL word","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":209,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":210,"section":"Vertex assembly and processing (VAP)","state":"To do"}
@@ -231,7 +231,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":232,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":233,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":234,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":235,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"software/linux-sn2/r420-delta.md#12-what-mesas-stream-changes","grade":"understood","row":235,"section":"1.2 What Mesa's stream changes","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":236,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":237,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":238,"section":"Vertex assembly and processing (VAP)","state":"To do"}
@@ -266,7 +266,7 @@
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":267,"section":"Geometry assembly (GA)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":268,"section":"Geometry assembly (GA)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":269,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":270,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"software/linux-sn2/r420-delta.md#12-what-mesas-stream-changes","grade":"understood","row":270,"section":"1.2 What Mesa's stream changes","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":271,"section":"Geometry assembly (GA)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":272,"section":"Geometry assembly (GA)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":273,"section":"Geometry assembly (GA)","state":"To do"}
@@ -291,7 +291,7 @@
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":292,"section":"Setup and polygon offset (SU)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":293,"section":"Setup and polygon offset (SU)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":294,"section":"Setup and polygon offset (SU)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":295,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"software/linux-sn2/r420-delta.md#24-pipes-tiling-registers-and-the-6-vertex-engines","grade":"understood","row":295,"section":"2.4 Pipes, tiling registers and the 6 vertex engines","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":296,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":297,"section":"Rasterizer (RS)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":298,"section":"Rasterizer (RS)","state":"To do"}

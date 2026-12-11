@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 80becab3c0b740e55268ba2bbbe58a6b232c7a30e094a0abfae67f17f4dc7017 */
+/* input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 */
 /* fragment shader (unified shader) registers of the R300 and R350 3D engine */
 /* Names are R300_US_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -19,6 +19,8 @@ REG32(R300_US_PIXSIZE, 0x4604) /* established */
 FIELD(R300_US_PIXSIZE, PIX_SIZE, 0, 5) /* established */
 
 REG32(R300_US_CODE_OFFSET, 0x4608) /* established */
+FIELD(R300_US_CODE_OFFSET, TEX_END_MSB, 28, 4) /* inferred */
+FIELD(R300_US_CODE_OFFSET, TEX_OFFSET_MSB, 24, 4) /* inferred */
 FIELD(R300_US_CODE_OFFSET, TEX_SIZE, 18, 6) /* established */
 FIELD(R300_US_CODE_OFFSET, TEX_OFFSET, 13, 5) /* established */
 FIELD(R300_US_CODE_OFFSET, ALU_SIZE, 6, 7) /* established */
@@ -27,6 +29,8 @@ FIELD(R300_US_CODE_OFFSET, ALU_OFFSET, 0, 6) /* established */
 REG32(R300_US_CODE_ADDR, 0x4610) /* established */
 #define R300_US_CODE_ADDR_COUNT 4
 #define R300_US_CODE_ADDR_STRIDE 0x4
+FIELD(R300_US_CODE_ADDR, TEX_SIZE_MSB, 28, 4) /* inferred */
+FIELD(R300_US_CODE_ADDR, TEX_START_MSB, 24, 4) /* inferred */
 FIELD(R300_US_CODE_ADDR, W_OUT, 23, 1) /* established */
 FIELD(R300_US_CODE_ADDR, RGBA_OUT, 22, 1) /* established */
 FIELD(R300_US_CODE_ADDR, TEX_SIZE, 17, 5) /* established */
@@ -37,6 +41,8 @@ FIELD(R300_US_CODE_ADDR, ALU_START, 0, 6) /* established */
 REG32(R300_US_TEX_INST, 0x4620) /* established */
 #define R300_US_TEX_INST_COUNT 32
 #define R300_US_TEX_INST_STRIDE 0x4
+FIELD(R300_US_TEX_INST, DST_ADDR_MSB, 20, 1) /* inferred */
+FIELD(R300_US_TEX_INST, SRC_ADDR_MSB, 19, 1) /* inferred */
 FIELD(R300_US_TEX_INST, OMOD, 18, 1) /* established */
 FIELD(R300_US_TEX_INST, INST, 15, 3) /* established */
 FIELD(R300_US_TEX_INST, TEX_ID, 11, 4) /* established */
@@ -56,6 +62,22 @@ FIELD(R300_US_OUT_FMT, OUT_FMT, 0, 5) /* established */
 REG32(R300_US_W_FMT, 0x46b4) /* established */
 FIELD(R300_US_W_FMT, W_SRC, 2, 1) /* established */
 FIELD(R300_US_W_FMT, W_FMT, 0, 2) /* established */
+
+REG32(R300_US_CODE_BANK, 0x46b8) /* inferred */
+FIELD(R300_US_CODE_BANK, R390_MODE_ENABLE, 4, 1) /* inferred */
+FIELD(R300_US_CODE_BANK, BANK, 0, 4) /* inferred */
+
+REG32(R300_US_CODE_EXT, 0x46bc) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_SIZE3_MSB, 27, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_START3_MSB, 24, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_SIZE2_MSB, 21, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_START2_MSB, 18, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_SIZE1_MSB, 15, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_START1_MSB, 12, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_SIZE0_MSB, 9, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_START0_MSB, 6, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_SIZE_MSB, 3, 3) /* inferred */
+FIELD(R300_US_CODE_EXT, ALU_OFFSET_MSB, 0, 3) /* inferred */
 
 REG32(R300_US_ALU_RGB_ADDR, 0x46c0) /* established */
 #define R300_US_ALU_RGB_ADDR_COUNT 64
@@ -109,6 +131,18 @@ FIELD(R300_US_ALU_ALPHA_INST, MOD_B, 12, 2) /* established */
 FIELD(R300_US_ALU_ALPHA_INST, SEL_B, 7, 5) /* established */
 FIELD(R300_US_ALU_ALPHA_INST, MOD_A, 5, 2) /* established */
 FIELD(R300_US_ALU_ALPHA_INST, SEL_A, 0, 5) /* established */
+
+REG32(R300_US_ALU_EXT_ADDR, 0x4ac0) /* inferred */
+#define R300_US_ALU_EXT_ADDR_COUNT 64
+#define R300_US_ALU_EXT_ADDR_STRIDE 0x4
+FIELD(R300_US_ALU_EXT_ADDR, ALPHA_DST_MSB, 7, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, ALPHA_SRC2_MSB, 6, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, ALPHA_SRC1_MSB, 5, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, ALPHA_SRC0_MSB, 4, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, RGB_DST_MSB, 3, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, RGB_SRC2_MSB, 2, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, RGB_SRC1_MSB, 1, 1) /* inferred */
+FIELD(R300_US_ALU_EXT_ADDR, RGB_SRC0_MSB, 0, 1) /* inferred */
 
 REG32(R300_US_ALU_CONST_R, 0x4c00) /* established */
 #define R300_US_ALU_CONST_R_COUNT 32

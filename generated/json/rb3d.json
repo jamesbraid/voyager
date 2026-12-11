@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254",
+ "input_sha256": "5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0",
  "schema": "defs-flat/1",
  "source": "devices/rb3d/registers.toml",
  "profile": "public",
@@ -843,6 +843,106 @@
    "lo": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "register",
+   "name": "discard_src_pixel_lte_threshold",
+   "offset": 20128,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 0,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_lte_threshold.alpha",
+   "hi": 31,
+   "lo": 24,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_lte_threshold.red",
+   "hi": 23,
+   "lo": 16,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_lte_threshold.green",
+   "hi": 15,
+   "lo": 8,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_lte_threshold.blue",
+   "hi": 7,
+   "lo": 0,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "register",
+   "name": "discard_src_pixel_gte_threshold",
+   "offset": 20132,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 4294967295,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_gte_threshold.alpha",
+   "hi": 31,
+   "lo": 24,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_gte_threshold.red",
+   "hi": 23,
+   "lo": 16,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_gte_threshold.green",
+   "hi": 15,
+   "lo": 8,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "field",
+   "name": "discard_src_pixel_gte_threshold.blue",
+   "hi": 7,
+   "lo": 0,
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
   }
  ]
 }

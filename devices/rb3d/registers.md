@@ -1,7 +1,7 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254 -->
+<!-- input sha256 5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0 -->
 
 # colour buffer registers of the R300 and R350 3D engine
 
@@ -38,6 +38,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `aaresolve_offset` | 0x4e80 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
 | `aaresolve_pitch` | 0x4e84 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
 | `aaresolve_ctl` | 0x4e88 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
+| `discard_src_pixel_lte_threshold` | 0x4ea0 | rw | 32 |  |  | 0x0 (inferred) | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |
+| `discard_src_pixel_gte_threshold` | 0x4ea4 | rw | 32 |  |  | 0xffffffff (inferred) | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |
 
 ### Register `cctl`
 
@@ -182,6 +184,28 @@ Array of 4 registers, stride 4.
 |---|---|---|---|---|---|
 | 1 | `aaresolve_gamma` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
 | 0 | `aaresolve_mode` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
+
+### Register `discard_src_pixel_lte_threshold`
+
+Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `alpha` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |  |
+| 23:16 | `red` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |  |
+| 15:8 | `green` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |  |
+| 7:0 | `blue` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |  |
+
+### Register `discard_src_pixel_gte_threshold`
+
+Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:24 | `alpha` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |  |
+| 23:16 | `red` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |  |
+| 15:8 | `green` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |  |
+| 7:0 | `blue` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |  |
 
 ## Test vectors
 

@@ -1,7 +1,7 @@
 <!-- generated from devices/pipes/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 -->
+<!-- input sha256 b505ab8c19c2f9569f10c9f98fa965430cae0b97eaf31eb89dfa4409a0263cb7 -->
 
 # per-pipe select and Z-buffer registers of the R3xx-class FireGL boards
 
@@ -16,6 +16,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
+| `dst_pipe_config` | 0x170c | rw | 32 |  |  | unknown | inferred | Linux radeon drm driver, r500_reg.h (R300_DST_PIPE_CONFIG), r300_gpu_init and r420_pipes_init |
+| `gb_z_peq_config` | 0x4028 | rw | 32 |  |  | 0x0 (inferred) | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 141 and 194; Mesa 26.2.4 r300 driver, r300_context_init |
+| `gb_pipe_select` | 0x402c | rw | 32 |  |  | 0x0 (unknown) | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |
 | `su_reg_dest` | 0x42c8 | rw | 32 |  |  | 0xf (inferred) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |
 | `zb_bw_cntl` | 0x4f1c | rw | 32 |  |  | 0x0 (inferred) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |
 | `zb_hiz_offset` | 0x4f44 | rw | 32 |  |  | 0x0 (inferred) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95 |
@@ -26,13 +29,46 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `zb_zpass_data` | 0x4f58 | rw | 32 |  |  | 0x0 (inferred) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97-98 |
 | `zb_zpass_addr` | 0x4f5c | rw | 32 |  |  | 0x0 (inferred) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97 |
 
+### Register `dst_pipe_config`
+
+Destination pipe configuration. Linux sets the auto-configure bit with a read-modify-write after it programs GB_TILE_CONFIG on the R300, R350 and R420, and the kernel ring start writes it as a CP packet.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `pipe_auto_config` | inferred |  | Linux radeon drm driver, r500_reg.h (R300_DST_PIPE_CONFIG), r300_gpu_init and r420_pipes_init |  |
+
+### Register `gb_z_peq_config`
+
+Z plane equation size. Chips from the RV350 on support 8x8 plane compression; with compression off the mode must stay 4x4 so the setup unit and the Z buffer agree. Mesa writes 0 in its hyper-Z state on every RV350-or-later chip, which includes the R420. The Linux command checker accepts it only from the RV350 on.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 0 | `z_peq_size` | established |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 141 and 194; Mesa 26.2.4 r300 driver, r300_context_init |  |
+
+### Register `gb_pipe_select`
+
+Pipe mapping and pipe count of the R420 and later. The guide is the R5xx generation's; Linux reads bits 13:12 plus one as the pipe count on the R420 and nowhere else, so the register is graded inferred for the R420. MAX_PIPE and BAD_PIPES are read-only and reflect fuses. Linux never writes it. The guide's default for PIPE_MASK (none) and for BAD_PIPES (0xf, with a contradicting description) leaves a fused four-pipe part's read-back value unknown beyond MAX_PIPE.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 18 | `config_pipes` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 17:14 | `bad_pipes` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 13:12 | `max_pipe` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 11:8 | `pipe_mask` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 7:6 | `pipe3_id` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 5:4 | `pipe2_id` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 3:2 | `pipe1_id` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+| 1:0 | `pipe0_id` | inferred |  | AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init |  |
+
 ### Register `su_reg_dest`
 
-Selects the pixel pipes that receive register writes. Writes reach both pipes unless this register restricts them.
+Selects the pixel pipes that receive register writes. On the R300 and R350 bit 0 is pipe 0 and bit 3 is pipe 1 (AMD R3xx p. 45; Mesa selects pipe 1 with 1 << 3 there). On the R420 each bit is the logical pipe of the same number, so 0xf reaches all four (AMD R5xx p. 212; Mesa selects pipe n with 1 << n; Linux writes (1 << pipes) - 1). The R4xx field names pipe1_r4xx and pipe2_r4xx are the R420 reading of bits 1 and 2; bit 3 is pipe 3 there.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 3 | `pipe1` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |  |
+| 2 | `pipe2_r4xx` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |  |
+| 1 | `pipe1_r4xx` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |  |
 | 0 | `pipe0` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |  |
 
 ### Register `zb_bw_cntl`
@@ -103,4 +139,5 @@ A vector is a value recorded from a source. An example only shows the layout.
 
 | Target | Value | Kind | Decoded |
 |---|---|---|---|
+| `gb_pipe_select` | 0x3fe4 | vector | pipe0_id=0, pipe1_id=1, pipe2_id=2, pipe3_id=3, pipe_mask=15, max_pipe=3, bad_pipes=0 |
 | `zb_bw_cntl` | 0x20 | vector | zb_cb_clear=1, hiz_enable=0, fast_fill=0, rd_comp_enable=0, wr_comp_enable=0 |

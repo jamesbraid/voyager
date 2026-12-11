@@ -13,11 +13,11 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 |---|---:|---:|---:|---:|---:|---:|
 | binaries | 84 | 1 | 0 | 83 | 98.8 | - |
 | functions | 27233 | 7155 | 18098 | 1980 | 7.3 | 28840 (2106) |
-| mmio | 440 | 190 | 64 | 186 | 42.3 | - |
+| mmio | 440 | 186 | 64 | 190 | 43.2 | - |
 | tokens | 0 | 0 | 0 | 0 | 0.0 | - |
 | ioctls | 75 | 0 | 2 | 73 | 97.3 | - |
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
-| spec-registers | 207 | 107 | 39 | 61 | 29.5 | - |
+| spec-registers | 207 | 102 | 39 | 66 | 31.9 | - |
 
 Checklist key `b283c7fd44a7` (84 files in scope); cross-workspace check: kona 4f7b988ce39e, odsy 5d2837251a1c.
 <!-- re-status:end -->
@@ -29,7 +29,7 @@ radeon drivers. Where the radeon drivers and IRIX disagree, IRIX wins.
 ## What's covered
 
 - **Registers:** display, interrupt and engine registers, plus the per-pipe select and Z-buffer ones.
-- **R420 delta:** what an R300-based model adds for the R420 of the Prism's FireGL X3, from public sources: [r350-r420-delta.md](devices/display/r350-r420-delta.md).
+- **R420 delta:** what an R300-based model adds for the R420 of the Prism's FireGL X3, from public sources: [r350-r420-delta.md](devices/display/r350-r420-delta.md). The Linux and Mesa stream, probe, banked fragment code and Prism facts for it: [r420-delta.md](software/linux-sn2/r420-delta.md).
 - **Kernel driver:** how it finds and maps the card, its first writes, ioctls and interrupts. The card topology
   and bus rate are still open.
 - **X server:** the X module, the FireGL DRM library and the helper modules, read routine by routine.

@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e */
+/* input sha256 de642fe3442770257daa8058302ef302dcc3ec9a2bcb31597ae40d5657e54b4c */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 /* Names are R300_DISPLAY_*; name source: public (public Linux radeon and Mesa
@@ -140,6 +140,11 @@ FIELD(R300_DISPLAY_RBBM_SOFT_RESET, SOFT_RESET_CP, 0, 1) /* established */
 
 REG32(R300_DISPLAY_CONFIG_MEMSIZE, 0xf8) /* inferred */
 
+REG32(R300_DISPLAY_HOST_PATH_CNTL, 0x130) /* inferred */
+/* inferred */
+FIELD(R300_DISPLAY_HOST_PATH_CNTL, HDP_READ_BUFFER_INVALIDATE, 27, 1)
+FIELD(R300_DISPLAY_HOST_PATH_CNTL, HDP_APER_CNTL, 23, 1) /* inferred */
+
 REG32(R300_DISPLAY_MEM_CNTL, 0x140) /* inferred */
 
 REG32(R300_DISPLAY_MC_FB_LOCATION, 0x148) /* inferred */
@@ -176,6 +181,12 @@ REG32(R300_DISPLAY_UNNAMED_01A8, 0x1a8) /* inferred */
 REG32(R300_DISPLAY_MDGPIO_A, 0x1ac) /* inferred */
 
 REG32(R300_DISPLAY_MDGPIO_EN, 0x1b0) /* inferred */
+
+REG32(R300_DISPLAY_MC_IND_INDEX, 0x1f8) /* inferred */
+FIELD(R300_DISPLAY_MC_IND_INDEX, MC_IND_WR_EN, 8, 1) /* inferred */
+FIELD(R300_DISPLAY_MC_IND_INDEX, MC_IND_ADDR, 0, 7) /* inferred */
+
+REG32(R300_DISPLAY_MC_IND_DATA, 0x1fc) /* inferred */
 
 REG32(R300_DISPLAY_CRTC_H_TOTAL_DISP, 0x200) /* established */
 FIELD(R300_DISPLAY_CRTC_H_TOTAL_DISP, CRTC_H_DISP, 16, 9) /* inferred */
@@ -379,6 +390,10 @@ FIELD(R300_DISPLAY_RBBM_STATUS, CMDFIFO_AVAIL, 0, 7) /* established */
 
 REG32(R300_DISPLAY_UNNAMED_0F10, 0xf10) /* inferred */
 
+REG32(R300_DISPLAY_AGP_STATUS, 0xf5c) /* inferred */
+
+REG32(R300_DISPLAY_AGP_COMMAND, 0xf60) /* inferred */
+
 REG32(R300_DISPLAY_DST_OFFSET, 0x1404) /* inferred */
 
 REG32(R300_DISPLAY_DST_PITCH, 0x1408) /* inferred */
@@ -413,6 +428,11 @@ FIELD(R300_DISPLAY_VAP_CNTL_STATUS, BUSY_TOP, 24, 8) /* inferred */
 FIELD(R300_DISPLAY_VAP_CNTL_STATUS, BUSY_MID, 11, 1) /* inferred */
 FIELD(R300_DISPLAY_VAP_CNTL_STATUS, PVS_BYPASS, 8, 1) /* established */
 FIELD(R300_DISPLAY_VAP_CNTL_STATUS, VC_SWAP, 0, 2) /* established */
+
+REG32(R300_DISPLAY_RB2D_DSTCACHE_MODE, 0x3428) /* inferred */
+/* inferred */
+FIELD(R300_DISPLAY_RB2D_DSTCACHE_MODE, DC_DISABLE_IGNORE_PE, 17, 1)
+FIELD(R300_DISPLAY_RB2D_DSTCACHE_MODE, DC_AUTOFLUSH_ENABLE, 8, 1) /* inferred */
 
 REG32(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, 0x342c) /* inferred */
 FIELD(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, DC_BUSY, 31, 1) /* established */
@@ -489,9 +509,10 @@ FIELD(R300_DISPLAY_GB_TILE_CONFIG, TILE_SIZE, 4, 2) /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_16 1 /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_32 2 /* inferred */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, PIPE_COUNT, 1, 3) /* established */
-#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_RV300 0 /* inferred */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_RV300 0 /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R300 3 /* established */
-#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R420 7 /* inferred */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R420_3P 6 /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R420 7 /* established */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, ENABLE, 0, 1) /* established */
 
 REG32(R300_DISPLAY_GA_SOFT_RESET, 0x429c) /* established */

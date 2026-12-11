@@ -2,12 +2,42 @@
 <!-- generated from devices/pipes/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 -->
+<!-- input sha256 b505ab8c19c2f9569f10c9f98fa965430cae0b97eaf31eb89dfa4409a0263cb7 -->
 <genxml unit="pipes" prefix="VOYAGER" title="per-pipe select and Z-buffer registers of the R3xx-class FireGL boards" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Per-pipe destination select, occlusion counters and the hierarchical Z RAM of the R3xx-class boards. The chip has two pixel pipes; the registers below decide which of them a write reaches.</doc>
+  <struct name="DST_PIPE_CONFIG" size="4" grade="inferred" from="Linux radeon drm driver, r500_reg.h (R300_DST_PIPE_CONFIG), r300_gpu_init and r420_pipes_init" register="yes" offset="0x170c" access="rw" reset="unknown">
+    <doc>Destination pipe configuration. Linux sets the auto-configure bit with a read-modify-write after it programs GB_TILE_CONFIG on the R300, R350 and R420, and the kernel ring start writes it as a CP packet.</doc>
+    <field name="pipe_auto_config" start="31" size="1" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="GB_Z_PEQ_CONFIG" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 141 and 194; Mesa 26.2.4 r300 driver, r300_context_init" register="yes" offset="0x4028" access="rw" reset="0x0">
+    <doc>Z plane equation size. Chips from the RV350 on support 8x8 plane compression; with compression off the mode must stay 4x4 so the setup unit and the Z buffer agree. Mesa writes 0 in its hyper-Z state on every RV350-or-later chip, which includes the R420. The Linux command checker accepts it only from the RV350 on.</doc>
+    <field name="z_peq_size" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="GB_PIPE_SELECT" size="4" grade="inferred" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init" register="yes" offset="0x402c" access="rw" reset="0x0">
+    <doc>Pipe mapping and pipe count of the R420 and later. The guide is the R5xx generation's; Linux reads bits 13:12 plus one as the pipe count on the R420 and nowhere else, so the register is graded inferred for the R420. MAX_PIPE and BAD_PIPES are read-only and reflect fuses. Linux never writes it. The guide's default for PIPE_MASK (none) and for BAD_PIPES (0xf, with a contradicting description) leaves a fused four-pipe part's read-back value unknown beyond MAX_PIPE.</doc>
+    <field name="config_pipes" start="18" size="1" type="uint" grade="inferred"/>
+    <field name="bad_pipes" start="14" size="4" type="uint" grade="inferred"/>
+    <field name="max_pipe" start="12" size="2" type="uint" grade="inferred"/>
+    <field name="pipe_mask" start="8" size="4" type="uint" grade="inferred"/>
+    <field name="pipe3_id" start="6" size="2" type="uint" grade="inferred"/>
+    <field name="pipe2_id" start="4" size="2" type="uint" grade="inferred"/>
+    <field name="pipe1_id" start="2" size="2" type="uint" grade="inferred"/>
+    <field name="pipe0_id" start="0" size="2" type="uint" grade="inferred"/>
+    <test value="0x3fe4" kind="vector">
+      <expect field="pipe0_id" value="0"/>
+      <expect field="pipe1_id" value="1"/>
+      <expect field="pipe2_id" value="2"/>
+      <expect field="pipe3_id" value="3"/>
+      <expect field="pipe_mask" value="15"/>
+      <expect field="max_pipe" value="3"/>
+      <expect field="bad_pipes" value="0"/>
+    </test>
+  </struct>
   <struct name="SU_REG_DEST" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45" register="yes" offset="0x42c8" access="rw" reset="0xf">
-    <doc>Selects the pixel pipes that receive register writes. Writes reach both pipes unless this register restricts them.</doc>
+    <doc>Selects the pixel pipes that receive register writes. On the R300 and R350 bit 0 is pipe 0 and bit 3 is pipe 1 (AMD R3xx p. 45; Mesa selects pipe 1 with 1 &lt;&lt; 3 there). On the R420 each bit is the logical pipe of the same number, so 0xf reaches all four (AMD R5xx p. 212; Mesa selects pipe n with 1 &lt;&lt; n; Linux writes (1 &lt;&lt; pipes) - 1). The R4xx field names pipe1_r4xx and pipe2_r4xx are the R420 reading of bits 1 and 2; bit 3 is pipe 3 there.</doc>
     <field name="pipe1" start="3" size="1" type="uint" grade="established"/>
+    <field name="pipe2_r4xx" start="2" size="1" type="uint" grade="inferred"/>
+    <field name="pipe1_r4xx" start="1" size="1" type="uint" grade="inferred"/>
     <field name="pipe0" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ZB_BW_CNTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92" register="yes" offset="0x4f1c" access="rw" reset="0x0">

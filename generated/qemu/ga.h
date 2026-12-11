@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b474daa9d295799fe8f5e5ddf58374b9d80cdb167b2acb0dfa77d323e342828f */
+/* input sha256 b9c598629a89c3d0c64208fe69efc00bdd0895372abcbb6456bb054fefeb386b */
 /* geometry assembly registers of the R300 and R350 3D engine */
 /* Names are R300_GA_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -53,6 +53,8 @@ REG32(R300_GA_LINE_S1, 0x4268) /* established */
 FIELD(R300_GA_LINE_S1, S1, 0, 32) /* established */
 
 REG32(R300_GA_ENHANCE, 0x4274) /* established */
+FIELD(R300_GA_ENHANCE, REG_NOSTALL, 3, 1) /* inferred */
+FIELD(R300_GA_ENHANCE, REG_READWRITE, 2, 1) /* inferred */
 FIELD(R300_GA_ENHANCE, FASTSYNC_CNTL, 1, 1) /* established */
 FIELD(R300_GA_ENHANCE, DEADLOCK_CNTL, 0, 1) /* established */
 

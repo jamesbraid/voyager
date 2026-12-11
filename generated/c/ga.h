@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b474daa9d295799fe8f5e5ddf58374b9d80cdb167b2acb0dfa77d323e342828f */
+/* input sha256 b9c598629a89c3d0c64208fe69efc00bdd0895372abcbb6456bb054fefeb386b */
 /* geometry assembly registers of the R300 and R350 3D engine */
 #ifndef R300_GA_GEN_H
 #define R300_GA_GEN_H
@@ -112,6 +112,12 @@
 /* enhance: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 20 */
 #define R300_GA_ENHANCE_OFFSET                       0x4274u /* established */
+#define R300_GA_ENHANCE_REG_NOSTALL_SHIFT            3 /* inferred */
+#define R300_GA_ENHANCE_REG_NOSTALL_MASK             0x1u
+#define R300_GA_ENHANCE_REG_NOSTALL_INPLACE (R300_GA_ENHANCE_REG_NOSTALL_MASK << R300_GA_ENHANCE_REG_NOSTALL_SHIFT)
+#define R300_GA_ENHANCE_REG_READWRITE_SHIFT          2 /* inferred */
+#define R300_GA_ENHANCE_REG_READWRITE_MASK           0x1u
+#define R300_GA_ENHANCE_REG_READWRITE_INPLACE (R300_GA_ENHANCE_REG_READWRITE_MASK << R300_GA_ENHANCE_REG_READWRITE_SHIFT)
 #define R300_GA_ENHANCE_FASTSYNC_CNTL_SHIFT          1 /* established */
 #define R300_GA_ENHANCE_FASTSYNC_CNTL_MASK           0x1u
 #define R300_GA_ENHANCE_FASTSYNC_CNTL_INPLACE (R300_GA_ENHANCE_FASTSYNC_CNTL_MASK << R300_GA_ENHANCE_FASTSYNC_CNTL_SHIFT)

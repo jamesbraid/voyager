@@ -1,7 +1,7 @@
 <!-- generated from devices/us/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 80becab3c0b740e55268ba2bbbe58a6b232c7a30e094a0abfae67f17f4dc7017 -->
+<!-- input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 -->
 
 # fragment shader (unified shader) registers of the R300 and R350 3D engine
 
@@ -23,10 +23,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `tex_inst` | 0x4620 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |
 | `out_fmt` | 0x46a4 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |
 | `w_fmt` | 0x46b4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
+| `code_bank` | 0x46b8 | rw | 32 |  |  | unknown | inferred |  |
+| `code_ext` | 0x46bc | rw | 32 |  |  | unknown | inferred |  |
 | `alu_rgb_addr` | 0x46c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 61 |
 | `alu_alpha_addr` | 0x47c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 58 |
 | `alu_rgb_inst` | 0x48c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 62 |
 | `alu_alpha_inst` | 0x49c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 |
+| `alu_ext_addr` | 0x4ac0 | rw | 32 | 64 |  | unknown | inferred |  |
 | `alu_const_r` | 0x4c00 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70 |
 | `alu_const_g` | 0x4c04 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
 | `alu_const_b` | 0x4c08 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
@@ -49,6 +52,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 31:28 | `tex_end_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
+| 27:24 | `tex_offset_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
 | 23:18 | `tex_size` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
 | 17:13 | `tex_offset` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
 | 12:6 | `alu_size` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
@@ -60,6 +65,8 @@ Array of 4 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 31:28 | `tex_size_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
+| 27:24 | `tex_start_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
 | 23 | `w_out` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
 | 22 | `rgba_out` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
 | 21:17 | `tex_size` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |  |
@@ -73,6 +80,8 @@ Array of 32 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 20 | `dst_addr_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |  |
+| 19 | `src_addr_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |  |
 | 18 | `omod` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |  |
 | 17:15 | `inst` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |  |
 | 14:11 | `tex_id` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |  |
@@ -98,6 +107,32 @@ Array of 4 registers, stride 4.
 |---|---|---|---|---|---|
 | 2 | `w_src` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |  |
 | 1:0 | `w_fmt` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |  |
+
+### Register `code_bank`
+
+R420 only. Selects which 64 ALU and 32 texture instruction slots the US_ALU_* and US_TEX_INST registers address, so a program of up to 512 ALU and 512 texture instructions is written through the same 64 and 32 register slots. Bit 4 turns on the R390 mode (512 ALU instructions and 64 temporaries); Mesa writes it with the bank number in bits 3:0 for a program that needs the mode and 0 otherwise.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 4 | `r390_mode_enable` | inferred |  |  |  |
+| 3:0 | `bank` | inferred |  |  |  |
+
+### Register `code_ext`
+
+R420 only. The three high bits of each node's ALU start and size, and of the program's ALU offset and size, so those values are nine bits wide with the low six bits in US_CODE_OFFSET and US_CODE_ADDR_n. Mesa writes 0 for a program that does not use the R390 mode, because the register affects shaders even then.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 29:27 | `alu_size3_msb` | inferred |  |  |  |
+| 26:24 | `alu_start3_msb` | inferred |  |  |  |
+| 23:21 | `alu_size2_msb` | inferred |  |  |  |
+| 20:18 | `alu_start2_msb` | inferred |  |  |  |
+| 17:15 | `alu_size1_msb` | inferred |  |  |  |
+| 14:12 | `alu_start1_msb` | inferred |  |  |  |
+| 11:9 | `alu_size0_msb` | inferred |  |  |  |
+| 8:6 | `alu_start0_msb` | inferred |  |  |  |
+| 5:3 | `alu_size_msb` | inferred |  |  |  |
+| 2:0 | `alu_offset_msb` | inferred |  |  |  |
 
 ### Register `alu_rgb_addr`
 
@@ -163,6 +198,23 @@ Array of 64 registers, stride 4.
 | 11:7 | `sel_b` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 |  |
 | 6:5 | `mod_a` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 |  |
 | 4:0 | `sel_a` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 |  |
+
+### Register `alu_ext_addr`
+
+R420 only. One word per ALU instruction slot of the selected bank: the sixth bit of the three RGB and three alpha source addresses and of the two destination addresses, which lets an instruction name temporaries 32 to 63. Mesa writes it only in the R390 mode.
+
+Array of 64 registers, stride 4.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 7 | `alpha_dst_msb` | inferred |  |  |  |
+| 6 | `alpha_src2_msb` | inferred |  |  |  |
+| 5 | `alpha_src1_msb` | inferred |  |  |  |
+| 4 | `alpha_src0_msb` | inferred |  |  |  |
+| 3 | `rgb_dst_msb` | inferred |  |  |  |
+| 2 | `rgb_src2_msb` | inferred |  |  |  |
+| 1 | `rgb_src1_msb` | inferred |  |  |  |
+| 0 | `rgb_src0_msb` | inferred |  |  |  |
 
 ### Register `alu_const_r`
 

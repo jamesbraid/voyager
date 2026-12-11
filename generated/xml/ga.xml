@@ -2,7 +2,7 @@
 <!-- generated from devices/ga/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b474daa9d295799fe8f5e5ddf58374b9d80cdb167b2acb0dfa77d323e342828f -->
+<!-- input sha256 b9c598629a89c3d0c64208fe69efc00bdd0895372abcbb6456bb054fefeb386b -->
 <genxml unit="ga" prefix="R300_GA" title="geometry assembly registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <struct name="POINT_S0" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 22" register="yes" offset="0x4200" access="rw" reset="unknown">
@@ -47,6 +47,8 @@
     <field name="s1" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="ENHANCE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 20" register="yes" offset="0x4274" access="rw" reset="unknown">
+    <field name="reg_nostall" start="3" size="1" type="uint" grade="inferred"/>
+    <field name="reg_readwrite" start="2" size="1" type="uint" grade="inferred"/>
     <field name="fastsync_cntl" start="1" size="1" type="uint" grade="established"/>
     <field name="deadlock_cntl" start="0" size="1" type="uint" grade="established"/>
   </struct>

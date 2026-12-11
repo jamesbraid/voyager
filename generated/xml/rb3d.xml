@@ -2,7 +2,7 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254 -->
+<!-- input sha256 5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0 -->
 <genxml unit="rb3d" prefix="R300_RB3D" title="colour buffer registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <enum name="colorpitch_colorformat">
@@ -132,5 +132,19 @@
   <struct name="AARESOLVE_CTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5" register="yes" offset="0x4e88" access="rw" reset="unknown">
     <field name="aaresolve_gamma" start="1" size="1" type="uint" grade="established"/>
     <field name="aaresolve_mode" start="0" size="1" type="uint" grade="established"/>
+  </struct>
+  <struct name="DISCARD_SRC_PIXEL_LTE_THRESHOLD" size="4" grade="inferred" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init" register="yes" offset="0x4ea0" access="rw" reset="0x0">
+    <doc>Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read.</doc>
+    <field name="alpha" start="24" size="8" type="uint" grade="inferred"/>
+    <field name="red" start="16" size="8" type="uint" grade="inferred"/>
+    <field name="green" start="8" size="8" type="uint" grade="inferred"/>
+    <field name="blue" start="0" size="8" type="uint" grade="inferred"/>
+  </struct>
+  <struct name="DISCARD_SRC_PIXEL_GTE_THRESHOLD" size="4" grade="inferred" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init" register="yes" offset="0x4ea4" access="rw" reset="0xffffffff">
+    <doc>Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip.</doc>
+    <field name="alpha" start="24" size="8" type="uint" grade="inferred"/>
+    <field name="red" start="16" size="8" type="uint" grade="inferred"/>
+    <field name="green" start="8" size="8" type="uint" grade="inferred"/>
+    <field name="blue" start="0" size="8" type="uint" grade="inferred"/>
   </struct>
 </genxml>

@@ -18,7 +18,7 @@ order, draw packets, how sync works) is old; the register values are this revisi
 **Related pages.** [Probe and mode set](radeon-r350-probe-and-modeset.md) and [driving the chip under Prism](prism-driving.md) for
 the same driver's start-up; [tiled surfaces](r300-tiling.md) for the colour, depth and texture layouts the tile bits select, and the shader and vertex-stream rules the first draws depend on; [VAP registers](../../devices/vap/registers.md), [RS](../../devices/rs/registers.md),
 [SC](../../devices/sc/registers.md), [RB3D](../../devices/rb3d/registers.md), [ZB and the pipe-select registers](../../devices/pipes/registers.md)
-and [GA](../../devices/ga/registers.md) for the register layouts; [R350 against R420 (display)](../../devices/display/r350-r420-delta.md).
+and [GA](../../devices/ga/registers.md) for the register layouts; [R350 against R420 (display)](../../devices/display/r350-r420-delta.md); [the R420 delta](r420-delta.md) for the full R420 stream, probe and Prism facts.
 The IRIX driver's own stream is in [the model-contract pages](../model-contract/r300-stream-pm4-packets.md); it differs from this
 one (for example it writes the viewport at `0x2098` and sends `SET_SCISSORS`, neither of which the Linux checker accepts).
 
@@ -197,7 +197,7 @@ All offsets are bytes in the register window. "Triangle" and "clear" columns are
 | 15 | `pvs_flush` | `2284 VAP_PVS_STATE_FLUSH_REG = 0` | `:1207-1214` |
 | 16 | `vap_invariant_state` (9 dw) | `2288 VAP_PVS_VTX_TIMEOUT_REG = 0xffff`; `2220.. GB_*_ADJ = 1.0 x4`; `21dc VAP_PSC_SGN_NORM_CNTL = 0xaaaaaaaa` | `r300_context.c:317-340` |
 | 17 | `vertex_stream_state` (the PSC) | `2150 VAP_PROG_STREAM_CNTL_0 = 0x21030002` (element 0: float3 to vector 0, element 1: float4 to vector 1, last); `21e0 VAP_PROG_STREAM_CNTL_EXT_0 = 0xf688fa88` (position `X Y Z 1`, colour `X Y Z W`, all write-enabled). Clear point: two float4 elements, `2150 = 0x21030003`, `21e0 = 0xf688f688` | `:1177-1205`, `r300_state.c:2146-2187` |
-| 18 | `vs_state` | `22d0 VAP_PVS_CODE_CNTL_0 = 0x00100000` (first 0, last position write 0, last instruction 1); `22d8 CODE_CNTL_1 = 1`; `2200 VAP_PVS_VECTOR_INDX_REG = 0`; `2208 VAP_PVS_UPLOAD_DATA` (ONE_REG, 8 dw: the two PVS instructions below); `2080 VAP_CNTL = 0x0030045a` (10 slots, 5 controllers, 4 vertex engines, max 12 vertices); `22dc PVS_FLOW_CNTL_OPC = 0`; `2230 PVS_FLOW_CNTL_ADDRS_0` x16 = 0; `2290 PVS_FLOW_CNTL_LOOP_INDEX_0` x16 = 0 | `:1223-1277` |
+| 18 | `vs_state` | `22d0 VAP_PVS_CODE_CNTL_0 = 0x00300000` (first 0, last position write 0, last instruction 3: Mesa pads a vertex program shorter than four instructions with NOPs on every chip that is not R400 or R500, so the stream carries the two MOVs and two NOPs; **observed** in the dumps of Mesa 26.2.4 sent to the model; the unpadded `0x00100000` is the R420 shape, [R420 delta](r420-delta.md)); `22d8 CODE_CNTL_1 = 1`; `2200 VAP_PVS_VECTOR_INDX_REG = 0`; `2208 VAP_PVS_UPLOAD_DATA` (ONE_REG, 16 dw: the two PVS instructions below and the two NOPs); `2080 VAP_CNTL = 0x0030045a` (10 slots, 5 controllers, 4 vertex engines, max 12 vertices); `22dc PVS_FLOW_CNTL_OPC = 0`; `2230 PVS_FLOW_CNTL_ADDRS_0` x16 = 0; `2290 PVS_FLOW_CNTL_LOOP_INDEX_0` x16 = 0 | `:1223-1277` |
 | 19 | `clip_state` (27 dw) | `2200 VAP_PVS_VECTOR_INDX_REG = 1024` (user clip planes), `2208` ONE_REG 24 dw of plane data (zeros when none) | `r300_state.c:838-856` |
 | 20 | `rs_block_state` | `2180 VAP_VTX_STATE_CNTL = 0x5555`, `2184 VAP_VSM_VTX_ASSM = 0x5` (position + colour); `2090 VAP_OUT_VTX_FMT_0 = 0x3` (position + colour 0), `2094 = 0`; `4008 GB_ENABLE = 0`; `4310 RS_IP_0 = 0` (colour pointer 0, RGBA); `4300 RS_COUNT = 0x00040080` (one colour, high-res enable), `4304 RS_INST_COUNT = 0`; `4330 RS_INST_0 = 0x00004000` (colour 0 to fragment register 0). The clear's pass-through shader exports a generic, so its block has `RS_COUNT = 0x00040004` and a texture-coordinate slot instead | `:896-948`, `r300_state_derived.c:293-639` |
 | 21 | `rs_state` (27 dw) | `2140 VAP_CNTL_STATUS = 0`; `221c VAP_CLIP_CNTL = 0xc000` (user-plane clip as a triangle fan, no planes); `421c GA_POINT_SIZE = 0x00060006`; `4230 GA_POINT_MINMAX = 0x00060006`, `4234 GA_LINE_CNTL = 0x00020006`; `42b4 SU_POLY_OFFSET_ENABLE = 0`, `42b8 SU_CULL_MODE = 0` (front CCW, no culling); `4238 GA_LINE_STIPPLE_CONFIG = 0`; `4260 GA_LINE_STIPPLE_VALUE = 0`; `4288 GA_POLY_MODE = 0`; `428c GA_ROUND_MODE = 1`; `43d0 SC_CLIP_RULE = 0xaaaa`; `4200 GA_POINT_S0..T1` = 0, 0, 1.0, 0 | `:879-893`, `r300_state.c:1442-1632` |
@@ -213,14 +213,15 @@ All offsets are bytes in the register window. "Triangle" and "clear" columns are
 register index, write mask `xyzw`; words 1 to 3 = source 0 (input class 1, index, swizzle `xyzw`), then a zero-swizzle copy of
 it twice. Outputs are numbered in order: position 0, colour 1 (`r300_vs.c`); inputs follow the stream order. The two instructions
 for the scene (`PVS_OP_DST_OPERAND`/`PVS_SRC_OPERAND`, `r300_reg.h:2927-2944`):
-`MOV o0, v0 = 00f00203 00d10001 01248001 01248001`, `MOV o1, v1 = 00f02203 00d10021 01248021 01248021`.
+`MOV o0, v0 = 00f00203 00d10001 01248001 01248001`, `MOV o1, v1 = 00f02203 00d10021 01248021 01248021`, then on R350 the pad `NOP = 00000000 01248000 01248000 01248000` twice (all three **observed**, same dumps).
 
 **US code** for `MOV out, colour` (the compiler turns `MOV` into `MAX(src, src)`, `radeon_pair_translate.c:35-38`; the third
 argument's encoding is the compiler's default and I have not seen it): RGB half `MAX` (`5<<23`) of source 0 xyz twice, alpha half
 `MAX` (`3<<23`) of source 0 alpha twice, destination = output 0, RGB output mask `xyz` (`7<<26`), alpha output (`1<<24`).
-Hand-assembled: `ALU_RGB_INST = 0x02850000` (`MAX`, third argument `ZERO`), `ALU_RGB_ADDR = 0x1c000000`,
-`ALU_ALPHA_INST = 0x01840489`, `ALU_ALPHA_ADDR = 0x01000000`. **Inferred, not captured**: running Mesa once with `RADEON_DEBUG=vp,fp,rs` would settle the
-words and is the cheapest check.
+Hand-assembled: `ALU_RGB_INST = 0x02850000`, `ALU_ALPHA_INST = 0x01840489`. The dumps of Mesa 26.2.4 sent to the model show the compiler's own words:
+`ALU_RGB_INST_0 = 0x02804000`, `ALU_RGB_ADDR_0 = 0x1c000000`, `ALU_ALPHA_INST_0 = 0x01800489`, `ALU_ALPHA_ADDR_0 = 0x01000000` (**observed**; the
+hand-assembled third-argument select differs, so use the observed words for a program that must match Mesa). The R420 compiles the same shader to the same words (**inferred**:
+`is_r400` only changes limits in the fragment compiler).
 
 ### 2.3 The draws
 
@@ -263,6 +264,8 @@ In order: `hyperz_end` (the four writes: `4f18 ZB_ZCACHE_CTLSTAT = 1`, `4f1c = 0
 
 ## 3. R420 against R350, for the same stream
 
+This table is the first reading. [The R420 delta](r420-delta.md) supersedes it where the two differ: the vertex program is not padded on R420, the fragment unit writes `US_CODE_EXT` and `US_CODE_BANK` for every program, and the Mesa side gains `GB_Z_PEQ_CONFIG` and the discard thresholds.
+
 | Item | R350 (`4e4b`) | R420 (`4a4d`) | Source | Rating |
 |---|---|---|---|---|
 | Pipe count | `r300_gpu_init`: 2, or 1 for device `4148` | `r420_pipes_init` reads `GB_PIPE_SELECT` (`402c`) `((v >> 12) & 3) + 1`, forced to 1 only for `5e4c`/`5e4f` | `r300.c:367-374`; `r420.c:90-131` | established |
@@ -287,6 +290,6 @@ channel swizzle. R5xx-only branches (`is_r500`: new RS/FS encodings, 128 temps, 
 
 | Unknown | Route |
 |---|---|
-| The exact words Mesa's compiler emits for the fragment program (third source argument of `MAX`) and for the blit's pass-through programs | Run Mesa once with `RADEON_DEBUG=vp,fp,rs` and `RADEON_DUMP_CS=1`; the page's words are hand-assembled from the macros |
+| The exact words Mesa's compiler emits for the blit's pass-through programs on an R420 | Answered for the R350 model's dumps (section 2.2); an R420 capture would only confirm the same-words inference |
 | Which Mesa version the live image carries | the image's package list; the values above are for the revision named |
 | Whether R420's safe table matters to a client that never uses more than 64 ALU instructions | no; the 66 added registers are only the fragment bank and extended-address registers |

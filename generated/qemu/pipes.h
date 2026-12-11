@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 */
+/* input sha256 b505ab8c19c2f9569f10c9f98fa965430cae0b97eaf31eb89dfa4409a0263cb7 */
 /* per-pipe select and Z-buffer registers of the R3xx-class FireGL boards */
 /* Names are R300_PIPES_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -11,9 +11,29 @@
 
 #include "hw/core/registerfields.h"
 
+REG32(R300_PIPES_DST_PIPE_CONFIG, 0x170c) /* inferred */
+FIELD(R300_PIPES_DST_PIPE_CONFIG, PIPE_AUTO_CONFIG, 31, 1) /* inferred */
+
+REG32(R300_PIPES_GB_Z_PEQ_CONFIG, 0x4028) /* established */
+#define R300_PIPES_GB_Z_PEQ_CONFIG_RESET 0x0u /* inferred */
+FIELD(R300_PIPES_GB_Z_PEQ_CONFIG, Z_PEQ_SIZE, 0, 1) /* established */
+
+REG32(R300_PIPES_GB_PIPE_SELECT, 0x402c) /* inferred */
+#define R300_PIPES_GB_PIPE_SELECT_RESET 0x0u /* unknown */
+FIELD(R300_PIPES_GB_PIPE_SELECT, CONFIG_PIPES, 18, 1) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, BAD_PIPES, 14, 4) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, MAX_PIPE, 12, 2) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, PIPE_MASK, 8, 4) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, PIPE3_ID, 6, 2) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, PIPE2_ID, 4, 2) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, PIPE1_ID, 2, 2) /* inferred */
+FIELD(R300_PIPES_GB_PIPE_SELECT, PIPE0_ID, 0, 2) /* inferred */
+
 REG32(R300_PIPES_SU_REG_DEST, 0x42c8) /* established */
 #define R300_PIPES_SU_REG_DEST_RESET 0xfu /* inferred */
 FIELD(R300_PIPES_SU_REG_DEST, PIPE1, 3, 1) /* established */
+FIELD(R300_PIPES_SU_REG_DEST, PIPE2_R4XX, 2, 1) /* inferred */
+FIELD(R300_PIPES_SU_REG_DEST, PIPE1_R4XX, 1, 1) /* inferred */
 FIELD(R300_PIPES_SU_REG_DEST, PIPE0, 0, 1) /* established */
 
 REG32(R300_PIPES_ZB_BW_CNTL, 0x4f1c) /* established */

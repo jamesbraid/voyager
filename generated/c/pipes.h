@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 */
+/* input sha256 b505ab8c19c2f9569f10c9f98fa965430cae0b97eaf31eb89dfa4409a0263cb7 */
 /* per-pipe select and Z-buffer registers of the R3xx-class FireGL boards */
 #ifndef VOYAGER_GEN_H
 #define VOYAGER_GEN_H
@@ -11,8 +11,75 @@
 
 
 /*
- * Selects the pixel pipes that receive register writes. Writes reach both pipes
- * unless this register restricts them.
+ * Destination pipe configuration. Linux sets the auto-configure bit with a
+ * read-modify-write after it programs GB_TILE_CONFIG on the R300, R350 and
+ * R420, and the kernel ring start writes it as a CP packet.
+ */
+/* dst_pipe_config: rw32, reset unknown; Linux radeon drm driver, r500_reg.h
+ * (R300_DST_PIPE_CONFIG), r300_gpu_init and r420_pipes_init */
+#define VOYAGER_DST_PIPE_CONFIG_OFFSET               0x170cu /* inferred */
+#define VOYAGER_DST_PIPE_CONFIG_PIPE_AUTO_CONFIG_SHIFT 31 /* inferred */
+#define VOYAGER_DST_PIPE_CONFIG_PIPE_AUTO_CONFIG_MASK 0x1u
+#define VOYAGER_DST_PIPE_CONFIG_PIPE_AUTO_CONFIG_INPLACE (VOYAGER_DST_PIPE_CONFIG_PIPE_AUTO_CONFIG_MASK << VOYAGER_DST_PIPE_CONFIG_PIPE_AUTO_CONFIG_SHIFT)
+
+/*
+ * Z plane equation size. Chips from the RV350 on support 8x8 plane compression;
+ * with compression off the mode must stay 4x4 so the setup unit and the Z
+ * buffer agree. Mesa writes 0 in its hyper-Z state on every RV350-or-later
+ * chip, which includes the R420. The Linux command checker accepts it only from
+ * the RV350 on.
+ */
+/* gb_z_peq_config: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5,
+ * p. 141 and 194; Mesa 26.2.4 r300 driver, r300_context_init */
+#define VOYAGER_GB_Z_PEQ_CONFIG_OFFSET               0x4028u /* established */
+#define VOYAGER_GB_Z_PEQ_CONFIG_Z_PEQ_SIZE_SHIFT     0 /* established */
+#define VOYAGER_GB_Z_PEQ_CONFIG_Z_PEQ_SIZE_MASK      0x1u
+#define VOYAGER_GB_Z_PEQ_CONFIG_Z_PEQ_SIZE_INPLACE (VOYAGER_GB_Z_PEQ_CONFIG_Z_PEQ_SIZE_MASK << VOYAGER_GB_Z_PEQ_CONFIG_Z_PEQ_SIZE_SHIFT)
+
+/*
+ * Pipe mapping and pipe count of the R420 and later. The guide is the R5xx
+ * generation's; Linux reads bits 13:12 plus one as the pipe count on the R420
+ * and nowhere else, so the register is graded inferred for the R420. MAX_PIPE
+ * and BAD_PIPES are read-only and reflect fuses. Linux never writes it. The
+ * guide's default for PIPE_MASK (none) and for BAD_PIPES (0xf, with a
+ * contradicting description) leaves a fused four-pipe part's read-back value
+ * unknown beyond MAX_PIPE.
+ */
+/* gb_pipe_select: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5,
+ * p. 137 to 139 and 190 to 191; Linux radeon drm driver, r420_pipes_init */
+#define VOYAGER_GB_PIPE_SELECT_OFFSET                0x402cu /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_CONFIG_PIPES_SHIFT    18 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_CONFIG_PIPES_MASK     0x1u
+#define VOYAGER_GB_PIPE_SELECT_CONFIG_PIPES_INPLACE (VOYAGER_GB_PIPE_SELECT_CONFIG_PIPES_MASK << VOYAGER_GB_PIPE_SELECT_CONFIG_PIPES_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_BAD_PIPES_SHIFT       14 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_BAD_PIPES_MASK        0xfu
+#define VOYAGER_GB_PIPE_SELECT_BAD_PIPES_INPLACE (VOYAGER_GB_PIPE_SELECT_BAD_PIPES_MASK << VOYAGER_GB_PIPE_SELECT_BAD_PIPES_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_MAX_PIPE_SHIFT        12 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_MAX_PIPE_MASK         0x3u
+#define VOYAGER_GB_PIPE_SELECT_MAX_PIPE_INPLACE (VOYAGER_GB_PIPE_SELECT_MAX_PIPE_MASK << VOYAGER_GB_PIPE_SELECT_MAX_PIPE_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_PIPE_MASK_SHIFT       8 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_PIPE_MASK_MASK        0xfu
+#define VOYAGER_GB_PIPE_SELECT_PIPE_MASK_INPLACE (VOYAGER_GB_PIPE_SELECT_PIPE_MASK_MASK << VOYAGER_GB_PIPE_SELECT_PIPE_MASK_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_PIPE3_ID_SHIFT        6 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_PIPE3_ID_MASK         0x3u
+#define VOYAGER_GB_PIPE_SELECT_PIPE3_ID_INPLACE (VOYAGER_GB_PIPE_SELECT_PIPE3_ID_MASK << VOYAGER_GB_PIPE_SELECT_PIPE3_ID_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_PIPE2_ID_SHIFT        4 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_PIPE2_ID_MASK         0x3u
+#define VOYAGER_GB_PIPE_SELECT_PIPE2_ID_INPLACE (VOYAGER_GB_PIPE_SELECT_PIPE2_ID_MASK << VOYAGER_GB_PIPE_SELECT_PIPE2_ID_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_PIPE1_ID_SHIFT        2 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_PIPE1_ID_MASK         0x3u
+#define VOYAGER_GB_PIPE_SELECT_PIPE1_ID_INPLACE (VOYAGER_GB_PIPE_SELECT_PIPE1_ID_MASK << VOYAGER_GB_PIPE_SELECT_PIPE1_ID_SHIFT)
+#define VOYAGER_GB_PIPE_SELECT_PIPE0_ID_SHIFT        0 /* inferred */
+#define VOYAGER_GB_PIPE_SELECT_PIPE0_ID_MASK         0x3u
+#define VOYAGER_GB_PIPE_SELECT_PIPE0_ID_INPLACE (VOYAGER_GB_PIPE_SELECT_PIPE0_ID_MASK << VOYAGER_GB_PIPE_SELECT_PIPE0_ID_SHIFT)
+
+/*
+ * Selects the pixel pipes that receive register writes. On the R300 and R350
+ * bit 0 is pipe 0 and bit 3 is pipe 1 (AMD R3xx p. 45; Mesa selects pipe 1 with
+ * 1 << 3 there). On the R420 each bit is the logical pipe of the same number,
+ * so 0xf reaches all four (AMD R5xx p. 212; Mesa selects pipe n with 1 << n;
+ * Linux writes (1 << pipes) - 1). The R4xx field names pipe1_r4xx and
+ * pipe2_r4xx are the R420 reading of bits 1 and 2; bit 3 is pipe 3 there.
  */
 /* su_reg_dest: rw32, reset 0xf; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 45 */
@@ -20,6 +87,12 @@
 #define VOYAGER_SU_REG_DEST_PIPE1_SHIFT              3 /* established */
 #define VOYAGER_SU_REG_DEST_PIPE1_MASK               0x1u
 #define VOYAGER_SU_REG_DEST_PIPE1_INPLACE (VOYAGER_SU_REG_DEST_PIPE1_MASK << VOYAGER_SU_REG_DEST_PIPE1_SHIFT)
+#define VOYAGER_SU_REG_DEST_PIPE2_R4XX_SHIFT         2 /* inferred */
+#define VOYAGER_SU_REG_DEST_PIPE2_R4XX_MASK          0x1u
+#define VOYAGER_SU_REG_DEST_PIPE2_R4XX_INPLACE (VOYAGER_SU_REG_DEST_PIPE2_R4XX_MASK << VOYAGER_SU_REG_DEST_PIPE2_R4XX_SHIFT)
+#define VOYAGER_SU_REG_DEST_PIPE1_R4XX_SHIFT         1 /* inferred */
+#define VOYAGER_SU_REG_DEST_PIPE1_R4XX_MASK          0x1u
+#define VOYAGER_SU_REG_DEST_PIPE1_R4XX_INPLACE (VOYAGER_SU_REG_DEST_PIPE1_R4XX_MASK << VOYAGER_SU_REG_DEST_PIPE1_R4XX_SHIFT)
 #define VOYAGER_SU_REG_DEST_PIPE0_SHIFT              0 /* established */
 #define VOYAGER_SU_REG_DEST_PIPE0_MASK               0x1u
 #define VOYAGER_SU_REG_DEST_PIPE0_INPLACE (VOYAGER_SU_REG_DEST_PIPE0_MASK << VOYAGER_SU_REG_DEST_PIPE0_SHIFT)
