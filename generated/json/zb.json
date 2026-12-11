@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "eed73ffdc42030ce14850ecd8ff9b1a241d2c785d53276b348bfbdff9a247780",
+ "input_sha256": "0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78",
  "schema": "defs-flat/1",
  "source": "devices/zb/registers.toml",
  "profile": "public",
@@ -244,6 +244,30 @@
   },
   {
    "unit": "zb",
+   "kind": "enum_value",
+   "name": "format.depthformat.int16",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "format.depthformat.compressed16_13e3",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "format.depthformat.int24_stencil8",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
    "kind": "register",
    "name": "ztop",
    "offset": 20244,
@@ -354,6 +378,38 @@
   },
   {
    "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthendian.no_swap",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthendian.word_swap",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthendian.dword_swap",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthendian.half_dword_swap",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
    "kind": "field",
    "name": "depthpitch.depthmicrotile",
    "hi": 18,
@@ -363,12 +419,52 @@
   },
   {
    "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthmicrotile.linear",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthmicrotile.tiled",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthmicrotile.tiled_square",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
    "kind": "field",
    "name": "depthpitch.depthmacrotile",
    "hi": 16,
    "lo": 16,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthmacrotile.linear",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "zb",
+   "kind": "enum_value",
+   "name": "depthpitch.depthmacrotile.macrotiled",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
    "unit": "zb",

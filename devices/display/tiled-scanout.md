@@ -153,6 +153,8 @@ Software expectation as a whole: step 1 and the use of the pitch in step 2 follo
 
 ## Sources
 
+The colour, depth and texture units' use of the same tile bits, with the pitch, alignment and mip rules, is in [r300-tiling.md](../../software/linux-sn2/r300-tiling.md).
+
 - Linux v6.6 `drivers/gpu/drm/radeon/radeon_legacy_crtc.c` (`radeon_crtc_do_set_base`), `radeon_reg.h` (lines 506 to 533), `r100.c` (`r100_set_surface_reg`), `radeon_gem.c` (`radeon_align_pitch`): public, GPL; facts stated in my own words.
 - xf86-video-ati 6.14.6: `src/radeon_driver.c` (`RADEONDoAdjustFrame`, surface set-up around lines 4319 to 4450), `src/legacy_crtc.c`, `src/drmmode_display.c` (alignment functions), `src/radeon_exa.c`.
 - Mesa 20.3.5 `src/gallium/drivers/r300/r300_texture_desc.c` (pixel-alignment table), Mesa 10.6.9 `src/mesa/drivers/dri/radeon/radeon_tile.c` (micro tiling only, no macro reorder).

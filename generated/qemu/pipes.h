@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8765f25d8d53a45426331a00dae4263a2cffe94fa6f5ccdf062320bbec68f4b7 */
+/* input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 */
 /* per-pipe select and Z-buffer registers of the R3xx-class FireGL boards */
 /* Names are R300_PIPES_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -18,6 +18,12 @@ FIELD(R300_PIPES_SU_REG_DEST, PIPE0, 0, 1) /* established */
 
 REG32(R300_PIPES_ZB_BW_CNTL, 0x4f1c) /* established */
 #define R300_PIPES_ZB_BW_CNTL_RESET 0x0u /* inferred */
+/* established */
+FIELD(R300_PIPES_ZB_BW_CNTL, FORCE_COMPRESSED_STENCIL_VALUE, 6, 1)
+FIELD(R300_PIPES_ZB_BW_CNTL, ZB_CB_CLEAR, 5, 1) /* established */
+FIELD(R300_PIPES_ZB_BW_CNTL, WR_COMP_ENABLE, 4, 1) /* established */
+FIELD(R300_PIPES_ZB_BW_CNTL, RD_COMP_ENABLE, 3, 1) /* established */
+FIELD(R300_PIPES_ZB_BW_CNTL, FAST_FILL, 2, 1) /* established */
 FIELD(R300_PIPES_ZB_BW_CNTL, HIZ_MIN, 1, 1) /* established */
 FIELD(R300_PIPES_ZB_BW_CNTL, HIZ_ENABLE, 0, 1) /* established */
 

@@ -16,7 +16,7 @@ kernel of the live SN2 image (its version string embeds `eb5ca12536d3`); line nu
 order, draw packets, how sync works) is old; the register values are this revision's.
 
 **Related pages.** [Probe and mode set](radeon-r350-probe-and-modeset.md) and [driving the chip under Prism](prism-driving.md) for
-the same driver's start-up; [VAP registers](../../devices/vap/registers.md), [RS](../../devices/rs/registers.md),
+the same driver's start-up; [tiled surfaces](r300-tiling.md) for the colour, depth and texture layouts the tile bits select, and the shader and vertex-stream rules the first draws depend on; [VAP registers](../../devices/vap/registers.md), [RS](../../devices/rs/registers.md),
 [SC](../../devices/sc/registers.md), [RB3D](../../devices/rb3d/registers.md), [ZB and the pipe-select registers](../../devices/pipes/registers.md)
 and [GA](../../devices/ga/registers.md) for the register layouts; [R350 against R420 (display)](../../devices/display/r350-r420-delta.md).
 The IRIX driver's own stream is in [the model-contract pages](../model-contract/r300-stream-pm4-packets.md); it differs from this

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "9bbc7124c5c41069a98513ea953dc08a33aaca0f429eb5e4385d8eaaedbf9edb",
+ "input_sha256": "089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254",
  "schema": "defs-flat/1",
  "source": "devices/rb3d/registers.toml",
  "profile": "public",
@@ -437,12 +437,124 @@
   },
   {
    "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.argb1555",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.rgb565",
+   "value": 4,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.argb8888",
+   "value": 6,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.argb32323232",
+   "value": 7,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.i8",
+   "value": 9,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.argb16161616",
+   "value": 10,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.yuv422_vyuy",
+   "value": 11,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.yuv422_yvyu",
+   "value": 12,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.uv88",
+   "value": 13,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorformat.argb4444",
+   "value": 15,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
    "kind": "field",
    "name": "colorpitch.colorendian",
    "hi": 20,
    "lo": 19,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorendian.no_swap",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorendian.word_swap",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorendian.dword_swap",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colorendian.half_dword_swap",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
    "unit": "rb3d",
@@ -455,12 +567,52 @@
   },
   {
    "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colormicrotile.linear",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colormicrotile.tiled",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colormicrotile.tiled_square",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
    "kind": "field",
    "name": "colorpitch.colortile",
    "hi": 16,
    "lo": 16,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colortile.linear",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colortile.macrotiled",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
    "unit": "rb3d",

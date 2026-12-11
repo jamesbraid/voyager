@@ -29,11 +29,21 @@ reset = 0x0
 reset_grade = "inferred"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
-doc = "Z buffer bandwidth control. Hierarchical Z is switched on and off here."
+doc = "Z buffer bandwidth control. Hierarchical Z, compressed Z and the fast fill are switched on and off here; the Linux command checker refuses a stream that sets bits 0 to 4 unless the process owns Hyper-Z. ZB_CB_CLEAR makes the Z buffer cache write whole 32-byte lines without reading them first, so the Z unit can clear part of a colour buffer."
 
 [registers.zb_bw_cntl.fields]
 hiz_enable = { bits = [0, 0], grade = "established" }
 hiz_min = { bits = [1, 1], grade = "established" }
+fast_fill = { bits = [2, 2], grade = "established" }
+rd_comp_enable = { bits = [3, 3], grade = "established" }
+wr_comp_enable = { bits = [4, 4], grade = "established" }
+zb_cb_clear = { bits = [5, 5], grade = "established" }
+force_compressed_stencil_value = { bits = [6, 6], grade = "established" }
+
+# Mesa r300: the value written for the colour/depth split clear.
+[[registers.zb_bw_cntl.tests]]
+value = 0x00000020
+expect = { zb_cb_clear = 1, hiz_enable = 0, fast_fill = 0, rd_comp_enable = 0, wr_comp_enable = 0 }
 
 [registers.zb_hiz_offset]
 offset = 0x4f44

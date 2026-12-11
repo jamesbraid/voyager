@@ -1,7 +1,7 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9bbc7124c5c41069a98513ea953dc08a33aaca0f429eb5e4385d8eaaedbf9edb -->
+<!-- input sha256 089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254 -->
 
 # colour buffer registers of the R300 and R350 3D engine
 
@@ -123,14 +123,16 @@ Array of 4 registers, stride 4.
 
 ### Register `colorpitch`
 
+The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts.
+
 Array of 4 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24:21 | `colorformat` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 20:19 | `colorendian` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 18:17 | `colormicrotile` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 16 | `colortile` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
+| 24:21 | `colorformat` | established | argb1555=3, rgb565=4, argb8888=6, argb32323232=7, i8=9, argb16161616=10, yuv422_vyuy=11, yuv422_yvyu=12, uv88=13, argb4444=15 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
+| 20:19 | `colorendian` | established | no_swap=0, word_swap=1, dword_swap=2, half_dword_swap=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
+| 18:17 | `colormicrotile` | established | linear=0, tiled=1, tiled_square=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
+| 16 | `colortile` | established | linear=0, macrotiled=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
 | 13:1 | `colorpitch` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
 
 ### Register `dstcache_ctlstat`
@@ -180,3 +182,12 @@ Array of 4 registers, stride 4.
 |---|---|---|---|---|---|
 | 1 | `aaresolve_gamma` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
 | 0 | `aaresolve_mode` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
+
+## Test vectors
+
+A vector is a value recorded from a source. An example only shows the layout.
+
+| Target | Value | Kind | Decoded |
+|---|---|---|---|
+| `colorpitch` | 0xc00040 | vector | colorpitch=32, colortile=0, colormicrotile=0, colorendian=0, colorformat=6 |
+| `colorpitch` | 0xc30040 | vector | colorpitch=32, colortile=1, colormicrotile=1, colorendian=0, colorformat=6 |

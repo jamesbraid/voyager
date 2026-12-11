@@ -47,12 +47,40 @@ access = "rw"
 width = 32
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94"
+doc = "The pitch field counts 4-pixel units, so the register value with the other fields clear is the pitch in pixels (bits 1:0 clear). The depth and colour buffers share one tile layout for a given pixel size; see software/linux-sn2/r300-tiling.md."
 
 [registers.depthpitch.fields]
 depthpitch = { bits = [13, 2], grade = "established" }
-depthmacrotile = { bits = [16, 16], grade = "established" }
-depthmicrotile = { bits = [18, 17], grade = "established" }
-depthendian = { bits = [20, 19], grade = "established" }
+depthmacrotile = { bits = [16, 16], grade = "established", enums = { linear = { value = 0, grade = "established" }, macrotiled = { value = 1, grade = "established" } } }
+
+[registers.depthpitch.fields.depthmicrotile]
+bits = [18, 17]
+grade = "established"
+
+[registers.depthpitch.fields.depthmicrotile.enums]
+linear = { value = 0, grade = "established" }
+tiled = { value = 1, grade = "established" }
+tiled_square = { value = 2, grade = "established" }
+
+[registers.depthpitch.fields.depthendian]
+bits = [20, 19]
+grade = "established"
+
+[registers.depthpitch.fields.depthendian.enums]
+no_swap = { value = 0, grade = "established" }
+word_swap = { value = 1, grade = "established" }
+dword_swap = { value = 2, grade = "established" }
+half_dword_swap = { value = 3, grade = "established" }
+
+# Mesa r300: 64 by 64 16-bit depth with tiling disabled (the depth buffer is still micro tiled, 4 by 4).
+[[registers.depthpitch.tests]]
+value = 0x00040040
+expect = { depthpitch = 0x10, depthmacrotile = 0, depthmicrotile = 2, depthendian = 0 }
+
+# Mesa r300: the 24-bit depth and 8-bit stencil view used by the colour/depth split clear, default tiling.
+[[registers.depthpitch.tests]]
+value = 0x00030040
+expect = { depthpitch = 0x10, depthmacrotile = 1, depthmicrotile = 1, depthendian = 0 }
 
 [registers.depthxy_offset]
 offset = 0x4f60
@@ -73,7 +101,7 @@ grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95"
 
 [registers.format.fields]
-depthformat = { bits = [3, 0], grade = "established" }
+depthformat = { bits = [3, 0], grade = "established", enums = { int16 = { value = 0, grade = "established" }, compressed16_13e3 = { value = 1, grade = "established" }, int24_stencil8 = { value = 2, grade = "established" } } }
 invert = { bits = [4, 4], grade = "established" }
 peq8 = { bits = [5, 5], grade = "established" }
 

@@ -2,7 +2,7 @@
 <!-- generated from devices/pipes/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8765f25d8d53a45426331a00dae4263a2cffe94fa6f5ccdf062320bbec68f4b7 -->
+<!-- input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 -->
 <genxml unit="pipes" prefix="VOYAGER" title="per-pipe select and Z-buffer registers of the R3xx-class FireGL boards" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Per-pipe destination select, occlusion counters and the hierarchical Z RAM of the R3xx-class boards. The chip has two pixel pipes; the registers below decide which of them a write reaches.</doc>
   <struct name="SU_REG_DEST" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45" register="yes" offset="0x42c8" access="rw" reset="0xf">
@@ -11,9 +11,21 @@
     <field name="pipe0" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="ZB_BW_CNTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92" register="yes" offset="0x4f1c" access="rw" reset="0x0">
-    <doc>Z buffer bandwidth control. Hierarchical Z is switched on and off here.</doc>
+    <doc>Z buffer bandwidth control. Hierarchical Z, compressed Z and the fast fill are switched on and off here; the Linux command checker refuses a stream that sets bits 0 to 4 unless the process owns Hyper-Z. ZB_CB_CLEAR makes the Z buffer cache write whole 32-byte lines without reading them first, so the Z unit can clear part of a colour buffer.</doc>
+    <field name="force_compressed_stencil_value" start="6" size="1" type="uint" grade="established"/>
+    <field name="zb_cb_clear" start="5" size="1" type="uint" grade="established"/>
+    <field name="wr_comp_enable" start="4" size="1" type="uint" grade="established"/>
+    <field name="rd_comp_enable" start="3" size="1" type="uint" grade="established"/>
+    <field name="fast_fill" start="2" size="1" type="uint" grade="established"/>
     <field name="hiz_min" start="1" size="1" type="uint" grade="established"/>
     <field name="hiz_enable" start="0" size="1" type="uint" grade="established"/>
+    <test value="0x20" kind="vector">
+      <expect field="zb_cb_clear" value="1"/>
+      <expect field="hiz_enable" value="0"/>
+      <expect field="fast_fill" value="0"/>
+      <expect field="rd_comp_enable" value="0"/>
+      <expect field="wr_comp_enable" value="0"/>
+    </test>
   </struct>
   <struct name="ZB_HIZ_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95" register="yes" offset="0x4f44" access="rw" reset="0x0">
     <doc>Base of the hierarchical Z RAM in each pipe, in dwords. The Z RAM address of pixel (x, y) is the base in bits 16:3, plus the Y block index times the pitch, plus the X block index. One dword holds an 8-bit Z value for each of four 4x4 blocks.</doc>

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9bbc7124c5c41069a98513ea953dc08a33aaca0f429eb5e4385d8eaaedbf9edb */
+/* input sha256 089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254 */
 /* colour buffer registers of the R300 and R350 3D engine */
 /* Names are R300_RB3D_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -67,9 +67,28 @@ REG32(R300_RB3D_COLORPITCH, 0x4e38) /* established */
 #define R300_RB3D_COLORPITCH_COUNT 4
 #define R300_RB3D_COLORPITCH_STRIDE 0x4
 FIELD(R300_RB3D_COLORPITCH, COLORFORMAT, 21, 4) /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB1555 3 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_RGB565 4 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB8888 6 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB32323232 7 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_I8 9 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB16161616 10 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_YUV422_VYUY 11 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_YUV422_YVYU 12 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_UV88 13 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB4444 15 /* established */
 FIELD(R300_RB3D_COLORPITCH, COLORENDIAN, 19, 2) /* established */
+#define R300_RB3D_COLORPITCH_COLORENDIAN_NO_SWAP 0 /* established */
+#define R300_RB3D_COLORPITCH_COLORENDIAN_WORD_SWAP 1 /* established */
+#define R300_RB3D_COLORPITCH_COLORENDIAN_DWORD_SWAP 2 /* established */
+#define R300_RB3D_COLORPITCH_COLORENDIAN_HALF_DWORD_SWAP 3 /* established */
 FIELD(R300_RB3D_COLORPITCH, COLORMICROTILE, 17, 2) /* established */
+#define R300_RB3D_COLORPITCH_COLORMICROTILE_LINEAR 0 /* established */
+#define R300_RB3D_COLORPITCH_COLORMICROTILE_TILED 1 /* established */
+#define R300_RB3D_COLORPITCH_COLORMICROTILE_TILED_SQUARE 2 /* established */
 FIELD(R300_RB3D_COLORPITCH, COLORTILE, 16, 1) /* established */
+#define R300_RB3D_COLORPITCH_COLORTILE_LINEAR 0 /* established */
+#define R300_RB3D_COLORPITCH_COLORTILE_MACROTILED 1 /* established */
 FIELD(R300_RB3D_COLORPITCH, COLORPITCH, 1, 13) /* established */
 
 REG32(R300_RB3D_DSTCACHE_CTLSTAT, 0x4e4c) /* established */

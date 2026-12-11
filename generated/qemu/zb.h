@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 eed73ffdc42030ce14850ecd8ff9b1a241d2c785d53276b348bfbdff9a247780 */
+/* input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78 */
 /* Z buffer and hierarchical Z registers of the R300 and R350 3D engine */
 /* Names are R300_ZB_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -38,6 +38,9 @@ REG32(R300_ZB_FORMAT, 0x4f10) /* established */
 FIELD(R300_ZB_FORMAT, PEQ8, 5, 1) /* established */
 FIELD(R300_ZB_FORMAT, INVERT, 4, 1) /* established */
 FIELD(R300_ZB_FORMAT, DEPTHFORMAT, 0, 4) /* established */
+#define R300_ZB_FORMAT_DEPTHFORMAT_INT16 0 /* established */
+#define R300_ZB_FORMAT_DEPTHFORMAT_COMPRESSED16_13E3 1 /* established */
+#define R300_ZB_FORMAT_DEPTHFORMAT_INT24_STENCIL8 2 /* established */
 
 REG32(R300_ZB_ZTOP, 0x4f14) /* established */
 FIELD(R300_ZB_ZTOP, ZTOP, 0, 1) /* established */
@@ -52,8 +55,17 @@ FIELD(R300_ZB_DEPTHOFFSET, DEPTHOFFSET, 5, 27) /* established */
 
 REG32(R300_ZB_DEPTHPITCH, 0x4f24) /* established */
 FIELD(R300_ZB_DEPTHPITCH, DEPTHENDIAN, 19, 2) /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_NO_SWAP 0 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_WORD_SWAP 1 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_DWORD_SWAP 2 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_HALF_DWORD_SWAP 3 /* established */
 FIELD(R300_ZB_DEPTHPITCH, DEPTHMICROTILE, 17, 2) /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_LINEAR 0 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_TILED 1 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_TILED_SQUARE 2 /* established */
 FIELD(R300_ZB_DEPTHPITCH, DEPTHMACROTILE, 16, 1) /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_LINEAR 0 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_MACROTILED 1 /* established */
 FIELD(R300_ZB_DEPTHPITCH, DEPTHPITCH, 2, 12) /* established */
 
 REG32(R300_ZB_DEPTHCLEARVALUE, 0x4f28) /* established */

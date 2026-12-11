@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "8765f25d8d53a45426331a00dae4263a2cffe94fa6f5ccdf062320bbec68f4b7",
+ "input_sha256": "af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2",
  "schema": "defs-flat/1",
  "source": "devices/pipes/registers.toml",
  "profile": "public",
@@ -49,6 +49,51 @@
    "stride": 4,
    "space": null,
    "reset": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
+  },
+  {
+   "unit": "pipes",
+   "kind": "field",
+   "name": "zb_bw_cntl.force_compressed_stencil_value",
+   "hi": 6,
+   "lo": 6,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
+  },
+  {
+   "unit": "pipes",
+   "kind": "field",
+   "name": "zb_bw_cntl.zb_cb_clear",
+   "hi": 5,
+   "lo": 5,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
+  },
+  {
+   "unit": "pipes",
+   "kind": "field",
+   "name": "zb_bw_cntl.wr_comp_enable",
+   "hi": 4,
+   "lo": 4,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
+  },
+  {
+   "unit": "pipes",
+   "kind": "field",
+   "name": "zb_bw_cntl.rd_comp_enable",
+   "hi": 3,
+   "lo": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
+  },
+  {
+   "unit": "pipes",
+   "kind": "field",
+   "name": "zb_bw_cntl.fast_fill",
+   "hi": 2,
+   "lo": 2,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92"
   },

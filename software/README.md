@@ -41,6 +41,7 @@
 |---|---|---|
 | [prism-driving.md](linux-sn2/prism-driving.md) | The R300 and R350 under Linux on SGI Prism (SN2) | What a Linux guest on a Silicon Graphics Prism asks of the same ATI chip, from public Linux and Mesa source and the... |
 | [r300-3d-stream.md](linux-sn2/r300-3d-stream.md) | The R300 and R350 3D command stream under Linux radeon and Mesa: what the kernel lets through and what Mesa sends | What a Linux `radeon` DRM client may send to an AGP R350 (FireGL X2, PCI `1002:4e4b`) through the command-stream... |
+| [r300-tiling.md](linux-sn2/r300-tiling.md) | R300 and R350 tiled surfaces: colour, depth and texture layouts, scan-out, and what is hardware against what is declared | What the three 3D units (colour buffer, Z buffer, texture sampler) and the display controller do with the tile bits... |
 | [radeon-r350-probe-and-modeset.md](linux-sn2/radeon-r350-probe-and-modeset.md) | Linux radeon on the R350 under SGI Prism: probe, connectors and mode set | What the Linux `radeon` DRM driver does with an AGP R350 (FireGL X2, PCI `1002:4e4b`) on an SGI Prism (SN2): the... |
 
 ## model-contract

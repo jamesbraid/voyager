@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3182bec562aa83900a02fc72f4b5bb6a3ce852f0d98aaeaf2f0e8b15f70b0ef8 */
+/* input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6 */
 /* texture unit registers of the R300 and R350 3D engine */
 /* Names are R300_TX_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -90,8 +90,17 @@ REG32(R300_TX_OFFSET, 0x4540) /* established */
 #define R300_TX_OFFSET_STRIDE 0x4
 FIELD(R300_TX_OFFSET, TXOFFSET, 5, 27) /* established */
 FIELD(R300_TX_OFFSET, MICRO_TILE, 3, 2) /* established */
+#define R300_TX_OFFSET_MICRO_TILE_LINEAR 0 /* established */
+#define R300_TX_OFFSET_MICRO_TILE_TILED 1 /* established */
+#define R300_TX_OFFSET_MICRO_TILE_TILED_SQUARE 2 /* established */
 FIELD(R300_TX_OFFSET, MACRO_TILE, 2, 1) /* established */
+#define R300_TX_OFFSET_MACRO_TILE_LINEAR 0 /* established */
+#define R300_TX_OFFSET_MACRO_TILE_TILED 1 /* established */
 FIELD(R300_TX_OFFSET, ENDIAN_SWAP, 0, 2) /* established */
+#define R300_TX_OFFSET_ENDIAN_SWAP_NO_SWAP 0 /* established */
+#define R300_TX_OFFSET_ENDIAN_SWAP_SWAP_16 1 /* established */
+#define R300_TX_OFFSET_ENDIAN_SWAP_SWAP_32 2 /* established */
+#define R300_TX_OFFSET_ENDIAN_SWAP_HALF_DWORD_SWAP 3 /* established */
 
 REG32(R300_TX_CHROMA_KEY, 0x4580) /* established */
 #define R300_TX_CHROMA_KEY_COUNT 16

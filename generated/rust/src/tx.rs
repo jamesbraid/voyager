@@ -1,7 +1,7 @@
 // @generated from devices/tx/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3182bec562aa83900a02fc72f4b5bb6a3ce852f0d98aaeaf2f0e8b15f70b0ef8
+// input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6
 // texture unit registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -577,6 +577,34 @@ pub mod offset {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const LINEAR: u32 = 0; // established
+        pub const TILED: u32 = 1; // established
+        pub const TILED_SQUARE: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Linear,
+            Tiled,
+            TiledSquare,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Linear,
+                    1 => Self::Tiled,
+                    2 => Self::TiledSquare,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Linear => 0,
+                    Self::Tiled => 1,
+                    Self::TiledSquare => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod macro_tile { // bits 2:2, established
         pub const SHIFT: u32 = 2;
@@ -587,6 +615,30 @@ pub mod offset {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const LINEAR: u32 = 0; // established
+        pub const TILED: u32 = 1; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Linear,
+            Tiled,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Linear,
+                    1 => Self::Tiled,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Linear => 0,
+                    Self::Tiled => 1,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod endian_swap { // bits 1:0, established
         pub const SHIFT: u32 = 0;
@@ -596,6 +648,38 @@ pub mod offset {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const NO_SWAP: u32 = 0; // established
+        pub const SWAP_16: u32 = 1; // established
+        pub const SWAP_32: u32 = 2; // established
+        pub const HALF_DWORD_SWAP: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            NoSwap,
+            Swap16,
+            Swap32,
+            HalfDwordSwap,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::NoSwap,
+                    1 => Self::Swap16,
+                    2 => Self::Swap32,
+                    3 => Self::HalfDwordSwap,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::NoSwap => 0,
+                    Self::Swap16 => 1,
+                    Self::Swap32 => 2,
+                    Self::HalfDwordSwap => 3,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
 }
@@ -633,5 +717,18 @@ pub mod border_color {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn offset_c() {
+        assert_eq!(offset::txoffset::get(0xc), 0);
+        assert_eq!(offset::macro_tile::get(0xc), 1);
+        assert_eq!(offset::micro_tile::get(0xc), 1);
+        assert_eq!(offset::endian_swap::get(0xc), 0);
     }
 }

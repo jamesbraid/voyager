@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 eed73ffdc42030ce14850ecd8ff9b1a241d2c785d53276b348bfbdff9a247780 */
+/* input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78 */
 /* Z buffer and hierarchical Z registers of the R300 and R350 3D engine */
 #ifndef R300_ZB_GEN_H
 #define R300_ZB_GEN_H
@@ -85,6 +85,9 @@
 #define R300_ZB_FORMAT_DEPTHFORMAT_SHIFT             0 /* established */
 #define R300_ZB_FORMAT_DEPTHFORMAT_MASK              0xfu
 #define R300_ZB_FORMAT_DEPTHFORMAT_INPLACE (R300_ZB_FORMAT_DEPTHFORMAT_MASK << R300_ZB_FORMAT_DEPTHFORMAT_SHIFT)
+#define R300_ZB_FORMAT_DEPTHFORMAT_INT16             0 /* established */
+#define R300_ZB_FORMAT_DEPTHFORMAT_COMPRESSED16_13E3 1 /* established */
+#define R300_ZB_FORMAT_DEPTHFORMAT_INT24_STENCIL8    2 /* established */
 
 /* ztop: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 99 */
@@ -113,18 +116,33 @@
 #define R300_ZB_DEPTHOFFSET_DEPTHOFFSET_MASK         0x7ffffffu
 #define R300_ZB_DEPTHOFFSET_DEPTHOFFSET_INPLACE (R300_ZB_DEPTHOFFSET_DEPTHOFFSET_MASK << R300_ZB_DEPTHOFFSET_DEPTHOFFSET_SHIFT)
 
+/*
+ * The pitch field counts 4-pixel units, so the register value with the other
+ * fields clear is the pitch in pixels (bits 1:0 clear). The depth and colour
+ * buffers share one tile layout for a given pixel size; see
+ * software/linux-sn2/r300-tiling.md.
+ */
 /* depthpitch: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 94 */
 #define R300_ZB_DEPTHPITCH_OFFSET                    0x4f24u /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHENDIAN_SHIFT         19 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHENDIAN_MASK          0x3u
 #define R300_ZB_DEPTHPITCH_DEPTHENDIAN_INPLACE (R300_ZB_DEPTHPITCH_DEPTHENDIAN_MASK << R300_ZB_DEPTHPITCH_DEPTHENDIAN_SHIFT)
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_NO_SWAP       0 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_WORD_SWAP     1 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_DWORD_SWAP    2 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHENDIAN_HALF_DWORD_SWAP 3 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_SHIFT      17 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_MASK       0x3u
 #define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_INPLACE (R300_ZB_DEPTHPITCH_DEPTHMICROTILE_MASK << R300_ZB_DEPTHPITCH_DEPTHMICROTILE_SHIFT)
+#define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_LINEAR     0 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_TILED      1 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMICROTILE_TILED_SQUARE 2 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_SHIFT      16 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_MASK       0x1u
 #define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_INPLACE (R300_ZB_DEPTHPITCH_DEPTHMACROTILE_MASK << R300_ZB_DEPTHPITCH_DEPTHMACROTILE_SHIFT)
+#define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_LINEAR     0 /* established */
+#define R300_ZB_DEPTHPITCH_DEPTHMACROTILE_MACROTILED 1 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHPITCH_SHIFT          2 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHPITCH_MASK           0xfffu
 #define R300_ZB_DEPTHPITCH_DEPTHPITCH_INPLACE (R300_ZB_DEPTHPITCH_DEPTHPITCH_MASK << R300_ZB_DEPTHPITCH_DEPTHPITCH_SHIFT)

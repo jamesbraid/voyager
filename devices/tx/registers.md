@@ -1,7 +1,7 @@
 <!-- generated from devices/tx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3182bec562aa83900a02fc72f4b5bb6a3ce852f0d98aaeaf2f0e8b15f70b0ef8 -->
+<!-- input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6 -->
 
 # texture unit registers of the R300 and R350 3D engine
 
@@ -126,9 +126,9 @@ Array of 16 registers, stride 4.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:5 | `txoffset` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
-| 4:3 | `micro_tile` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
-| 2 | `macro_tile` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
-| 1:0 | `endian_swap` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
+| 4:3 | `micro_tile` | established | linear=0, tiled=1, tiled_square=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
+| 2 | `macro_tile` | established | linear=0, tiled=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
+| 1:0 | `endian_swap` | established | no_swap=0, swap_16=1, swap_32=2, half_dword_swap=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
 
 ### Register `chroma_key`
 
@@ -145,3 +145,11 @@ Array of 16 registers, stride 4.
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:0 | `border_color` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 48 |  |
+
+## Test vectors
+
+A vector is a value recorded from a source. An example only shows the layout.
+
+| Target | Value | Kind | Decoded |
+|---|---|---|---|
+| `offset` | 0xc | vector | txoffset=0, macro_tile=1, micro_tile=1, endian_swap=0 |

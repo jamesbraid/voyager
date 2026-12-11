@@ -18379,7 +18379,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":34223,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"","grade":"named-only","row":34224,"section":"","state":"To do"}
 {"doc":"software/kernel/image-sync-functions.md#image-sync-driver-one-entry-per-routine","grade":"named-only","row":34225,"section":"Image-sync driver: one entry per routine","state":"To do"}
-{"doc":"software/xsgi/fglrx-drv-functions.md#mode-clocks-frame-position-exposures-and-fixed-point-helpers","grade":"named-only","row":34226,"section":"Mode clocks, frame position, exposures and fixed-point helpers","state":"To do"}
+{"doc":"software/linux-sn2/r300-tiling.md#63-placement-of-mip-levels-the-rule-mesa-builds","grade":"named-only","row":34226,"section":"6.3 Placement of mip levels (the rule Mesa builds)","state":"To do"}
 {"doc":"","grade":"named-only","row":34227,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":34228,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"","grade":"named-only","row":34229,"section":"","state":"To do"}

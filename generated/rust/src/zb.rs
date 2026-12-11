@@ -1,7 +1,7 @@
 // @generated from devices/zb/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 eed73ffdc42030ce14850ecd8ff9b1a241d2c785d53276b348bfbdff9a247780
+// input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78
 // Z buffer and hierarchical Z registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -225,6 +225,34 @@ pub mod format {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const INT16: u32 = 0; // established
+        pub const COMPRESSED16_13E3: u32 = 1; // established
+        pub const INT24_STENCIL8: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Int16,
+            Compressed1613e3,
+            Int24Stencil8,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Int16,
+                    1 => Self::Compressed1613e3,
+                    2 => Self::Int24Stencil8,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Int16 => 0,
+                    Self::Compressed1613e3 => 1,
+                    Self::Int24Stencil8 => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
 }
 /// (established)
@@ -294,7 +322,7 @@ pub mod depthoffset {
         }
     }
 }
-/// (established)
+/// The pitch field counts 4-pixel units, so the register value with the other fields clear is the pitch in pixels (bits 1:0 clear). The depth and colour  (established)
 #[allow(clippy::module_inception)]
 pub mod depthpitch {
     pub const WIDTH: u32 = 32;
@@ -308,6 +336,38 @@ pub mod depthpitch {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const NO_SWAP: u32 = 0; // established
+        pub const WORD_SWAP: u32 = 1; // established
+        pub const DWORD_SWAP: u32 = 2; // established
+        pub const HALF_DWORD_SWAP: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            NoSwap,
+            WordSwap,
+            DwordSwap,
+            HalfDwordSwap,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::NoSwap,
+                    1 => Self::WordSwap,
+                    2 => Self::DwordSwap,
+                    3 => Self::HalfDwordSwap,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::NoSwap => 0,
+                    Self::WordSwap => 1,
+                    Self::DwordSwap => 2,
+                    Self::HalfDwordSwap => 3,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod depthmicrotile { // bits 18:17, established
         pub const SHIFT: u32 = 17;
@@ -318,6 +378,34 @@ pub mod depthpitch {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const LINEAR: u32 = 0; // established
+        pub const TILED: u32 = 1; // established
+        pub const TILED_SQUARE: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Linear,
+            Tiled,
+            TiledSquare,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Linear,
+                    1 => Self::Tiled,
+                    2 => Self::TiledSquare,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Linear => 0,
+                    Self::Tiled => 1,
+                    Self::TiledSquare => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod depthmacrotile { // bits 16:16, established
         pub const SHIFT: u32 = 16;
@@ -327,6 +415,30 @@ pub mod depthpitch {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const LINEAR: u32 = 0; // established
+        pub const MACROTILED: u32 = 1; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Linear,
+            Macrotiled,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Linear,
+                    1 => Self::Macrotiled,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Linear => 0,
+                    Self::Macrotiled => 1,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod depthpitch { // bits 13:2, established
@@ -404,5 +516,26 @@ pub mod depthxy_offset {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn depthpitch_30040() {
+        assert_eq!(depthpitch::depthpitch::get(0x30040), 16);
+        assert_eq!(depthpitch::depthmacrotile::get(0x30040), 1);
+        assert_eq!(depthpitch::depthmicrotile::get(0x30040), 1);
+        assert_eq!(depthpitch::depthendian::get(0x30040), 0);
+    }
+
+    #[test]
+    fn depthpitch_40040() {
+        assert_eq!(depthpitch::depthpitch::get(0x40040), 16);
+        assert_eq!(depthpitch::depthmacrotile::get(0x40040), 0);
+        assert_eq!(depthpitch::depthmicrotile::get(0x40040), 2);
+        assert_eq!(depthpitch::depthendian::get(0x40040), 0);
     }
 }

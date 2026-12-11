@@ -129,13 +129,56 @@ count = 4
 stride = 0x4
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+doc = "The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts."
 
 [registers.colorpitch.fields]
 colorpitch = { bits = [13, 1], grade = "established" }
-colortile = { bits = [16, 16], grade = "established" }
-colormicrotile = { bits = [18, 17], grade = "established" }
-colorendian = { bits = [20, 19], grade = "established" }
-colorformat = { bits = [24, 21], grade = "established" }
+colortile = { bits = [16, 16], grade = "established", enums = { linear = { value = 0, grade = "established" }, macrotiled = { value = 1, grade = "established" } } }
+
+[registers.colorpitch.fields.colormicrotile]
+bits = [18, 17]
+grade = "established"
+
+[registers.colorpitch.fields.colormicrotile.enums]
+linear = { value = 0, grade = "established" }
+tiled = { value = 1, grade = "established" }
+tiled_square = { value = 2, grade = "established" }
+
+[registers.colorpitch.fields.colorendian]
+bits = [20, 19]
+grade = "established"
+
+[registers.colorpitch.fields.colorendian.enums]
+no_swap = { value = 0, grade = "established" }
+word_swap = { value = 1, grade = "established" }
+dword_swap = { value = 2, grade = "established" }
+half_dword_swap = { value = 3, grade = "established" }
+
+[registers.colorpitch.fields.colorformat]
+bits = [24, 21]
+grade = "established"
+
+[registers.colorpitch.fields.colorformat.enums]
+argb1555 = { value = 3, grade = "established" }
+rgb565 = { value = 4, grade = "established" }
+argb8888 = { value = 6, grade = "established" }
+argb32323232 = { value = 7, grade = "established" }
+i8 = { value = 9, grade = "established" }
+argb16161616 = { value = 10, grade = "established" }
+yuv422_vyuy = { value = 11, grade = "established" }
+yuv422_yvyu = { value = 12, grade = "established" }
+uv88 = { value = 13, grade = "established" }
+argb4444 = { value = 15, grade = "established" }
+
+# Mesa r300, default tiling, 64 by 64 ARGB8888 render target.
+[[registers.colorpitch.tests]]
+value = 0x00c30040
+expect = { colorpitch = 0x20, colortile = 1, colormicrotile = 1, colorendian = 0, colorformat = 6 }
+
+# Mesa r300, tiling disabled, same target.
+[[registers.colorpitch.tests]]
+value = 0x00c00040
+expect = { colorpitch = 0x20, colortile = 0, colormicrotile = 0, colorendian = 0, colorformat = 6 }
 
 [registers.color_channel_mask]
 offset = 0x4e0c

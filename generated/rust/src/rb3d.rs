@@ -1,7 +1,7 @@
 // @generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 9bbc7124c5c41069a98513ea953dc08a33aaca0f429eb5e4385d8eaaedbf9edb
+// input sha256 089683089014d8aa3f3ec6a8224abf7a288a606518699332b1d30e5df18b6254
 // colour buffer registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -348,7 +348,7 @@ pub mod coloroffset {
         }
     }
 }
-/// (established)
+/// The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fiel (established)
 #[allow(clippy::module_inception)]
 pub mod colorpitch {
     pub const WIDTH: u32 = 32;
@@ -364,6 +364,62 @@ pub mod colorpitch {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const ARGB1555: u32 = 3; // established
+        pub const RGB565: u32 = 4; // established
+        pub const ARGB8888: u32 = 6; // established
+        pub const ARGB32323232: u32 = 7; // established
+        pub const I8: u32 = 9; // established
+        pub const ARGB16161616: u32 = 10; // established
+        pub const YUV422_VYUY: u32 = 11; // established
+        pub const YUV422_YVYU: u32 = 12; // established
+        pub const UV88: u32 = 13; // established
+        pub const ARGB4444: u32 = 15; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Argb1555,
+            Rgb565,
+            Argb8888,
+            Argb32323232,
+            I8,
+            Argb16161616,
+            Yuv422Vyuy,
+            Yuv422Yvyu,
+            Uv88,
+            Argb4444,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    3 => Self::Argb1555,
+                    4 => Self::Rgb565,
+                    6 => Self::Argb8888,
+                    7 => Self::Argb32323232,
+                    9 => Self::I8,
+                    10 => Self::Argb16161616,
+                    11 => Self::Yuv422Vyuy,
+                    12 => Self::Yuv422Yvyu,
+                    13 => Self::Uv88,
+                    15 => Self::Argb4444,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Argb1555 => 3,
+                    Self::Rgb565 => 4,
+                    Self::Argb8888 => 6,
+                    Self::Argb32323232 => 7,
+                    Self::I8 => 9,
+                    Self::Argb16161616 => 10,
+                    Self::Yuv422Vyuy => 11,
+                    Self::Yuv422Yvyu => 12,
+                    Self::Uv88 => 13,
+                    Self::Argb4444 => 15,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod colorendian { // bits 20:19, established
         pub const SHIFT: u32 = 19;
@@ -373,6 +429,38 @@ pub mod colorpitch {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const NO_SWAP: u32 = 0; // established
+        pub const WORD_SWAP: u32 = 1; // established
+        pub const DWORD_SWAP: u32 = 2; // established
+        pub const HALF_DWORD_SWAP: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            NoSwap,
+            WordSwap,
+            DwordSwap,
+            HalfDwordSwap,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::NoSwap,
+                    1 => Self::WordSwap,
+                    2 => Self::DwordSwap,
+                    3 => Self::HalfDwordSwap,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::NoSwap => 0,
+                    Self::WordSwap => 1,
+                    Self::DwordSwap => 2,
+                    Self::HalfDwordSwap => 3,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod colormicrotile { // bits 18:17, established
@@ -384,6 +472,34 @@ pub mod colorpitch {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const LINEAR: u32 = 0; // established
+        pub const TILED: u32 = 1; // established
+        pub const TILED_SQUARE: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Linear,
+            Tiled,
+            TiledSquare,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Linear,
+                    1 => Self::Tiled,
+                    2 => Self::TiledSquare,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Linear => 0,
+                    Self::Tiled => 1,
+                    Self::TiledSquare => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod colortile { // bits 16:16, established
         pub const SHIFT: u32 = 16;
@@ -393,6 +509,30 @@ pub mod colorpitch {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const LINEAR: u32 = 0; // established
+        pub const MACROTILED: u32 = 1; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Linear,
+            Macrotiled,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Linear,
+                    1 => Self::Macrotiled,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Linear => 0,
+                    Self::Macrotiled => 1,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod colorpitch { // bits 13:1, established
@@ -550,5 +690,28 @@ pub mod aaresolve_ctl {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn colorpitch_c00040() {
+        assert_eq!(colorpitch::colorpitch::get(0xc00040), 32);
+        assert_eq!(colorpitch::colortile::get(0xc00040), 0);
+        assert_eq!(colorpitch::colormicrotile::get(0xc00040), 0);
+        assert_eq!(colorpitch::colorendian::get(0xc00040), 0);
+        assert_eq!(colorpitch::colorformat::get(0xc00040), 6);
+    }
+
+    #[test]
+    fn colorpitch_c30040() {
+        assert_eq!(colorpitch::colorpitch::get(0xc30040), 32);
+        assert_eq!(colorpitch::colortile::get(0xc30040), 1);
+        assert_eq!(colorpitch::colormicrotile::get(0xc30040), 1);
+        assert_eq!(colorpitch::colorendian::get(0xc30040), 0);
+        assert_eq!(colorpitch::colorformat::get(0xc30040), 6);
     }
 }

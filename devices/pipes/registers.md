@@ -1,7 +1,7 @@
 <!-- generated from devices/pipes/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8765f25d8d53a45426331a00dae4263a2cffe94fa6f5ccdf062320bbec68f4b7 -->
+<!-- input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 -->
 
 # per-pipe select and Z-buffer registers of the R3xx-class FireGL boards
 
@@ -37,10 +37,15 @@ Selects the pixel pipes that receive register writes. Writes reach both pipes un
 
 ### Register `zb_bw_cntl`
 
-Z buffer bandwidth control. Hierarchical Z is switched on and off here.
+Z buffer bandwidth control. Hierarchical Z, compressed Z and the fast fill are switched on and off here; the Linux command checker refuses a stream that sets bits 0 to 4 unless the process owns Hyper-Z. ZB_CB_CLEAR makes the Z buffer cache write whole 32-byte lines without reading them first, so the Z unit can clear part of a colour buffer.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 6 | `force_compressed_stencil_value` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
+| 5 | `zb_cb_clear` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
+| 4 | `wr_comp_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
+| 3 | `rd_comp_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
+| 2 | `fast_fill` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
 | 1 | `hiz_min` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
 | 0 | `hiz_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 92 |  |
 
@@ -91,3 +96,11 @@ Writing a dword address makes each selected pipe write its occlusion count to me
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:2 | `address` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97 |  |
+
+## Test vectors
+
+A vector is a value recorded from a source. An example only shows the layout.
+
+| Target | Value | Kind | Decoded |
+|---|---|---|---|
+| `zb_bw_cntl` | 0x20 | vector | zb_cb_clear=1, hiz_enable=0, fast_fill=0, rd_comp_enable=0, wr_comp_enable=0 |

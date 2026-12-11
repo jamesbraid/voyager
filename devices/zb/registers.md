@@ -1,7 +1,7 @@
 <!-- generated from devices/zb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 eed73ffdc42030ce14850ecd8ff9b1a241d2c785d53276b348bfbdff9a247780 -->
+<!-- input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78 -->
 
 # Z buffer and hierarchical Z registers of the R300 and R350 3D engine
 
@@ -70,7 +70,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|
 | 5 | `peq8` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95 |  |
 | 4 | `invert` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95 |  |
-| 3:0 | `depthformat` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95 |  |
+| 3:0 | `depthformat` | established | int16=0, compressed16_13e3=1, int24_stencil8=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95 |  |
 
 ### Register `ztop`
 
@@ -94,11 +94,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `depthpitch`
 
+The pitch field counts 4-pixel units, so the register value with the other fields clear is the pitch in pixels (bits 1:0 clear). The depth and colour buffers share one tile layout for a given pixel size; see software/linux-sn2/r300-tiling.md.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 20:19 | `depthendian` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
-| 18:17 | `depthmicrotile` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
-| 16 | `depthmacrotile` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
+| 20:19 | `depthendian` | established | no_swap=0, word_swap=1, dword_swap=2, half_dword_swap=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
+| 18:17 | `depthmicrotile` | established | linear=0, tiled=1, tiled_square=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
+| 16 | `depthmacrotile` | established | linear=0, macrotiled=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
 | 13:2 | `depthpitch` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
 
 ### Register `depthclearvalue`
@@ -123,3 +125,12 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|
 | 27:17 | `depthy_offset` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
 | 11:1 | `depthx_offset` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 |  |
+
+## Test vectors
+
+A vector is a value recorded from a source. An example only shows the layout.
+
+| Target | Value | Kind | Decoded |
+|---|---|---|---|
+| `depthpitch` | 0x30040 | vector | depthpitch=16, depthmacrotile=1, depthmicrotile=1, depthendian=0 |
+| `depthpitch` | 0x40040 | vector | depthpitch=16, depthmacrotile=0, depthmicrotile=2, depthendian=0 |

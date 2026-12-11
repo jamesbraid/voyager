@@ -162,7 +162,29 @@ grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56"
 
 [registers.offset.fields]
-endian_swap = { bits = [1, 0], grade = "established" }
-macro_tile = { bits = [2, 2], grade = "established" }
-micro_tile = { bits = [4, 3], grade = "established" }
 txoffset = { bits = [31, 5], grade = "established" }
+macro_tile = { bits = [2, 2], grade = "established", enums = { linear = { value = 0, grade = "established" }, tiled = { value = 1, grade = "established" } } }
+
+[registers.offset.fields.endian_swap]
+bits = [1, 0]
+grade = "established"
+
+[registers.offset.fields.endian_swap.enums]
+no_swap = { value = 0, grade = "established" }
+swap_16 = { value = 1, grade = "established" }
+swap_32 = { value = 2, grade = "established" }
+half_dword_swap = { value = 3, grade = "established" }
+
+[registers.offset.fields.micro_tile]
+bits = [4, 3]
+grade = "established"
+
+[registers.offset.fields.micro_tile.enums]
+linear = { value = 0, grade = "established" }
+tiled = { value = 1, grade = "established" }
+tiled_square = { value = 2, grade = "established" }
+
+# Mesa r300: a macro- and micro-tiled texture at offset 0 (the readback of a tiled render target).
+[[registers.offset.tests]]
+value = 0x0000000c
+expect = { txoffset = 0, macro_tile = 1, micro_tile = 1, endian_swap = 0 }

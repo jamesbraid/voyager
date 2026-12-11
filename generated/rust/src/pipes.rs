@@ -1,7 +1,7 @@
 // @generated from devices/pipes/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8765f25d8d53a45426331a00dae4263a2cffe94fa6f5ccdf062320bbec68f4b7
+// input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2
 // per-pipe select and Z-buffer registers of the R3xx-class FireGL boards
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -32,10 +32,60 @@ pub mod su_reg_dest {
         }
     }
 }
-/// Z buffer bandwidth control. Hierarchical Z is switched on and off here. (established)
+/// Z buffer bandwidth control. Hierarchical Z, compressed Z and the fast fill are switched on and off here; the Linux command checker refuses a stream th (established)
 pub mod zb_bw_cntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4f1c;
+    pub mod force_compressed_stencil_value { // bits 6:6, established
+        pub const SHIFT: u32 = 6;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod zb_cb_clear { // bits 5:5, established
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod wr_comp_enable { // bits 4:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod rd_comp_enable { // bits 3:3, established
+        pub const SHIFT: u32 = 3;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod fast_fill { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
     pub mod hiz_min { // bits 1:1, established
         pub const SHIFT: u32 = 1;
         pub const MASK: u32 = 0x1;
@@ -140,5 +190,19 @@ pub mod zb_zpass_addr {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn zb_bw_cntl_20() {
+        assert_eq!(zb_bw_cntl::zb_cb_clear::get(0x20), 1);
+        assert_eq!(zb_bw_cntl::hiz_enable::get(0x20), 0);
+        assert_eq!(zb_bw_cntl::fast_fill::get(0x20), 0);
+        assert_eq!(zb_bw_cntl::rd_comp_enable::get(0x20), 0);
+        assert_eq!(zb_bw_cntl::wr_comp_enable::get(0x20), 0);
     }
 }

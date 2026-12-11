@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8765f25d8d53a45426331a00dae4263a2cffe94fa6f5ccdf062320bbec68f4b7 */
+/* input sha256 af3559d2d448a9a819a6e9b468654133c7ba54d90089eee6b4f1d8c2ef607bd2 */
 /* per-pipe select and Z-buffer registers of the R3xx-class FireGL boards */
 #ifndef VOYAGER_GEN_H
 #define VOYAGER_GEN_H
@@ -25,11 +25,31 @@
 #define VOYAGER_SU_REG_DEST_PIPE0_INPLACE (VOYAGER_SU_REG_DEST_PIPE0_MASK << VOYAGER_SU_REG_DEST_PIPE0_SHIFT)
 
 /*
- * Z buffer bandwidth control. Hierarchical Z is switched on and off here.
+ * Z buffer bandwidth control. Hierarchical Z, compressed Z and the fast fill
+ * are switched on and off here; the Linux command checker refuses a stream that
+ * sets bits 0 to 4 unless the process owns Hyper-Z. ZB_CB_CLEAR makes the Z
+ * buffer cache write whole 32-byte lines without reading them first, so the Z
+ * unit can clear part of a colour buffer.
  */
 /* zb_bw_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 92 */
 #define VOYAGER_ZB_BW_CNTL_OFFSET                    0x4f1cu /* established */
+/* established */
+#define VOYAGER_ZB_BW_CNTL_FORCE_COMPRESSED_STENCIL_VALUE_SHIFT 6
+#define VOYAGER_ZB_BW_CNTL_FORCE_COMPRESSED_STENCIL_VALUE_MASK 0x1u
+#define VOYAGER_ZB_BW_CNTL_FORCE_COMPRESSED_STENCIL_VALUE_INPLACE (VOYAGER_ZB_BW_CNTL_FORCE_COMPRESSED_STENCIL_VALUE_MASK << VOYAGER_ZB_BW_CNTL_FORCE_COMPRESSED_STENCIL_VALUE_SHIFT)
+#define VOYAGER_ZB_BW_CNTL_ZB_CB_CLEAR_SHIFT         5 /* established */
+#define VOYAGER_ZB_BW_CNTL_ZB_CB_CLEAR_MASK          0x1u
+#define VOYAGER_ZB_BW_CNTL_ZB_CB_CLEAR_INPLACE (VOYAGER_ZB_BW_CNTL_ZB_CB_CLEAR_MASK << VOYAGER_ZB_BW_CNTL_ZB_CB_CLEAR_SHIFT)
+#define VOYAGER_ZB_BW_CNTL_WR_COMP_ENABLE_SHIFT      4 /* established */
+#define VOYAGER_ZB_BW_CNTL_WR_COMP_ENABLE_MASK       0x1u
+#define VOYAGER_ZB_BW_CNTL_WR_COMP_ENABLE_INPLACE (VOYAGER_ZB_BW_CNTL_WR_COMP_ENABLE_MASK << VOYAGER_ZB_BW_CNTL_WR_COMP_ENABLE_SHIFT)
+#define VOYAGER_ZB_BW_CNTL_RD_COMP_ENABLE_SHIFT      3 /* established */
+#define VOYAGER_ZB_BW_CNTL_RD_COMP_ENABLE_MASK       0x1u
+#define VOYAGER_ZB_BW_CNTL_RD_COMP_ENABLE_INPLACE (VOYAGER_ZB_BW_CNTL_RD_COMP_ENABLE_MASK << VOYAGER_ZB_BW_CNTL_RD_COMP_ENABLE_SHIFT)
+#define VOYAGER_ZB_BW_CNTL_FAST_FILL_SHIFT           2 /* established */
+#define VOYAGER_ZB_BW_CNTL_FAST_FILL_MASK            0x1u
+#define VOYAGER_ZB_BW_CNTL_FAST_FILL_INPLACE (VOYAGER_ZB_BW_CNTL_FAST_FILL_MASK << VOYAGER_ZB_BW_CNTL_FAST_FILL_SHIFT)
 #define VOYAGER_ZB_BW_CNTL_HIZ_MIN_SHIFT             1 /* established */
 #define VOYAGER_ZB_BW_CNTL_HIZ_MIN_MASK              0x1u
 #define VOYAGER_ZB_BW_CNTL_HIZ_MIN_INPLACE (VOYAGER_ZB_BW_CNTL_HIZ_MIN_MASK << VOYAGER_ZB_BW_CNTL_HIZ_MIN_SHIFT)
