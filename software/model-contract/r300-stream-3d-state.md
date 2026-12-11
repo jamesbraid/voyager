@@ -115,8 +115,9 @@ read):
 **The clear and resolve rectangle is one big point.** `__R300AccumClear` (read in full) draws its full-surface rectangle with
 `VF_CNTL` = 0x10031 (primitive type 1 = point list, walk 3 = vertex data embedded, one vertex) in a 9-dword `3D_DRAW_IMMD_2`
 (`VF_CNTL` and eight dwords: the point's x and y at the rectangle centre, z, w, then four colour floats), after writing
-`GA_POINT_SIZE` (0x421c) with the rectangle's width in the low half and height in the high half, each multiplied by the subpixel
-denominator (hardware-context +0xad8, 12 or 16) and a constant, and restoring `GA_POINT_SIZE` from its shadow afterwards
+`GA_POINT_SIZE` (0x421c) with the rectangle's height in the low half and width in the high half (AMD's layout; this page first had them
+the other way round, and the 6.5.30 build's packet builder, 0x7b1064 to 0x7b10e8, shifts the width into the high half), each multiplied by the subpixel
+denominator (hardware-context +0xad8, 12 or 16) and one half, truncated to an integer, and restoring `GA_POINT_SIZE` from its shadow afterwards
 (a second write of header 0x1087). `__R300FastZStencilClear`, `__R300ClearColorBuffer3D`, `__R300FlushZStencilBuffer` and
 `__R300ResolveMultisampledColorBuffer` use the same 9-dword form with a `GA_POINT_SIZE` write (scan). **Established** for
 `__R300AccumClear`; **inferred** for the others. This use of +0xad8 as a scale for sizes confirms that it holds the subpixel

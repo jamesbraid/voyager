@@ -8,7 +8,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":7,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":8,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word","grade":"understood","row":9,"section":"`3D_DRAW_VBUF` (0x28) and `3D_DRAW_INDX_2` (0x36): the VF_CNTL word","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":10,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"software/linux-sn2/r300-points.md#21-registers","grade":"understood","row":10,"section":"2.1 Registers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":11,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":12,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":13,"section":"Vertex assembly and processing (VAP)","state":"To do"}
@@ -81,10 +81,10 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":80,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":81,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":82,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":83,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"software/linux-sn2/r300-points.md#41-registers","grade":"understood","row":83,"section":"4.1 Registers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":84,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":85,"section":"Graphics backend (GB)","state":"To do"}
-{"doc":"software/model-contract/r300-acceptance-set.md#2-registers-touched-before-the-first-command","grade":"understood","row":86,"section":"2. Registers touched before the first command","state":"Done"}
+{"doc":"software/linux-sn2/r300-points.md#21-registers","grade":"understood","row":86,"section":"2.1 Registers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":87,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":88,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":89,"section":"Graphics backend (GB)","state":"To do"}
@@ -127,7 +127,7 @@
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":126,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":127,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":128,"section":"Scan converter and clipping (SC)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":129,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"software/linux-sn2/r300-points.md#3-which-pixels-a-point-covers","grade":"understood","row":129,"section":"3. Which pixels a point covers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":130,"section":"Scan converter and clipping (SC)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":131,"section":"Scan converter and clipping (SC)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":132,"section":"Scan converter and clipping (SC)","state":"To do"}

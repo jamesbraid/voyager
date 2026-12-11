@@ -161,7 +161,7 @@ Everything below is for this scene. The values are quoted from the code or compu
    (`:387-393`); the draw is skipped only for an MSAA buffer that was granted CMASK access (`:341-370`). The blitter binds a pass-through vertex
    shader and a fragment shader that outputs a constant (the colour sits in fragment constant 0), then calls
    `r300_blitter_draw_rectangle` (`r300_render.c:1241-1352`): **one `PRIM_POINTS` vertex at the rectangle centre with a point size of
-   the whole rectangle**; a rectangle larger than `R300_POINTSIZE_MAX` (`0xffff / 6` pixels) falls back to a quad (`r300_render.c:1264-1272`).
+   the whole rectangle**; a rectangle larger than `R300_POINTSIZE_MAX` (`0xffff / 6` pixels) falls back to a quad (`r300_render.c:1264-1272`; the `mesa-26.2.4` tag does not have that guard, see [points](r300-points.md)).
 2. `glDrawArrays(GL_TRIANGLES, 0, 3)` -> `r300_draw_vbo` (`r300_render.c:865-939`). Three vertices of 7 dwords is 21 <= `IMMD_DWORDS`
    (32), so it takes the **immediate path**, `3D_DRAW_IMMD_2` with the vertices inside the packet
    (`r300_draw_arrays_immediate`, `:321-385`). More than 32 dwords takes `LOAD_VBPNTR` + `DRAW_VBUF_2` (`r300_draw_arrays`, `:707-747`).

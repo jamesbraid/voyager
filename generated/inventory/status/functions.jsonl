@@ -3132,7 +3132,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8748,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8749,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8750,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8751,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":8751,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8752,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8753,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8754,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
@@ -3373,7 +3373,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8989,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"understood","row":8990,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8991,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8992,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":8992,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"understood","row":8993,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8994,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":8995,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
@@ -10781,7 +10781,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21602,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21603,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21604,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21605,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":21605,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21606,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21607,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21608,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
@@ -11022,7 +11022,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21843,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21844,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21845,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21846,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":21846,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21847,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21848,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":21849,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
@@ -11855,7 +11855,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22693,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22694,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22695,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
-{"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22696,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":22696,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22697,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22698,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri64.so.md#readings-usrx11r6libmodulesdrifglrx_dri64so","grade":"located","row":22699,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri64.so`","state":"Partial"}
@@ -18817,7 +18817,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":34843,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":34844,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":34845,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
-{"doc":"software/model-contract/r300-engine-facts.md#9-what-the-user-space-stream-settles-irix-6522-build","grade":"named-only","row":34846,"section":"9. What the user-space stream settles (IRIX 6.5.22 build)","state":"To do"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"named-only","row":34846,"section":"7. What the IRIX driver does, where it settles a rule","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":34847,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":34848,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":34849,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
@@ -19009,7 +19009,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"located","row":35035,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":35036,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-fglrx_glx.so.md#readings-usrx11r6libmodulesextensionsfglrx_glxso","grade":"located","row":35037,"section":"Readings: `usr/X11R6/lib/modules/extensions/fglrx_glx.so`","state":"Partial"}
-{"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-fglrx_glx.so.md#readings-usrx11r6libmodulesextensionsfglrx_glxso","grade":"located","row":35038,"section":"Readings: `usr/X11R6/lib/modules/extensions/fglrx_glx.so`","state":"Partial"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":35038,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-fglrx_glx.so.md#readings-usrx11r6libmodulesextensionsfglrx_glxso","grade":"located","row":35039,"section":"Readings: `usr/X11R6/lib/modules/extensions/fglrx_glx.so`","state":"Partial"}
 {"doc":"","grade":"named-only","row":35040,"section":"","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-fglrx_glx.so.md#readings-usrx11r6libmodulesextensionsfglrx_glxso","grade":"located","row":35041,"section":"Readings: `usr/X11R6/lib/modules/extensions/fglrx_glx.so`","state":"Partial"}
@@ -19250,7 +19250,7 @@
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":35276,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-fglrx_glx.so.md#readings-usrx11r6libmodulesextensionsfglrx_glxso","grade":"understood","row":35277,"section":"Readings: `usr/X11R6/lib/modules/extensions/fglrx_glx.so`","state":"Done"}
 {"doc":"","grade":"named-only","row":35278,"section":"","state":"To do"}
-{"doc":"","grade":"named-only","row":35279,"section":"","state":"To do"}
+{"doc":"software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule","grade":"located","row":35279,"section":"7. What the IRIX driver does, where it settles a rule","state":"Partial"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"understood","row":35280,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"Done"}
 {"doc":"software/model-contract/r300-stream-state-loaders.md#__r300inithardwarestatemachinetcl-0x8277c0","grade":"named-only","row":35281,"section":"`__R300InitHardwareStateMachineTCL` (0x8277c0)","state":"To do"}
 {"doc":"software/model-contract/r300-engine-facts.md#8-clip-rectangles-the-clip-rule-the-scissor-and-set_scissors","grade":"named-only","row":35282,"section":"8. Clip rectangles, the clip rule, the scissor and SET_SCISSORS","state":"To do"}
@@ -30020,6 +30020,7 @@
 {"doc":"","grade":"named-only","row":55717,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55757,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":55999,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":56113,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":56359,"section":"","state":"To do"}
 {"doc":"software/xsgi/fglrx-drv-functions.md#buffer-selection-screen-release-option-and-chip-tables-and-symbol-database-lookups","grade":"named-only","row":57660,"section":"Buffer selection, screen release, option and chip tables, and symbol-database lookups","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libgl.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":57867,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libgl.so`","state":"Partial"}
@@ -30396,6 +30397,7 @@
 {"doc":"","grade":"named-only","row":62127,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":62167,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":62409,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":62523,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":62769,"section":"","state":"To do"}
 {"doc":"software/xsgi/fglrx-drv-functions.md#buffer-selection-screen-release-option-and-chip-tables-and-symbol-database-lookups","grade":"named-only","row":64069,"section":"Buffer selection, screen release, option and chip tables, and symbol-database lookups","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libgl.so-roles-haiku.md#role-readings-usrgfxarchip35voyager32libglso","grade":"understood","row":64276,"section":"Role readings: `usr/gfx/arch/IP35VOYAGER32/libgl.so`","state":"Done"}

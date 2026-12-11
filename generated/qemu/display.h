@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 */
+/* input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 /* Names are R300_DISPLAY_*; name source: public (public Linux radeon and Mesa
@@ -419,8 +419,71 @@ FIELD(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, DC_BUSY, 31, 1) /* established */
 FIELD(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, DC_FREE, 2, 2) /* established */
 FIELD(R300_DISPLAY_RB2D_DSTCACHE_CTLSTAT, DC_FLUSH, 0, 2) /* established */
 
+REG32(R300_DISPLAY_GB_ENABLE, 0x4008) /* established */
+#define R300_DISPLAY_GB_ENABLE_RESET 0x0u /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX7_SOURCE, 30, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX7_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX7_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX7_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX6_SOURCE, 28, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX6_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX6_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX6_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX5_SOURCE, 26, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX5_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX5_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX5_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX4_SOURCE, 24, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX4_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX4_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX4_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX3_SOURCE, 22, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX3_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX3_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX3_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX2_SOURCE, 20, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX2_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX2_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX2_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX1_SOURCE, 18, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX1_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX1_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX1_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TEX0_SOURCE, 16, 2) /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX0_SOURCE_REPLICATE 0 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX0_SOURCE_STUFF_ST 1 /* established */
+#define R300_DISPLAY_GB_ENABLE_TEX0_SOURCE_STUFF_STR 2 /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, STENCIL_AUTO, 4, 2) /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, TRIANGLE_STUFF_ENABLE, 2, 1) /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, LINE_STUFF_ENABLE, 1, 1) /* established */
+FIELD(R300_DISPLAY_GB_ENABLE, POINT_STUFF_ENABLE, 0, 1) /* established */
+
+REG32(R300_DISPLAY_GB_MSPOS0, 0x4010) /* established */
+#define R300_DISPLAY_GB_MSPOS0_RESET 0x0u /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MSBD0_X, 28, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MSBD0_Y, 24, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MS_Y2, 20, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MS_X2, 16, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MS_Y1, 12, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MS_X1, 8, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MS_Y0, 4, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS0, MS_X0, 0, 4) /* established */
+
+REG32(R300_DISPLAY_GB_MSPOS1, 0x4014) /* established */
+#define R300_DISPLAY_GB_MSPOS1_RESET 0x0u /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MSBD1, 24, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MS_Y5, 20, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MS_X5, 16, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MS_Y4, 12, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MS_X4, 8, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MS_Y3, 4, 4) /* established */
+FIELD(R300_DISPLAY_GB_MSPOS1, MS_X3, 0, 4) /* established */
+
 REG32(R300_DISPLAY_GB_TILE_CONFIG, 0x4018) /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_RESET 0x11u /* established */
+FIELD(R300_DISPLAY_GB_TILE_CONFIG, SUBPIXEL, 16, 1) /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_SUBPIXEL_ONE_TWELFTH 0 /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_SUBPIXEL_ONE_SIXTEENTH 1 /* established */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, TILE_SIZE, 4, 2) /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_8 0 /* inferred */
 #define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_16 1 /* established */

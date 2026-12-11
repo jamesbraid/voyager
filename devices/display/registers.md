@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 -->
+<!-- input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e -->
 
 # display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 
@@ -99,6 +99,9 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `wait_until` | 0x1720 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `vap_cntl_status` | 0x2140 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `rb2d_dstcache_ctlstat` | 0x342c | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
+| `gb_enable` | 0x4008 | rw | 32 |  |  | 0x0 | established |  |
+| `gb_mspos0` | 0x4010 | rw | 32 |  |  | 0x0 | established |  |
+| `gb_mspos1` | 0x4014 | rw | 32 |  |  | 0x0 | established |  |
 | `gb_tile_config` | 0x4018 | rw | 32 |  |  | 0x11 | established |  |
 | `ga_soft_reset` | 0x429c | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 
@@ -640,10 +643,59 @@ Microengine control. The default value 0x40000000 sets ME_MODE to 1, free-runnin
 | 3:2 | `dc_free` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 1:0 | `dc_flush` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 
+### Register `gb_enable`
+
+Raster-pipe enables. Bits 0 to 2 say which primitive types have texture coordinates stuffed by the setup unit; each TEXn_SOURCE field says whether texture n takes the vertex program's coordinates (0), or the stuffed S and T (1), or S, T and R (2). Point stuffing takes S and T from GA_POINT_S0 to GA_POINT_T1. Linux writes 0 at start-up; the register is on the command checker's safe list.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:30 | `tex7_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 29:28 | `tex6_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 27:26 | `tex5_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 25:24 | `tex4_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 23:22 | `tex3_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 21:20 | `tex2_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 19:18 | `tex1_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 17:16 | `tex0_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
+| 5:4 | `stencil_auto` | established |  |  |  |
+| 2 | `triangle_stuff_enable` | established |  |  |  |
+| 1 | `line_stuff_enable` | established |  |  |  |
+| 0 | `point_stuff_enable` | established |  |  |  |
+
+### Register `gb_mspos0`
+
+Positions of multisamples 0 to 2, each a pair of 4-bit coordinates in subpixels from the pixel's corner (1/12 pixel while GB_TILE_CONFIG.SUBPIXEL is 0). With one sample per pixel Mesa writes 6 for every coordinate, which is the pixel centre.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31:28 | `msbd0_x` | established |  |  |  |
+| 27:24 | `msbd0_y` | established |  |  |  |
+| 23:20 | `ms_y2` | established |  |  |  |
+| 19:16 | `ms_x2` | established |  |  |  |
+| 15:12 | `ms_y1` | established |  |  |  |
+| 11:8 | `ms_x1` | established |  |  |  |
+| 7:4 | `ms_y0` | established |  |  |  |
+| 3:0 | `ms_x0` | established |  |  |  |
+
+### Register `gb_mspos1`
+
+Positions of multisamples 3 to 5, in the same units as GB_MSPOS0, and the quad scan converter's bounding-box distance.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 27:24 | `msbd1` | established |  |  |  |
+| 23:20 | `ms_y5` | established |  |  |  |
+| 19:16 | `ms_x5` | established |  |  |  |
+| 15:12 | `ms_y4` | established |  |  |  |
+| 11:8 | `ms_x4` | established |  |  |  |
+| 7:4 | `ms_y3` | established |  |  |  |
+| 3:0 | `ms_x3` | established |  |  |  |
+
 ### Register `gb_tile_config`
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 16 | `subpixel` | established | one_twelfth=0, one_sixteenth=1 |  |  |
 | 5:4 | `tile_size` | established | size_8=0, size_16=1, size_32=2 |  |  |
 | 3:1 | `pipe_count` | established | rv300=0, r300=3, r420=7 |  |  |
 | 0 | `enable` | established |  |  |  |
@@ -711,6 +763,11 @@ A vector is a value recorded from a source. An example only shows the layout.
 | `rbbm_soft_reset` | 0x79 | vector | soft_reset_cp=1, soft_reset_re=1, soft_reset_pp=1, soft_reset_e2=1, soft_reset_rb=1, soft_reset_geometry=0 |
 | `crtc_offset_cntl` | 0x120000 | vector | crtc_tile_en=0, crtc_offset_flip_cntl=0, crtc_stereo_offset_en=1, stereo_aux=1 |
 | `unnamed_0294` | 0x3000 | vector | stereo_sel=3, mode_nibble=0 |
+| `gb_enable` | 0x10001 | example | point_stuff_enable=1, tex0_source=1, tex1_source=0 |
+| `gb_enable` | 0x20001 | example | point_stuff_enable=1, tex0_source=2, tex1_source=0 |
+| `gb_enable` | 0x80000000 | example | point_stuff_enable=0, tex7_source=2, tex0_source=0 |
+| `gb_mspos0` | 0x66666666 | vector | ms_x0=6, ms_y0=6, ms_x2=6, ms_y2=6, msbd0_y=6, msbd0_x=6 |
+| `gb_mspos1` | 0x6666666 | vector | ms_x3=6, ms_y5=6, msbd1=6 |
 | `gb_tile_config` | 0x17 | vector | enable=1, pipe_count=3, tile_size=1 |
 | `PM4_TYPE0_HDR` | 0x1057c | vector | type=0, count=1, reg_index=1404 |
 | `PM4_TYPE3_HDR` | 0xc0011e00 | vector | type=3, count=1, opcode=30 |

@@ -891,9 +891,169 @@ rv300 = { value = 0, grade = "inferred" }
 r300 = { value = 3, grade = "established" }
 r420 = { value = 7, grade = "inferred" }
 
+[registers.gb_tile_config.fields.subpixel]
+bits = [16, 16]
+grade = "established"
+
+[registers.gb_tile_config.fields.subpixel.enums]
+one_twelfth = { value = 0, grade = "established" }
+one_sixteenth = { value = 1, grade = "established" }
+
 [[registers.gb_tile_config.tests]]
 value = 0x17
 expect = { enable = 1, pipe_count = 3, tile_size = 1 }
+
+[registers.gb_enable]
+offset = 0x4008
+access = "rw"
+width = 32
+reset = 0x0
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 (default column)"
+grade = "established"
+from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
+doc = "Raster-pipe enables. Bits 0 to 2 say which primitive types have texture coordinates stuffed by the setup unit; each TEXn_SOURCE field says whether texture n takes the vertex program's coordinates (0), or the stuffed S and T (1), or S, T and R (2). Point stuffing takes S and T from GA_POINT_S0 to GA_POINT_T1. Linux writes 0 at start-up; the register is on the command checker's safe list."
+
+[registers.gb_enable.fields]
+point_stuff_enable = { bits = [0, 0], grade = "established" }
+line_stuff_enable = { bits = [1, 1], grade = "established" }
+triangle_stuff_enable = { bits = [2, 2], grade = "established" }
+stencil_auto = { bits = [5, 4], grade = "established" }
+
+[registers.gb_enable.fields.tex0_source]
+bits = [17, 16]
+grade = "established"
+
+[registers.gb_enable.fields.tex0_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex1_source]
+bits = [19, 18]
+grade = "established"
+
+[registers.gb_enable.fields.tex1_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex2_source]
+bits = [21, 20]
+grade = "established"
+
+[registers.gb_enable.fields.tex2_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex3_source]
+bits = [23, 22]
+grade = "established"
+
+[registers.gb_enable.fields.tex3_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex4_source]
+bits = [25, 24]
+grade = "established"
+
+[registers.gb_enable.fields.tex4_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex5_source]
+bits = [27, 26]
+grade = "established"
+
+[registers.gb_enable.fields.tex5_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex6_source]
+bits = [29, 28]
+grade = "established"
+
+[registers.gb_enable.fields.tex6_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+[registers.gb_enable.fields.tex7_source]
+bits = [31, 30]
+grade = "established"
+
+[registers.gb_enable.fields.tex7_source.enums]
+replicate = { value = 0, grade = "established" }
+stuff_st = { value = 1, grade = "established" }
+stuff_str = { value = 2, grade = "established" }
+
+# Mesa r300: the point-sprite blit writes both values, the second over the first.
+[[registers.gb_enable.tests]]
+value = 0x00010001
+kind = "example"
+expect = { point_stuff_enable = 1, tex0_source = 1, tex1_source = 0 }
+
+[[registers.gb_enable.tests]]
+value = 0x00020001
+kind = "example"
+expect = { point_stuff_enable = 1, tex0_source = 2, tex1_source = 0 }
+
+[[registers.gb_enable.tests]]
+value = 0x80000000
+kind = "example"
+expect = { point_stuff_enable = 0, tex7_source = 2, tex0_source = 0 }
+
+[registers.gb_mspos0]
+offset = 0x4010
+access = "rw"
+width = 32
+reset = 0x0
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 (default column)"
+grade = "established"
+from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
+doc = "Positions of multisamples 0 to 2, each a pair of 4-bit coordinates in subpixels from the pixel's corner (1/12 pixel while GB_TILE_CONFIG.SUBPIXEL is 0). With one sample per pixel Mesa writes 6 for every coordinate, which is the pixel centre."
+
+[registers.gb_mspos0.fields]
+ms_x0 = { bits = [3, 0], grade = "established" }
+ms_y0 = { bits = [7, 4], grade = "established" }
+ms_x1 = { bits = [11, 8], grade = "established" }
+ms_y1 = { bits = [15, 12], grade = "established" }
+ms_x2 = { bits = [19, 16], grade = "established" }
+ms_y2 = { bits = [23, 20], grade = "established" }
+msbd0_y = { bits = [27, 24], grade = "established" }
+msbd0_x = { bits = [31, 28], grade = "established" }
+
+# Mesa r300: one sample per pixel, every sample at the centre.
+[[registers.gb_mspos0.tests]]
+value = 0x66666666
+expect = { ms_x0 = 6, ms_y0 = 6, ms_x2 = 6, ms_y2 = 6, msbd0_y = 6, msbd0_x = 6 }
+
+[registers.gb_mspos1]
+offset = 0x4014
+access = "rw"
+width = 32
+reset = 0x0
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 (default column)"
+grade = "established"
+from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
+doc = "Positions of multisamples 3 to 5, in the same units as GB_MSPOS0, and the quad scan converter's bounding-box distance."
+
+[registers.gb_mspos1.fields]
+ms_x3 = { bits = [3, 0], grade = "established" }
+ms_y3 = { bits = [7, 4], grade = "established" }
+ms_x4 = { bits = [11, 8], grade = "established" }
+ms_y4 = { bits = [15, 12], grade = "established" }
+ms_x5 = { bits = [19, 16], grade = "established" }
+ms_y5 = { bits = [23, 20], grade = "established" }
+msbd1 = { bits = [27, 24], grade = "established" }
+
+[[registers.gb_mspos1.tests]]
+value = 0x06666666
+expect = { ms_x3 = 6, ms_y5 = 6, msbd1 = 6 }
 
 [registers.ga_soft_reset]
 offset = 0x429c

@@ -252,7 +252,7 @@
 {"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":253,"section":"`fglrx_drv.so`","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":254,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":255,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":256,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"software/linux-sn2/r300-points.md#41-registers","grade":"understood","row":256,"section":"4.1 Registers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":257,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":258,"section":"Graphics backend (GB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":259,"section":"Registers read in full","state":"Done"}
@@ -304,7 +304,7 @@
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":305,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":306,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":307,"section":"Scan converter and clipping (SC)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":308,"section":"Scan converter and clipping (SC)","state":"To do"}
+{"doc":"software/linux-sn2/r300-points.md#3-which-pixels-a-point-covers","grade":"understood","row":308,"section":"3. Which pixels a point covers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":309,"section":"Scan converter and clipping (SC)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":310,"section":"Scan converter and clipping (SC)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":311,"section":"Scan converter and clipping (SC)","state":"To do"}

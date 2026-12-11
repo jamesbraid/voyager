@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6
+// input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e
 // display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -2718,10 +2718,553 @@ pub mod rb2d_dstcache_ctlstat {
         }
     }
 }
+/// Raster-pipe enables. Bits 0 to 2 say which primitive types have texture coordinates stuffed by the setup unit; each TEXn_SOURCE field says whether tex (established)
+pub mod gb_enable {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x4008;
+    pub mod tex7_source { // bits 31:30, established
+        pub const SHIFT: u32 = 30;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex6_source { // bits 29:28, established
+        pub const SHIFT: u32 = 28;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex5_source { // bits 27:26, established
+        pub const SHIFT: u32 = 26;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex4_source { // bits 25:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex3_source { // bits 23:22, established
+        pub const SHIFT: u32 = 22;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex2_source { // bits 21:20, established
+        pub const SHIFT: u32 = 20;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex1_source { // bits 19:18, established
+        pub const SHIFT: u32 = 18;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod tex0_source { // bits 17:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const REPLICATE: u32 = 0; // established
+        pub const STUFF_ST: u32 = 1; // established
+        pub const STUFF_STR: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Replicate,
+            StuffSt,
+            StuffStr,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Replicate,
+                    1 => Self::StuffSt,
+                    2 => Self::StuffStr,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Replicate => 0,
+                    Self::StuffSt => 1,
+                    Self::StuffStr => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
+    pub mod stencil_auto { // bits 5:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0x3;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod triangle_stuff_enable { // bits 2:2, established
+        pub const SHIFT: u32 = 2;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod line_stuff_enable { // bits 1:1, established
+        pub const SHIFT: u32 = 1;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod point_stuff_enable { // bits 0:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Positions of multisamples 0 to 2, each a pair of 4-bit coordinates in subpixels from the pixel's corner (1/12 pixel while GB_TILE_CONFIG.SUBPIXEL is 0 (established)
+pub mod gb_mspos0 {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x4010;
+    pub mod msbd0_x { // bits 31:28, established
+        pub const SHIFT: u32 = 28;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod msbd0_y { // bits 27:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_y2 { // bits 23:20, established
+        pub const SHIFT: u32 = 20;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_x2 { // bits 19:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_y1 { // bits 15:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_x1 { // bits 11:8, established
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_y0 { // bits 7:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_x0 { // bits 3:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
+/// Positions of multisamples 3 to 5, in the same units as GB_MSPOS0, and the quad scan converter's bounding-box distance. (established)
+pub mod gb_mspos1 {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x4014;
+    pub mod msbd1 { // bits 27:24, established
+        pub const SHIFT: u32 = 24;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_y5 { // bits 23:20, established
+        pub const SHIFT: u32 = 20;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_x5 { // bits 19:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_y4 { // bits 15:12, established
+        pub const SHIFT: u32 = 12;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_x4 { // bits 11:8, established
+        pub const SHIFT: u32 = 8;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_y3 { // bits 7:4, established
+        pub const SHIFT: u32 = 4;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod ms_x3 { // bits 3:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xf;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+}
 /// (established)
 pub mod gb_tile_config {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4018;
+    pub mod subpixel { // bits 16:16, established
+        pub const SHIFT: u32 = 16;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const ONE_TWELFTH: u32 = 0; // established
+        pub const ONE_SIXTEENTH: u32 = 1; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            OneTwelfth,
+            OneSixteenth,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::OneTwelfth,
+                    1 => Self::OneSixteenth,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::OneTwelfth => 0,
+                    Self::OneSixteenth => 1,
+                    Self::Other(v) => v,
+                }
+            }
+        }
+    }
     pub mod tile_size { // bits 5:4, established
         pub const SHIFT: u32 = 4;
         pub const MASK: u32 = 0x3;
@@ -2980,6 +3523,23 @@ mod tests {
     fn unnamed_0294_3000() {
         assert_eq!(unnamed_0294::stereo_sel::get(0x3000), 3);
         assert_eq!(unnamed_0294::mode_nibble::get(0x3000), 0);
+    }
+
+    #[test]
+    fn gb_mspos0_66666666() {
+        assert_eq!(gb_mspos0::ms_x0::get(0x66666666), 6);
+        assert_eq!(gb_mspos0::ms_y0::get(0x66666666), 6);
+        assert_eq!(gb_mspos0::ms_x2::get(0x66666666), 6);
+        assert_eq!(gb_mspos0::ms_y2::get(0x66666666), 6);
+        assert_eq!(gb_mspos0::msbd0_y::get(0x66666666), 6);
+        assert_eq!(gb_mspos0::msbd0_x::get(0x66666666), 6);
+    }
+
+    #[test]
+    fn gb_mspos1_6666666() {
+        assert_eq!(gb_mspos1::ms_x3::get(0x6666666), 6);
+        assert_eq!(gb_mspos1::ms_y5::get(0x6666666), 6);
+        assert_eq!(gb_mspos1::msbd1::get(0x6666666), 6);
     }
 
     #[test]

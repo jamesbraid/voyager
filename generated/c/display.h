@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6 */
+/* input sha256 7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 #ifndef VOYAGER_GEN_H
@@ -1147,8 +1147,145 @@
 #define VOYAGER_RB2D_DSTCACHE_CTLSTAT_DC_FLUSH_MASK  0x3u
 #define VOYAGER_RB2D_DSTCACHE_CTLSTAT_DC_FLUSH_INPLACE (VOYAGER_RB2D_DSTCACHE_CTLSTAT_DC_FLUSH_MASK << VOYAGER_RB2D_DSTCACHE_CTLSTAT_DC_FLUSH_SHIFT)
 
+/*
+ * Raster-pipe enables. Bits 0 to 2 say which primitive types have texture
+ * coordinates stuffed by the setup unit; each TEXn_SOURCE field says whether
+ * texture n takes the vertex program's coordinates (0), or the stuffed S and T
+ * (1), or S, T and R (2). Point stuffing takes S and T from GA_POINT_S0 to
+ * GA_POINT_T1. Linux writes 0 at start-up; the register is on the command
+ * checker's safe list.
+ */
+/* gb_enable: rw32, reset 0x0 */
+#define VOYAGER_GB_ENABLE_OFFSET                     0x4008u /* established */
+#define VOYAGER_GB_ENABLE_TEX7_SOURCE_SHIFT          30 /* established */
+#define VOYAGER_GB_ENABLE_TEX7_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX7_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX7_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX7_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX7_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX7_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX7_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX6_SOURCE_SHIFT          28 /* established */
+#define VOYAGER_GB_ENABLE_TEX6_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX6_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX6_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX6_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX6_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX6_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX6_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX5_SOURCE_SHIFT          26 /* established */
+#define VOYAGER_GB_ENABLE_TEX5_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX5_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX5_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX5_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX5_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX5_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX5_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX4_SOURCE_SHIFT          24 /* established */
+#define VOYAGER_GB_ENABLE_TEX4_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX4_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX4_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX4_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX4_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX4_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX4_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX3_SOURCE_SHIFT          22 /* established */
+#define VOYAGER_GB_ENABLE_TEX3_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX3_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX3_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX3_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX3_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX3_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX3_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX2_SOURCE_SHIFT          20 /* established */
+#define VOYAGER_GB_ENABLE_TEX2_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX2_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX2_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX2_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX2_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX2_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX2_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX1_SOURCE_SHIFT          18 /* established */
+#define VOYAGER_GB_ENABLE_TEX1_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX1_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX1_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX1_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX1_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX1_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX1_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_TEX0_SOURCE_SHIFT          16 /* established */
+#define VOYAGER_GB_ENABLE_TEX0_SOURCE_MASK           0x3u
+#define VOYAGER_GB_ENABLE_TEX0_SOURCE_INPLACE (VOYAGER_GB_ENABLE_TEX0_SOURCE_MASK << VOYAGER_GB_ENABLE_TEX0_SOURCE_SHIFT)
+#define VOYAGER_GB_ENABLE_TEX0_SOURCE_REPLICATE      0 /* established */
+#define VOYAGER_GB_ENABLE_TEX0_SOURCE_STUFF_ST       1 /* established */
+#define VOYAGER_GB_ENABLE_TEX0_SOURCE_STUFF_STR      2 /* established */
+#define VOYAGER_GB_ENABLE_STENCIL_AUTO_SHIFT         4 /* established */
+#define VOYAGER_GB_ENABLE_STENCIL_AUTO_MASK          0x3u
+#define VOYAGER_GB_ENABLE_STENCIL_AUTO_INPLACE (VOYAGER_GB_ENABLE_STENCIL_AUTO_MASK << VOYAGER_GB_ENABLE_STENCIL_AUTO_SHIFT)
+#define VOYAGER_GB_ENABLE_TRIANGLE_STUFF_ENABLE_SHIFT 2 /* established */
+#define VOYAGER_GB_ENABLE_TRIANGLE_STUFF_ENABLE_MASK 0x1u
+#define VOYAGER_GB_ENABLE_TRIANGLE_STUFF_ENABLE_INPLACE (VOYAGER_GB_ENABLE_TRIANGLE_STUFF_ENABLE_MASK << VOYAGER_GB_ENABLE_TRIANGLE_STUFF_ENABLE_SHIFT)
+#define VOYAGER_GB_ENABLE_LINE_STUFF_ENABLE_SHIFT    1 /* established */
+#define VOYAGER_GB_ENABLE_LINE_STUFF_ENABLE_MASK     0x1u
+#define VOYAGER_GB_ENABLE_LINE_STUFF_ENABLE_INPLACE (VOYAGER_GB_ENABLE_LINE_STUFF_ENABLE_MASK << VOYAGER_GB_ENABLE_LINE_STUFF_ENABLE_SHIFT)
+#define VOYAGER_GB_ENABLE_POINT_STUFF_ENABLE_SHIFT   0 /* established */
+#define VOYAGER_GB_ENABLE_POINT_STUFF_ENABLE_MASK    0x1u
+#define VOYAGER_GB_ENABLE_POINT_STUFF_ENABLE_INPLACE (VOYAGER_GB_ENABLE_POINT_STUFF_ENABLE_MASK << VOYAGER_GB_ENABLE_POINT_STUFF_ENABLE_SHIFT)
+
+/*
+ * Positions of multisamples 0 to 2, each a pair of 4-bit coordinates in
+ * subpixels from the pixel's corner (1/12 pixel while GB_TILE_CONFIG.SUBPIXEL
+ * is 0). With one sample per pixel Mesa writes 6 for every coordinate, which is
+ * the pixel centre.
+ */
+/* gb_mspos0: rw32, reset 0x0 */
+#define VOYAGER_GB_MSPOS0_OFFSET                     0x4010u /* established */
+#define VOYAGER_GB_MSPOS0_MSBD0_X_SHIFT              28 /* established */
+#define VOYAGER_GB_MSPOS0_MSBD0_X_MASK               0xfu
+#define VOYAGER_GB_MSPOS0_MSBD0_X_INPLACE (VOYAGER_GB_MSPOS0_MSBD0_X_MASK << VOYAGER_GB_MSPOS0_MSBD0_X_SHIFT)
+#define VOYAGER_GB_MSPOS0_MSBD0_Y_SHIFT              24 /* established */
+#define VOYAGER_GB_MSPOS0_MSBD0_Y_MASK               0xfu
+#define VOYAGER_GB_MSPOS0_MSBD0_Y_INPLACE (VOYAGER_GB_MSPOS0_MSBD0_Y_MASK << VOYAGER_GB_MSPOS0_MSBD0_Y_SHIFT)
+#define VOYAGER_GB_MSPOS0_MS_Y2_SHIFT                20 /* established */
+#define VOYAGER_GB_MSPOS0_MS_Y2_MASK                 0xfu
+#define VOYAGER_GB_MSPOS0_MS_Y2_INPLACE (VOYAGER_GB_MSPOS0_MS_Y2_MASK << VOYAGER_GB_MSPOS0_MS_Y2_SHIFT)
+#define VOYAGER_GB_MSPOS0_MS_X2_SHIFT                16 /* established */
+#define VOYAGER_GB_MSPOS0_MS_X2_MASK                 0xfu
+#define VOYAGER_GB_MSPOS0_MS_X2_INPLACE (VOYAGER_GB_MSPOS0_MS_X2_MASK << VOYAGER_GB_MSPOS0_MS_X2_SHIFT)
+#define VOYAGER_GB_MSPOS0_MS_Y1_SHIFT                12 /* established */
+#define VOYAGER_GB_MSPOS0_MS_Y1_MASK                 0xfu
+#define VOYAGER_GB_MSPOS0_MS_Y1_INPLACE (VOYAGER_GB_MSPOS0_MS_Y1_MASK << VOYAGER_GB_MSPOS0_MS_Y1_SHIFT)
+#define VOYAGER_GB_MSPOS0_MS_X1_SHIFT                8 /* established */
+#define VOYAGER_GB_MSPOS0_MS_X1_MASK                 0xfu
+#define VOYAGER_GB_MSPOS0_MS_X1_INPLACE (VOYAGER_GB_MSPOS0_MS_X1_MASK << VOYAGER_GB_MSPOS0_MS_X1_SHIFT)
+#define VOYAGER_GB_MSPOS0_MS_Y0_SHIFT                4 /* established */
+#define VOYAGER_GB_MSPOS0_MS_Y0_MASK                 0xfu
+#define VOYAGER_GB_MSPOS0_MS_Y0_INPLACE (VOYAGER_GB_MSPOS0_MS_Y0_MASK << VOYAGER_GB_MSPOS0_MS_Y0_SHIFT)
+#define VOYAGER_GB_MSPOS0_MS_X0_SHIFT                0 /* established */
+#define VOYAGER_GB_MSPOS0_MS_X0_MASK                 0xfu
+#define VOYAGER_GB_MSPOS0_MS_X0_INPLACE (VOYAGER_GB_MSPOS0_MS_X0_MASK << VOYAGER_GB_MSPOS0_MS_X0_SHIFT)
+
+/*
+ * Positions of multisamples 3 to 5, in the same units as GB_MSPOS0, and the
+ * quad scan converter's bounding-box distance.
+ */
+/* gb_mspos1: rw32, reset 0x0 */
+#define VOYAGER_GB_MSPOS1_OFFSET                     0x4014u /* established */
+#define VOYAGER_GB_MSPOS1_MSBD1_SHIFT                24 /* established */
+#define VOYAGER_GB_MSPOS1_MSBD1_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MSBD1_INPLACE (VOYAGER_GB_MSPOS1_MSBD1_MASK << VOYAGER_GB_MSPOS1_MSBD1_SHIFT)
+#define VOYAGER_GB_MSPOS1_MS_Y5_SHIFT                20 /* established */
+#define VOYAGER_GB_MSPOS1_MS_Y5_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MS_Y5_INPLACE (VOYAGER_GB_MSPOS1_MS_Y5_MASK << VOYAGER_GB_MSPOS1_MS_Y5_SHIFT)
+#define VOYAGER_GB_MSPOS1_MS_X5_SHIFT                16 /* established */
+#define VOYAGER_GB_MSPOS1_MS_X5_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MS_X5_INPLACE (VOYAGER_GB_MSPOS1_MS_X5_MASK << VOYAGER_GB_MSPOS1_MS_X5_SHIFT)
+#define VOYAGER_GB_MSPOS1_MS_Y4_SHIFT                12 /* established */
+#define VOYAGER_GB_MSPOS1_MS_Y4_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MS_Y4_INPLACE (VOYAGER_GB_MSPOS1_MS_Y4_MASK << VOYAGER_GB_MSPOS1_MS_Y4_SHIFT)
+#define VOYAGER_GB_MSPOS1_MS_X4_SHIFT                8 /* established */
+#define VOYAGER_GB_MSPOS1_MS_X4_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MS_X4_INPLACE (VOYAGER_GB_MSPOS1_MS_X4_MASK << VOYAGER_GB_MSPOS1_MS_X4_SHIFT)
+#define VOYAGER_GB_MSPOS1_MS_Y3_SHIFT                4 /* established */
+#define VOYAGER_GB_MSPOS1_MS_Y3_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MS_Y3_INPLACE (VOYAGER_GB_MSPOS1_MS_Y3_MASK << VOYAGER_GB_MSPOS1_MS_Y3_SHIFT)
+#define VOYAGER_GB_MSPOS1_MS_X3_SHIFT                0 /* established */
+#define VOYAGER_GB_MSPOS1_MS_X3_MASK                 0xfu
+#define VOYAGER_GB_MSPOS1_MS_X3_INPLACE (VOYAGER_GB_MSPOS1_MS_X3_MASK << VOYAGER_GB_MSPOS1_MS_X3_SHIFT)
+
 /* gb_tile_config: rw32, reset 0x11 */
 #define VOYAGER_GB_TILE_CONFIG_OFFSET                0x4018u /* established */
+#define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_SHIFT        16 /* established */
+#define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_MASK         0x1u
+#define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_INPLACE (VOYAGER_GB_TILE_CONFIG_SUBPIXEL_MASK << VOYAGER_GB_TILE_CONFIG_SUBPIXEL_SHIFT)
+#define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_ONE_TWELFTH  0 /* established */
+#define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_ONE_SIXTEENTH 1 /* established */
 #define VOYAGER_GB_TILE_CONFIG_TILE_SIZE_SHIFT       4 /* established */
 #define VOYAGER_GB_TILE_CONFIG_TILE_SIZE_MASK        0x3u
 #define VOYAGER_GB_TILE_CONFIG_TILE_SIZE_INPLACE (VOYAGER_GB_TILE_CONFIG_TILE_SIZE_MASK << VOYAGER_GB_TILE_CONFIG_TILE_SIZE_SHIFT)

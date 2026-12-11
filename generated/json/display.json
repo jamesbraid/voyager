@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "45e483598e8d626356608cad61e0450c7b5df23d7314c319a56c6a6fab7afcc6",
+ "input_sha256": "7f62f896a325460e46b7176b68e1f27547c4e22e31adcebbbc8bfc63ffd6cb3e",
  "schema": "defs-flat/1",
  "source": "devices/display/registers.toml",
  "profile": "public",
@@ -3233,6 +3233,453 @@
   {
    "unit": "display",
    "kind": "register",
+   "name": "gb_enable",
+   "offset": 16392,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex7_source",
+   "hi": 31,
+   "lo": 30,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex7_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex7_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex7_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex6_source",
+   "hi": 29,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex6_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex6_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex6_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex5_source",
+   "hi": 27,
+   "lo": 26,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex5_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex5_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex5_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex4_source",
+   "hi": 25,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex4_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex4_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex4_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex3_source",
+   "hi": 23,
+   "lo": 22,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex3_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex3_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex3_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex2_source",
+   "hi": 21,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex2_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex2_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex2_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex1_source",
+   "hi": 19,
+   "lo": 18,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex1_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex1_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex1_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.tex0_source",
+   "hi": 17,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex0_source.replicate",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex0_source.stuff_st",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_enable.tex0_source.stuff_str",
+   "value": 2,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.stencil_auto",
+   "hi": 5,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.triangle_stuff_enable",
+   "hi": 2,
+   "lo": 2,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.line_stuff_enable",
+   "hi": 1,
+   "lo": 1,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_enable.point_stuff_enable",
+   "hi": 0,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
+   "name": "gb_mspos0",
+   "offset": 16400,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.msbd0_x",
+   "hi": 31,
+   "lo": 28,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.msbd0_y",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.ms_y2",
+   "hi": 23,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.ms_x2",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.ms_y1",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.ms_x1",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.ms_y0",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos0.ms_x0",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
+   "name": "gb_mspos1",
+   "offset": 16404,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.msbd1",
+   "hi": 27,
+   "lo": 24,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.ms_y5",
+   "hi": 23,
+   "lo": 20,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.ms_x5",
+   "hi": 19,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.ms_y4",
+   "hi": 15,
+   "lo": 12,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.ms_x4",
+   "hi": 11,
+   "lo": 8,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.ms_y3",
+   "hi": 7,
+   "lo": 4,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_mspos1.ms_x3",
+   "hi": 3,
+   "lo": 0,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "register",
    "name": "gb_tile_config",
    "offset": 16408,
    "access": "rw",
@@ -3242,6 +3689,30 @@
    "space": null,
    "reset": 17,
    "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "field",
+   "name": "gb_tile_config.subpixel",
+   "hi": 16,
+   "lo": 16,
+   "grade": "established"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_tile_config.subpixel.one_twelfth",
+   "value": 0,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
+  },
+  {
+   "unit": "display",
+   "kind": "enum_value",
+   "name": "gb_tile_config.subpixel.one_sixteenth",
+   "value": 1,
+   "grade": "established",
+   "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
   },
   {
    "unit": "display",
