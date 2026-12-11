@@ -31,7 +31,7 @@ On an R420 `r420_init` and `r420_startup` run instead of `r300_init` and `r300_s
 | 5 | `r420_pipes_init`: first write | `GA_ENHANCE` (0x4274) = `0xf` (`DEADLOCK_CNTL`, `FASTSYNC_CNTL`, bits 2 and 3) | R350 never writes it here | `r420.c:96-98` | established (code) |
 | 6 | read | `GB_PIPE_SELECT` (0x402c): pipes = bits 13:12 + 1; forced to 1 only for device `5e4c` and `5e4f` | R350: fixed, 2 pipes (1 for `4148`) | `r420.c:103-110`; `r300.c` `r300_gpu_init` | established (code) |
 | 7 | write | `SU_REG_DEST` (0x42c8) = `(1 << pipes) - 1` = `0xf` | R350: not written | `r420.c:132` | established (code) |
-| 8 | write | `GB_TILE_CONFIG` (0x4018) = `ENABLE (1) \| TILE_SIZE_16 (1 << 4) \| pipe field << 1`: one pipe `0x11`, two `0x17`, three `0x1d`, four `0x1f` | R350: `0x17` | `r420.c:112-135`; `r500_reg.h`; AMD R5xx p. 191 (values 0, 3, 6, 7) | established |
+| 8 | write | `GB_TILE_CONFIG` (0x4018) = `ENABLE (1) \| TILE_SIZE_16 (1 << 4) \| pipe field << 1`: one pipe `0x11`, two `0x17`, three `0x1d`, four `0x1f` | R350: `0x17` | `r420.c:112-135`; `r500_reg.h`; AMD R5xx section 10.3.4.1 (values 0, 3, 6, 7) | established |
 | 9 | read-modify-write | `DST_PIPE_CONFIG` (0x170c) \|= bit 31 (`PIPE_AUTO_CONFIG`) | same | `r420.c:140-141` | established (code) |
 | 10 | read-modify-write | `RB2D_DSTCACHE_MODE` (0x3428) \|= bit 8 (`DC_AUTOFLUSH_ENABLE`) \| bit 17 (`DC_DISABLE_IGNORE_PE`) = `0x00020100` set | R350: plain write of the same two bits | `r420.c:143-146`; `r300.c:401-403` | established (code) |
 | 11 | CP start, `r100_cp_init` | microcode `radeon/R420_cp.bin` into `CP_ME_RAM_ADDR` 0x7d4, `CP_ME_RAM_DATAH` 0x7dc, `CP_ME_RAM_DATAL` 0x7e0: 256 pairs; then the ring registers | R350: `R300_cp.bin` | `r100.c:1017-1143` | established (code) |
@@ -47,7 +47,7 @@ The last `GA_ENHANCE` write is the ring start's: bits 2 and 3 are set at step 5 
 | 5 `hyperz_state` (10 dwords, not 8) | add `GB_Z_PEQ_CONFIG` (0x4028) | not written | `0` (also in `hyperz_end` at the end of the stream) | `r300_context.c:186, 376-378`; `r300_emit.c` `r300_emit_hyperz_end` | established (code) |
 | 13 `invariant_state` (18 dwords, not 14) | add `RB3D_DISCARD_SRC_PIXEL_LTE_THRESHOLD` (0x4ea0) | not written | `0x01010101` | `r300_context.c:353-356` | established (code) |
 | | add `RB3D_DISCARD_SRC_PIXEL_GTE_THRESHOLD` (0x4ea4) | not written | `0xfefefefe` | same | established (code) |
-| 18 `vs_state` | change `VAP_CNTL` (0x2080) | `0x0030045a` | `0x0030065a` (`PVS_NUM_FPUS` bits 11:8 = 6) | `r300_emit.c:1226-1231`; `r300_chipset.c:87` | established (code); R350 value observed |
+| 18 `vs_state` | change `VAP_CNTL` (0x2080) | `0x0030045a` | `0x0030065a` (`PVS_NUM_FPUS` bits 11:8 = 6; the slot and controller fields are for the two-MOV pass-through program and change with a program's input, output and temporary counts) | `r300_emit.c:1226-1231`; `r300_chipset.c:87` | established (code); R350 value observed |
 | | change `VAP_PVS_CODE_CNTL_0` (0x22d0) | `0x00300000` (observed, padded to four instructions) | `0x00100000` for the two-MOV pass-through; the general rule is LAST_INST (bits 23:20) = instructions - 1 | `r3xx_vertprog.c:373-375` | established (code); derived for R420 |
 | | change `VAP_PVS_UPLOAD_DATA` (0x2208) | 16 dwords: 2 MOV + 2 NOP | 8 dwords: the 2 MOV | same | derived |
 | 23 `fs` | add `US_CODE_EXT` (0x46bc) | not written | `0` for any program that does not use the R390 mode, before `US_CODE_ADDR_0` | `r300_fs.c:240-247` | established (code) |
@@ -133,7 +133,7 @@ So **the R420's STATUS word at capability +4 and at the 0xf5c mirror is unknown*
 | | 17:14 | `BAD_PIPES`, read-only | | the guide's default (`0xf`) and its description ("1: bad" in one table, "1 for each good pipe" in the prose) disagree: *unknown* |
 | | 18 | `CONFIG_PIPES`, write 1 for automatic assignment, always reads 0 | | established (R5xx p. 191) |
 | `GB_TILE_CONFIG` (0x4018) | 0 | `ENABLE` | 1 | established |
-| | 3:1 | `PIPE_COUNT`: 0 one pipe, 3 two, 6 three, 7 four; hardware reduces it to the fused count and reads the reduced value back | 7 on a four-pipe part | established (R5xx p. 191) |
+| | 3:1 | `PIPE_COUNT`: 0 one pipe, 3 two, 6 three, 7 four; hardware reduces it to the fused count and reads the reduced value back | 7 on a four-pipe part | established (R5xx section 10.3.4.1; `MAX_PIPE` on p. 191) |
 | | 5:4 | `TILE_SIZE`, 1 = 16 by 16 pixels | 1 | established |
 | `SU_REG_DEST` (0x42c8) | 3:0 | register write and read destination; bit n is logical pipe n on the R420, bit 0 and bit 3 are the two pipes on the R300 and R350 | `0xf` at start-up and at the end of every Mesa query; Mesa selects one pipe with `1 << n` for a per-pipe `ZB_ZPASS_ADDR` | established (R5xx p. 212, R3xx p. 45; Mesa `r300_emit.c:742-775`) |
 | `GA_ENHANCE` (0x4274) | 0, 1 | `DEADLOCK_CNTL`, `FASTSYNC_CNTL` | 1 and 1 | established (R3xx p. 20) |
