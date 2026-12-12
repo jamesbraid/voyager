@@ -33,8 +33,8 @@ Register `RB3D_COLORPITCH0` to `RB3D_COLORPITCH3` (0x4e38 to 0x4e44), bits 24:21
 | 3 | ARGB1555 | 2 | C0 5 bits, C1 5, C2 5, C3 1 (bit 15) | yes | yes | R3xx p. 14 (name); widths from Mesa pairing B5G5R5A1 and the sampler's W1Z5Y5X5 (`r300_texture.c:534-540, 388`) | name established; widths software expectation |
 | 4 | RGB565 | 2 | C0 5, C1 6, C2 5 (bits 4:0, 10:5, 15:11); no alpha lane | yes | yes | R3xx p. 14; Mesa B5G6R5 (`r300_texture.c:531-532`); xf86-video-ati `R300GetDestFormat` (`radeon_exa_render.c:178-180`) | name established; widths software expectation |
 | 5 | R5xx: ARGB2101010 | 4 | C0 10, C1 10, C2 10, C3 2 | refused | refused | R5xx p. 166; Linux refuses it for a family before the RV515 (`r300.c:813-818`); Mesa renders to 2101010 on R5xx only (`r300_screen.c:352-353`) | established |
-| 6 | ARGB8888 (the reset value, 0x6) | 4 | C0, C1, C2, C3 at bits 7:0, 15:8, 23:16, 31:24 | yes | yes | R3xx p. 14 | established |
-| 7 | ARGB32323232 | 16 | four 32-bit lanes, C0 first | yes | yes | R3xx p. 14; Linux 16 bytes (`r300.c:826-828`) | established |
+| 6 | ARGB8888 (the reset value, 0x6) | 4 | C0, C1, C2, C3 at bits 7:0, 15:8, 23:16, 31:24 | yes | yes | R3xx p. 14 (value); lane placement from the drivers | established (value); software expectation (lanes) |
+| 7 | ARGB32323232 | 16 | four 32-bit lanes, C0 first | yes | yes | R3xx p. 14 (value); Linux 16 bytes (`r300.c:826-828`) | established (value); software expectation (size and lane order) |
 | 9 | I8 | 1 | one 8-bit lane, C2 (see 2.3) | yes | yes | R3xx p. 14; Mesa `r300_texture.c:722-728` ("COLORFORMAT_I8 stores the Z component (C2)") | name established; lane software expectation |
 | 10 | ARGB16161616 | 8 | four 16-bit lanes, C0 first; with `US_OUT_FMT` C2_32_FP two 32-bit values in lanes C0 and C2 | yes | yes | R3xx p. 14; Linux 8 bytes; Mesa R32G32_FLOAT selects C0 and C2 (`r300_texture.c:742-744`) | name established; the lane use is software expectation |
 | 11, 12 | YUV422 packed VYUY, YVYU | 2 (a pair of pixels in 4 bytes) | | yes | yes | R3xx p. 14; Linux counts 1 byte per pixel for these (`r300.c:802-806`), which under-sizes them | name established |
@@ -275,7 +275,7 @@ Test vectors (byte offset of pixel (x, y) from the surface base), pitch given in
 | 64 bit, macro 32x8 | 96 | 0x0 | 0x168 | 0x4c78 | 0x3c48 | 0x64e0 (x 4) | 0xc990 (x 34) |
 | 64 bit, macro 16x16 and micro 2x2 | 48 | 0x0 | 0xd8 | 0x2078 | 0x2a18 | 0x3190 (x 4) | 0x7160 (x 34) |
 
-For the cases with P below 130, `130 mod P` is 34 and `100 mod P` is 4. The 32-bit ARGB8888 vectors are in the tiling page. The checks in the evidence directory run this table and the 243 further vectors there.
+For the cases with P below 130, `130 mod P` is 34 and `100 mod P` is 4. The 32-bit ARGB8888 vectors are in the tiling page. Every row of this table follows from the block function above.
 
 **Confirming 16 bits.** The block function reproduces all three 16-bit rows of the tiling page, the micro blocks equal Mesa 26.2.4's alignment table entry for entry (`r300_texture_desc.c:20-60`), and every 16-bit layout maps a surface densely and injectively with odd and even tile counts. That confirms the table's internal consistency, not the block order. Mesa 26.2.4 picks the square micro block for every 2-byte format (`r300_texture_desc.c:508-515`); the old Mesa tiler used it for depth only and the 8 by 2 block for colour, which is the block the display accepts (the tiling page, section 4.1).
 
@@ -307,7 +307,7 @@ The shader result reaches the colour buffer as four 8-bit lanes (C4_8) for every
 | LUT dither | mode 2 | an ordered-dither table; entries, size and indexing are in no source read | R3xx p. 15 | unknown |
 | Z dither | none | the Z unit "does not have dither support", so the split colour clear (the tiling page, section 5.3) cannot be used when a dithered result is needed | R5xx p. 144 | established for the R5xx |
 
-A 1:1 nearest copy of an n-bit component through the 8-bit shader and a truncating write returns the same component for every n from 1 to 8 (checked in the evidence model: the 8-bit value is round(v * 255 / (2^n - 1)); dropping its low bits recovers v). Mesa's copy path depends on that (7.2). **A 565 or 4444 write with dither mode 0 is therefore the top 5, 6, 5 or 4 bits of each 8-bit lane**, which is the rule a model should use until a source says otherwise.
+A 1:1 nearest copy of an n-bit component through the 8-bit shader and a truncating write returns the same component for every n from 1 to 8 (the 8-bit value is round(v * 255 / (2^n - 1)); dropping its low bits recovers v). Mesa's copy path depends on that (7.2). **A 565 or 4444 write with dither mode 0 is therefore the top 5, 6, 5 or 4 bits of each 8-bit lane**, which is the rule a model should use until a source says otherwise.
 
 ### 6.3 Alpha for a format with no alpha lane, and with a short one
 
