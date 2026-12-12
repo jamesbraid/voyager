@@ -55,13 +55,13 @@ The AMD register tables name no other source that Linux enables. Every bit marke
 | Fence wait (`radeon_fence_wait`, GEM wait-idle, buffer move) | **no**: the wait first reads the fence value; only a wait that finds it unsignalled sleeps, enabling bit 25 first and re-checking | wakes by the lockup worker, which `radeon_fence_emit` queues every `HZ/2` (0.5 s) and which polls the fence value and wakes every sleeper; each sleeping wait then costs up to 0.5 s instead of finishing at once | `radeon_fence.c:105-121`, `:267-306`, `:381-410`, `:477-513` |
 | GPU lockup detection | no | the same worker declares a lockup from a ring that stops advancing; it does not depend on the interrupt | `radeon_fence.c:293-306` |
 | Mode set, framebuffer console, fbdev creation | no | unaffected | [probe page](radeon-r350-probe-and-modeset.md#11-is-the-card-interrupt-required) |
-| `drm_crtc_wait_one_vblank`, reached from `FBIO_WAITFORVSYNC` | **yes**, and the head's frame counter must also advance: the wait ends when the vblank count read by `drm_handle_vblank` changes | times out after 1000 ms, prints "vblank wait timed out on crtc N" and returns `-ETIMEDOUT` | `drm_vblank.c:1310-1334`, `r100.c:845-851` (the counter is `CRTC_CRNT_FRAME`, `0x214`, and `CRTC2_CRNT_FRAME`, `0x314`) |
+| `drm_crtc_wait_one_vblank`, reached from `FBIO_WAITFORVSYNC` | **yes**, and the head's frame counter must also advance: the wait ends when the vblank count read by `drm_handle_vblank` changes | times out after 100 ms (`msecs_to_jiffies(100)`) and warns "vblank wait timed out on crtc N" | `drm_vblank.c:1310-1334`, `r100.c:845-851` (the counter is `CRTC_CRNT_FRAME`, `0x214`, and `CRTC2_CRNT_FRAME`, `0x314`) |
 | User-space page flip (`DRM_IOCTL_MODE_PAGE_FLIP`) | **yes** | the flip waits for a vblank interrupt (bit 0 or 9) to complete; a compositor or double-buffered program stalls | `radeon_display.c:283-470` |
 | Hot-plug of the DVI connector | **yes** (bit 4 or 10) | a monitor change is not noticed on that connector; the VGA connector is polled every 10 s instead | `r100.c:817-828`, probe page section 6 |
 | Software interrupt as a fence signal | covered by the fence row | | |
 | GUI idle | not used | | `r100.c:768-779` |
 
-What the kernel does with no interrupt at all, in one line: boots, sets the mode, runs 3D and waits on fences with a 0.5 s worst-case delay per sleeping wait, and loses only vblank waits (1 s each, with a warning), user-space flips and DVI hot-plug.
+What the kernel does with no interrupt at all, in one line: boots, sets the mode, runs 3D and waits on fences with a 0.5 s worst-case delay per sleeping wait, and loses only vblank waits (100 ms each, with a warning), user-space flips and DVI hot-plug.
 
 An asserted line that is never delivered cannot hang the probe or the framebuffer client. The opposite case, a delivered interrupt with no status bit set, makes the handler return `IRQ_NONE` (`r100.c:786-789`), harmless for the occasional stray and a normal shared-line outcome.
 
@@ -84,7 +84,7 @@ Searched as text, the *R3xx 3D Register Reference* revision 1.0 has no entry for
 In increasing order of effort, each step enough for the kernel behaviour named:
 
 1. **Software interrupt (fences).** Status bit 25 set by a write of bit 26, write-1-to-clear on bit 25, line = `status & enable`. This ends the 0.5 s wait per sleeping fence.
-2. **Vertical blank (waits, flips).** A 60 Hz frame event per enabled head that sets bit 0 (head 1) or 9 (head 2) in status and advances `CRTC_CRNT_FRAME` or `CRTC2_CRNT_FRAME`, held while the head is enabled (`CRTC_GEN_CNTL` bit 25 or its head 2 form). This ends the 1 s vblank timeout and lets flips complete.
+2. **Vertical blank (waits, flips).** A 60 Hz frame event per enabled head that sets bit 0 (head 1) or 9 (head 2) in status and advances `CRTC_CRNT_FRAME` or `CRTC2_CRNT_FRAME`, held while the head is enabled (`CRTC_GEN_CNTL` bit 25 or its head 2 form). This ends the 100 ms vblank timeout and lets flips complete.
 3. **Hot-plug.** Sets bit 4 (10) when the connector sense differs from the polarity the driver set; needs a monitor attach and detach event. Needed only to follow a monitor change at run time.
 4. Everything else in the table: no events; reads return 0 and a write of 1 does nothing.
 
