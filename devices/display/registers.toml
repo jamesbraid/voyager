@@ -57,7 +57,7 @@ offset = 0x40
 access = "rw"
 width = 32
 grade = "inferred"
-doc = "Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads GEN_INT_STATUS to see them."
+doc = "Linux writes the whole register at every change: bit 25 while a fence waiter sleeps, bits 0 and 9 for a vblank wait or flip, bits 4 and 10 for hot-plug; bit 19 is defined and never set. Software expectation: no AMD text held defines these bits (software/linux-sn2/r300-interrupts.md)."
 
 [registers.gen_int_cntl.fields]
 viddma = { bits = [31, 31], grade = "inferred" }
@@ -90,6 +90,7 @@ offset = 0x44
 access = "rw"
 width = 32
 grade = "inferred"
+doc = "Write 1 to clear bits 0, 4, 9, 10, 19 and 25: Linux writes back whatever it read. Bit 26 is a write-1 trigger that raises the software interrupt (bit 25) and should read 0. Software expectation (software/linux-sn2/r300-interrupts.md)."
 
 [registers.gen_int_status.fields]
 viddma_stat = { bits = [31, 31], grade = "inferred" }

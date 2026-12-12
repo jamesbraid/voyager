@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 db4093df5f10ed8ee7e9c87df8b4f0af07449fc9206766c2578efbab5b7a5f84 */
+/* input sha256 930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8 */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 #ifndef VOYAGER_GEN_H
@@ -54,8 +54,10 @@
 #define VOYAGER_BIOS_7_SCRATCH_OFFSET                0x2cu /* inferred */
 
 /*
- * Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads
- * GEN_INT_STATUS to see them.
+ * Linux writes the whole register at every change: bit 25 while a fence waiter
+ * sleeps, bits 0 and 9 for a vblank wait or flip, bits 4 and 10 for hot-plug;
+ * bit 19 is defined and never set. Software expectation: no AMD text held
+ * defines these bits (software/linux-sn2/r300-interrupts.md).
  */
 /* gen_int_cntl: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
@@ -134,6 +136,12 @@
 #define VOYAGER_GEN_INT_CNTL_CRTC_VBLANK_MASK        0x1u
 #define VOYAGER_GEN_INT_CNTL_CRTC_VBLANK_INPLACE (VOYAGER_GEN_INT_CNTL_CRTC_VBLANK_MASK << VOYAGER_GEN_INT_CNTL_CRTC_VBLANK_SHIFT)
 
+/*
+ * Write 1 to clear bits 0, 4, 9, 10, 19 and 25: Linux writes back whatever it
+ * read. Bit 26 is a write-1 trigger that raises the software interrupt (bit 25)
+ * and should read 0. Software expectation
+ * (software/linux-sn2/r300-interrupts.md).
+ */
 /* gen_int_status: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the
  * shipped graphics driver */

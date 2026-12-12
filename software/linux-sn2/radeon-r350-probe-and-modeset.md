@@ -191,7 +191,7 @@ Not for the mode set, the framebuffer or fences; yes for a vertical-blank wait a
 | page flip: waits for the fence, then for the vblank counter; completed from the vblank interrupt | | yes, for user-space flips only | `radeon_display.c:283-395`, `:407-470` |
 | hot-plug | VGA-1 polled every 10 s; DVI-I-1 only from `GEN_INT_STATUS` bit 4 | DVI-I-1 only | section 6 |
 
-The probe installs a shared handler on the legacy line (`radeon_irq_kms.c:198-215`); an asserted line that is never delivered cannot hang the probe or the client (*inferred*).
+The probe installs a shared handler on the legacy line (`radeon_irq_kms.c:198-215`); an asserted line that is never delivered cannot hang the probe or the client (*inferred*). The bit table, the acknowledge rules and the full list of paths are on [the interrupts page](r300-interrupts.md).
 
 ## 12. Still unknown, and what would settle it
 

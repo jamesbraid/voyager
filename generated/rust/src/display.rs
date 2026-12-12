@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 db4093df5f10ed8ee7e9c87df8b4f0af07449fc9206766c2578efbab5b7a5f84
+// input sha256 930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8
 // display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -77,7 +77,7 @@ pub mod bios_7_scratch {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x2c;
 }
-/// Linux enables hot-plug with bit 4 and vblank with bits 0 and 9, and reads GEN_INT_STATUS to see them. (inferred)
+/// Linux writes the whole register at every change: bit 25 while a fence waiter sleeps, bits 0 and 9 for a vblank wait or flip, bits 4 and 10 for hot-plu (inferred)
 pub mod gen_int_cntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x40;
@@ -322,7 +322,7 @@ pub mod gen_int_cntl {
         }
     }
 }
-/// (inferred)
+/// Write 1 to clear bits 0, 4, 9, 10, 19 and 25: Linux writes back whatever it read. Bit 26 is a write-1 trigger that raises the software interrupt (bit  (inferred)
 pub mod gen_int_status {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x44;
