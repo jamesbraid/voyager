@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 */
+/* input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696 */
 /* fragment shader (unified shader) registers of the R300 and R350 3D engine */
 #ifndef R300_US_GEN_H
 #define R300_US_GEN_H
@@ -106,6 +106,13 @@
 #define R300_US_TEX_INST_SRC_ADDR_MASK               0x1fu
 #define R300_US_TEX_INST_SRC_ADDR_INPLACE (R300_US_TEX_INST_SRC_ADDR_MASK << R300_US_TEX_INST_SRC_ADDR_SHIFT)
 
+/*
+ * Component C0 is stored in the least significant bits of the colour buffer
+ * word, C3 in the most significant. For a 565, 1555, 4444 or 8888 buffer Mesa
+ * writes C4_8 and the lanes C0 blue, C1 green, C2 red, C3 alpha.
+ * software/linux-sn2/r300-formats.md section 4 has the lane order of every
+ * colour format.
+ */
 /* out_fmt: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 67 */
 #define R300_US_OUT_FMT_OFFSET                       0x46a4u /* established */
@@ -117,18 +124,55 @@
 #define R300_US_OUT_FMT_C3_SEL_SHIFT                 14 /* established */
 #define R300_US_OUT_FMT_C3_SEL_MASK                  0x3u
 #define R300_US_OUT_FMT_C3_SEL_INPLACE (R300_US_OUT_FMT_C3_SEL_MASK << R300_US_OUT_FMT_C3_SEL_SHIFT)
+#define R300_US_OUT_FMT_C3_SEL_ALPHA                 0 /* established */
+#define R300_US_OUT_FMT_C3_SEL_RED                   1 /* established */
+#define R300_US_OUT_FMT_C3_SEL_GREEN                 2 /* established */
+#define R300_US_OUT_FMT_C3_SEL_BLUE                  3 /* established */
 #define R300_US_OUT_FMT_C2_SEL_SHIFT                 12 /* established */
 #define R300_US_OUT_FMT_C2_SEL_MASK                  0x3u
 #define R300_US_OUT_FMT_C2_SEL_INPLACE (R300_US_OUT_FMT_C2_SEL_MASK << R300_US_OUT_FMT_C2_SEL_SHIFT)
+#define R300_US_OUT_FMT_C2_SEL_ALPHA                 0 /* established */
+#define R300_US_OUT_FMT_C2_SEL_RED                   1 /* established */
+#define R300_US_OUT_FMT_C2_SEL_GREEN                 2 /* established */
+#define R300_US_OUT_FMT_C2_SEL_BLUE                  3 /* established */
 #define R300_US_OUT_FMT_C1_SEL_SHIFT                 10 /* established */
 #define R300_US_OUT_FMT_C1_SEL_MASK                  0x3u
 #define R300_US_OUT_FMT_C1_SEL_INPLACE (R300_US_OUT_FMT_C1_SEL_MASK << R300_US_OUT_FMT_C1_SEL_SHIFT)
+#define R300_US_OUT_FMT_C1_SEL_ALPHA                 0 /* established */
+#define R300_US_OUT_FMT_C1_SEL_RED                   1 /* established */
+#define R300_US_OUT_FMT_C1_SEL_GREEN                 2 /* established */
+#define R300_US_OUT_FMT_C1_SEL_BLUE                  3 /* established */
 #define R300_US_OUT_FMT_C0_SEL_SHIFT                 8 /* established */
 #define R300_US_OUT_FMT_C0_SEL_MASK                  0x3u
 #define R300_US_OUT_FMT_C0_SEL_INPLACE (R300_US_OUT_FMT_C0_SEL_MASK << R300_US_OUT_FMT_C0_SEL_SHIFT)
+#define R300_US_OUT_FMT_C0_SEL_ALPHA                 0 /* established */
+#define R300_US_OUT_FMT_C0_SEL_RED                   1 /* established */
+#define R300_US_OUT_FMT_C0_SEL_GREEN                 2 /* established */
+#define R300_US_OUT_FMT_C0_SEL_BLUE                  3 /* established */
 #define R300_US_OUT_FMT_OUT_FMT_SHIFT                0 /* established */
 #define R300_US_OUT_FMT_OUT_FMT_MASK                 0x1fu
 #define R300_US_OUT_FMT_OUT_FMT_INPLACE (R300_US_OUT_FMT_OUT_FMT_MASK << R300_US_OUT_FMT_OUT_FMT_SHIFT)
+#define R300_US_OUT_FMT_OUT_FMT_C4_8                 0 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_10                1 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_10_GAMMA          2 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_16                 3 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_16                4 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_16                5 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_16_MPEG            6 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_16_MPEG           7 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_4                 8 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_3_3_2              9 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_6_5_6              10 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_11_11_10           11 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_10_11_11           12 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_2_10_10_10         13 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_UNUSED               15 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_16_FP              16 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_16_FP             17 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_16_FP             18 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_32_FP              19 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_32_FP             20 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_32_FP             21 /* established */
 
 /* w_fmt: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 69 */

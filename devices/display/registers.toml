@@ -134,7 +134,7 @@ crtc_cur_mode = { bits = [22, 20], grade = "inferred" }
 crtc_vstat_mode = { bits = [18, 17], grade = "inferred" }
 crtc_cur_en = { bits = [16, 16], grade = "established" }
 crtc_icon_en = { bits = [15, 15], grade = "inferred" }
-crtc_pix_width = { bits = [11, 8], grade = "inferred" }
+crtc_pix_width = { bits = [11, 8], grade = "inferred", enums = { palette8 = { value = 2, grade = "inferred" }, argb1555 = { value = 3, grade = "inferred" }, rgb565 = { value = 4, grade = "inferred" }, rgb888 = { value = 5, grade = "inferred" }, argb8888 = { value = 6, grade = "inferred" } } }
 crtc_c_sync_en = { bits = [4, 4], grade = "inferred" }
 crtc_interlace_en = { bits = [1, 1], grade = "inferred" }
 crtc_dbl_scan_en = { bits = [0, 0], grade = "inferred" }
@@ -478,7 +478,7 @@ crtc2_display_dis = { bits = [23, 23], grade = "inferred" }
 crtc2_cur_mode = { bits = [22, 20], grade = "inferred" }
 crtc2_cur_en = { bits = [16, 16], grade = "established" }
 crtc2_icon_en = { bits = [15, 15], grade = "inferred" }
-crtc2_pix_width = { bits = [11, 8], grade = "inferred" }
+crtc2_pix_width = { bits = [11, 8], grade = "inferred", enums = { palette8 = { value = 2, grade = "inferred" }, argb1555 = { value = 3, grade = "inferred" }, rgb565 = { value = 4, grade = "inferred" }, rgb888 = { value = 5, grade = "inferred" }, argb8888 = { value = 6, grade = "inferred" } } }
 crt2_on = { bits = [7, 7], grade = "inferred" }
 crtc2_vsync_tristate = { bits = [6, 6], grade = "inferred" }
 crtc2_hsync_tristate = { bits = [5, 5], grade = "inferred" }

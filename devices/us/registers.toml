@@ -141,13 +141,14 @@ count = 4
 stride = 0x4
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67"
+doc = "Component C0 is stored in the least significant bits of the colour buffer word, C3 in the most significant. For a 565, 1555, 4444 or 8888 buffer Mesa writes C4_8 and the lanes C0 blue, C1 green, C2 red, C3 alpha. software/linux-sn2/r300-formats.md section 4 has the lane order of every colour format."
 
 [registers.out_fmt.fields]
-out_fmt = { bits = [4, 0], grade = "established" }
-c0_sel = { bits = [9, 8], grade = "established" }
-c1_sel = { bits = [11, 10], grade = "established" }
-c2_sel = { bits = [13, 12], grade = "established" }
-c3_sel = { bits = [15, 14], grade = "established" }
+out_fmt = { bits = [4, 0], grade = "established", enums = { c4_8 = { value = 0, grade = "established" }, c4_10 = { value = 1, grade = "established" }, c4_10_gamma = { value = 2, grade = "established" }, c_16 = { value = 3, grade = "established" }, c2_16 = { value = 4, grade = "established" }, c4_16 = { value = 5, grade = "established" }, c_16_mpeg = { value = 6, grade = "established" }, c2_16_mpeg = { value = 7, grade = "established" }, c2_4 = { value = 8, grade = "established" }, c_3_3_2 = { value = 9, grade = "established" }, c_6_5_6 = { value = 10, grade = "established" }, c_11_11_10 = { value = 11, grade = "established" }, c_10_11_11 = { value = 12, grade = "established" }, c_2_10_10_10 = { value = 13, grade = "established" }, unused = { value = 15, grade = "established" }, c_16_fp = { value = 16, grade = "established" }, c2_16_fp = { value = 17, grade = "established" }, c4_16_fp = { value = 18, grade = "established" }, c_32_fp = { value = 19, grade = "established" }, c2_32_fp = { value = 20, grade = "established" }, c4_32_fp = { value = 21, grade = "established" } } }
+c0_sel = { bits = [9, 8], grade = "established", enums = { alpha = { value = 0, grade = "established" }, red = { value = 1, grade = "established" }, green = { value = 2, grade = "established" }, blue = { value = 3, grade = "established" } } }
+c1_sel = { bits = [11, 10], grade = "established", enums = { alpha = { value = 0, grade = "established" }, red = { value = 1, grade = "established" }, green = { value = 2, grade = "established" }, blue = { value = 3, grade = "established" } } }
+c2_sel = { bits = [13, 12], grade = "established", enums = { alpha = { value = 0, grade = "established" }, red = { value = 1, grade = "established" }, green = { value = 2, grade = "established" }, blue = { value = 3, grade = "established" } } }
+c3_sel = { bits = [15, 14], grade = "established", enums = { alpha = { value = 0, grade = "established" }, red = { value = 1, grade = "established" }, green = { value = 2, grade = "established" }, blue = { value = 3, grade = "established" } } }
 out_sign = { bits = [19, 16], grade = "established" }
 
 [registers.pixsize]

@@ -2,12 +2,16 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0 -->
+<!-- input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a -->
 <genxml unit="rb3d" prefix="R300_RB3D" title="colour buffer registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <enum name="colorpitch_colorformat">
+    <value name="argb10101010" value="0" grade="established"/>
+    <value name="uv1010" value="1" grade="established"/>
+    <value name="ci8" value="2" grade="established"/>
     <value name="argb1555" value="3" grade="established"/>
     <value name="rgb565" value="4" grade="established"/>
+    <value name="argb2101010" value="5" grade="established"/>
     <value name="argb8888" value="6" grade="established"/>
     <value name="argb32323232" value="7" grade="established"/>
     <value name="i8" value="9" grade="established"/>
@@ -15,6 +19,7 @@
     <value name="yuv422_vyuy" value="11" grade="established"/>
     <value name="yuv422_yvyu" value="12" grade="established"/>
     <value name="uv88" value="13" grade="established"/>
+    <value name="i10" value="14" grade="established"/>
     <value name="argb4444" value="15" grade="established"/>
   </enum>
   <enum name="colorpitch_colorendian">
@@ -31,6 +36,16 @@
   <enum name="colorpitch_colortile">
     <value name="linear" value="0" grade="established"/>
     <value name="macrotiled" value="1" grade="established"/>
+  </enum>
+  <enum name="dither_ctl_alpha_dither_mode">
+    <value name="truncate" value="0" grade="established"/>
+    <value name="round" value="1" grade="established"/>
+    <value name="lut" value="2" grade="established"/>
+  </enum>
+  <enum name="dither_ctl_dither_mode">
+    <value name="truncate" value="0" grade="established"/>
+    <value name="round" value="1" grade="established"/>
+    <value name="lut" value="2" grade="established"/>
   </enum>
   <struct name="CCTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 12" register="yes" offset="0x4e00" access="rw" reset="unknown">
     <field name="reserved" start="10" size="1" type="uint" grade="established"/>
@@ -53,6 +68,7 @@
     <field name="comb_fcn" start="12" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="COLOR_CHANNEL_MASK" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14" register="yes" offset="0x4e0c" access="rw" reset="unknown">
+    <doc>The guide names the bits blue, green, red and alpha. Mesa's own comment says the swizzle of the mask was found by trial and error: for a stored lane order of C0 to C3 the bit follows the lane, so bit k gates the lane that US_OUT_FMT C(k)_SEL feeds (inferred; software/linux-sn2/r300-formats.md section 4).</doc>
     <field name="alpha_mask" start="3" size="1" type="uint" grade="established"/>
     <field name="red_mask" start="2" size="1" type="uint" grade="established"/>
     <field name="green_mask" start="1" size="1" type="uint" grade="established"/>
@@ -83,7 +99,7 @@
     <field name="coloroffset" start="5" size="27" type="uint" grade="established"/>
   </struct>
   <struct name="COLORPITCH" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13" register="yes" offset="0x4e38" access="rw" count="4" stride="4" reset="unknown">
-    <doc>The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts.</doc>
+    <doc>The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format.</doc>
     <field name="colorformat" start="21" size="4" type="colorpitch_colorformat" grade="established"/>
     <field name="colorendian" start="19" size="2" type="colorpitch_colorendian" grade="established"/>
     <field name="colormicrotile" start="17" size="2" type="colorpitch_colormicrotile" grade="established"/>
@@ -110,8 +126,9 @@
     <field name="dc_flush" start="0" size="2" type="uint" grade="established"/>
   </struct>
   <struct name="DITHER_CTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15" register="yes" offset="0x4e50" access="rw" reset="unknown">
-    <field name="alpha_dither_mode" start="2" size="2" type="uint" grade="established"/>
-    <field name="dither_mode" start="0" size="2" type="uint" grade="established"/>
+    <doc>The guide names the three modes and gives no arithmetic or table. Mesa writes 0 (truncate) on every draw. FG_ALPHA_FUNC bit 20 is a second, separate dither enable.</doc>
+    <field name="alpha_dither_mode" start="2" size="2" type="dither_ctl_alpha_dither_mode" grade="established"/>
+    <field name="dither_mode" start="0" size="2" type="dither_ctl_dither_mode" grade="established"/>
   </struct>
   <struct name="CMASK_OFFSET" size="4" grade="inferred" from="Mesa 20.3.5 r300 driver, r300_reg.h, R300_RB3D_CMASK_OFFSET0 to 3" register="yes" offset="0x4e54" access="rw" count="4" stride="4" reset="unknown">
   </struct>

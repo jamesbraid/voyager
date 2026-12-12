@@ -1,7 +1,7 @@
 <!-- generated from devices/us/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 -->
+<!-- input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696 -->
 
 # fragment shader (unified shader) registers of the R300 and R350 3D engine
 
@@ -90,16 +90,18 @@ Array of 32 registers, stride 4.
 
 ### Register `out_fmt`
 
+Component C0 is stored in the least significant bits of the colour buffer word, C3 in the most significant. For a 565, 1555, 4444 or 8888 buffer Mesa writes C4_8 and the lanes C0 blue, C1 green, C2 red, C3 alpha. software/linux-sn2/r300-formats.md section 4 has the lane order of every colour format.
+
 Array of 4 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 19:16 | `out_sign` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
-| 15:14 | `c3_sel` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
-| 13:12 | `c2_sel` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
-| 11:10 | `c1_sel` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
-| 9:8 | `c0_sel` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
-| 4:0 | `out_fmt` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
+| 15:14 | `c3_sel` | established | alpha=0, red=1, green=2, blue=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
+| 13:12 | `c2_sel` | established | alpha=0, red=1, green=2, blue=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
+| 11:10 | `c1_sel` | established | alpha=0, red=1, green=2, blue=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
+| 9:8 | `c0_sel` | established | alpha=0, red=1, green=2, blue=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
+| 4:0 | `out_fmt` | established | c4_8=0, c4_10=1, c4_10_gamma=2, c_16=3, c2_16=4, c4_16=5, c_16_mpeg=6, c2_16_mpeg=7, c2_4=8, c_3_3_2=9, c_6_5_6=10, c_11_11_10=11, c_10_11_11=12, c_2_10_10_10=13, unused=15, c_16_fp=16, c2_16_fp=17, c4_16_fp=18, c_32_fp=19, c2_32_fp=20, c4_32_fp=21 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |  |
 
 ### Register `w_fmt`
 

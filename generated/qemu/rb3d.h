@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0 */
+/* input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a */
 /* colour buffer registers of the R300 and R350 3D engine */
 /* Names are R300_RB3D_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -67,8 +67,12 @@ REG32(R300_RB3D_COLORPITCH, 0x4e38) /* established */
 #define R300_RB3D_COLORPITCH_COUNT 4
 #define R300_RB3D_COLORPITCH_STRIDE 0x4
 FIELD(R300_RB3D_COLORPITCH, COLORFORMAT, 21, 4) /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB10101010 0 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_UV1010 1 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_CI8 2 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB1555 3 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_RGB565 4 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB2101010 5 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB8888 6 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB32323232 7 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_I8 9 /* established */
@@ -76,6 +80,7 @@ FIELD(R300_RB3D_COLORPITCH, COLORFORMAT, 21, 4) /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_YUV422_VYUY 11 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_YUV422_YVYU 12 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_UV88 13 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_I10 14 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB4444 15 /* established */
 FIELD(R300_RB3D_COLORPITCH, COLORENDIAN, 19, 2) /* established */
 #define R300_RB3D_COLORPITCH_COLORENDIAN_NO_SWAP 0 /* established */
@@ -98,7 +103,13 @@ FIELD(R300_RB3D_DSTCACHE_CTLSTAT, DC_FLUSH, 0, 2) /* established */
 
 REG32(R300_RB3D_DITHER_CTL, 0x4e50) /* established */
 FIELD(R300_RB3D_DITHER_CTL, ALPHA_DITHER_MODE, 2, 2) /* established */
+#define R300_RB3D_DITHER_CTL_ALPHA_DITHER_MODE_TRUNCATE 0 /* established */
+#define R300_RB3D_DITHER_CTL_ALPHA_DITHER_MODE_ROUND 1 /* established */
+#define R300_RB3D_DITHER_CTL_ALPHA_DITHER_MODE_LUT 2 /* established */
 FIELD(R300_RB3D_DITHER_CTL, DITHER_MODE, 0, 2) /* established */
+#define R300_RB3D_DITHER_CTL_DITHER_MODE_TRUNCATE 0 /* established */
+#define R300_RB3D_DITHER_CTL_DITHER_MODE_ROUND 1 /* established */
+#define R300_RB3D_DITHER_CTL_DITHER_MODE_LUT 2 /* established */
 
 /* inferred; name source: public (Mesa 20.3.5 r300 driver, r300_reg.h) */
 REG32(R300_RB3D_CMASK_OFFSET, 0x4e54)

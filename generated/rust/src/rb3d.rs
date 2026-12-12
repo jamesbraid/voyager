@@ -1,7 +1,7 @@
 // @generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0
+// input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a
 // colour buffer registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -162,7 +162,7 @@ pub mod ablendcntl {
         }
     }
 }
-/// (established)
+/// The guide names the bits blue, green, red and alpha. Mesa's own comment says the swizzle of the mask was found by trial and error: for a stored lane o (established)
 pub mod color_channel_mask {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4e0c;
@@ -364,8 +364,12 @@ pub mod colorpitch {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const ARGB10101010: u32 = 0; // established
+        pub const UV1010: u32 = 1; // established
+        pub const CI8: u32 = 2; // established
         pub const ARGB1555: u32 = 3; // established
         pub const RGB565: u32 = 4; // established
+        pub const ARGB2101010: u32 = 5; // established
         pub const ARGB8888: u32 = 6; // established
         pub const ARGB32323232: u32 = 7; // established
         pub const I8: u32 = 9; // established
@@ -373,11 +377,16 @@ pub mod colorpitch {
         pub const YUV422_VYUY: u32 = 11; // established
         pub const YUV422_YVYU: u32 = 12; // established
         pub const UV88: u32 = 13; // established
+        pub const I10: u32 = 14; // established
         pub const ARGB4444: u32 = 15; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
+            Argb10101010,
+            Uv1010,
+            Ci8,
             Argb1555,
             Rgb565,
+            Argb2101010,
             Argb8888,
             Argb32323232,
             I8,
@@ -385,14 +394,19 @@ pub mod colorpitch {
             Yuv422Vyuy,
             Yuv422Yvyu,
             Uv88,
+            I10,
             Argb4444,
             Other(u32),
         }
         impl Value {
             pub const fn from_raw(v: u32) -> Self {
                 match v {
+                    0 => Self::Argb10101010,
+                    1 => Self::Uv1010,
+                    2 => Self::Ci8,
                     3 => Self::Argb1555,
                     4 => Self::Rgb565,
+                    5 => Self::Argb2101010,
                     6 => Self::Argb8888,
                     7 => Self::Argb32323232,
                     9 => Self::I8,
@@ -400,14 +414,19 @@ pub mod colorpitch {
                     11 => Self::Yuv422Vyuy,
                     12 => Self::Yuv422Yvyu,
                     13 => Self::Uv88,
+                    14 => Self::I10,
                     15 => Self::Argb4444,
                     _ => Self::Other(v),
                 }
             }
             pub const fn raw(self) -> u32 {
                 match self {
+                    Self::Argb10101010 => 0,
+                    Self::Uv1010 => 1,
+                    Self::Ci8 => 2,
                     Self::Argb1555 => 3,
                     Self::Rgb565 => 4,
+                    Self::Argb2101010 => 5,
                     Self::Argb8888 => 6,
                     Self::Argb32323232 => 7,
                     Self::I8 => 9,
@@ -415,6 +434,7 @@ pub mod colorpitch {
                     Self::Yuv422Vyuy => 11,
                     Self::Yuv422Yvyu => 12,
                     Self::Uv88 => 13,
+                    Self::I10 => 14,
                     Self::Argb4444 => 15,
                     Self::Other(v) => v,
                 }
@@ -581,7 +601,7 @@ pub mod dstcache_ctlstat {
         }
     }
 }
-/// (established)
+/// The guide names the three modes and gives no arithmetic or table. Mesa writes 0 (truncate) on every draw. FG_ALPHA_FUNC bit 20 is a second, separate d (established)
 pub mod dither_ctl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4e50;
@@ -594,6 +614,34 @@ pub mod dither_ctl {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const TRUNCATE: u32 = 0; // established
+        pub const ROUND: u32 = 1; // established
+        pub const LUT: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Truncate,
+            Round,
+            Lut,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Truncate,
+                    1 => Self::Round,
+                    2 => Self::Lut,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Truncate => 0,
+                    Self::Round => 1,
+                    Self::Lut => 2,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod dither_mode { // bits 1:0, established
         pub const SHIFT: u32 = 0;
@@ -603,6 +651,34 @@ pub mod dither_ctl {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const TRUNCATE: u32 = 0; // established
+        pub const ROUND: u32 = 1; // established
+        pub const LUT: u32 = 2; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Truncate,
+            Round,
+            Lut,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Truncate,
+                    1 => Self::Round,
+                    2 => Self::Lut,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Truncate => 0,
+                    Self::Round => 1,
+                    Self::Lut => 2,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
 }

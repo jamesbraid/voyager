@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 de642fe3442770257daa8058302ef302dcc3ec9a2bcb31597ae40d5657e54b4c -->
+<!-- input sha256 db4093df5f10ed8ee7e9c87df8b4f0af07449fc9206766c2578efbab5b7a5f84 -->
 
 # display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 
@@ -208,7 +208,7 @@ Linux's posted-card test reads bit 25 here and in CRTC2_GEN_CNTL to decide wheth
 | 18:17 | `crtc_vstat_mode` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 16 | `crtc_cur_en` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 15 | `crtc_icon_en` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
-| 11:8 | `crtc_pix_width` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
+| 11:8 | `crtc_pix_width` | inferred | palette8=2, argb1555=3, rgb565=4, rgb888=5, argb8888=6 | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 4 | `crtc_c_sync_en` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 1 | `crtc_interlace_en` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 0 | `crtc_dbl_scan_en` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
@@ -448,7 +448,7 @@ Linux writes 0 here at each mode set, which is the VRAM start on SN2.
 | 22:20 | `crtc2_cur_mode` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 16 | `crtc2_cur_en` | established |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 15 | `crtc2_icon_en` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
-| 11:8 | `crtc2_pix_width` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
+| 11:8 | `crtc2_pix_width` | inferred | palette8=2, argb1555=3, rgb565=4, rgb888=5, argb8888=6 | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 7 | `crt2_on` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 6 | `crtc2_vsync_tristate` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |
 | 5 | `crtc2_hsync_tristate` | inferred |  | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |  |

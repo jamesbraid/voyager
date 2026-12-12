@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 */
+/* input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696 */
 /* fragment shader (unified shader) registers of the R300 and R350 3D engine */
 /* Names are R300_US_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -54,10 +54,47 @@ REG32(R300_US_OUT_FMT, 0x46a4) /* established */
 #define R300_US_OUT_FMT_STRIDE 0x4
 FIELD(R300_US_OUT_FMT, OUT_SIGN, 16, 4) /* established */
 FIELD(R300_US_OUT_FMT, C3_SEL, 14, 2) /* established */
+#define R300_US_OUT_FMT_C3_SEL_ALPHA 0 /* established */
+#define R300_US_OUT_FMT_C3_SEL_RED 1 /* established */
+#define R300_US_OUT_FMT_C3_SEL_GREEN 2 /* established */
+#define R300_US_OUT_FMT_C3_SEL_BLUE 3 /* established */
 FIELD(R300_US_OUT_FMT, C2_SEL, 12, 2) /* established */
+#define R300_US_OUT_FMT_C2_SEL_ALPHA 0 /* established */
+#define R300_US_OUT_FMT_C2_SEL_RED 1 /* established */
+#define R300_US_OUT_FMT_C2_SEL_GREEN 2 /* established */
+#define R300_US_OUT_FMT_C2_SEL_BLUE 3 /* established */
 FIELD(R300_US_OUT_FMT, C1_SEL, 10, 2) /* established */
+#define R300_US_OUT_FMT_C1_SEL_ALPHA 0 /* established */
+#define R300_US_OUT_FMT_C1_SEL_RED 1 /* established */
+#define R300_US_OUT_FMT_C1_SEL_GREEN 2 /* established */
+#define R300_US_OUT_FMT_C1_SEL_BLUE 3 /* established */
 FIELD(R300_US_OUT_FMT, C0_SEL, 8, 2) /* established */
+#define R300_US_OUT_FMT_C0_SEL_ALPHA 0 /* established */
+#define R300_US_OUT_FMT_C0_SEL_RED 1 /* established */
+#define R300_US_OUT_FMT_C0_SEL_GREEN 2 /* established */
+#define R300_US_OUT_FMT_C0_SEL_BLUE 3 /* established */
 FIELD(R300_US_OUT_FMT, OUT_FMT, 0, 5) /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_8 0 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_10 1 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_10_GAMMA 2 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_16 3 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_16 4 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_16 5 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_16_MPEG 6 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_16_MPEG 7 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_4 8 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_3_3_2 9 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_6_5_6 10 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_11_11_10 11 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_10_11_11 12 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_2_10_10_10 13 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_UNUSED 15 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_16_FP 16 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_16_FP 17 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_16_FP 18 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C_32_FP 19 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C2_32_FP 20 /* established */
+#define R300_US_OUT_FMT_OUT_FMT_C4_32_FP 21 /* established */
 
 REG32(R300_US_W_FMT, 0x46b4) /* established */
 FIELD(R300_US_W_FMT, W_SRC, 2, 1) /* established */

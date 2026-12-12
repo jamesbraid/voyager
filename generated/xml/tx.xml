@@ -2,9 +2,75 @@
 <!-- generated from devices/tx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6 -->
+<!-- input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678 -->
 <genxml unit="tx" prefix="R300_TX" title="texture unit registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
+  <enum name="format1_sel_blue">
+    <value name="comp0" value="0" grade="established"/>
+    <value name="comp1" value="1" grade="established"/>
+    <value name="comp2" value="2" grade="established"/>
+    <value name="comp3" value="3" grade="established"/>
+    <value name="zero" value="4" grade="established"/>
+    <value name="one" value="5" grade="established"/>
+  </enum>
+  <enum name="format1_sel_green">
+    <value name="comp0" value="0" grade="established"/>
+    <value name="comp1" value="1" grade="established"/>
+    <value name="comp2" value="2" grade="established"/>
+    <value name="comp3" value="3" grade="established"/>
+    <value name="zero" value="4" grade="established"/>
+    <value name="one" value="5" grade="established"/>
+  </enum>
+  <enum name="format1_sel_red">
+    <value name="comp0" value="0" grade="established"/>
+    <value name="comp1" value="1" grade="established"/>
+    <value name="comp2" value="2" grade="established"/>
+    <value name="comp3" value="3" grade="established"/>
+    <value name="zero" value="4" grade="established"/>
+    <value name="one" value="5" grade="established"/>
+  </enum>
+  <enum name="format1_sel_alpha">
+    <value name="comp0" value="0" grade="established"/>
+    <value name="comp1" value="1" grade="established"/>
+    <value name="comp2" value="2" grade="established"/>
+    <value name="comp3" value="3" grade="established"/>
+    <value name="zero" value="4" grade="established"/>
+    <value name="one" value="5" grade="established"/>
+  </enum>
+  <enum name="format1_txformat">
+    <value name="fmt_8" value="0" grade="established"/>
+    <value name="fmt_16" value="1" grade="established"/>
+    <value name="fmt_4_4" value="2" grade="established"/>
+    <value name="fmt_8_8" value="3" grade="established"/>
+    <value name="fmt_16_16" value="4" grade="established"/>
+    <value name="fmt_3_3_2" value="5" grade="established"/>
+    <value name="fmt_5_6_5" value="6" grade="established"/>
+    <value name="fmt_6_5_5" value="7" grade="established"/>
+    <value name="fmt_11_11_10" value="8" grade="established"/>
+    <value name="fmt_10_11_11" value="9" grade="established"/>
+    <value name="fmt_4_4_4_4" value="10" grade="established"/>
+    <value name="fmt_1_5_5_5" value="11" grade="established"/>
+    <value name="fmt_8_8_8_8" value="12" grade="established"/>
+    <value name="fmt_2_10_10_10" value="13" grade="established"/>
+    <value name="fmt_16_16_16_16" value="14" grade="established"/>
+    <value name="dxt1" value="15" grade="inferred"/>
+    <value name="dxt3" value="16" grade="inferred"/>
+    <value name="dxt5" value="17" grade="inferred"/>
+    <value name="fmt_y8" value="18" grade="established"/>
+    <value name="fmt_avyu444" value="19" grade="established"/>
+    <value name="fmt_vyuy422" value="20" grade="established"/>
+    <value name="fmt_yvyu422" value="21" grade="established"/>
+    <value name="fmt_16_mpeg" value="22" grade="established"/>
+    <value name="fmt_16_16_mpeg" value="23" grade="established"/>
+    <value name="fmt_16f" value="24" grade="established"/>
+    <value name="fmt_16f_16f" value="25" grade="established"/>
+    <value name="fmt_16f_16f_16f_16f" value="26" grade="established"/>
+    <value name="fmt_32f" value="27" grade="established"/>
+    <value name="fmt_32f_32f" value="28" grade="established"/>
+    <value name="fmt_32f_32f_32f_32f" value="29" grade="established"/>
+    <value name="fmt_w24_fp" value="30" grade="established"/>
+    <value name="ati2n" value="31" grade="inferred"/>
+  </enum>
   <enum name="offset_micro_tile">
     <value name="linear" value="0" grade="established"/>
     <value name="tiled" value="1" grade="established"/>
@@ -66,22 +132,28 @@
     <field name="txwidth" start="0" size="11" type="uint" grade="established"/>
   </struct>
   <struct name="FORMAT1" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52" register="yes" offset="0x44c0" access="rw" count="16" stride="4" reset="unknown">
+    <doc>The R3xx guide lists format values 15 to 17 as reserved; Linux and Mesa use them for DXT1, DXT3 and DXT5 (inferred). Value 31 is the two-channel ATI2N format on the R420 (R5xx guide p. 224; Linux accepts it from the R420 up). Components are numbered from the least significant bits. The component selects choose a component, 0 or 1 for each channel of the shader input. software/linux-sn2/r300-formats.md has the byte size, the lane order and the expansion of every value.</doc>
     <field name="cache" start="27" size="5" type="uint" grade="established"/>
     <field name="tex_coord_type" start="25" size="2" type="uint" grade="established"/>
     <field name="swap_yuv" start="24" size="1" type="uint" grade="established"/>
     <field name="yuv_to_rgb" start="22" size="2" type="uint" grade="established"/>
     <field name="gamma" start="21" size="1" type="uint" grade="established"/>
-    <field name="sel_blue" start="18" size="3" type="uint" grade="established"/>
-    <field name="sel_green" start="15" size="3" type="uint" grade="established"/>
-    <field name="sel_red" start="12" size="3" type="uint" grade="established"/>
-    <field name="sel_alpha" start="9" size="3" type="uint" grade="established"/>
+    <field name="sel_blue" start="18" size="3" type="format1_sel_blue" grade="established"/>
+    <field name="sel_green" start="15" size="3" type="format1_sel_green" grade="established"/>
+    <field name="sel_red" start="12" size="3" type="format1_sel_red" grade="established"/>
+    <field name="sel_alpha" start="9" size="3" type="format1_sel_alpha" grade="established"/>
     <field name="signed_comp3" start="8" size="1" type="uint" grade="established"/>
     <field name="signed_comp2" start="7" size="1" type="uint" grade="established"/>
     <field name="signed_comp1" start="6" size="1" type="uint" grade="established"/>
     <field name="signed_comp0" start="5" size="1" type="uint" grade="established"/>
-    <field name="txformat" start="0" size="5" type="uint" grade="established"/>
+    <field name="txformat" start="0" size="5" type="format1_txformat" grade="established"/>
   </struct>
   <struct name="FORMAT2" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56" register="yes" offset="0x4500" access="rw" count="16" stride="4" reset="unknown">
+    <doc>Bits 14 to 17 are in the R5xx guide (p. 227) and not in the R3xx guide; the R300, R350 and R420 define only the pitch.</doc>
+    <field name="pow2fix2flt" start="17" size="1" type="uint" grade="inferred"/>
+    <field name="txheight_11" start="16" size="1" type="uint" grade="inferred"/>
+    <field name="txwidth_11" start="15" size="1" type="uint" grade="inferred"/>
+    <field name="txformat_msb" start="14" size="1" type="uint" grade="inferred"/>
     <field name="txpitch" start="0" size="14" type="uint" grade="established"/>
   </struct>
   <struct name="OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56" register="yes" offset="0x4540" access="rw" count="16" stride="4" reset="unknown">

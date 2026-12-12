@@ -116,17 +116,18 @@ count = 16
 stride = 0x4
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52"
+doc = "The R3xx guide lists format values 15 to 17 as reserved; Linux and Mesa use them for DXT1, DXT3 and DXT5 (inferred). Value 31 is the two-channel ATI2N format on the R420 (R5xx guide p. 224; Linux accepts it from the R420 up). Components are numbered from the least significant bits. The component selects choose a component, 0 or 1 for each channel of the shader input. software/linux-sn2/r300-formats.md has the byte size, the lane order and the expansion of every value."
 
 [registers.format1.fields]
-txformat = { bits = [4, 0], grade = "established" }
+txformat = { bits = [4, 0], grade = "established", enums = { fmt_8 = { value = 0, grade = "established" }, fmt_16 = { value = 1, grade = "established" }, fmt_4_4 = { value = 2, grade = "established" }, fmt_8_8 = { value = 3, grade = "established" }, fmt_16_16 = { value = 4, grade = "established" }, fmt_3_3_2 = { value = 5, grade = "established" }, fmt_5_6_5 = { value = 6, grade = "established" }, fmt_6_5_5 = { value = 7, grade = "established" }, fmt_11_11_10 = { value = 8, grade = "established" }, fmt_10_11_11 = { value = 9, grade = "established" }, fmt_4_4_4_4 = { value = 10, grade = "established" }, fmt_1_5_5_5 = { value = 11, grade = "established" }, fmt_8_8_8_8 = { value = 12, grade = "established" }, fmt_2_10_10_10 = { value = 13, grade = "established" }, fmt_16_16_16_16 = { value = 14, grade = "established" }, fmt_y8 = { value = 18, grade = "established" }, fmt_avyu444 = { value = 19, grade = "established" }, fmt_vyuy422 = { value = 20, grade = "established" }, fmt_yvyu422 = { value = 21, grade = "established" }, fmt_16_mpeg = { value = 22, grade = "established" }, fmt_16_16_mpeg = { value = 23, grade = "established" }, fmt_16f = { value = 24, grade = "established" }, fmt_16f_16f = { value = 25, grade = "established" }, fmt_16f_16f_16f_16f = { value = 26, grade = "established" }, fmt_32f = { value = 27, grade = "established" }, fmt_32f_32f = { value = 28, grade = "established" }, fmt_32f_32f_32f_32f = { value = 29, grade = "established" }, fmt_w24_fp = { value = 30, grade = "established" }, dxt1 = { value = 15, grade = "inferred" }, dxt3 = { value = 16, grade = "inferred" }, dxt5 = { value = 17, grade = "inferred" }, ati2n = { value = 31, grade = "inferred" } } }
 signed_comp0 = { bits = [5, 5], grade = "established" }
 signed_comp1 = { bits = [6, 6], grade = "established" }
 signed_comp2 = { bits = [7, 7], grade = "established" }
 signed_comp3 = { bits = [8, 8], grade = "established" }
-sel_alpha = { bits = [11, 9], grade = "established" }
-sel_red = { bits = [14, 12], grade = "established" }
-sel_green = { bits = [17, 15], grade = "established" }
-sel_blue = { bits = [20, 18], grade = "established" }
+sel_alpha = { bits = [11, 9], grade = "established", enums = { comp0 = { value = 0, grade = "established" }, comp1 = { value = 1, grade = "established" }, comp2 = { value = 2, grade = "established" }, comp3 = { value = 3, grade = "established" }, zero = { value = 4, grade = "established" }, one = { value = 5, grade = "established" } } }
+sel_red = { bits = [14, 12], grade = "established", enums = { comp0 = { value = 0, grade = "established" }, comp1 = { value = 1, grade = "established" }, comp2 = { value = 2, grade = "established" }, comp3 = { value = 3, grade = "established" }, zero = { value = 4, grade = "established" }, one = { value = 5, grade = "established" } } }
+sel_green = { bits = [17, 15], grade = "established", enums = { comp0 = { value = 0, grade = "established" }, comp1 = { value = 1, grade = "established" }, comp2 = { value = 2, grade = "established" }, comp3 = { value = 3, grade = "established" }, zero = { value = 4, grade = "established" }, one = { value = 5, grade = "established" } } }
+sel_blue = { bits = [20, 18], grade = "established", enums = { comp0 = { value = 0, grade = "established" }, comp1 = { value = 1, grade = "established" }, comp2 = { value = 2, grade = "established" }, comp3 = { value = 3, grade = "established" }, zero = { value = 4, grade = "established" }, one = { value = 5, grade = "established" } } }
 gamma = { bits = [21, 21], grade = "established" }
 yuv_to_rgb = { bits = [23, 22], grade = "established" }
 swap_yuv = { bits = [24, 24], grade = "established" }
@@ -141,9 +142,14 @@ count = 16
 stride = 0x4
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56"
+doc = "Bits 14 to 17 are in the R5xx guide (p. 227) and not in the R3xx guide; the R300, R350 and R420 define only the pitch."
 
 [registers.format2.fields]
 txpitch = { bits = [13, 0], grade = "established" }
+txformat_msb = { bits = [14, 14], grade = "inferred" }
+txwidth_11 = { bits = [15, 15], grade = "inferred" }
+txheight_11 = { bits = [16, 16], grade = "inferred" }
+pow2fix2flt = { bits = [17, 17], grade = "inferred" }
 
 [registers.invaltags]
 offset = 0x4100

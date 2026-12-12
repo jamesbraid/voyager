@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6 */
+/* input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678 */
 /* texture unit registers of the R300 and R350 3D engine */
 #ifndef R300_TX_GEN_H
 #define R300_TX_GEN_H
@@ -141,6 +141,15 @@
 #define R300_TX_FORMAT0_TXWIDTH_MASK                 0x7ffu
 #define R300_TX_FORMAT0_TXWIDTH_INPLACE (R300_TX_FORMAT0_TXWIDTH_MASK << R300_TX_FORMAT0_TXWIDTH_SHIFT)
 
+/*
+ * The R3xx guide lists format values 15 to 17 as reserved; Linux and Mesa use
+ * them for DXT1, DXT3 and DXT5 (inferred). Value 31 is the two-channel ATI2N
+ * format on the R420 (R5xx guide p. 224; Linux accepts it from the R420 up).
+ * Components are numbered from the least significant bits. The component
+ * selects choose a component, 0 or 1 for each channel of the shader input.
+ * software/linux-sn2/r300-formats.md has the byte size, the lane order and the
+ * expansion of every value.
+ */
 /* format1: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 52 */
 #define R300_TX_FORMAT1_OFFSET                       0x44c0u /* established */
@@ -164,15 +173,39 @@
 #define R300_TX_FORMAT1_SEL_BLUE_SHIFT               18 /* established */
 #define R300_TX_FORMAT1_SEL_BLUE_MASK                0x7u
 #define R300_TX_FORMAT1_SEL_BLUE_INPLACE (R300_TX_FORMAT1_SEL_BLUE_MASK << R300_TX_FORMAT1_SEL_BLUE_SHIFT)
+#define R300_TX_FORMAT1_SEL_BLUE_COMP0               0 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP1               1 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP2               2 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP3               3 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_ZERO                4 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_ONE                 5 /* established */
 #define R300_TX_FORMAT1_SEL_GREEN_SHIFT              15 /* established */
 #define R300_TX_FORMAT1_SEL_GREEN_MASK               0x7u
 #define R300_TX_FORMAT1_SEL_GREEN_INPLACE (R300_TX_FORMAT1_SEL_GREEN_MASK << R300_TX_FORMAT1_SEL_GREEN_SHIFT)
+#define R300_TX_FORMAT1_SEL_GREEN_COMP0              0 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP1              1 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP2              2 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP3              3 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_ZERO               4 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_ONE                5 /* established */
 #define R300_TX_FORMAT1_SEL_RED_SHIFT                12 /* established */
 #define R300_TX_FORMAT1_SEL_RED_MASK                 0x7u
 #define R300_TX_FORMAT1_SEL_RED_INPLACE (R300_TX_FORMAT1_SEL_RED_MASK << R300_TX_FORMAT1_SEL_RED_SHIFT)
+#define R300_TX_FORMAT1_SEL_RED_COMP0                0 /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP1                1 /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP2                2 /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP3                3 /* established */
+#define R300_TX_FORMAT1_SEL_RED_ZERO                 4 /* established */
+#define R300_TX_FORMAT1_SEL_RED_ONE                  5 /* established */
 #define R300_TX_FORMAT1_SEL_ALPHA_SHIFT              9 /* established */
 #define R300_TX_FORMAT1_SEL_ALPHA_MASK               0x7u
 #define R300_TX_FORMAT1_SEL_ALPHA_INPLACE (R300_TX_FORMAT1_SEL_ALPHA_MASK << R300_TX_FORMAT1_SEL_ALPHA_SHIFT)
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP0              0 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP1              1 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP2              2 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP3              3 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_ZERO               4 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_ONE                5 /* established */
 #define R300_TX_FORMAT1_SIGNED_COMP3_SHIFT           8 /* established */
 #define R300_TX_FORMAT1_SIGNED_COMP3_MASK            0x1u
 #define R300_TX_FORMAT1_SIGNED_COMP3_INPLACE (R300_TX_FORMAT1_SIGNED_COMP3_MASK << R300_TX_FORMAT1_SIGNED_COMP3_SHIFT)
@@ -188,12 +221,60 @@
 #define R300_TX_FORMAT1_TXFORMAT_SHIFT               0 /* established */
 #define R300_TX_FORMAT1_TXFORMAT_MASK                0x1fu
 #define R300_TX_FORMAT1_TXFORMAT_INPLACE (R300_TX_FORMAT1_TXFORMAT_MASK << R300_TX_FORMAT1_TXFORMAT_SHIFT)
+#define R300_TX_FORMAT1_TXFORMAT_FMT_8               0 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16              1 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_4_4             2 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_8_8             3 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_16           4 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_3_3_2           5 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_5_6_5           6 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_6_5_5           7 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_11_11_10        8 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_10_11_11        9 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_4_4_4_4         10 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_1_5_5_5         11 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_8_8_8_8         12 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_2_10_10_10      13 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_16_16_16     14 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_DXT1                15 /* inferred */
+#define R300_TX_FORMAT1_TXFORMAT_DXT3                16 /* inferred */
+#define R300_TX_FORMAT1_TXFORMAT_DXT5                17 /* inferred */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_Y8              18 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_AVYU444         19 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_VYUY422         20 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_YVYU422         21 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_MPEG         22 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_16_MPEG      23 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16F             24 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16F_16F         25 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16F_16F_16F_16F 26 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_32F             27 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_32F_32F         28 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_32F_32F_32F_32F 29 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_W24_FP          30 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_ATI2N               31 /* inferred */
 
+/*
+ * Bits 14 to 17 are in the R5xx guide (p. 227) and not in the R3xx guide; the
+ * R300, R350 and R420 define only the pitch.
+ */
 /* format2: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 56 */
 #define R300_TX_FORMAT2_OFFSET                       0x4500u /* established */
 #define R300_TX_FORMAT2_COUNT                        16
 #define R300_TX_FORMAT2_STRIDE                       4
+#define R300_TX_FORMAT2_POW2FIX2FLT_SHIFT            17 /* inferred */
+#define R300_TX_FORMAT2_POW2FIX2FLT_MASK             0x1u
+#define R300_TX_FORMAT2_POW2FIX2FLT_INPLACE (R300_TX_FORMAT2_POW2FIX2FLT_MASK << R300_TX_FORMAT2_POW2FIX2FLT_SHIFT)
+#define R300_TX_FORMAT2_TXHEIGHT_11_SHIFT            16 /* inferred */
+#define R300_TX_FORMAT2_TXHEIGHT_11_MASK             0x1u
+#define R300_TX_FORMAT2_TXHEIGHT_11_INPLACE (R300_TX_FORMAT2_TXHEIGHT_11_MASK << R300_TX_FORMAT2_TXHEIGHT_11_SHIFT)
+#define R300_TX_FORMAT2_TXWIDTH_11_SHIFT             15 /* inferred */
+#define R300_TX_FORMAT2_TXWIDTH_11_MASK              0x1u
+#define R300_TX_FORMAT2_TXWIDTH_11_INPLACE (R300_TX_FORMAT2_TXWIDTH_11_MASK << R300_TX_FORMAT2_TXWIDTH_11_SHIFT)
+#define R300_TX_FORMAT2_TXFORMAT_MSB_SHIFT           14 /* inferred */
+#define R300_TX_FORMAT2_TXFORMAT_MSB_MASK            0x1u
+#define R300_TX_FORMAT2_TXFORMAT_MSB_INPLACE (R300_TX_FORMAT2_TXFORMAT_MSB_MASK << R300_TX_FORMAT2_TXFORMAT_MSB_SHIFT)
 #define R300_TX_FORMAT2_TXPITCH_SHIFT                0 /* established */
 #define R300_TX_FORMAT2_TXPITCH_MASK                 0x3fffu
 #define R300_TX_FORMAT2_TXPITCH_INPLACE (R300_TX_FORMAT2_TXPITCH_MASK << R300_TX_FORMAT2_TXPITCH_SHIFT)

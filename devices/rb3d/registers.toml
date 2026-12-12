@@ -129,7 +129,7 @@ count = 4
 stride = 0x4
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
-doc = "The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts."
+doc = "The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format."
 
 [registers.colorpitch.fields]
 colorpitch = { bits = [13, 1], grade = "established" }
@@ -159,8 +159,12 @@ bits = [24, 21]
 grade = "established"
 
 [registers.colorpitch.fields.colorformat.enums]
+argb10101010 = { value = 0, grade = "established" }
+uv1010 = { value = 1, grade = "established" }
+ci8 = { value = 2, grade = "established" }
 argb1555 = { value = 3, grade = "established" }
 rgb565 = { value = 4, grade = "established" }
+argb2101010 = { value = 5, grade = "established" }
 argb8888 = { value = 6, grade = "established" }
 argb32323232 = { value = 7, grade = "established" }
 i8 = { value = 9, grade = "established" }
@@ -168,6 +172,7 @@ argb16161616 = { value = 10, grade = "established" }
 yuv422_vyuy = { value = 11, grade = "established" }
 yuv422_yvyu = { value = 12, grade = "established" }
 uv88 = { value = 13, grade = "established" }
+i10 = { value = 14, grade = "established" }
 argb4444 = { value = 15, grade = "established" }
 
 # Mesa r300, default tiling, 64 by 64 ARGB8888 render target.
@@ -186,6 +191,7 @@ access = "rw"
 width = 32
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14"
+doc = "The guide names the bits blue, green, red and alpha. Mesa's own comment says the swizzle of the mask was found by trial and error: for a stored lane order of C0 to C3 the bit follows the lane, so bit k gates the lane that US_OUT_FMT C(k)_SEL feeds (inferred; software/linux-sn2/r300-formats.md section 4)."
 
 [registers.color_channel_mask.fields]
 blue_mask = { bits = [0, 0], grade = "established" }
@@ -219,10 +225,11 @@ access = "rw"
 width = 32
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15"
+doc = "The guide names the three modes and gives no arithmetic or table. Mesa writes 0 (truncate) on every draw. FG_ALPHA_FUNC bit 20 is a second, separate dither enable."
 
 [registers.dither_ctl.fields]
-dither_mode = { bits = [1, 0], grade = "established" }
-alpha_dither_mode = { bits = [3, 2], grade = "established" }
+dither_mode = { bits = [1, 0], grade = "established", enums = { truncate = { value = 0, grade = "established" }, round = { value = 1, grade = "established" }, lut = { value = 2, grade = "established" } } }
+alpha_dither_mode = { bits = [3, 2], grade = "established", enums = { truncate = { value = 0, grade = "established" }, round = { value = 1, grade = "established" }, lut = { value = 2, grade = "established" } } }
 
 [registers.dstcache_ctlstat]
 offset = 0x4e4c

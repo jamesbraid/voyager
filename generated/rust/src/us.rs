@@ -1,7 +1,7 @@
 // @generated from devices/us/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90
+// input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696
 // fragment shader (unified shader) registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -276,7 +276,7 @@ pub mod tex_inst {
         }
     }
 }
-/// (established)
+/// Component C0 is stored in the least significant bits of the colour buffer word, C3 in the most significant. For a 565, 1555, 4444 or 8888 buffer Mesa  (established)
 #[allow(clippy::module_inception)]
 pub mod out_fmt {
     pub const WIDTH: u32 = 32;
@@ -302,6 +302,38 @@ pub mod out_fmt {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const ALPHA: u32 = 0; // established
+        pub const RED: u32 = 1; // established
+        pub const GREEN: u32 = 2; // established
+        pub const BLUE: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Alpha,
+            Red,
+            Green,
+            Blue,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Alpha,
+                    1 => Self::Red,
+                    2 => Self::Green,
+                    3 => Self::Blue,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Alpha => 0,
+                    Self::Red => 1,
+                    Self::Green => 2,
+                    Self::Blue => 3,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod c2_sel { // bits 13:12, established
         pub const SHIFT: u32 = 12;
@@ -311,6 +343,38 @@ pub mod out_fmt {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const ALPHA: u32 = 0; // established
+        pub const RED: u32 = 1; // established
+        pub const GREEN: u32 = 2; // established
+        pub const BLUE: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Alpha,
+            Red,
+            Green,
+            Blue,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Alpha,
+                    1 => Self::Red,
+                    2 => Self::Green,
+                    3 => Self::Blue,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Alpha => 0,
+                    Self::Red => 1,
+                    Self::Green => 2,
+                    Self::Blue => 3,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod c1_sel { // bits 11:10, established
@@ -322,6 +386,38 @@ pub mod out_fmt {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const ALPHA: u32 = 0; // established
+        pub const RED: u32 = 1; // established
+        pub const GREEN: u32 = 2; // established
+        pub const BLUE: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Alpha,
+            Red,
+            Green,
+            Blue,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Alpha,
+                    1 => Self::Red,
+                    2 => Self::Green,
+                    3 => Self::Blue,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Alpha => 0,
+                    Self::Red => 1,
+                    Self::Green => 2,
+                    Self::Blue => 3,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod c0_sel { // bits 9:8, established
         pub const SHIFT: u32 = 8;
@@ -332,6 +428,38 @@ pub mod out_fmt {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const ALPHA: u32 = 0; // established
+        pub const RED: u32 = 1; // established
+        pub const GREEN: u32 = 2; // established
+        pub const BLUE: u32 = 3; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Alpha,
+            Red,
+            Green,
+            Blue,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Alpha,
+                    1 => Self::Red,
+                    2 => Self::Green,
+                    3 => Self::Blue,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Alpha => 0,
+                    Self::Red => 1,
+                    Self::Green => 2,
+                    Self::Blue => 3,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod out_fmt { // bits 4:0, established
         pub const SHIFT: u32 = 0;
@@ -341,6 +469,106 @@ pub mod out_fmt {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const C4_8: u32 = 0; // established
+        pub const C4_10: u32 = 1; // established
+        pub const C4_10_GAMMA: u32 = 2; // established
+        pub const C_16: u32 = 3; // established
+        pub const C2_16: u32 = 4; // established
+        pub const C4_16: u32 = 5; // established
+        pub const C_16_MPEG: u32 = 6; // established
+        pub const C2_16_MPEG: u32 = 7; // established
+        pub const C2_4: u32 = 8; // established
+        pub const C_3_3_2: u32 = 9; // established
+        pub const C_6_5_6: u32 = 10; // established
+        pub const C_11_11_10: u32 = 11; // established
+        pub const C_10_11_11: u32 = 12; // established
+        pub const C_2_10_10_10: u32 = 13; // established
+        pub const UNUSED: u32 = 15; // established
+        pub const C_16_FP: u32 = 16; // established
+        pub const C2_16_FP: u32 = 17; // established
+        pub const C4_16_FP: u32 = 18; // established
+        pub const C_32_FP: u32 = 19; // established
+        pub const C2_32_FP: u32 = 20; // established
+        pub const C4_32_FP: u32 = 21; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            C48,
+            C410,
+            C410Gamma,
+            C16,
+            C216,
+            C416,
+            C16Mpeg,
+            C216Mpeg,
+            C24,
+            C332,
+            C656,
+            C111110,
+            C101111,
+            C2101010,
+            Unused,
+            C16Fp,
+            C216Fp,
+            C416Fp,
+            C32Fp,
+            C232Fp,
+            C432Fp,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::C48,
+                    1 => Self::C410,
+                    2 => Self::C410Gamma,
+                    3 => Self::C16,
+                    4 => Self::C216,
+                    5 => Self::C416,
+                    6 => Self::C16Mpeg,
+                    7 => Self::C216Mpeg,
+                    8 => Self::C24,
+                    9 => Self::C332,
+                    10 => Self::C656,
+                    11 => Self::C111110,
+                    12 => Self::C101111,
+                    13 => Self::C2101010,
+                    15 => Self::Unused,
+                    16 => Self::C16Fp,
+                    17 => Self::C216Fp,
+                    18 => Self::C416Fp,
+                    19 => Self::C32Fp,
+                    20 => Self::C232Fp,
+                    21 => Self::C432Fp,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::C48 => 0,
+                    Self::C410 => 1,
+                    Self::C410Gamma => 2,
+                    Self::C16 => 3,
+                    Self::C216 => 4,
+                    Self::C416 => 5,
+                    Self::C16Mpeg => 6,
+                    Self::C216Mpeg => 7,
+                    Self::C24 => 8,
+                    Self::C332 => 9,
+                    Self::C656 => 10,
+                    Self::C111110 => 11,
+                    Self::C101111 => 12,
+                    Self::C2101010 => 13,
+                    Self::Unused => 15,
+                    Self::C16Fp => 16,
+                    Self::C216Fp => 17,
+                    Self::C416Fp => 18,
+                    Self::C32Fp => 19,
+                    Self::C232Fp => 20,
+                    Self::C432Fp => 21,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
 }

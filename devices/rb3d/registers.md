@@ -1,7 +1,7 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 5e66418d5219b09058d756d811d7dcfa46fea9db635f13d2e8c6a22ca582c1b0 -->
+<!-- input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a -->
 
 # colour buffer registers of the R300 and R350 3D engine
 
@@ -72,6 +72,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `color_channel_mask`
 
+The guide names the bits blue, green, red and alpha. Mesa's own comment says the swizzle of the mask was found by trial and error: for a stored lane order of C0 to C3 the bit follows the lane, so bit k gates the lane that US_OUT_FMT C(k)_SEL feeds (inferred; software/linux-sn2/r300-formats.md section 4).
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 3 | `alpha_mask` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 |  |
@@ -125,13 +127,13 @@ Array of 4 registers, stride 4.
 
 ### Register `colorpitch`
 
-The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts.
+The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format.
 
 Array of 4 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24:21 | `colorformat` | established | argb1555=3, rgb565=4, argb8888=6, argb32323232=7, i8=9, argb16161616=10, yuv422_vyuy=11, yuv422_yvyu=12, uv88=13, argb4444=15 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
+| 24:21 | `colorformat` | established | argb10101010=0, uv1010=1, ci8=2, argb1555=3, rgb565=4, argb2101010=5, argb8888=6, argb32323232=7, i8=9, argb16161616=10, yuv422_vyuy=11, yuv422_yvyu=12, uv88=13, i10=14, argb4444=15 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
 | 20:19 | `colorendian` | established | no_swap=0, word_swap=1, dword_swap=2, half_dword_swap=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
 | 18:17 | `colormicrotile` | established | linear=0, tiled=1, tiled_square=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
 | 16 | `colortile` | established | linear=0, macrotiled=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
@@ -147,10 +149,12 @@ Array of 4 registers, stride 4.
 
 ### Register `dither_ctl`
 
+The guide names the three modes and gives no arithmetic or table. Mesa writes 0 (truncate) on every draw. FG_ALPHA_FUNC bit 20 is a second, separate dither enable.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 3:2 | `alpha_dither_mode` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |  |
-| 1:0 | `dither_mode` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |  |
+| 3:2 | `alpha_dither_mode` | established | truncate=0, round=1, lut=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |  |
+| 1:0 | `dither_mode` | established | truncate=0, round=1, lut=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |  |
 
 ### Register `cmask_offset`
 

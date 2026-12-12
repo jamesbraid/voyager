@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6 */
+/* input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678 */
 /* texture unit registers of the R300 and R350 3D engine */
 /* Names are R300_TX_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -71,18 +71,78 @@ FIELD(R300_TX_FORMAT1, SWAP_YUV, 24, 1) /* established */
 FIELD(R300_TX_FORMAT1, YUV_TO_RGB, 22, 2) /* established */
 FIELD(R300_TX_FORMAT1, GAMMA, 21, 1) /* established */
 FIELD(R300_TX_FORMAT1, SEL_BLUE, 18, 3) /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP0 0 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP1 1 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP2 2 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_COMP3 3 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_ZERO 4 /* established */
+#define R300_TX_FORMAT1_SEL_BLUE_ONE 5 /* established */
 FIELD(R300_TX_FORMAT1, SEL_GREEN, 15, 3) /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP0 0 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP1 1 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP2 2 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_COMP3 3 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_ZERO 4 /* established */
+#define R300_TX_FORMAT1_SEL_GREEN_ONE 5 /* established */
 FIELD(R300_TX_FORMAT1, SEL_RED, 12, 3) /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP0 0 /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP1 1 /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP2 2 /* established */
+#define R300_TX_FORMAT1_SEL_RED_COMP3 3 /* established */
+#define R300_TX_FORMAT1_SEL_RED_ZERO 4 /* established */
+#define R300_TX_FORMAT1_SEL_RED_ONE 5 /* established */
 FIELD(R300_TX_FORMAT1, SEL_ALPHA, 9, 3) /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP0 0 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP1 1 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP2 2 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_COMP3 3 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_ZERO 4 /* established */
+#define R300_TX_FORMAT1_SEL_ALPHA_ONE 5 /* established */
 FIELD(R300_TX_FORMAT1, SIGNED_COMP3, 8, 1) /* established */
 FIELD(R300_TX_FORMAT1, SIGNED_COMP2, 7, 1) /* established */
 FIELD(R300_TX_FORMAT1, SIGNED_COMP1, 6, 1) /* established */
 FIELD(R300_TX_FORMAT1, SIGNED_COMP0, 5, 1) /* established */
 FIELD(R300_TX_FORMAT1, TXFORMAT, 0, 5) /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_8 0 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16 1 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_4_4 2 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_8_8 3 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_16 4 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_3_3_2 5 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_5_6_5 6 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_6_5_5 7 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_11_11_10 8 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_10_11_11 9 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_4_4_4_4 10 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_1_5_5_5 11 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_8_8_8_8 12 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_2_10_10_10 13 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_16_16_16 14 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_DXT1 15 /* inferred */
+#define R300_TX_FORMAT1_TXFORMAT_DXT3 16 /* inferred */
+#define R300_TX_FORMAT1_TXFORMAT_DXT5 17 /* inferred */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_Y8 18 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_AVYU444 19 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_VYUY422 20 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_YVYU422 21 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_MPEG 22 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16_16_MPEG 23 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16F 24 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16F_16F 25 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_16F_16F_16F_16F 26 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_32F 27 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_32F_32F 28 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_32F_32F_32F_32F 29 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_FMT_W24_FP 30 /* established */
+#define R300_TX_FORMAT1_TXFORMAT_ATI2N 31 /* inferred */
 
 REG32(R300_TX_FORMAT2, 0x4500) /* established */
 #define R300_TX_FORMAT2_COUNT 16
 #define R300_TX_FORMAT2_STRIDE 0x4
+FIELD(R300_TX_FORMAT2, POW2FIX2FLT, 17, 1) /* inferred */
+FIELD(R300_TX_FORMAT2, TXHEIGHT_11, 16, 1) /* inferred */
+FIELD(R300_TX_FORMAT2, TXWIDTH_11, 15, 1) /* inferred */
+FIELD(R300_TX_FORMAT2, TXFORMAT_MSB, 14, 1) /* inferred */
 FIELD(R300_TX_FORMAT2, TXPITCH, 0, 14) /* established */
 
 REG32(R300_TX_OFFSET, 0x4540) /* established */

@@ -2,9 +2,56 @@
 <!-- generated from devices/us/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 b62169dcb22e1652a604f12e3b5c72e8700f4d72ed62a6959e77d21bb3effe90 -->
+<!-- input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696 -->
 <genxml unit="us" prefix="R300_US" title="fragment shader (unified shader) registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
+  <enum name="out_fmt_c3_sel">
+    <value name="alpha" value="0" grade="established"/>
+    <value name="red" value="1" grade="established"/>
+    <value name="green" value="2" grade="established"/>
+    <value name="blue" value="3" grade="established"/>
+  </enum>
+  <enum name="out_fmt_c2_sel">
+    <value name="alpha" value="0" grade="established"/>
+    <value name="red" value="1" grade="established"/>
+    <value name="green" value="2" grade="established"/>
+    <value name="blue" value="3" grade="established"/>
+  </enum>
+  <enum name="out_fmt_c1_sel">
+    <value name="alpha" value="0" grade="established"/>
+    <value name="red" value="1" grade="established"/>
+    <value name="green" value="2" grade="established"/>
+    <value name="blue" value="3" grade="established"/>
+  </enum>
+  <enum name="out_fmt_c0_sel">
+    <value name="alpha" value="0" grade="established"/>
+    <value name="red" value="1" grade="established"/>
+    <value name="green" value="2" grade="established"/>
+    <value name="blue" value="3" grade="established"/>
+  </enum>
+  <enum name="out_fmt_out_fmt">
+    <value name="c4_8" value="0" grade="established"/>
+    <value name="c4_10" value="1" grade="established"/>
+    <value name="c4_10_gamma" value="2" grade="established"/>
+    <value name="c_16" value="3" grade="established"/>
+    <value name="c2_16" value="4" grade="established"/>
+    <value name="c4_16" value="5" grade="established"/>
+    <value name="c_16_mpeg" value="6" grade="established"/>
+    <value name="c2_16_mpeg" value="7" grade="established"/>
+    <value name="c2_4" value="8" grade="established"/>
+    <value name="c_3_3_2" value="9" grade="established"/>
+    <value name="c_6_5_6" value="10" grade="established"/>
+    <value name="c_11_11_10" value="11" grade="established"/>
+    <value name="c_10_11_11" value="12" grade="established"/>
+    <value name="c_2_10_10_10" value="13" grade="established"/>
+    <value name="unused" value="15" grade="established"/>
+    <value name="c_16_fp" value="16" grade="established"/>
+    <value name="c2_16_fp" value="17" grade="established"/>
+    <value name="c4_16_fp" value="18" grade="established"/>
+    <value name="c_32_fp" value="19" grade="established"/>
+    <value name="c2_32_fp" value="20" grade="established"/>
+    <value name="c4_32_fp" value="21" grade="established"/>
+  </enum>
   <struct name="CONFIG" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66" register="yes" offset="0x4600" access="rw" reset="unknown">
     <field name="first_tex" start="3" size="1" type="uint" grade="established"/>
     <field name="nlevel" start="0" size="3" type="uint" grade="established"/>
@@ -40,12 +87,13 @@
     <field name="src_addr" start="0" size="5" type="uint" grade="established"/>
   </struct>
   <struct name="OUT_FMT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67" register="yes" offset="0x46a4" access="rw" count="4" stride="4" reset="unknown">
+    <doc>Component C0 is stored in the least significant bits of the colour buffer word, C3 in the most significant. For a 565, 1555, 4444 or 8888 buffer Mesa writes C4_8 and the lanes C0 blue, C1 green, C2 red, C3 alpha. software/linux-sn2/r300-formats.md section 4 has the lane order of every colour format.</doc>
     <field name="out_sign" start="16" size="4" type="uint" grade="established"/>
-    <field name="c3_sel" start="14" size="2" type="uint" grade="established"/>
-    <field name="c2_sel" start="12" size="2" type="uint" grade="established"/>
-    <field name="c1_sel" start="10" size="2" type="uint" grade="established"/>
-    <field name="c0_sel" start="8" size="2" type="uint" grade="established"/>
-    <field name="out_fmt" start="0" size="5" type="uint" grade="established"/>
+    <field name="c3_sel" start="14" size="2" type="out_fmt_c3_sel" grade="established"/>
+    <field name="c2_sel" start="12" size="2" type="out_fmt_c2_sel" grade="established"/>
+    <field name="c1_sel" start="10" size="2" type="out_fmt_c1_sel" grade="established"/>
+    <field name="c0_sel" start="8" size="2" type="out_fmt_c0_sel" grade="established"/>
+    <field name="out_fmt" start="0" size="5" type="out_fmt_out_fmt" grade="established"/>
   </struct>
   <struct name="W_FMT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69" register="yes" offset="0x46b4" access="rw" reset="unknown">
     <field name="w_src" start="2" size="1" type="uint" grade="established"/>

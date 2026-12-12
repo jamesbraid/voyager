@@ -1,7 +1,7 @@
 <!-- generated from devices/tx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 2d61e6f88c3e49776fd6dd81b408d7c6268c5a31906eaed9865234de74f4dfa6 -->
+<!-- input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678 -->
 
 # texture unit registers of the R300 and R350 3D engine
 
@@ -92,6 +92,8 @@ Array of 16 registers, stride 4.
 
 ### Register `format1`
 
+The R3xx guide lists format values 15 to 17 as reserved; Linux and Mesa use them for DXT1, DXT3 and DXT5 (inferred). Value 31 is the two-channel ATI2N format on the R420 (R5xx guide p. 224; Linux accepts it from the R420 up). Components are numbered from the least significant bits. The component selects choose a component, 0 or 1 for each channel of the shader input. software/linux-sn2/r300-formats.md has the byte size, the lane order and the expansion of every value.
+
 Array of 16 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
@@ -101,22 +103,28 @@ Array of 16 registers, stride 4.
 | 24 | `swap_yuv` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 | 23:22 | `yuv_to_rgb` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 | 21 | `gamma` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
-| 20:18 | `sel_blue` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
-| 17:15 | `sel_green` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
-| 14:12 | `sel_red` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
-| 11:9 | `sel_alpha` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
+| 20:18 | `sel_blue` | established | comp0=0, comp1=1, comp2=2, comp3=3, zero=4, one=5 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
+| 17:15 | `sel_green` | established | comp0=0, comp1=1, comp2=2, comp3=3, zero=4, one=5 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
+| 14:12 | `sel_red` | established | comp0=0, comp1=1, comp2=2, comp3=3, zero=4, one=5 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
+| 11:9 | `sel_alpha` | established | comp0=0, comp1=1, comp2=2, comp3=3, zero=4, one=5 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 | 8 | `signed_comp3` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 | 7 | `signed_comp2` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 | 6 | `signed_comp1` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 | 5 | `signed_comp0` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
-| 4:0 | `txformat` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
+| 4:0 | `txformat` | established | fmt_8=0, fmt_16=1, fmt_4_4=2, fmt_8_8=3, fmt_16_16=4, fmt_3_3_2=5, fmt_5_6_5=6, fmt_6_5_5=7, fmt_11_11_10=8, fmt_10_11_11=9, fmt_4_4_4_4=10, fmt_1_5_5_5=11, fmt_8_8_8_8=12, fmt_2_10_10_10=13, fmt_16_16_16_16=14, dxt1=15, dxt3=16, dxt5=17, fmt_y8=18, fmt_avyu444=19, fmt_vyuy422=20, fmt_yvyu422=21, fmt_16_mpeg=22, fmt_16_16_mpeg=23, fmt_16f=24, fmt_16f_16f=25, fmt_16f_16f_16f_16f=26, fmt_32f=27, fmt_32f_32f=28, fmt_32f_32f_32f_32f=29, fmt_w24_fp=30, ati2n=31 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |  |
 
 ### Register `format2`
+
+Bits 14 to 17 are in the R5xx guide (p. 227) and not in the R3xx guide; the R300, R350 and R420 define only the pitch.
 
 Array of 16 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
+| 17 | `pow2fix2flt` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
+| 16 | `txheight_11` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
+| 15 | `txwidth_11` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
+| 14 | `txformat_msb` | inferred |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
 | 13:0 | `txpitch` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |  |
 
 ### Register `offset`
