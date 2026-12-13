@@ -2236,3 +2236,38 @@ These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff9030121
 | 0x704 | `CP_RB_CNTL` | size, block and fetch fields | ring registration | ring size and fetch mode | at 0x42c024; bit 27 cleared at 0x42c1e0 | Inferred |
 | 0x70c | `CP_RB_RPTR_ADDR` | scratch address plus 512 | read pointer writeback | where the chip stores its read pointer | at 0x42c1cc | Inferred |
 | 0x718 | `CP_RB_WPTR_DELAY` | keeps bits 31:28 | ring registration | write pointer delay | at 0x42bfb0 | Inferred |
+
+### Shader constant registers written by the pixel-shader builder
+
+The pixel-shader builder at 0x821a00 in `fglrx_dri.so` (2908 bytes) writes shader constants 1 to 7 as four-word packets, one packet per constant. The header of constant n is 0x31300 plus 4n, a write of four words starting at 0x4c00 plus 16n, and each data word is a float from the context converted by a helper to AMD's S16E7 fixed-point format (24 bits, R3xx p. 70). The words go red, green, blue and alpha in register order, which is the order of AMD's four register arrays.
+
+| Offset | Element | Constant | Word | Setting | Effect | Header at | Rating |
+|---|---|---|---|---|---|---|---|
+| 0x4c10 | `US_ALU_CONST_R_1` | 1 | 0 | red of constant 1 | S16E7 shader constant 1 | at 0x821b44 | Inferred |
+| 0x4c14 | `US_ALU_CONST_G_1` | 1 | 1 | green of constant 1 | S16E7 shader constant 1 | at 0x821b44 | Inferred |
+| 0x4c18 | `US_ALU_CONST_B_1` | 1 | 2 | blue of constant 1 | S16E7 shader constant 1 | at 0x821b44 | Inferred |
+| 0x4c1c | `US_ALU_CONST_A_1` | 1 | 3 | alpha of constant 1 | S16E7 shader constant 1 | at 0x821b44 | Inferred |
+| 0x4c20 | `US_ALU_CONST_R_2` | 2 | 0 | red of constant 2 | S16E7 shader constant 2 | at 0x821f70 | Inferred |
+| 0x4c24 | `US_ALU_CONST_G_2` | 2 | 1 | green of constant 2 | S16E7 shader constant 2 | at 0x821f70 | Inferred |
+| 0x4c28 | `US_ALU_CONST_B_2` | 2 | 2 | blue of constant 2 | S16E7 shader constant 2 | at 0x821f70 | Inferred |
+| 0x4c2c | `US_ALU_CONST_A_2` | 2 | 3 | alpha of constant 2 | S16E7 shader constant 2 | at 0x821f70 | Inferred |
+| 0x4c30 | `US_ALU_CONST_R_3` | 3 | 0 | red of constant 3 | S16E7 shader constant 3 | at 0x822028 | Inferred |
+| 0x4c34 | `US_ALU_CONST_G_3` | 3 | 1 | green of constant 3 | S16E7 shader constant 3 | at 0x822028 | Inferred |
+| 0x4c38 | `US_ALU_CONST_B_3` | 3 | 2 | blue of constant 3 | S16E7 shader constant 3 | at 0x822028 | Inferred |
+| 0x4c3c | `US_ALU_CONST_A_3` | 3 | 3 | alpha of constant 3 | S16E7 shader constant 3 | at 0x822028 | Inferred |
+| 0x4c40 | `US_ALU_CONST_R_4` | 4 | 0 | red of constant 4 | S16E7 shader constant 4 | at 0x8220e0 | Inferred |
+| 0x4c44 | `US_ALU_CONST_G_4` | 4 | 1 | green of constant 4 | S16E7 shader constant 4 | at 0x8220e0 | Inferred |
+| 0x4c48 | `US_ALU_CONST_B_4` | 4 | 2 | blue of constant 4 | S16E7 shader constant 4 | at 0x8220e0 | Inferred |
+| 0x4c4c | `US_ALU_CONST_A_4` | 4 | 3 | alpha of constant 4 | S16E7 shader constant 4 | at 0x8220e0 | Inferred |
+| 0x4c50 | `US_ALU_CONST_R_5` | 5 | 0 | red of constant 5 | S16E7 shader constant 5 | at 0x822198 | Inferred |
+| 0x4c54 | `US_ALU_CONST_G_5` | 5 | 1 | green of constant 5 | S16E7 shader constant 5 | at 0x822198 | Inferred |
+| 0x4c58 | `US_ALU_CONST_B_5` | 5 | 2 | blue of constant 5 | S16E7 shader constant 5 | at 0x822198 | Inferred |
+| 0x4c5c | `US_ALU_CONST_A_5` | 5 | 3 | alpha of constant 5 | S16E7 shader constant 5 | at 0x822198 | Inferred |
+| 0x4c60 | `US_ALU_CONST_R_6` | 6 | 0 | red of constant 6 | S16E7 shader constant 6 | at 0x8221fc | Inferred |
+| 0x4c64 | `US_ALU_CONST_G_6` | 6 | 1 | green of constant 6 | S16E7 shader constant 6 | at 0x8221fc | Inferred |
+| 0x4c68 | `US_ALU_CONST_B_6` | 6 | 2 | blue of constant 6 | S16E7 shader constant 6 | at 0x8221fc | Inferred |
+| 0x4c6c | `US_ALU_CONST_A_6` | 6 | 3 | alpha of constant 6 | S16E7 shader constant 6 | at 0x8221fc | Inferred |
+| 0x4c70 | `US_ALU_CONST_R_7` | 7 | 0 | red of constant 7 | S16E7 shader constant 7 | at 0x822260 | Inferred |
+| 0x4c74 | `US_ALU_CONST_G_7` | 7 | 1 | green of constant 7 | S16E7 shader constant 7 | at 0x822260 | Inferred |
+| 0x4c78 | `US_ALU_CONST_B_7` | 7 | 2 | blue of constant 7 | S16E7 shader constant 7 | at 0x822260 | Inferred |
+| 0x4c7c | `US_ALU_CONST_A_7` | 7 | 3 | alpha of constant 7 | S16E7 shader constant 7 | at 0x822260 | Inferred |

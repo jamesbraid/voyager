@@ -376,34 +376,34 @@
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":377,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":378,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":379,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":380,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":381,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":382,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":383,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":384,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":385,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":386,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":387,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":388,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":389,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":390,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":391,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":392,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":393,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":394,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":395,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":396,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":397,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":398,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":399,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":400,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":401,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":402,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":403,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":404,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":405,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":406,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":407,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":380,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":381,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":382,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":383,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":384,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":385,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":386,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":387,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":388,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":389,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":390,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":391,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":392,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":393,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":394,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":395,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":396,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":397,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":398,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":399,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":400,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":401,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":402,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":403,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":404,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":405,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":406,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#shader-constant-registers-written-by-the-pixel-shader-builder","grade":"understood","row":407,"section":"Shader constant registers written by the pixel-shader builder","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":408,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":409,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":410,"section":"Colour buffer (CB)","state":"Done"}
