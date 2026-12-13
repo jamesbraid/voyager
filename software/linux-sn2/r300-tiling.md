@@ -2,6 +2,8 @@
 
 What the three 3D units (colour buffer, Z buffer, texture sampler) and the display controller do with the tile bits that Linux `radeon` and Mesa's `r300` driver declare, with one address formula for every layout combination a Mesa draw uses. It is written so a model can implement tiled colour, depth and texture without guessing, and it says where the answer is a software expectation or still unknown.
 
+Section 10 also answers three shader and vertex-stream questions: the vertex program (PVS) swizzle selects 6 and 7, the fragment ALU (US) alpha operand selects 0 to 8, and how `VAP_PROG_STREAM_CNTL` (PSC) `LAST_VEC` relates to the `3D_LOAD_VBPNTR` array count.
+
 **Grades.** *established*: stated by AMD's published register references or read in full in the named public file at the revision below. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it. Mesa and Linux describe what the chips accept. A driver author's remark about hardware behaviour in a commit message or comment is cited as a software expectation, not as a measurement. Nothing on this page is a capture of silicon or of the closed fglrx driver, and no IRIX file was read for it: the one fact that rests on a shipped IRIX binary (the block order inside a macro tile) is carried over from [tiled-scanout.md](../../devices/display/tiled-scanout.md) and graded there.
 
 **Sources.**

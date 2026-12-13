@@ -11,9 +11,13 @@ comes from the closed fglrx module; where only the fact that it exists is known,
   printed page 35) lists an XG2N graphics module as a 2U unit with two graphics pipes, zero or two Itanium 2 processors,
   0 to 24 GB of local memory and an L1 controller. The Extreme scalable guide (007-4774-001) is the other Prism edition.
   **Established.** The same document does not name the graphics chip in the pages read.
-- **Which chip sits on a Prism pipe is unknown.** No Prism document read here says R300, R350, FireGL X1 or X2, and the Onyx4
-  documents describe a different module (G2N) with the same two-pipe shape. Treating Prism as R350-based is **inferred**
-  from the shared XG2N/G2N brick description and the request's premise only.
+- **The pipe chip is an R420 in the one capture held; an R350 pipe is a caption only.** A six-pipe Prism's `lspci` lists
+  `ATI R420 JM [FireGL X3] (rev 80)` at `1002:4a4d`, each with a second function `1002:4a6d` (class `0x038000`), and
+  fglrx reports the renderer `FireGL X3-256`; the board photograph reads "ATI FireGL X3 AGP 256MB (SGI 030-2071-002
+  Rev A)". **Observed.** The Power and Team guide's figure captions also name an X2PRO-256, whose PCI ID no capture
+  shows (an R350, `1002:4e4b`, is **inferred**). The Prism documents themselves name no chip in the pages read; the
+  deskside guide gives AGP slots and no chip (**unknown**). Evidence and grades are in [the R420 delta](r420-delta.md#51-which-pipe-a-real-prism-carries)
+  and [the product inventory](../products/sgi-ati-inventory.md).
 - **The closed driver existed for SN2.** A public linux-ia64 thread (December 2014, "Rebuilding a kernel for a proprietary
   closed-source ia64 module") names SLES's `kernel-rtgfx-2.6.5-7.244` (an SN2-configured real-time-graphics kernel with its
   own source rpm) and a proprietary fglrx module tied to that exact kernel build, and a second fglrx copy that was not the
@@ -106,9 +110,42 @@ Mesa 20.3.5 `src/gallium/drivers/r300/` (read: `r300_emit.c`, `r300_reg.h`, `r30
 - **Texture formats, depth and colour buffer registers** use the `R300_TX_*`, `R300_RB3D_*` and `R300_ZB_*` families of
   `r300_reg.h`.
 
+## What an Altix 350 model has to provide
+
+A model that puts an R300 or R350 on an Altix-class host instead of a Prism pipe has two choices, and Linux behaves
+differently in each (**software expectation**, read from `radeon_kms.c`, `radeon_device.c`, `r300.c`, `radeon_agp.c` and
+`pci_regs.h` of the SN2 tree).
+
+- **As an AGP card behind a CA-style bridge.** The card carries an AGP capability, so `radeon` sets `RADEON_IS_AGP`, wants
+  a bridge driver registered for its bus and an aperture of at least 32 MiB, programs `MC_AGP_LOCATION` and `AGP_BASE`,
+  uses a 32-bit DMA mask and fetches its ring through the GART ([probe page, section 2](radeon-r350-probe-and-modeset.md#2-probe-and-init-in-order)).
+  The host side must supply the aperture, a GART in memory and a TLB flush, as the CA code in the section above lists.
+- **As a plain PCI or PCI-X function.** With no AGP capability and not PCI Express, the driver sets `RADEON_IS_PCI`,
+  builds the chip's own PCI GART table in system memory (`r100_pci_gart_init`) and sets a **32-bit** DMA mask for these
+  families, so the card's DMA targets must be reachable below 4 GiB. No bridge aperture is needed and no AGP register is
+  touched. This is the cheaper model; it is not what a Prism does.
+- **Either way** the host must supply memory BARs for the register block (BAR 2) and VRAM (BAR 0), a legacy interrupt
+  line the PROM wired (the card interrupt is not needed for GL, [section 11 of the probe page](radeon-r350-probe-and-modeset.md#11-is-the-card-interrupt-required)),
+  and a way for the card to be posted, because radeon never posts an R3xx itself.
+
+A PCI-X slot as such is not an AGP bridge, so the first choice needs the bridge model, not just a slot. Which of the two
+the real Altix 350 base I/O would give a card is a platform question in
+[the chips repository](https://github.com/jamesbraid/chips/blob/main/platforms/sn2/altix-350.md).
+
 ## What stays open for the Prism model
 
-Which chip a Prism pipe carries; whether the pipe is behind TIO-CA, a PCI-X bridge or something else; the fglrx module's
-register traffic; the X server version. None can be answered from public Linux or Mesa source. The IRIX 6.5.30 contract
-in [r300-command-stream.md](../opengl/r300-command-stream.md) and the Linux contract above agree on the shader-memory
-sequences and the packet set, and differ on the bridge (TIO-CA AGP against the Bridge family) and the microcode revision.
+The R350 variant's own PCI ID and the deskside board's chip (no capture); whether a Prism pipe is behind TIO-CA in the
+hardware sense (the PROM's TIOCA enumeration and the observed fglrx AGP lines say so; the electrical link is **inferred**);
+the ProPack, X server and fglrx versions; and the fglrx module's register traffic. The last three cannot be answered from
+public Linux or Mesa source: they would be settled by a read of the Prism guides' remaining chapters, ProPack release notes
+or a boot log. What the PROM and EFI give the display path (the ROM BAR at `0x00120000`, a copy of the ROM published by the
+EFI, no EFI graphics-output protocol that programs a mode) is in the chips repository:
+[Prism pipe enumeration](https://github.com/jamesbraid/chips/blob/main/platforms/sn2/prism-pipe-enumeration.md) and
+[the EFI VGA path](https://github.com/jamesbraid/chips/blob/main/software/firmware/snprom/efi-vga.md). The IRIX 6.5.30
+contract in [r300-command-stream.md](../opengl/r300-command-stream.md) and the Linux contract above agree on the
+shader-memory sequences and the packet set, and differ on the bridge (TIO-CA AGP against the Bridge family) and the
+microcode revision.
+
+Unknown: which userland the Prism T2 guest image carries (Mesa, libdrm, Xorg driver and versions, a compiler), and so
+whether hardware 3D can run on it. The image's file name and the kernel it holds are known, its package list is not read
+here; a listing of the image's root file system would settle it.
