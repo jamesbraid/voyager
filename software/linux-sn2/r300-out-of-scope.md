@@ -1,6 +1,6 @@
 # R300, R350 and R420 features the Linux, X.Org and Mesa stack does not need: scan-out from system memory, MSAA, Hyper-Z, CMASK and Z-mask tables
 
-Whether a model of the R300, R350 or R420 has to implement display fetch from the AGP-mapped system memory window (the GTT), multisample anti-aliasing, Hyper-Z (hierarchical Z, compressed Z, fast fill), the CMASK colour-compression RAM and the Z-mask table, for the guest software this project targets: the Linux `radeon` kernel driver, the X.Org `radeon` driver, Mesa's `r300` Gallium driver, `glxgears` and an OpenGL ES 2 client such as `es2gears`. Each section gives a verdict, the file and line that settle it, what would break if a client did ask, and the exact condition under which the verdict changes.
+Whether a model of the R300, R350 or R420 (Onyx4 FireGL X1, X2, X3; CRTC scan-out from the GTT, the AGP aperture or system memory) has to implement display fetch from the AGP-mapped system memory window (the GTT), multisample anti-aliasing, Hyper-Z (hierarchical Z, compressed Z, fast fill), the CMASK colour-compression RAM and the Z-mask table, for the guest software this project targets: the Linux `radeon` kernel driver, the X.Org `radeon` driver, Mesa's `r300` Gallium driver, `glxgears` and an OpenGL ES 2 client such as `es2gears`. Each section gives a verdict, the file and line that settle it, what would break if a client did ask, and the exact condition under which the verdict changes.
 
 It sits beside [the tiled surface page](r300-tiling.md) (section 5.2 on Hyper-Z, section 7 on scan-out), [the 3D stream page](r300-3d-stream.md) (which packets the kernel lets through) and [the format page](r300-formats.md).
 
@@ -44,11 +44,11 @@ Every other `radeon_bo_pin` call in `drivers/gpu/drm/radeon/` is for a ring, wri
 
 The R300 to R420 family takes the legacy CRTC path: `ASIC_IS_AVIVO` is `family >= CHIP_RS600` (`radeon.h:2622`), the R420 sits before it in the family list (`radeon_family.h:52, 57`), and the AtomBIOS CRTC code is used only for AVIVO or when the module parameter `r4xx_atom` is set (`radeon_display.c:712`), which defaults to 0 (`radeon_drv.c:122`).
 
-### 2.2 The CRTC address cannot name the GTT
+### 2.2 Whether the CRTC address can name the GTT is unknown
 
 The legacy CRTC address is the sum of two registers: `DISPLAY_BASE_ADDR`, which the driver sets to the start of video memory in the card's address space (`radeon_legacy_crtc.c:461, 536`; `r100.c:3840-3842`), and `CRTC_OFFSET`, an offset from it (`radeon_legacy_crtc.c:463, 545`; the pin limit of `1 << 27` above implies a 128 MB window, inferred). The driver comment on the first says "if scanout was in GTT this really wouldn't work" (`radeon_legacy_crtc.c:459`). The GTT is a separate window of the card's address space, placed by `MC_AGP_LOCATION` (see [the GTT address decode](r300-inferred-rules.md)).
 
-Whether the display controller can fetch through that window is **unknown**: the two AMD references matched in [amd-register-match.tsv](../../devices/display/amd-register-match.tsv) (the R3xx 3D guide and the M56 register reference) do not list `DISPLAY_BASE_ADDR` (row 0x23c, "neither document lists this offset"), so no public source states the display fetch path. No public software depends on it either, which is why the answer is "not needed" and not "no".
+**Short answer.** The Linux kernel never scans out from the GTT: every display buffer is pinned in video memory (2.1), and a buffer created in the GTT domain is moved to video memory first (2.3). Unknown: whether the display controller on these chips can fetch through the GTT window. It would be settled by an AMD register reference that lists `DISPLAY_BASE_ADDR` and says what an address outside the video memory window does, or by a shipped driver that programs the CRTC base into the AGP window (the IRIX driver is not read for this page). Reasons it is open: the two AMD references matched in [amd-register-match.tsv](../../devices/display/amd-register-match.tsv) (the R3xx 3D guide and the M56 register reference) do not list `DISPLAY_BASE_ADDR` (row 0x23c, "neither document lists this offset"), so no public source states the display fetch path. No public software depends on it either, which is why the answer is "not needed" and not "no".
 
 ### 2.3 What the kernel does with a buffer that is not in video memory
 
@@ -122,7 +122,7 @@ A model cannot make Mesa fall back: the ownership requests are answered by the g
 
 | Question | Why it stays open |
 |---|---|
-| Can the display controller fetch through the AGP window? | `DISPLAY_BASE_ADDR` is in no public AMD document read; no public software uses it |
+| Can the display controller fetch through the AGP window? (Unknown: the kernel never asks; an AMD register reference that lists `DISPLAY_BASE_ADDR` and its out-of-window behaviour would settle it) | `DISPLAY_BASE_ADDR` is in no public AMD document read; no public software uses it |
 | Does Hyper-Z or CMASK RAM take any video memory? | Mesa writes offset 0 and checks RAM sizes only; no AMD text read |
 | The Z-mask, HiZ and CMASK block orders | `r300_texture_desc.c` gives sizes and alignments, not an address function |
 | What the IRIX driver does for any of the four | not read for this page |
