@@ -1,6 +1,6 @@
 # R300, R350 and R420 inferred rules: second sources, resulting grades and the cheapest test for each
 
-Eight rules a model of the R300, R350 and R420 had to choose, because the first reading of the public sources rested on one source or on reasoning. For each: what a second, independent source says, whether it agrees, the grade that follows, and the smallest test whose result differs between the alternatives. The rules come from [tiled surfaces](r300-tiling.md), [points](r300-points.md) and [the R420 delta](r420-delta.md).
+Eight rules a model of the R300, R350 and R420 (FireGL X1, X2, X3; Onyx4 and Prism) had to choose, among them the sampler's macro switch (`TX_FILTER1.MACRO_SWITCH`), the Z-unit clear (`ZB_CB_CLEAR`) and the guard-band discard (`VAP_GB_*_DISC_ADJ`), because the first reading of the public sources rested on one source or on reasoning. For each: what a second, independent source says, whether it agrees, the grade that follows, and the smallest test whose result differs between the alternatives. The rules come from [tiled surfaces](r300-tiling.md), [points](r300-points.md) and [the R420 delta](r420-delta.md).
 
 **Grades.** *established*: stated by an AMD document or read in full in the named public file. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *approximation*: a stand-in a model may use, limit named. *unknown*: no public source states it. Nothing here is a capture of silicon.
 
@@ -78,6 +78,8 @@ Per chip, with both dimensions tested in both drivers:
 
 R300 and RV350 agree between the drivers. The R350 is the conflict: Mesa puts it in the `>=` group on the strength of a bug fix (commit `311ab3d468e`), the X driver leaves it strict. The R5xx text does not say which chips power up in which mode, and it states the rule on width alone.
 
+**Answer.** The model's rule, width >= 32 and height >= 16 for a 32-bit micro-tiled texture (macro tile 32 by 16), is the `>=` form with both dimensions tested. On an R350 the public drivers disagree (Mesa `>=`, the X driver strict `>`). Unknown: whether the R350 sampler tests height with `>` or `>=`, and whether it tests height at all; it would be settled by an AMD text that states the power-up mode of `TX_FILTER1.MACRO_SWITCH` per chip, or by sampling the mip chain in the cheapest test below on a real R350. Use `>=` (alternative A) as the software expectation.
+
 **Grade.** *software expectation* for "test width and height" (was *unknown*), for R300 `>` and for RV350 and later `>=`; *software expectation* for R350 `>=` too (the X driver disagrees; unchanged). The AMD width-only wording stays an open difference only for a level that is wide enough and too short.
 
 **Cheapest test.** A 128 by 32 ARGB8888 texture, macro and micro tiled, `TX_OFFSET` = 0xc, levels 0 to 3 (128 by 32, 64 by 16, 32 by 8, 16 by 4). Fill each level's memory with its own dword index and sample it 1:1 with the level forced; the result is the level's address table, which is macro-tiled or macro-linear. The macro tile at 32 bits with micro tiling is 32 by 16 pixels.
@@ -98,6 +100,8 @@ A and D agree on this chain; add a second chain 64 by 32 (levels 64x32, 32x16, 1
 **Agreement.** Neither alternative is contradicted. The text says a touched micro-tile is written whole and that the part of it outside the requested rectangle is **undefined**; it does not say the clear value fills it. An earlier reading took "full micro-tiles need to be written" to mean the clear value lands on every pixel of every touched micro block. The text supports "the block is written, the outside part is undefined", of which the exact-rectangle model is one permitted outcome (the outside part keeps its old contents) and whole-block fill is another.
 
 Mesa never gives the Z unit a partial micro block: the clear width is `align(width, 64)` and the height a whole number of macro-tile rows (`r300_texture.c:1285-1295`), it is used only for whole-surface colour clears, and the Z half is placed on a 2 KiB boundary (`r300_texture_desc.c:296-313`; `r300_blit.c:127-137, 367-378`). Mesa's commit `451a0ddb190` (2010-07-25) says an odd number of macro tiles in Y gave "memory corruption (e.g. broken fonts)", which fits a half rectangle running past the buffer and does not discriminate.
+
+**Answer.** AMD's text says a touched micro block is written whole and the untouched part is undefined, so the Z-unit clear writes at least the pixels of the rectangle. Unknown: whether the hardware fills the rest of each touched block with the clear value or leaves it unchanged. It would be settled by the 5 by 3 corner-clear test below on a real card, or by an AMD text on the Z-cache write path that states the fill; no guest can depend on either result.
 
 **Grade.** *established* that the untouched part of a partly covered micro block is undefined; the exact-rectangle write is an *approximation* that no public software can tell from the hardware. No guest can depend on either choice.
 
@@ -172,6 +176,8 @@ Four distinct sets.
 - R3xx p. 72 to 73: `VAP_GB_*_DISC_ADJ` "should be set to 1.0 for no guard band".
 
 **Agreement.** Mesa's R300 code and the R3xx text agree on the value (1.0 is the viewport edge, a larger value widens it by the half size) and say nothing about the test. The later-AMD comment supplies a centre test against that value, which is the form `|x| > adjust * w`, and Mesa's choice of a half-size margin only makes sense under it. Carrying that form to the R300 is a reading of a later part's text, not a statement about the R300. None of the sources states whether the comparison is strict, or whether `w` or its magnitude is used for a negative `w`.
+
+**Answer.** The test the model uses is: a point or line primitive is discarded when its centre lies outside the viewport widened by the discard adjust, that is `|x| > adjust * w` and the same for y with the vertical adjust (adjust 1.0 is the viewport edge). Unknown: whether the comparison is strict or non-strict at the boundary, and whether a negative `w` uses `w` or its magnitude. It would be settled by an AMD text on the vertex clip stage that states the compare, or by the three-centre test below on a real card. A model picks strict `>` and documents the choice.
 
 **Grade.** The form: *inferred* (supporting context: the shared later-AMD comment and Mesa's margin formula; no R3xx source states the test). The boundary (`>` or `>=`) and the sign of `w`: *unknown*.
 
