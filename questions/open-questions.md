@@ -1,6 +1,6 @@
 # Open questions
 
-Questions the binaries and published sources have not yet answered. One entry each: the question, every route already tried, and the next route. Open questions are listed above; answered ones are listed below, each with a link to the page that holds its answer. `AGENTS.md` section 5 gives the rules.
+Questions the binaries and published sources have not yet answered. One entry each: the question, every route already tried, and the next route. When an entry is answered, move the finding into the owning header or chapter and delete the entry. `AGENTS.md` section 5 gives the rules.
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121, `is1.o` 0a1a158cda310067, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
@@ -168,9 +168,3 @@ repository owner's approval first, and its reads must be read-only and exclude r
 - **Bridge topology under the Onyx4.** Partly answered: the PROM's inventory lists the VGA adapter directly under the bridge with no PCI-to-PCI bridge between them, so the card is inferred to be the bridge's own device ([onyx4-bus-attach.md](../software/kernel/onyx4-bus-attach.md)). Still open: whether that placement holds on the hardware. The indirect-buffer jump is written as a type-0 register pair at 0x738 ([r300-stream-kernel-contract.md](../software/model-contract/r300-stream-kernel-contract.md)); the CP packet decode for it is not on a page.
 - **Digital-output source and compositor presence on ImageSync.** Partly answered: the diagnostic takes its selector from bits 11:10 of 0x284 (first digital output) and 0x288 (second) ([olsg-sync-tests.md](../software/diagnostics/olsg-sync-tests.md)). Still open: what those bits select on the card, and whether the compositor is present. The 0x284 in [kernel-bus-objects.md](../software/kernel/kernel-bus-objects.md) is a bridge offset, not a card register. Next route: the card-register writes in the ImageSync driver, `is1.o`, read in full.
 - **Vertical blank on the ImageSync card.** Partly answered: the diagnostics read 0x5c for the wait and 0x3fc for the heads, and [olsg-sync-tests.md](../software/diagnostics/olsg-sync-tests.md) calls both R300 head registers (the 0x3fc part is inferred). Still open: whether the card has its own vertical-blank status register, which the card page keeps as 0x5c unknown.
-
-## Answered
-
-Each line gives the answer and the page that holds it.
-
-- **R300 occlusion counts and Hi-Z host access.** Answered: the occlusion-count and Hi-Z registers are laid out in [devices/pipes/registers.md](../devices/pipes/registers.md), from AMD's R3xx 3D register reference, revision 1.0 (pp. 92 to 97); the reset values there are inferred.
