@@ -25,7 +25,7 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":24,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":25,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":26,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":27,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":27,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":28,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":29,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":30,"section":"Registers read in full","state":"Done"}
@@ -93,7 +93,7 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":92,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":93,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":94,"section":"`fglrx_drv.so`","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":95,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":95,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":96,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":97,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":98,"section":"Registers read in full","state":"Done"}
@@ -234,21 +234,21 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":235,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":236,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":237,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":238,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":239,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":240,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":241,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":242,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":243,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":244,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":245,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":246,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":247,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":248,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":249,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":250,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":251,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":252,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":238,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":239,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":240,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":241,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":242,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":243,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":244,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":245,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":246,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":247,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":248,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":249,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":250,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":251,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":252,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":253,"section":"`fglrx_drv.so`","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":254,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":255,"section":"Registers read in full","state":"Done"}

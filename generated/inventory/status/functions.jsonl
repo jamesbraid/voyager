@@ -2371,7 +2371,9 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":6627,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6633,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":6634,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":6635,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6637,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":6659,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6665,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":6691,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6694,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -2391,10 +2393,23 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6791,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":6793,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":6938,"section":"2.1 Order of events","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":6977,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"references/binaries.md#opengl-libraries","grade":"named-only","row":7080,"section":"OpenGL libraries","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7153,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7161,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7179,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":7194,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7205,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":7212,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":7240,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7213,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7231,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7240,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7246,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7256,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7304,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7336,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7344,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":7352,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":7362,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":7384,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"questions/open-questions.md#command-processor-and-ring","grade":"named-only","row":7485,"section":"Command processor and ring","state":"To do"}
@@ -10020,7 +10035,9 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":19481,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19487,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":19488,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":19489,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19491,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":19513,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19519,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":19545,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19548,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -10040,10 +10057,23 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19645,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":19647,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":19792,"section":"2.1 Order of events","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":19831,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"references/binaries.md#opengl-libraries","grade":"named-only","row":19934,"section":"OpenGL libraries","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20007,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20015,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20033,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":20048,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20059,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":20066,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":20094,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20067,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20085,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20094,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20100,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20110,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20158,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20190,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20198,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":20206,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":20216,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":20238,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"questions/open-questions.md#command-processor-and-ring","grade":"named-only","row":20339,"section":"Command processor and ring","state":"To do"}
@@ -18248,7 +18278,9 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":32914,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32920,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":32921,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":32922,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32924,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":32946,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32952,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":32978,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":32981,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -18268,10 +18300,23 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33078,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33080,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":33225,"section":"2.1 Order of events","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33264,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"references/binaries.md#opengl-libraries","grade":"named-only","row":33367,"section":"OpenGL libraries","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33440,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33448,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33466,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/opengl/readings/usr-X11R6-lib-modules-dri-fglrx_dri.so.md#readings-usrx11r6libmodulesdrifglrx_driso","grade":"named-only","row":33481,"section":"Readings: `usr/X11R6/lib/modules/dri/fglrx_dri.so`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33492,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33499,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33527,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33500,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33518,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33527,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33533,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33543,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33591,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33623,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33631,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":33639,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33649,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":33671,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"questions/open-questions.md#command-processor-and-ring","grade":"named-only","row":33772,"section":"Command processor and ring","state":"To do"}
@@ -24263,11 +24308,19 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":42410,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42416,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":42417,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42422,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42422,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42428,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42438,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42450,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42452,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42466,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42475,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42497,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42513,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42538,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42545,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42546,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42580,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42586,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":42612,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42615,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -24287,6 +24340,9 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42712,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":42714,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":42718,"section":"2.1 Order of events","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42795,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42803,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":42811,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libGLcore.so.md#readings-usrx11r6libmodulesextensionslibglcoreso","grade":"located","row":43039,"section":"Readings: `usr/X11R6/lib/modules/extensions/libGLcore.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libGLcore.so.md#readings-usrx11r6libmodulesextensionslibglcoreso","grade":"located","row":43040,"section":"Readings: `usr/X11R6/lib/modules/extensions/libGLcore.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-extensions-libGLcore.so.md#readings-usrx11r6libmodulesextensionslibglcoreso","grade":"located","row":43041,"section":"Readings: `usr/X11R6/lib/modules/extensions/libGLcore.so`","state":"Partial"}
@@ -29989,11 +30045,19 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":53626,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53632,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":53633,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53638,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53638,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53644,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53654,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53666,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53668,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53682,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53691,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53713,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53729,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53754,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53761,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53762,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":53796,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53802,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/linux-sn2/r300-3d-stream.md#21-order-of-events","grade":"named-only","row":53828,"section":"2.1 Order of events","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":53831,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
@@ -30062,10 +30126,18 @@
 {"doc":"","grade":"named-only","row":57992,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":57994,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58004,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58016,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58036,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58060,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58064,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58092,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58110,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58154,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58186,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58236,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58250,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58252,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":58320,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58332,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58384,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58390,"section":"","state":"To do"}
@@ -30085,7 +30157,15 @@
 {"doc":"","grade":"named-only","row":58584,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58588,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":58950,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59040,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59072,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59104,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59188,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59411,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":59508,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59654,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59670,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":59706,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":59736,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libGL.so.md#readings-usrgfxarchip35voyager32libglso","grade":"located","row":60099,"section":"Readings: `usr/gfx/arch/IP35VOYAGER32/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libGL.so.md#readings-usrgfxarchip35voyager32libglso","grade":"located","row":60100,"section":"Readings: `usr/gfx/arch/IP35VOYAGER32/libGL.so`","state":"Partial"}
@@ -30441,10 +30521,18 @@
 {"doc":"","grade":"named-only","row":64402,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64404,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64414,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64426,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64446,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64470,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64474,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64502,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64520,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64564,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64596,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64646,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64660,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64662,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":64730,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64742,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64794,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64800,"section":"","state":"To do"}
@@ -30464,7 +30552,15 @@
 {"doc":"","grade":"named-only","row":64994,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":64998,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":65360,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":65450,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":65482,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":65514,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":65598,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":65821,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":65918,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":66064,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":66080,"section":"","state":"To do"}
+{"doc":"","grade":"named-only","row":66116,"section":"","state":"To do"}
 {"doc":"","grade":"named-only","row":66146,"section":"","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER64-libGL.so.md#readings-usrgfxarchip35voyager64libglso","grade":"located","row":66509,"section":"Readings: `usr/gfx/arch/IP35VOYAGER64/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER64-libGL.so.md#readings-usrgfxarchip35voyager64libglso","grade":"located","row":66510,"section":"Readings: `usr/gfx/arch/IP35VOYAGER64/libGL.so`","state":"Partial"}

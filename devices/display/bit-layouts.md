@@ -903,9 +903,9 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   (mask 0x1ff), V_BURST_LEVEL (mask 0x1ff) and a V_BURST_LEVEL shift of 16. Here the restore stores the value
   at 0x41c28c after loading +348 at 0x41c288. The save reads the register at 0x41d8bc and copies it to +348 at
   0x41d8c0. Inferred.
-- **0x42c** in `fglrx_drv.so`: the public `OV0_P23_V_ACCUM_INIT` (common, `radeon_reg.h`). `FIREGL_ShowOverlay` at 0x43df00 (1900 bytes) stores at 0x43e320 the value ((w24 + (w28 << 5)) << 15) | 2. w24 and w28 are the words at sp+24 and sp+28
-  that the call at 0x43e2c0 leaves there, loaded at 0x43e2ec and 0x43e2e8; the shifted w28 is written back to sp+28 at
-  0x43e310. Bit 1 is set. The pinned tables give no field layout for this register. Inferred.
+- **0x42c** in `fglrx_drv.so`: the public `OV0_P23_V_ACCUM_INIT` (common, `radeon_reg.h`).
+  `FIREGL_ShowOverlay` at 0x43df00 (1900 bytes) stores at 0x43e320 the value ((w24 + (w28 << 5)) << 15) | 2. w24 and w28 are the words at sp+24 and sp+28 that the call at 0x43e2c0 leaves there, loaded at 0x43e2ec and 0x43e2e8; the shifted w28 is written back to sp+28 at 0x43e310.
+  Bit 1 is set. The pinned tables give no field layout for this register. Inferred.
 - **0x43c** in `fglrx_drv.so`: the public `OV0_BASE_ADDR` (common). In `FIREGL_ShowOverlay` at 0x43df00 (1900 bytes), the store at 0x43e510, in the delay slot of the
   call at 0x43e50c, writes the low word of the doubleword at a5+176, loaded at 0x43e504. a5 is the doubleword at sp+96,
   loaded at 0x43e2f8. The store runs only when the word at +9204 of the record in s2 is nonzero; the branch at
@@ -945,7 +945,13 @@ was checked. The pinned Linux radeon headers (the Linux 2.6.30 tree has no `rade
 r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the offset in both spellings (`0x350` and
 `0x0350`). A name found in `radeon_reg.h` or Mesa's header alone grades `common`, not `none`.
 
-- **0x194** in `fglrx_drv.so`: **inferred** to be the GPIO pad drive-strength register. In `R200ScreenInit` the load at 0x41dc08 and the store at 0x41de58 save and restore it with the registers around it: the saving block loads, from one base pointer that it also uses for the words at 0x16c4, 0xf0, 0x8, 0x1a8 (`MDGPIO_MASK`), 0x288 and 0x88c, and stores each into the driver's saved-state area (the load of 0x194 goes to saved-state +512, and the matching `lw` at 0x41de54 reads it back); the restore block does the same in reverse through a pointer from the stack. A base that serves 0x16c4 and 0x8 is the register aperture, so these two are register accesses, which the earlier trace did not establish. The store at 0x42156c stores the word at +4 of the record in a0 (loaded at 0x421568) to register 0x194 through base register a6, which was not traced further. AMD's M56 register reference (a later chip) lists 0x194 as `GPIO_STRENGTH`, with an NMOS drive field in bits 3:0 and a PMOS field in bits 7:4, directly before `GPIOPAD_MASK` (0x198), `GPIOPAD_A` (0x19c), `GPIOPAD_EN` (0x1a0) and `GPIOPAD_Y` (0x1a4), the neighbours this module also accesses. That layout is the basis for the name here; it is not proved for the R300 or R350. The accesses at 0x421a10 and 0x4497c8 use other bases and are not claimed. The replay's two sites in the code at 0x41bc00 remain unplaced.
+- **0x194** in `fglrx_drv.so`: **inferred** to be the GPIO pad drive-strength register.
+  In `R200ScreenInit` the load at 0x41dc08 and the store at 0x41de58 save and restore it with the registers around it: the saving block loads, from one base pointer that it also uses for the words at 0x16c4, 0xf0, 0x8, 0x1a8 (`MDGPIO_MASK`), 0x288 and 0x88c, and stores each into the driver's saved-state area (the load of 0x194 goes to saved-state +512, and the matching `lw` at 0x41de54 reads it back); the restore block does the same in reverse through a pointer from the stack.
+  A base that serves 0x16c4 and 0x8 is the register aperture, so these two are register accesses, which the earlier trace did not establish.
+  The store at 0x42156c stores the word at +4 of the record in a0 (loaded at 0x421568) to register 0x194 through base register a6, which was not traced further.
+  AMD's M56 register reference (a later chip) lists 0x194 as `GPIO_STRENGTH`, with an NMOS drive field in bits 3:0 and a PMOS field in bits 7:4, directly before `GPIOPAD_MASK` (0x198), `GPIOPAD_A` (0x19c), `GPIOPAD_EN` (0x1a0) and `GPIOPAD_Y` (0x1a4), the neighbours this module also accesses.
+  That layout is the basis for the name here; it is not proved for the R300 or R350.
+  The accesses at 0x421a10 and 0x4497c8 use other bases and are not claimed. The replay's two sites in the code at 0x41bc00 remain unplaced.
 - **0x294** in `fglrx.o`: no public name. In `_r6x_EnableStereo` at 0x13b4c (260 bytes) the enable path ORs 0x3000
   into the word (the store at 0x13be8), and the disable path ANDs it with 0xffffcfff (the store at 0x13c40). Both
   use the aperture from device record +1000. So bits 13:12 form a field that stereo switches on and off as a unit.
@@ -1991,58 +1997,131 @@ grade rests on that too.
 - **0x22d8** `VAP_PVS_CODE_CNTL_1` (R3xx p. 78; `r300_reg.h` `R300_VAP_PVS_CODE_CNTL_1`): AMD's R3xx reference (page 78) gives the last instruction that reads input vertex memory in bits 9:0. `r300_reg.h` gives the same field at shift 0.
   Observed: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
 - **0x22dc** `VAP_PVS_FLOW_CNTL_OPC` (R3xx p. 79; `r300_reg.h` `R300_VAP_PVS_FLOW_CNTL_OPC`): AMD's R3xx reference (page 79) gives a 2-bit opcode for each of sixteen flow-control entries (0 none, 1 jump, 2 loop, 3 subroutine call), and `r300_reg.h` gives the same encodings. No driver routine stores a packet header for it. Inferred.
-- **0x2300** `VAP_VTX_ST_POS_0_X_4` (R3xx p. 88; `r300_reg.h` none): AMD's R3xx reference (page 88) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. `r300_reg.h` says the range from 0x2300 to 0x2ac is used for immediate vertices, without naming entries. No driver routine stores a packet header for it. Inferred.
-- **0x2304** `VAP_VTX_ST_POS_0_Y_4` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. Same immediate-vertex range as 0x2300. No driver routine stores a packet header for it. Inferred.
-- **0x2308** `VAP_VTX_ST_POS_0_Z_4` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x230c** `VAP_VTX_ST_POS_0_W_4` (R3xx p. 88; `r300_reg.h` none): AMD's R3xx reference (page 88) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2310** `VAP_VTX_ST_NORM_0_X` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. `r300_reg.h` puts this offset in the immediate-vertex range.
-  Observed: a PM4 header is stored by the TCL array-element routines (390 sites, for example `__R300TCLArrayElementV3DN3F`). Established.
-- **0x2314** `VAP_VTX_ST_NORM_0_Y` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. Observed: a PM4 header is stored by the same TCL array-element routines (390 sites). Established.
-- **0x2318** `VAP_VTX_ST_NORM_0_Z` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. Observed: a PM4 header is stored by the same TCL array-element routines (390 sites). Established.
-- **0x231c** `VAP_VTX_ST_PVMS` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2320** `VAP_VTX_ST_CLR_[0-7]_R` (R3xx p. 86; `r300_reg.h` none): AMD's R3xx reference (page 86) lists a 32-bit read-write data register per colour set, with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2324** `VAP_VTX_ST_CLR_[0-7]_G` (R3xx p. 86; `r300_reg.h` none): AMD's R3xx reference (page 86) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2328** `VAP_VTX_ST_CLR_[0-7]_B` (R3xx p. 86; `r300_reg.h` none): AMD's R3xx reference (page 86) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x232c** `VAP_VTX_ST_CLR_[0-7]_A` (R3xx p. 86; `r300_reg.h` none): AMD's R3xx reference (page 86) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x23a0** `VAP_VTX_ST_TEX_[0-7]_S` (R3xx p. 90; `r300_reg.h` none): AMD's R3xx reference (page 90) lists a 32-bit read-write data register per texture set, with no field table. Its role beyond the name is unknown. An earlier label here also named the colour arrays, which cannot start at 0x23a0 with a stride of 16 (they end at 0x2390), so the spec name stands.
-  Observed: a PM4 header is stored by the TCL array-element routines (360 sites, for example `__R300TCLArrayElementV3DC3FT02F`). Established.
-- **0x23a4** `VAP_VTX_ST_TEX_[0-7]_T` (R3xx p. 90; `r300_reg.h` none): AMD's R3xx reference (page 90) lists the same kind of data register. Its role beyond the name is unknown. The spec name stands, as at 0x23a0.
-  Observed: a PM4 header is stored by the same routines (360 sites). Established.
-- **0x23a8** `VAP_VTX_ST_TEX_[0-7]_R` (R3xx p. 90; `r300_reg.h` none): AMD's R3xx reference (page 90) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x23ac** `VAP_VTX_ST_TEX_[0-7]_Q` (R3xx p. 90; `r300_reg.h` none): AMD's R3xx reference (page 90) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2420** `VAP_VTX_ST_PNT_SPRT_SZ` (R3xx p. 88; `r300_reg.h` none): AMD's R3xx reference (page 88) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2424** `VAP_VTX_ST_DISC_FOG` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2428** `VAP_VTX_ST_SHININESS_0` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x242c** `VAP_VTX_ST_SHININESS_1` (R3xx p. 90; `r300_reg.h` none): AMD's R3xx reference (page 90) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2430** `VAP_VTX_ST_BLND_WT_[0-3]` (R3xx p. 86; `r300_reg.h` none): AMD's R3xx reference (page 86) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2440** `VAP_VTX_ST_POS_1_X` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2444** `VAP_VTX_ST_POS_1_Y` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2448** `VAP_VTX_ST_POS_1_Z` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x244c** `VAP_VTX_ST_POS_1_W` (R3xx p. 89; `r300_reg.h` none): AMD's R3xx reference (page 89) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2450** `VAP_VTX_ST_NORM_1_X` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2454** `VAP_VTX_ST_NORM_1_Y` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2458** `VAP_VTX_ST_NORM_1_Z` (R3xx p. 88; `r300_reg.h` none): AMD's R3xx reference (page 88) lists the same kind of data register. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x245c** `VAP_VTX_ST_EDGE_FLAGS` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown.
-  Observed: a PM4 header is stored by `__glim_R300DrawWireTrianglesFGL` (9 sites). Established.
-- **0x2460** `VAP_VTX_ST_USR_CLR_R` (R3xx p. 91; `r300_reg.h` none): no public name at this offset in the tables read. AMD's R3xx reference (page 91) lists a 32-bit read-write data register with no field table. Its role beyond the name is unknown. `r300_reg.h` names the next offset, 0x2464, as the colour R register, which conflicts with AMD's name for 0x2464 (see below).
-  Observed: a PM4 header is stored by the TCL array-element routines (352 sites, for example `__R300TCLArrayElementV3DC3F`). Established.
-- **0x2464** `VAP_VTX_ST_USR_CLR_G` (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_R`): the green component of the user colour in vertex state. The guide gives only a 32-bit data field, so the role is unknown beyond the name.
-  The two names conflict, so the packet site does not settle which is right. Observed: a PM4 header is stored by the TCL array-element routines (352 sites, for example `__R300TCLArrayElementV3DC3F`). Inferred. The name is contested.
-- **0x2468** `VAP_VTX_ST_USR_CLR_B` (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_G`): the blue component of the user colour in vertex state. The guide gives only a 32-bit data field, so the role is unknown beyond the name.
-  The conflict is the same as at 0x2464. Observed: a PM4 header is stored by the TCL array-element routines (352 sites, for example `__R300TCLArrayElementV3DC3F`). Inferred. The name is contested.
-- **0x246c** `VAP_VTX_ST_USR_CLR_A` (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_B`): the alpha component of the user colour in vertex state. The guide gives only a 32-bit data field, so the role is unknown beyond the name.
-  The conflict is the same as at 0x2464. Observed: a PM4 header is stored by the TCL array-element routines (176 sites, for example `__R300TCLArrayElementV3DC4F`). Inferred. The name is contested.
-- **0x2470** `VAP_VTX_ST_CLR_[0-7]_PKD` (R3xx p. 86; `r300_reg.h` none): AMD's R3xx reference (page 86) lists a write-only data register per colour set, with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2490** `VAP_VTX_ST_POS_0_X_2` (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_X_1`): AMD's R3xx reference (page 88) names it with suffix 2 and lists a write-only data register with no field table. Its role beyond the name is unknown. The suffix differs. No driver routine stores a packet header for it. Inferred.
-- **0x2494** `VAP_VTX_ST_POS_0_Y_2` (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_Y_1`): AMD's R3xx reference (page 88) lists a write-only data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x2498** `VAP_VTX_ST_NORM_0_PKD` (R3xx p. 87; `r300_reg.h` none): AMD's R3xx reference (page 87) lists a write-only data register with no field table. Its role beyond the name is unknown. No driver routine stores a packet header for it. Inferred.
-- **0x249c** `VAP_VTX_ST_USR_CLR_PKD` (R3xx p. 91; `r300_reg.h` `R300_VAP_VTX_COLOR_PKD`): AMD's R3xx reference (page 91) lists a write-only data register with no field table.
-  Its role beyond the name is unknown. Observed: a PM4 header is stored by the TCL array-element routines (180 sites, for example `__R300TCLArrayElementV3DC4UB`). Established.
-- **0x24a0** `VAP_VTX_ST_POS_0_X_3` (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_X_2`): AMD's R3xx reference (page 88) names it with suffix 3 and lists a write-only data register with no field table.
-  Its role beyond the name is unknown. The suffix differs; the register is the same. Observed: a PM4 header is stored by the TCL array-element routines (635 sites, for example `__R300TCLArrayElementV3D`). Established.
-- **0x24a4** `VAP_VTX_ST_POS_0_Y_3` (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_Y_2`): AMD's R3xx reference (page 88) lists a write-only data register with no field table. Its role beyond the name is unknown.
-  Observed: a PM4 header is stored by the TCL array-element routines (635 sites). Established.
-- **0x24a8** `VAP_VTX_ST_POS_0_Z_3` (R3xx p. 89; `r300_reg.h` `R300_VAP_VTX_POS_0_Z_2`): AMD's R3xx reference (page 89) lists a write-only data register with no field table.
-  Its role beyond the name is unknown. Observed: a PM4 header is stored by the TCL array-element routines (635 sites). Established.
-- **0x24ac** `VAP_VTX_ST_END_OF_PKT` (R3xx p. 87; `r300_reg.h` `R300_VAP_VTX_END_OF_PKT`): AMD's R3xx reference (page 87) lists a write-only data register with no field table.
-  Its role beyond the name is unknown. Observed: a PM4 header is stored by the TCL draw routines (322 sites, for example `__R300TCLDrawArrayInsertGeneralTIMMO`). Established.
+The registers from 0x2300 to 0x24ac are the immediate-vertex ports. AMD's description of vertex state control (R5xx section 7.4.6) says this input path is meant for OpenGL immediate mode and display-list processing. The shipped driver feeds it one vertex at a time: it writes the vertex's attributes to the ports in type-0 packets (the packet framing is in the [3D state page](../../software/model-contract/r300-stream-3d-state.md)), position last, and writes zero to the end-of-packet port after the last vertex. The header values below are the type-0 headers the 6.5.30 `fglrx_dri.so` builds, in the form `(words - 1) << 16 | (offset / 4)`. Rows say Inferred where the part of the vertex a port carries rests on AMD's vertex-parameter table and the GL entry point that builds the header, since neither document names the port by its role.
+
+- **0x2300** `VAP_VTX_ST_POS_0_X_4` register (R3xx p. 88; `r300_reg.h` none):
+  X word of the four-word position of vertex stream 0. X, Y, Z and W take 0x2300 to 0x230c in order, and AMD's vertex-parameter table (R5xx section 7.2) calls the first of them X0 of Position0.
+  Observed: `fglrx_dri.so` builds the four-word header 0x308c0 at 0x797804, ahead of four floats copied from a vertex array, and the one-word header 0x8c0, a write of this word alone, at 0x795e54. Inferred.
+- **0x2304** `VAP_VTX_ST_POS_0_Y_4` register (R3xx p. 89; `r300_reg.h` none):
+  Y word, the second of the four position floats that follow header 0x308c0. AMD's table names it Y0 of Position0.
+  Observed: `fglrx_dri.so` builds that header at 0x797804. Inferred.
+- **0x2308** `VAP_VTX_ST_POS_0_Z_4` register (R3xx p. 89; `r300_reg.h` none):
+  Z word, the third position float behind header 0x308c0; AMD's table names it Z0 of Position0.
+  Observed: the same four-word header is built at 0x797804 in `fglrx_dri.so`. Inferred.
+- **0x230c** `VAP_VTX_ST_POS_0_W_4` register (R3xx p. 88; `r300_reg.h` none):
+  W word, the fourth position float behind header 0x308c0. AMD's table describes W0 as either W or the reciprocal of homogeneous W.
+  Observed: the four-word header is built at 0x797804 in `fglrx_dri.so`. Inferred.
+- **0x2310** `VAP_VTX_ST_NORM_0_X` register (R3xx p. 87; `r300_reg.h` none):
+  X word of the current vertex normal. The three-word normal write covers 0x2310 to 0x2318, and AMD's table names the parts Nx0, Ny0 and Nz0.
+  Observed: `fglrx_dri.so` builds the three-word header 0x208c4 at 0x7ba400, at 0x796990 and, in the glNormal3fv handler, at 0x805358. Inferred.
+- **0x2314** `VAP_VTX_ST_NORM_0_Y` register (R3xx p. 87; `r300_reg.h` none):
+  Y word of the vertex normal, the second float behind header 0x208c4; AMD's table names it Ny0.
+  Observed: that header is built at 0x7ba400 in `fglrx_dri.so`. Inferred.
+- **0x2318** `VAP_VTX_ST_NORM_0_Z` register (R3xx p. 87; `r300_reg.h` none):
+  Z word of the vertex normal, the third float behind header 0x208c4; AMD's table names it Nz0.
+  Observed: that header is built at 0x796990 in `fglrx_dri.so`. Inferred.
+- **0x231c** `VAP_VTX_ST_PVMS` register (R3xx p. 89; `r300_reg.h` none):
+  Per-vertex matrix select for vertex blending, four 8-bit fixed-point values packed into one word (AMD's table, PVMS, a pre-transform parameter).
+  Observed: no header-shaped constant in `fglrx_dri.so` covers this offset. Inferred.
+- **0x2320** `VAP_VTX_ST_CLR_[0-7]_R` register (R3xx p. 86; `r300_reg.h` none):
+  Red word of colour set n, where set 0 is at 0x2320 and the other seven follow at 16-byte steps up to 0x2390. AMD's table lists eight colours per vertex: colour 0 is typically diffuse, colour 1 specular and colours 2 to 7 carry GL material state per vertex.
+  Observed: `fglrx_dri.so` builds the three-word header 0x208c8 for set 0 at 0x88c858, and the four-word headers 0x308cc to 0x308e4 for sets 1 to 7 at 0x755c2c, 0x755c6c, 0x755c88, 0x755ca4, 0x755cc0, 0x755cdc and 0x755cf8, each beside four floats from the driver's material records. Inferred.
+- **0x2324** `VAP_VTX_ST_CLR_[0-7]_G` register (R3xx p. 86; `r300_reg.h` none):
+  Green word of colour set n, the second float of a colour write; set 1 is the secondary colour that the glSecondaryColor3f handlers write behind the three-word header 0x208cc.
+  Observed: `fglrx_dri.so` builds that header at 0x77c458. Inferred.
+- **0x2328** `VAP_VTX_ST_CLR_[0-7]_B` register (R3xx p. 86; `r300_reg.h` none):
+  Blue word of colour set n, the third float of a colour write that starts at the set's red word.
+  Observed: `fglrx_dri.so` builds the three-word header 0x208c8 at 0x88c858 and the four-word headers from 0x755c2c. Inferred.
+- **0x232c** `VAP_VTX_ST_CLR_[0-7]_A` register (R3xx p. 86; `r300_reg.h` none):
+  Alpha word of colour set n, the fourth float, which only the four-word colour headers reach.
+  Observed: `fglrx_dri.so` builds the four-word header 0x308d0 for set 2 at 0x755c6c, and no header of set 0 reaches this word. Inferred.
+- **0x23a0** `VAP_VTX_ST_TEX_[0-7]_S` register (R3xx p. 90; `r300_reg.h` none):
+  S word of texture coordinate set n, with set 0 at 0x23a0 and the other seven at 16-byte steps up to 0x2410. Texture coordinates are floats in the order S, T, R, Q (AMD's table, texture sets 0 to 5).
+  Observed: `fglrx_dri.so` builds the three-word header 0x208e8 at 0x78c79c, the two-word header 0x108e8 at 0x7bc0dc and the glMultiTexCoord2fARB handler's copy at 0x7cb75c. Inferred.
+- **0x23a4** `VAP_VTX_ST_TEX_[0-7]_T` register (R3xx p. 90; `r300_reg.h` none):
+  T word of texture coordinate set n, the second float of a coordinate write.
+  Observed: the two-word header 0x108e8 is built at 0x7ca798 in the glTexCoord2f handler of `fglrx_dri.so`. Inferred.
+- **0x23a8** `VAP_VTX_ST_TEX_[0-7]_R` register (R3xx p. 90; `r300_reg.h` none):
+  R word of texture coordinate set n, the third float; AMD says the third and fourth coordinates have many uses.
+  Observed: `fglrx_dri.so` builds the three-word header 0x208e8 at 0x7cb99c in the glMultiTexCoord3fARB handler. Inferred.
+- **0x23ac** `VAP_VTX_ST_TEX_[0-7]_Q` register (R3xx p. 90; `r300_reg.h` none):
+  Q word of texture coordinate set n, the fourth float, written only by four-word coordinate calls.
+  Observed: `fglrx_dri.so` builds the four-word header 0x308e8 at 0x7cbbdc in the glMultiTexCoord4fARB handler. Inferred.
+- **0x2420** `VAP_VTX_ST_PNT_SPRT_SZ` register (R3xx p. 88; `r300_reg.h` none):
+  Point size modifier for point sprites, a float that applies after vertex processing (AMD's table: point size modifier, post-transform only).
+  Observed: `fglrx_dri.so` builds the one-word header 0x908 for it once, at 0x8af638, in a routine that writes blit data. Inferred.
+- **0x2424** `VAP_VTX_ST_DISC_FOG` register (R3xx p. 87; `r300_reg.h` none):
+  Discrete fog value of the vertex, a float used after vertex processing (AMD's table: fog value, post-transform only).
+  Observed: `fglrx_dri.so` builds the one-word header 0x909 at 0x79aeb0 in a primitive routine whose vertex format carries a fog term, and in nineteen more. Inferred.
+- **0x2428** `VAP_VTX_ST_SHININESS_0` register (R3xx p. 89; `r300_reg.h` none):
+  Front-face shininess exponent for per-vertex GL material support, a float (AMD's table lists Shininess0 and Shininess1 for that).
+  Observed: `fglrx_dri.so` builds the one-word header 0x90a at 0x755d0c beside the word at context offset +3120, which the glMateriali handler fills at 0x88a390 for face 0x404. Inferred.
+- **0x242c** `VAP_VTX_ST_SHININESS_1` register (R3xx p. 90; `r300_reg.h` none):
+  Back-face shininess exponent, a float, the second of the two shininess words AMD's table lists for per-vertex GL material.
+  Observed: `fglrx_dri.so` builds the one-word header 0x90b at 0x755d50 beside the word at context offset +3212, which the glMateriali handler fills for face 0x405. Inferred.
+- **0x2430** `VAP_VTX_ST_BLND_WT_[0-3]` register (R3xx p. 86; `r300_reg.h` none):
+  Vertex blend weight n, a float; the four weights take 0x2430 to 0x243c, and AMD's table lists up to five blend weights per vertex.
+  Observed: `fglrx_dri.so` builds the one-word header 0x90c at 0x7cfff4 in the glWeightfvARB handler and the headers 0x90d to 0x90f beside it at 0x79aebc, 0x79ae9c and 0x79aea4. Inferred.
+- **0x2440** `VAP_VTX_ST_POS_1_X` register (R3xx p. 89; `r300_reg.h` none):
+  X word of the second position, which AMD's table says is the vertex position for blending. The write covers X, Y, Z and W at 0x2440 to 0x244c.
+  Observed: `fglrx_dri.so` builds the four-word header 0x30910 at 0x79aef0 and the two-word and three-word forms in the glVertexStream2dATI and glVertexStream3dATI handlers at 0x81c184 and 0x81cb48. Inferred.
+- **0x2444** `VAP_VTX_ST_POS_1_Y` register (R3xx p. 89; `r300_reg.h` none):
+  Y word of the second position, the second float behind header 0x30910, 0x20910 or 0x10910.
+  Observed: `fglrx_dri.so` builds the two-word header 0x10910 at 0x81c184. Inferred.
+- **0x2448** `VAP_VTX_ST_POS_1_Z` register (R3xx p. 89; `r300_reg.h` none):
+  Z word of the second position, the third float behind header 0x30910 or 0x20910.
+  Observed: `fglrx_dri.so` builds the three-word header 0x20910 at 0x81cb48. Inferred.
+- **0x244c** `VAP_VTX_ST_POS_1_W` register (R3xx p. 89; `r300_reg.h` none):
+  W word of the second position, written only by the four-word form.
+  Observed: `fglrx_dri.so` builds the four-word header 0x30910 at 0x79aef0. Inferred.
+- **0x2450** `VAP_VTX_ST_NORM_1_X` register (R3xx p. 87; `r300_reg.h` none):
+  X word of the second vertex normal (AMD's Nx1, a pre-transform parameter beside Position1); Y and Z follow at 0x2454 and 0x2458.
+  Observed: `fglrx_dri.so` builds the three-word header 0x20914 at 0x81dcc0 in the glNormalStream3dATI handler. Inferred.
+- **0x2454** `VAP_VTX_ST_NORM_1_Y` register (R3xx p. 87; `r300_reg.h` none):
+  Y word of the second vertex normal, the second float behind header 0x20914.
+  Observed: that header is built at 0x79d3f8 in `fglrx_dri.so`. Inferred.
+- **0x2458** `VAP_VTX_ST_NORM_1_Z` register (R3xx p. 88; `r300_reg.h` none):
+  Z word of the second vertex normal, the third float behind header 0x20914.
+  Observed: that header is built at 0x81dcc0 in `fglrx_dri.so`. Inferred.
+- **0x245c** `VAP_VTX_ST_EDGE_FLAGS` register (R3xx p. 87; `r300_reg.h` none):
+  Edge flag of the vertex: one bit that says whether the edge leaving this vertex is drawn in wireframe fill (AMD's edge-flag description, R5xx section 7.4.3).
+  Observed: `fglrx_dri.so` builds the one-word header 0x917 for it at 0x7aa47c in the glEdgeFlag handler and at 0x7b4f14 in the wireframe triangle routine. Inferred.
+- **0x2460** `VAP_VTX_ST_USR_CLR_R` register (R3xx p. 91; `r300_reg.h` none):
+  Red word of the current colour, the primary colour that glColor sets (AMD calls it the user colour). Colour writes cover 0x2460 to 0x246c in the order R, G, B and A.
+  Observed: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux names 0x2464 the colour R register, one word later than the driver's red.
+- **0x2464** `VAP_VTX_ST_USR_CLR_G` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_R`):
+  Green word of the current colour, the second float of a colour write.
+  Observed: the three-word header 0x20918 starts at 0x2460, so green is its second word (0x77afd8 in `fglrx_dri.so`). Inferred.
+- **0x2468** `VAP_VTX_ST_USR_CLR_B` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_G`):
+  Blue word of the current colour, the third float of a colour write.
+  Observed: the three-word header 0x20918 puts blue third (0x77afd8 in `fglrx_dri.so`). Inferred.
+- **0x246c** `VAP_VTX_ST_USR_CLR_A` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_B`):
+  Alpha word of the current colour, written only when the call passes four floats.
+  Observed: `fglrx_dri.so` builds the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred.
+- **0x2470** `VAP_VTX_ST_CLR_[0-7]_PKD` register (R3xx p. 86; `r300_reg.h` none):
+  Packed colour word of colour set n, four 8-bit channels in one word (AMD lists the register as write-only, one per colour set at 4-byte steps from 0x2470 to 0x248c).
+  Observed: no header built in `fglrx_dri.so` reaches set 0's packed word, and the one-word header 0x91d at 0x77c5e0 writes set 1's at 0x2474. Inferred.
+- **0x2490** `VAP_VTX_ST_POS_0_X_2` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_X_1`):
+  X word of the two-component position, a write-only form that carries X and Y at 0x2490 and 0x2494 (Linux says it serves glVertex2).
+  Observed: `fglrx_dri.so` builds the two-word header 0x10924 at 0x7a8d98 in the glVertex2fv handler. Inferred.
+- **0x2494** `VAP_VTX_ST_POS_0_Y_2` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_Y_1`):
+  Y word of the two-component position, the second float behind header 0x10924.
+  Observed: that header is built at 0x7a8d98 in `fglrx_dri.so`. Inferred.
+- **0x2498** `VAP_VTX_ST_NORM_0_PKD` register (R3xx p. 87; `r300_reg.h` none):
+  Packed normal 0 word: the PKD in its name marks the single-word form of normal 0, as 0x249c does for the colour, and AMD lists it as write-only.
+  Observed: no packet header built in `fglrx_dri.so` reaches this offset. Inferred.
+- **0x249c** `VAP_VTX_ST_USR_CLR_PKD` register (R3xx p. 91; `r300_reg.h` `R300_VAP_VTX_COLOR_PKD`):
+  Packed current colour, one word of four 8-bit channels written by the glColor ub calls (AMD lists it as write-only).
+  Observed: `fglrx_dri.so` builds the one-word header 0x927 at 0x77b2cc in the glColor3ub handler and at 0x7b97c4 in a vertex-array element routine. Inferred.
+- **0x24a0** `VAP_VTX_ST_POS_0_X_3` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_X_2`):
+  X word of the three-component position that glVertex3 writes, a write-only form at 0x24a0 to 0x24a8; Linux also ties it to glVertex3.
+  Observed: `fglrx_dri.so` builds the three-word header 0x20928 at 0x7a8e18 in the glVertex3fv handler and at 0x7b9424 in a vertex-array element routine. Inferred.
+- **0x24a4** `VAP_VTX_ST_POS_0_Y_3` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_Y_2`):
+  Y word of the three-component position, the second float behind header 0x20928.
+  Observed: that header is built at 0x7a8e18 in `fglrx_dri.so`. Inferred.
+- **0x24a8** `VAP_VTX_ST_POS_0_Z_3` register (R3xx p. 89; `r300_reg.h` `R300_VAP_VTX_POS_0_Z_2`):
+  Z word of the three-component position, the last float behind header 0x20928; the element routines read at 0x7b9400 and 0x7bc080 store it as the final word of the vertex.
+  Observed: `fglrx_dri.so` builds that header at 0x7b9424 and stores its third float at 0x7b9450. Inferred.
+- **0x24ac** `VAP_VTX_ST_END_OF_PKT` register (R3xx p. 87; `r300_reg.h` `R300_VAP_VTX_END_OF_PKT`):
+  End-of-packet port. Writing 0 after the last vertex of a primitive closes the packet; AMD's vertex-flow text says an end-of-packet flag rides with the last vector.
+  Observed: `fglrx_dri.so` builds the one-word header 0x92b at 0x795f6c, and stores a zero word after it at 0x7c5058 when a draw-arrays routine finishes. Inferred.
