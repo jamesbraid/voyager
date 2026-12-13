@@ -203,98 +203,98 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":204,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":205,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":206,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"software/linux-sn2/r420-delta.md#24-pipes-tiling-registers-and-the-6-vertex-engines","grade":"understood","row":207,"section":"2.4 Pipes, tiling registers and the 6 vertex engines","state":"Done"}
-{"doc":"software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word","grade":"understood","row":208,"section":"`3D_DRAW_VBUF` (0x28) and `3D_DRAW_INDX_2` (0x36): the VF_CNTL word","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":207,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":208,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":209,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":210,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":211,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":212,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":213,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":214,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":210,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":211,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":212,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":213,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":214,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":215,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":216,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":216,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":217,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":218,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":219,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":220,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":218,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":219,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":220,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":221,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":222,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":222,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":223,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":224,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":224,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":225,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":226,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":227,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":228,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":229,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":229,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":230,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":231,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":232,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":233,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":234,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"software/linux-sn2/r420-delta.md#12-what-mesas-stream-changes","grade":"understood","row":235,"section":"1.2 What Mesa's stream changes","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":236,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":237,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":238,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":234,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":235,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":236,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":237,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":238,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":239,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":240,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":241,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":242,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":243,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":244,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":241,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":242,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":243,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":244,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":245,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":246,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":247,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":248,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":249,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":250,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":250,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":251,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"located","row":252,"section":"Vertex assembly and processing (VAP)","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":253,"section":"`fglrx_drv.so`","state":"Partial"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":254,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":255,"section":"Registers read in full","state":"Done"}
-{"doc":"software/linux-sn2/r300-points.md#41-registers","grade":"understood","row":256,"section":"4.1 Registers","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":257,"section":"Graphics backend (GB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":258,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"understood","row":256,"section":"Graphics backend (GB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"understood","row":257,"section":"Graphics backend (GB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"understood","row":258,"section":"Graphics backend (GB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":259,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":260,"section":"Graphics backend (GB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"named-only","row":261,"section":"Graphics backend (GB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"understood","row":260,"section":"Graphics backend (GB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"understood","row":261,"section":"Graphics backend (GB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":262,"section":"Texture units (TX)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":263,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":264,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":265,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":266,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":267,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":268,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":269,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"software/linux-sn2/r420-delta.md#12-what-mesas-stream-changes","grade":"understood","row":270,"section":"1.2 What Mesa's stream changes","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":271,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":272,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":273,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":274,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":275,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":276,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":277,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":278,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":279,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":280,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"software/linux-sn2/r300-fp24.md#7-edges-of-the-unit","grade":"understood","row":281,"section":"7. Edges of the unit","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":282,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":283,"section":"Geometry assembly (GA)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"named-only","row":284,"section":"Geometry assembly (GA)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":263,"section":"Texture units (TX)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":264,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":265,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":266,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":267,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":268,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":269,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":270,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":271,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":272,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":273,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":274,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":275,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":276,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":277,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":278,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":279,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":280,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":281,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":282,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":283,"section":"Geometry assembly (GA)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":284,"section":"Geometry assembly (GA)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":285,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":286,"section":"Setup and polygon offset (SU)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":286,"section":"Setup and polygon offset (SU)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":287,"section":"Setup and polygon offset (SU)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":288,"section":"Setup and polygon offset (SU)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":289,"section":"Setup and polygon offset (SU)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":290,"section":"Setup and polygon offset (SU)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":291,"section":"Setup and polygon offset (SU)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":292,"section":"Setup and polygon offset (SU)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":293,"section":"Setup and polygon offset (SU)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"named-only","row":294,"section":"Setup and polygon offset (SU)","state":"To do"}
-{"doc":"software/linux-sn2/r420-delta.md#24-pipes-tiling-registers-and-the-6-vertex-engines","grade":"understood","row":295,"section":"2.4 Pipes, tiling registers and the 6 vertex engines","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":296,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":291,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":292,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":293,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":294,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#setup-and-polygon-offset-su","grade":"understood","row":295,"section":"Setup and polygon offset (SU)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":296,"section":"Rasterizer (RS)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":297,"section":"Rasterizer (RS)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":298,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":298,"section":"Rasterizer (RS)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":299,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":300,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":301,"section":"Rasterizer (RS)","state":"To do"}
@@ -302,13 +302,13 @@
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":303,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":304,"section":"Rasterizer (RS)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":305,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":306,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":307,"section":"Scan converter and clipping (SC)","state":"To do"}
-{"doc":"software/linux-sn2/r300-points.md#3-which-pixels-a-point-covers","grade":"understood","row":308,"section":"3. Which pixels a point covers","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":309,"section":"Scan converter and clipping (SC)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":310,"section":"Scan converter and clipping (SC)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"named-only","row":311,"section":"Scan converter and clipping (SC)","state":"To do"}
-{"doc":"software/model-contract/r300-stream-clip-scissor.md#3-the-3d-scissor-registers","grade":"understood","row":312,"section":"3. The 3D scissor registers","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":306,"section":"Rasterizer (RS)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":307,"section":"Scan converter and clipping (SC)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":308,"section":"Scan converter and clipping (SC)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":309,"section":"Scan converter and clipping (SC)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":310,"section":"Scan converter and clipping (SC)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":311,"section":"Scan converter and clipping (SC)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":312,"section":"Scan converter and clipping (SC)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":313,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":314,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":315,"section":"Texture units (TX)","state":"To do"}
@@ -325,37 +325,37 @@
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":326,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":327,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":328,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":329,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":329,"section":"Texture units (TX)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":330,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":331,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":332,"section":"Texture units (TX)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":333,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":334,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":334,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":335,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":336,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":337,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":337,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":338,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":339,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":340,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":341,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":341,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":342,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":343,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":344,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":344,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":345,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":346,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":347,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":348,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":349,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":348,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":349,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":350,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":351,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":352,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":353,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":354,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":354,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":355,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":356,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":357,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":358,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":359,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":359,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":360,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":361,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":362,"section":"Fragment shader (US)","state":"To do"}
@@ -365,14 +365,14 @@
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":366,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":367,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":368,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":369,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":370,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":369,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":370,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":371,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":372,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":373,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":374,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"named-only","row":375,"section":"Fog and fragment-stage fog (FG)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":376,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":374,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":375,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":376,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":377,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":378,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":379,"section":"Fragment shader (US)","state":"Done"}
@@ -404,35 +404,35 @@
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":405,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":406,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":407,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":408,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":409,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":410,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":408,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":409,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":410,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":411,"section":"Colour buffer (CB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":412,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":413,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":414,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":412,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":413,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":414,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":415,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":416,"section":"Colour buffer (CB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":417,"section":"Colour buffer (CB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":418,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":419,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":419,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":420,"section":"Colour buffer (CB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":421,"section":"Colour buffer (CB)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":422,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":423,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":424,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":423,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":424,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":425,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":426,"section":"Colour buffer (CB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":427,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":428,"section":"Z buffer (ZB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":429,"section":"Z buffer (ZB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":430,"section":"Z buffer (ZB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":431,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":427,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":428,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":429,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":430,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":431,"section":"Z buffer (ZB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":432,"section":"Z buffer (ZB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":433,"section":"Z buffer (ZB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":434,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":433,"section":"Z buffer (ZB)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":434,"section":"Z buffer (ZB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":435,"section":"Z buffer (ZB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":436,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":436,"section":"Z buffer (ZB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":437,"section":"Z buffer (ZB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"named-only","row":438,"section":"Z buffer (ZB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":438,"section":"Z buffer (ZB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#z-buffer-zb","grade":"understood","row":439,"section":"Z buffer (ZB)","state":"Done"}
