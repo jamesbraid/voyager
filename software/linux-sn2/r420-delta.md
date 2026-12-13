@@ -412,7 +412,7 @@ Each package names the behaviour, the registers and the test.
 
 ## 9. The five rows that section 8 left open
 
-Round 9 closed what public sources can close for five rows: how a node's code-extension bits pair with its `US_CODE_ADDR` slot, what Mesa's texture mask does to addresses, the R420's AGP STATUS word, whether the Prism's board has an option ROM, and the 4x colour order. The first two come from a model of Mesa's emitter run on node lists (the vectors below are its output); the rest from public captures. Every row below gives its rating; none was run on an R420. [Fragment arithmetic](r300-fp24.md) has the number-format half of this round.
+Public sources close five rows here: how a node's code-extension bits pair with its `US_CODE_ADDR` slot, what Mesa's texture mask does to addresses, the R420's AGP STATUS word, whether the Prism's board has an option ROM, and the 4x colour order. The first two come from a model of Mesa's emitter run on node lists (the vectors below are its output); the rest from public captures. Every row below gives its rating; none was run on an R420. [Fragment arithmetic](r300-fp24.md) has the number-format half of this round.
 
 ### 9.1 `US_CODE_EXT` for two and three nodes
 
@@ -462,7 +462,7 @@ What is written for texture counts around the limits (one node, one ALU instruct
 | Texture instructions | `US_CODE_ADDR_3` as Mesa writes it | with a plain 4-bit extension | What the decoded size field gives |
 |---|---|---|---|
 | 33 | `0x10400000` | `0x10400000` | correct (end 32: bit 5 survives) |
-| 65 | `0x00400000` | `0x10400000` | **1**, not 65 (bit 6 lost); `US_CODE_OFFSET` end also loses bit 5 |
+| 65 | `0x00400000` | `0x20400000` | **1**, not 65 (bit 6 lost); `US_CODE_OFFSET` end also loses bit 5 |
 | 70 | `0x004a0000` | `0x204a0000` | **6**, not 70 |
 | 129 | `0x40400000` | `0x40400000` | correct (bit 7 survives) |
 
@@ -477,7 +477,7 @@ What is written for texture counts around the limits (one node, one ALU instruct
 | Item | Value | Source | Rating |
 |---|---|---|---|
 | Where the word sits | AGP capability at configuration offset `0x58`; STATUS is the dword at `0x5c`; Linux's register-window mirror `RADEON_AGP_STATUS` is `0x0f5c`, which is `0xf00 + 0x5c`, the same dword | `radeon_reg.h:114` ("/* PCI */"); an R420 `lspci -vv` below | observed (the offset, on an R420 JN), inferred for the FireGL X3 |
-| What a public R420 reports | `Capabilities: [58] AGP version 3.0`, `Status: RQ=256 Iso- ArqSz=0 Cal=0 SBA+ ITACoh- GART64- HTrans- 64bit- FW+ AGP3+ Rate=x4,x8` (a Mobility Radeon 9800, R420 JN, in a Dell laptop; posted 23 March 2015 at debianforum.de, thread 154554); the `Command` line of the same capture is `RQ=32 ArqSz=2 Cal=0 SBA+ AGP+ ... Rate=x4` | the post | observed |
+| What a public R420 reports | `Capabilities: [58] AGP version 3.0`, `Status: RQ=256 Iso- ArqSz=0 Cal=0 SBA+ ITACoh- GART64- HTrans- 64bit- FW+ AGP3+ Rate=x4,x8` (a Mobility Radeon 9800, R420 JN, in a Dell laptop; posted 23 March 2015 at debianforum.de, thread 154554); the `Command` line of the same capture is `RQ=32 ArqSz=2 Cal=0 SBA+ AGP+ ... Rate=x4` | the post | observed in a public post (the capture is not held here; verify before relying on it) |
 | The dword that decodes to | `0xff00021b`: request queue field `0xff` (bits 31:24), SBA (bit 9), FW (bit 4), AGP 3.0 mode (bit 3), 8x (bit 1), 4x (bit 0); calibration (12:10), `ARQSZ` (15:13), isochronous (17) and 64-bit (5) are zero | the flags decoded with the bit meanings of `PCI_AGP_STATUS_*` (`pci_regs.h:279-286`) and `RADEON_AGPv3_MODE` 0x08; the AGP 3.0 rate bits (bit 0 4x, bit 1 8x) are from the AGP 3.0 specification, not held here | inferred (decoding of printed flags) |
 | For the FireGL X3 (`4a4d`) and the R350 | two further captures of an AGP R3xx/R4xx card print the same line (a Radeon 9500 Pro, an R350 Radeon 9800 Pro, a Radeon X1650) in a search result that could not be opened; none is a FireGL, none is a Prism | search snippets only | unknown (the same word is *inferred* for the FireGL X3 and the FireGL X2, because the capability is part of the chip's own configuration block) |
 | The PROM's gate | `status & 0xa == 0xa`: bits 3 and 1. `0xff00021b & 0xa = 0xa`, so the PROM enables AGP 3.0 8x | chips repository, `prism-pipe-enumeration.md` section 4 | established (code), inferred (word) |
@@ -494,14 +494,14 @@ What is written for texture counts around the limits (one node, one ALU instruct
 |---|---|---|---|
 | The board has a video ROM | on a rack Prism's console video the card prints its own banner before the EFI starts: **`RADEON X800 ATOMBIOS A301`** on an otherwise blank screen, 204 s into a 343 s power-up capture (SAL 5.02, EFI 1.10 [14.62]; the next screens are the EFI banner with "Default Kernel VGA console device selected: [0017:00:00.00]" and then the boot manager) | the rack-Prism boot video (SGUG forum thread 404, 31 December 2020), frames 204, 210, 216 and 222 | observed |
 | It is an AtomBIOS, not a legacy BIOS | the banner names "ATOMBIOS"; Linux's own R420 path (`radeon_atombios.c`) is the one that handles it | same | observed (banner), inferred (consequence) |
-| The ROM ran | the banner appears before any EFI text (the frame 6 s earlier is the serial console's last discovery lines); the EFI itself never runs the ROM and never programs a mode (chips repository, `efi-vga.md` section 5), so the PROM's emulator executed it | frames above; the chips page | observed (text), established (code) |
+| The ROM ran | the banner appears before any EFI text (the frame 6 s earlier is the serial console's last discovery lines); the EFI itself never runs the ROM and never programs a mode (chips repository, `efi-vga.md` section 5), so the PROM's emulator executed it | frames above; the chips page | observed (banner text); inferred (that the PROM's emulator ran it) |
 | The PROM maps and shadows it | `pciio_exec_rom` maps, shadows and runs it unless `NoBiosEmu` is set; the PROM placed the ROM BAR at `0x00120000`, 128 KiB, in the 2019 serial log | chips repository `prism-pipe-enumeration.md` section 6; IRIXnet thread 849, page 2 | established (code), observed (BAR) |
 | The EFI copies it | `AltixPciDeviceInit` copies the image into pool memory and publishes it as the device's `RomImage` | chips repository `efi-vga.md` section 5 | established (code) |
 | A retail FireGL X3 carries one | a public video BIOS database lists a dump for the card with device id `1002:4a4d` (AGP, 256 MB) | a search result; the page itself could not be retrieved (HTTP 403) | observed (listing), not verified |
 | Chip behind the banner | "X800" is the retail name of the R420 board family; no FireGL name is printed | the banner | inferred that it is an R420 board (the video does not say which Prism board it is) |
 | ROM size and contents | 128 KiB window; image length and checksum not held | | unknown |
 
-**Conclusion.** The ROM exists and the PROM runs it; the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
+**Conclusion.** The ROM exists (observed) and the PROM very probably runs it (inferred); the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
 
 ### 9.5 The 4x multisample colour order
 
