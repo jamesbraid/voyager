@@ -58,7 +58,7 @@ which ones.
 
 ## How far along
 
-Most binaries and ioctls are done. The registers and functions are well short of that. The open questions are in [questions/](questions/README.md).
+Most binaries and ioctls are done. The registers and functions are well short of that. The open questions are in [questions/open-questions.md](questions/open-questions.md), indexed in [questions/](questions/README.md).
 If you spot a mistake or have a manual we don't, [open an issue](https://github.com/jamesbraid/voyager/issues).
 
 | Table | Rows | % understood | % located or better |
