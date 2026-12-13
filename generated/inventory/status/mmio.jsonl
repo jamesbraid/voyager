@@ -11,7 +11,7 @@
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":10,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":11,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":12,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":13,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":13,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":14,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":15,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":16,"section":"Registers read in full","state":"Done"}
@@ -123,6 +123,8 @@
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":122,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":123,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":124,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":125,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":126,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":127,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":128,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":129,"section":"Registers read in full","state":"Done"}
@@ -147,9 +149,9 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":148,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":149,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":150,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":151,"section":"`fglrx_drv.so`","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":152,"section":"`fglrx_drv.so`","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":153,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":151,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":152,"section":"Registers read in full","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":153,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":154,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":155,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":156,"section":"Display and engine registers written by the X module","state":"Done"}
@@ -193,7 +195,7 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":194,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":195,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":196,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":197,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#offsets-with-no-public-name","grade":"understood","row":197,"section":"Offsets with no public name","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":198,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":199,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":200,"section":"Display and engine registers written by the X module","state":"Done"}
@@ -217,7 +219,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":218,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":219,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":220,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":221,"section":"What is still unknown, and what would settle it","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":221,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":222,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":223,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":224,"section":"Vertex assembly and processing (VAP)","state":"Done"}
@@ -227,8 +229,8 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":228,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":229,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":230,"section":"Elements of the register arrays","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":231,"section":"What is still unknown, and what would settle it","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":232,"section":"What is still unknown, and what would settle it","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":231,"section":"Vertex assembly and processing (VAP)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":232,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":233,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":234,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":235,"section":"Vertex assembly and processing (VAP)","state":"Done"}
@@ -249,7 +251,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":250,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":251,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":252,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":253,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"no-software-dependency","row":253,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":254,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":255,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#graphics-backend-gb","grade":"understood","row":256,"section":"Graphics backend (GB)","state":"Done"}
@@ -338,33 +340,33 @@
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":339,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":340,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":341,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":342,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":343,"section":"What is still unknown, and what would settle it","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":342,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":343,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":344,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":345,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":346,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":347,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":348,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":349,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":350,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":351,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":352,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":353,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":350,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":351,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":352,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":353,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":354,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":355,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":356,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":357,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":358,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":355,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":356,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":357,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":358,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":359,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":360,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":361,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":362,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":363,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":360,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":361,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":362,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":363,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":364,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":365,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":366,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":367,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":368,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":365,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":366,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":367,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":368,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":369,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":370,"section":"Fog and fragment-stage fog (FG)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fog-and-fragment-stage-fog-fg","grade":"understood","row":371,"section":"Fog and fragment-stage fog (FG)","state":"Done"}

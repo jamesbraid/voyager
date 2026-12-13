@@ -345,9 +345,9 @@ because the header lists only what it can ground to a name or a field layout. Th
 | 0x294 | inferred | bits 13:12 switch together with stereo; carried in the header as `unnamed_0294` |
 | 0x350, 0x358 | inferred | public tile-origin names (`common`), same value shape as the public driver writes |
 | 0x354 | inferred | right-eye counterpart of 0x350 by pairing and by the stereo guard; no public name |
-| 0x878, 0x87c, 0x880, 0x884 | unknown (block: inferred) | in the unnamed gap of the TV-encoder block (0x840 to 0x88c); no AMD guide or public header names the four; the stored constants are read, their effect is not |
-| 0x1700 | inferred (neighbourhood) | unnamed flush-style slot before `FLUSH_1` (0x1704); written 0 beside `FLUSH_1` in `__R300BltData`; no source names it |
-| 0x26ac | unknown | only chip codes 8, 47 and 49 run the write (R200 family), not the Onyx4's R300 or R350; no source names it |
+| 0x878, 0x87c, 0x880, 0x884 | inferred (block and per-standard values) | in the unnamed gap of the TV-encoder block (0x840 to 0x88c); no AMD guide or public header names the four; the stored constants follow the TV standard number |
+| 0x1700 | inferred (neighbourhood) | unnamed flush-style slot before `FLUSH_1` (0x1704); written 0 beside `FLUSH_1` in `__R300BltData` and in a 2D-engine packet of `fglrx_dri.so`; no source names it |
+| 0x26ac | no dependency for these boards | only chip codes 8, 47 and 49 run the write, not the codes 44, 45 and 52 of the R300 and R350; no source names it |
 
 ## Registers read in full
 
@@ -998,38 +998,57 @@ r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the 
   the store of a3 = 7 sits in the delay slot of the branch at 0x44428c, so it runs before the branch lands. Unknown.
   Settling test: find every writer of the driver word at +184 and the configuration option that feeds it (the multi-view mode), then search the AMD R3xx and R5xx references and the Linux and X.Org register tables for offset 0x878 under any name; a match gives the fields a name and grades them inferred, and the mode-to-value table above becomes the evidence for each field.
   Named in no source searched (AMD R3xx and R5xx guides and M56 reference by offset; Linux, Mesa and the three X.Org trees by offset and by name). It sits in the TV-encoder block: xf86-video-ati `radeon_reg.h` names every offset from 0x840 to 0x874 (`TV_HOST_READ_DATA` to `TV_MODULATOR_CNTL2`) and then 0x888 and 0x88c, leaving 0x878 to 0x884 as the unnamed gap, and `Set_MV_Mode` also writes `TV_PRE_DAC_MUX_CNTL` (0x888) and `TV_DAC_CNTL` (0x88c); that block membership is **inferred**, the fields stay unknown.
-- **0x87c** in `fglrx_drv.so`: no public name. `Set_MV_Mode` stores at 0x444260 the value w0 | (w1 << 2) |
-  (w2 << 4) | (w3 << 6) | (w4 << 8), where w0 to w4 are the words at 0x469180, +4, +8, +12 and +16 (in
-  the `.bss` table that the routine addresses through gp). The routine does not write those words, so their
-  values come from elsewhere; not traced. Unknown.
-  Settling test: list the writers of the five `.bss` words at 0x469180 to 0x469190 (a cross-reference read of the X module), record what each writer stores for each multi-view mode, and search the same public register tables for offset 0x87c; the five two-bit lanes then get a meaning from the values the modes write.
-- **0x880** in `fglrx_drv.so`: no public name. `Set_MV_Mode` stores at 0x444300 one of four constants, chosen by the
-  word at +184 of the driver record: 0x3f7f382d for most values; 0x4d8d3030 for 1 and 4; for 0 and 2, 0x4d8d382d when
-  the byte at +188 is zero and 0x4d8d2d2d when it is not. Unknown: the constants are fixed in the code, and their
-  effect is not read.
-  Settling test: the same as for 0x878: search the AMD R3xx and R5xx references and the Linux and X.Org register
-  tables for offset 0x880 under any name, then read the writers of the word at +184 and of the byte at +188 (the
-  multi-view mode and its option) to say which mode picks each constant; a name from a table gives the constants
-  fields to be split and graded inferred, and the mode table is the evidence for each.
-- **0x884** in `fglrx_drv.so`: no public name. `Set_MV_Mode` stores at 0x444330 the low 32 bits of a 64-bit
-  constant, chosen by the word at +184: 0xb7da for 0 and 2, 0xb0cf for 1 and 4, 0xb7cf otherwise. Unknown: the
-  effect is not read.
-  Settling test: the same as for 0x880, with the offset 0x884; the three constants differ only in the byte at
-  bits 15:8 (0xb7 or 0xb0) and the byte at bits 7:0 (0xda or 0xcf), so a public layout for the offset would split them into two byte fields
-  that the mode table then explains.
-- **0x1700** in `fglrx_drv.so`: no public name. The replay attributes its one site to static code at 0x40ac40, but
-  the store is at 0x40b2bc inside `R200EngineInit` (at 0x40aa40). `sw t3,5888(s1)` writes the word that
+- **0x87c** in `fglrx_drv.so` (sha256 4f9aef0f): no public name; one of four unnamed words in the TV-encoder block between
+  `TV_MODULATOR_CNTL2` (0x874) and `TV_PRE_DAC_MUX_CNTL` (0x888). `Set_MV_Mode` at 0x4441c0 stores at 0x444260 the value
+  w0 | (w1 << 2) | (w2 << 4) | (w3 << 6) | (w4 << 8), where w0 to w4 are the words at 0x469180, +4, +8, +12 and +16
+  of a data table. `LoadTimingCode` fills that table (stores at 0x444080, 0x4440dc, 0x444114 and 0x444170) and
+  picks the contents by the word at +184 of the driver record, which the parsing code at 0x4126a0 to 0x412bc8 sets to
+  a standard number from 0 to 5 (from the BIOS TV information block, or from a configured standard name). Established.
+  The routine brackets its stores with the TV master control register 0x800 (bits 1:0 set at 0x444204, the saved
+  value restored at 0x444384) and with 0x848 and 0x85c, so the word is a per-standard TV encoder parameter. Inferred.
+  The field boundaries inside the word are unknown; no public table lists this offset. Tabulating the stores of
+  `LoadTimingCode` per standard would split the five table words.
+- **0x880** in `fglrx_drv.so` (sha256 4f9aef0f): no public name; the next unnamed word of the TV-encoder block.
+  `Set_MV_Mode` at 0x4441c0 stores at 0x444300 one of four constants chosen by the TV standard number at +184 of the
+  driver record: 0x4d8d3030 for standards 1 and 4, 0x3f7f382d for 3, 5 and any other value, and for 0 and 2 either 0x4d8d382d or
+  0x4d8d2d2d, according to the byte at +188 (0 or not; the byte is set to 1 at 0x412b6c next to standard 0). Established.
+  The constants have a top half of 0x4d8d or 0x3f7f and a low half of 0x3030, 0x382d or 0x2d2d, which fits per-standard
+  encoder settings, like its neighbours in the same routine. Inferred. Which bits carry which setting is unknown.
+- **0x884** in `fglrx_drv.so` (sha256 4f9aef0f): no public name; the last unnamed word of the TV-encoder block.
+  `Set_MV_Mode` stores at 0x444330 one of three 16-bit constants chosen by the TV standard number: 0xb7da for 0 and 2,
+  0xb0cf for 1 and 4, 0xb7cf for 3 and 5 (the `ori` instructions at 0x4443d8, 0x4443d0 and 0x44430c). Established.
+  The groups {0, 2}, {1, 4} and {3, 5} are the ones 0x880 uses and they split the standards differently from the two groups
+  of 0x878, which fits a standard-dependent encoder parameter. Inferred. What each of the two bytes sets is unknown.
+- **0x1700** in `fglrx_drv.so` (sha256 4f9aef0f): no public name. The replay attributes its one site to static code at
+  0x40ac40, but the store is at 0x40b2bc inside `R200EngineInit` (at 0x40aa40). `sw t3,5888(s1)` writes the word that
   `lw t3,8236(s0)` loads from the driver record at 0x40b2b4. The store sits in the delay slot of the branch at
   0x40b2b8 (`beq s2,s7`, which compares the routine's sixth and third arguments: `move s2,a5` at 0x40b0c4, `move s7,a2`
   at 0x40b0b8), so it runs whether or not the branch is taken. s1 is the aperture pointer that 0x40b0b4 loads from +48
   of the driver record. The name `extSECAM_K` at 0x1700 in the Radeon driver stack header 6 belongs to the
-  video-input register set, not this aperture, so it is not a match. Unknown: the role is not read.
-  The 64-bit GL module also writes 0x1700, with the value 0, in `__R300BltData` (`fglrx_dri64.so` at 0x901660), in the same set-up as a zero write to `FLUSH_1` (0x1704); the public header names `FLUSH_1` to `FLUSH_7` (0x1704 to 0x171c) and nothing at 0x1700, so 0x1700 is **inferred** to be the unnamed flush-style slot ahead of them. No AMD guide lists it.
-- **0x26ac** in `fglrx_drv.so`: no public name. `FGLInitCP` at 0x42c4c0 (720 bytes) reads the word at 0x42c640,
-  ORs 0x110 into it (bits 8 and 4) and writes it back at 0x42c648, then runs a sync. The access is reached when
-  the compares at 0x42c620, 0x42c628 and 0x42c638 send control to 0x42c640: the word at +160 of the record in s3
-  (v0) equals 8, 47 or 49 (the `li` at 0x42c618, 0x42c624 and 0x42c61c). Unknown: the bits are constants and their
-  meaning is not read.
+  video-input register set, not this aperture, so it is not a match. Established.
+  The 64-bit GL module also writes 0x1700, with the value 0, in `__R300BltData` (`fglrx_dri64.so` at 0x901660), in the same set-up as a zero write to `FLUSH_1` (0x1704); the public header names `FLUSH_1` to `FLUSH_7` (0x1704 to 0x171c) and nothing at 0x1700.
+  The 32-bit GL module (`fglrx_dri.so`, sha256 f455f9d5) has the header 0x5c0 for this offset at 30 sites; at 0x8a2390 the zero data word is at 0x8a238c, inside a 2D-engine packet that also carries the `DST_OFFSET` and `DP_GUI_MASTER_CNTL` headers (0x501 and 0x51b). So 0x1700 is a flush-style trigger slot written with zero ahead of `FLUSH_1`. Inferred.
+- **0x26ac** in `fglrx_drv.so` (sha256 4f9aef0f): no shipped software or published source depends on this register for the
+  R300 or R350 boards. `FGLInitCP` at 0x42c4c0 (720 bytes) reads the word at 0x42c640, ORs 0x110 into it (bits 8 and 4)
+  and writes it back at 0x42c648, then runs a sync, only when the word at +160 of the record in s3 equals 8, 47 or 49
+  (compares at 0x42c620, 0x42c628 and 0x42c638). The R300 and R350 boards carry chip codes 44, 45 and 52
+  ([x-driver-functions.md](../../software/xsgi/x-driver-functions.md)), which skip the write. Routes tried: the same offset in every other binary's access sites (none),
+  the header constant 0x9ab in `fglrx_dri.so` and `fglrx_dri64.so` (none), AMD's R3xx register table (no entry
+  at or near 0x26ac) and the public radeon register headers (no name). Established.
+- **0x6c** in `fglrx_drv.so` (sha256 4f9aef0f): the DDC line register of the monitor port numbered 4. `R200DisplayDDCConnected`
+  at 0x411300 maps its port argument 1, 2, 3 or 4 to the register offset 0x68, 0x64, 0x60 or 0x6c (constants at
+  0x4116c4, 0x4116d0, 0x4116dc and 0x411410) and keeps it at +416 of the driver record. For port 4 it clears bits 1:0
+  (0x411438), clears bit 17 and bit 16 in turn (0x411460, 0x411488) with waits of 13000 and 15000, samples bit 9
+  (0x4114c8) up to five times, and on a hit sets bit 16 and bit 17 and clears bit 16 again (0x411534, 0x411558, 0x411580)
+  before it calls the helper at 0x411590 with the word at +412 of the record. Established.
+  The public headers give this offset two names, `GPIO_MONIDB` and `GPIO_CRT2_DDC`, which are aliases for one register,
+  and place the data bits at 1:0, the input bits at 9:8 and the output enables at 17:16 (`radeon_reg.h` of xf86-video-ati). The sequence is a bit-banged DDC probe. Inferred.
+- **0x774** in `fglrx_drv.so` (sha256 4f9aef0f): the scratch write-back address, `SCRATCH_ADDR` in AMD's guide. `r200_EnableTimeStampWriteBack`
+  at 0x42c200 (32 bytes) stores the low 32 bits of the 8-byte word at +40 of its second argument at 0x42c204 and issues
+  a `sync` at 0x42c208. Established. The word is the bus address of the page the chip copies scratch values to (software expectation, AMD's R5xx guide). Inferred.
+- **0x770** in `fglrx_drv.so` (sha256 4f9aef0f): the scratch update mask, `SCRATCH_UMSK` in AMD's guide. The same routine at 0x42c200
+  stores 0x3f at 0x42c210, after the address store, and syncs again at 0x42c214, which enables the write-back of the low six scratch registers. Established.
+  That six bits cover scratch registers 0 to 5 is the guide's layout (software expectation). Inferred.
 
 ## Bit layouts
 
@@ -1573,15 +1592,14 @@ Four values that this page already records are decoded by the header and checked
   beyond the value 1024.
 - **Pipe-count values other than 3** (`rv300`, `r420`) and **tile sizes other than 16** are inferred from the public
   headers; the code writes only 0x17.
-- **Words of the shader instruction tables and of three vertex-array elements.** The ALU address and instruction
-  tables (four elements each from 0x46c4, 0x47c4, 0x48c4 and 0x49c4), the texture-instruction elements at 0x462c and
-  0x4630 and the vertex elements at 0x21e4, 0x2268 and 0x226c are reached by packets, but the words are assembled at
-  run time from operands. Routes tried: a scan of every header-shaped constant in `fglrx_dri.so` for these offsets,
-  which finds none; a read of the constants in the builder at 0x821a00 and in the pixel-map setup routine at 0x820c80;
-  AMD's field tables for each register. Tracing the builder's operands to its callers would settle the words.
-- **Display registers with two public names or none.** 0x6c has two Linux names, and 0x87c, 0x880, 0x884, 0x1700
-  and 0x26ac have none. Their entries above say what the code stores and stop there. The M56 and R5xx references
-  name none of them.
+- **Words written by the loop path of the shader builders.** The fixed program's words are literal (the entries from
+  0x462c to 0x49d0). The loop path of `__R300DPSetupShaderBasic` computes its address words per instruction from a mask
+  word at +0xee4 of the context (the instruction count is the bit length of the mask), the render target (the counter
+  modulo 4) and two base words held on the stack; only the header and target fields were decoded. Tracing the callers
+  of the builders for the mask and the base words would settle the rest.
+- **Field layout of the TV-encoder words.** The entries for 0x87c, 0x880 and 0x884 give the per-standard constants and
+  the standards that share each. The M56 and R5xx references name none of the three offsets, so the bit fields inside
+  the words stay open until a table of the encoder's registers is found.
 
 ## Not in the tables
 
@@ -1846,6 +1864,14 @@ grade rests on that too.
 
 ### Fragment shader (US)
 
+The pixel-copy builders `__R300DPSetupShaderBasic` and `__R300DPSetupShaderMapped1_4` in `fglrx_dri.so` (sha256 f455f9d5)
+build one fixed program: five texture loads into stack slots 0 to 4 in the mapped builder, and five ALU instruction
+pairs in the basic builder, on the path that its compare chain at 0x821dfc to 0x821ea8 selects. Instruction 0 is a multiply-add
+of slot 0 with constants 0 and 1. Instructions 1 to 4 are dot products of slot 0 with constants 2 to 5, written to the
+four channels of slot 1, which makes a four-by-four matrix product; the same builder loads constants 2 to 5 from sixteen
+floats of a matrix record (headers 0x1308 to 0x1314). The words of this program are literal constants stored at the
+addresses the entries below give. The program's purpose as a pixel-transfer matrix is inferred from the opcodes, the write masks and the loads.
+
 - **0x4600** `US_CONFIG` (R3xx p. 66; `r300_reg.h` `R300_PFS_CNTL_0`): valid indirection levels in bits 2:0 and the first-texture flag in bit 3.
   Observed: `__R300LoadCachedPSProgToHwRegs` stores a three-word packet with header 0x20001180 at 0x6f94b8, covering 0x4600 to 0x4608. The first data word is the record's value with only its low four bits kept (ANDed with 0xf at 0x6f93a4 before it is stored back). Those four bits are the two fields the guide names. `__R300DPSetupShaderBasic` also writes the literal 8 after header 0x1180 (from the window read), which sets the first-texture flag with zero levels. Established.
 - **0x4604** `US_PIXSIZE` (R3xx p. 68; `r300_reg.h` `R300_PFS_CNTL_1`): size of the pixel stack frame. Observed: the second word of the packet at 0x6f94b8 (index 0x1181), filled from a record word that is not masked. The bit width was not checked. Established.
@@ -1854,17 +1880,85 @@ grade rests on that too.
   Observed: `__R300LoadCachedPSProgToHwRegs` stores header 0x30001184 at 0x6f94e4, four words from 0x4610 to 0x461c, filled from record words. Established.
 - **0x4620** `US_TEX_INST_[0-31]` register (R3xx p. 68; `r300_reg.h` `R300_PFS_TEXI_0`): one texture instruction per row.
   Observed: `__R300DPSetupShaderBasic` stores header 0x1188 at 0x821d48 with the literal 0x00008000 after it, which sets the operation field to 1 and the other fields to zero. Only the window around that store was read. Inferred.
+- **0x462c** `US_TEX_INST_[0-31]` entry 3 (R3xx p. 68): the load that fills stack slot 3 from texture unit 3.
+  `__R300DPSetupShaderMapped1_4` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x118b at 0x8214a4
+  and the constant 0x98c0 at 0x821428. The fields of 0x4620 give instruction 1 (load), texture id 3, destination slot 3
+  and source slot 0. The stores run only when the word at +0x468f0 of the context is zero; a nonzero word sends the
+  routine to its other variant at 0x8214f0. Inferred.
+- **0x4630** `US_TEX_INST_[0-31]` entry 4 (R3xx p. 68): the last of five texture loads, from unit 4 into slot 4.
+  In the same builder the header 0x118c goes into the buffer at 0x821410 and the constant 0xa100 at 0x8214b0; the
+  `dli` that makes the constant is at 0x8213d4. The word is again a load with source slot 0, so all five loads share
+  one source slot and differ only in texture and destination numbers. Inferred.
 - **0x46a4** `US_OUT_FMT_[0-3]` (R3xx p. 67; `r300_reg.h` none): output format and component selects for up to four targets. Observed: `__R300DPPixelShaderOp` builds a header from 0x11a9 ORed with a register the window does not trace, at 0x822b4c. The data word that follows was not traced.
   No v6.6 Linux name was found at this offset. Inferred.
 - **0x46b4** `US_W_FMT` (R3xx p. 69; `r300_reg.h` none): depth output format and source. Observed: `__R300LoadCachedPSProgToHwRegs` stores header 0x11ad at 0x6f94d0 with one data word from the record, stored at 0x6f94ec after the header.
   No v6.6 Linux name was found. Established.
 - **0x46c0** `US_ALU_RGB_ADDR_[0-63]` (R3xx p. 61; `r300_reg.h` `R300_PFS_INSTR1_0`): colour ALU operand and destination addresses.
   Observed: `__R300DPSetupShaderBasic` writes header 0x11b0 into the per-shader state records (around 0x821ed8 and 0x821b9c). The data words were not traced. Inferred.
+- **0x46c4** `US_ALU_RGB_ADDR_[0-63]` entry 1 (R3xx p. 61): operand and destination addresses of the first dot product.
+  `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x11b1 at 0x821ecc and the word 0x00861880
+  at 0x821f24 on its fixed-program path. The fields are source 0 slot 0, source 1 constant 2, source 2 constant 1,
+  destination slot 1 and a colour write mask of 1, so only the first colour channel of slot 1 is written. Inferred.
+  The loop path of the same routine stores header 0x11b0 plus the instruction counter, with the counter modulo 4 in
+  bits 30:29 (the shift at 0x821c8c), which makes instruction n write render target n mod 4. Established.
+- **0x46c8** `US_ALU_RGB_ADDR_[0-63]` entry 2 (R3xx p. 61): addresses for the second dot product.
+  The fixed program of `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) puts header 0x11b2 into the buffer at 0x821fd0 and the word 0x010618c0 at 0x821ffc.
+  Source 1 is now constant 3 while source 0 stays slot 0 and source 2 stays constant 1; the destination stays
+  slot 1 and the colour write mask becomes 2, which picks the second channel. Inferred.
+- **0x46cc** `US_ALU_RGB_ADDR_[0-63]` entry 3 (R3xx p. 61): the third dot product's addresses, third of the colour channels.
+  Its header 0x11b3 is stored at 0x822084 and the word 0x02061900 at 0x8220b4, both in `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5).
+  Source 1 is constant 4, the destination is slot 1 and the write mask is 4, the third channel. Inferred.
+- **0x46d0** `US_ALU_RGB_ADDR_[0-63]` entry 4 (R3xx p. 61): the last instruction's colour-half addresses.
+  `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x11b4 at 0x822140 and the word 0x00061940 at 0x82216c.
+  Source 1 is constant 5 and the destination is slot 1, but the colour write mask is 0, so no colour channel is written
+  and the instruction's result reaches slot 1 through the alpha half. Inferred.
 - **0x47c0** `US_ALU_ALPHA_ADDR_[0-63]` (R3xx p. 58; `r300_reg.h` `R300_PFS_INSTR3_0`): alpha ALU operand and destination addresses.
   Observed: `__R300DPSetupShaderBasic` writes header 0x11f0 in the same state records. The data words were not traced. Inferred.
+- **0x47c4** `US_ALU_ALPHA_ADDR_[0-63]` entry 1 (R3xx p. 58): the alpha half's addresses for the first dot product.
+  In `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) header 0x11f1 is stored at 0x821ebc
+  and the word 0x00061880 at 0x821f0c. The address fields repeat the colour half (slot 0, constants 2 and 1,
+  destination slot 1) and the alpha write bit is 0, so this instruction leaves alpha alone. Inferred.
+  The loop path stores the counter modulo 4 in bits 26:25 (the shift at 0x821c2c) of the same word. Established.
+- **0x47c8** `US_ALU_ALPHA_ADDR_[0-63]` entry 2 (R3xx p. 58): the second alpha-half address word, 0x000618c0.
+  The fixed path of `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) writes its header 0x11f2 at 0x821fbc and the word at 0x821fe8.
+  Source 1 is constant 3 and the alpha write bit is still 0. Inferred.
+- **0x47cc** `US_ALU_ALPHA_ADDR_[0-63]` entry 3 (R3xx p. 58): the third alpha-half word, 0x00061900, with header 0x11f3.
+  The stores are at 0x822074 for the header and 0x8220a0 for the word, in `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5). Source 1 is constant 4.
+  Alpha stays unwritten here as well. Inferred.
+- **0x47d0** `US_ALU_ALPHA_ADDR_[0-63]` entry 4 (R3xx p. 58): the only alpha-half word that enables the alpha write.
+  `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x11f4 at 0x82212c and the word 0x00861940 at 0x822158.
+  Source 1 is constant 5, and bit 23 is set, so the fourth dot product's alpha-half result is stored in slot 1. Inferred.
 - **0x48c0** `US_ALU_RGB_INST_[0-63]` register (R3xx p. 62; `r300_reg.h` `R300_PFS_INSTR0_0`): colour ALU operation and operand selects.
   Observed: `__R300DPSetupShaderBasic` writes header 0x1230 in the same state records. The data words were not traced. Inferred.
+- **0x48c4** `US_ALU_RGB_INST_[0-63]` entry 1 (R3xx p. 62): the colour word of the first dot product.
+  The packet for it comes from `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5): header 0x1231 at 0x821ed4,
+  data word 0x01020200 at 0x821f30. The word of the setup instruction before it is 0x00020200. Only bit 24 differs, which moves the
+  opcode from multiply-add to the four-component dot product. The operand selects are unchanged and
+  no modifier, output scale or clamp is set. Inferred.
+- **0x48c8** `US_ALU_RGB_INST_[0-63]` entry 2 (R3xx p. 62): the second dot product's colour word.
+  The fixed path of `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x1232 at 0x821fd8 and the word 0x01020200 at 0x82200c.
+  It equals the word of entry 1: the operation is the same for every channel and only the address words choose the
+  constant row and the destination channel. Inferred.
+- **0x48cc** `US_ALU_RGB_INST_[0-63]` entry 3 (R3xx p. 62): the third copy of the dot-product word 0x01020200.
+  Header 0x1233 is stored at 0x82208c and the word at 0x8220c4 (in `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5)).
+  Four identical operation words with four different address pairs are all a matrix product needs here. Inferred.
+- **0x48d0** `US_ALU_RGB_INST_[0-63]` entry 4 (R3xx p. 62): the last copy, header 0x1234 stored at 0x822148 and word 0x01020200 at 0x82217c.
+  The colour write mask of the matching address word is 0, so the colour result of this copy is dropped and only
+  the alpha half's output survives. Inferred.
 - **0x49c0** `US_ALU_ALPHA_INST_[0-63]` (R3xx p. 59; `r300_reg.h` `R300_PFS_INSTR2_0`): the alpha ALU operation, with the same fields as the colour instruction in the same bit positions, except that the no-op bit 31 is not part of the alpha layout. Established.
+- **0x49c4** `US_ALU_ALPHA_INST_[0-63]` entry 1 (R3xx p. 59): the alpha word of the first dot product.
+  The packet for it comes from `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5): header 0x1271 at 0x821ec4,
+  data word 0x0082c509 at 0x821f18. The word before it is 0x0002c509; bit 23 is added, which makes the opcode the dot
+  product completed from the colour ALU. The operand selects read the alpha of the three sources. Inferred.
+  The loop path stores 0x0002c509 itself (the `ori` at 0x821bc8 and the constant 0x20000 at 0x821ba8). Established.
+- **0x49c8** `US_ALU_ALPHA_INST_[0-63]` entry 2 (R3xx p. 59): the second alpha word, again 0x0082c509.
+  The header 0x1272 goes to the buffer at 0x821fc4 and the word at 0x821ff4 in `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5).
+  Copying the word unchanged keeps the same dot-product opcode while the address words move to the next constant. Inferred.
+- **0x49cc** `US_ALU_ALPHA_INST_[0-63]` entry 3 (R3xx p. 59): the third copy of the alpha dot-product word.
+  Its header 0x1273 is stored at 0x82207c and the word 0x0082c509 at 0x8220ac, by `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5). Inferred.
+- **0x49d0** `US_ALU_ALPHA_INST_[0-63]` entry 4 (R3xx p. 59): the final alpha word 0x0082c509, with header 0x1274.
+  Stores at 0x822138 (header) and 0x822164 (word) in `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5). Only this copy
+  has a matching address word with the alpha write bit set, so its dot product becomes the alpha channel. Inferred.
 - **0x4c00** `US_ALU_CONST_R_[0-31]` register (R3xx p. 70; `r300_reg.h` `R300_PFS_PARAM_0_X`):
   the red component of shader constant 0 in S16E7. Observed: `__R300LoadCachedPSProgToHwRegs` (read in full) builds headers 0x1300 plus four times the constant index, then writes four words per constant. The first word of each group, at offset 0, is the red value; this matches the stride of 16 bytes. Established.
 - **0x4c04** `US_ALU_CONST_G_[0-31]` (R3xx p. 69; `r300_reg.h` `R300_PFS_PARAM_0_Y`): the green component, the second word of each four-word group in the same routine. Established.
@@ -1983,6 +2077,14 @@ grade rests on that too.
   Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established. The element count differs between the two sources and is not settled here.
 - **0x21e0** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` (R3xx p. 76; `r300_reg.h` `R300_VAP_PROG_STREAM_CNTL_EXT_0`): AMD's R3xx reference (page 76) gives, for each stream element, four 3-bit swizzle selects for x, y, z and w (choose a component, or floating zero or one) and a 4-bit write enable in 15:12, with the same fields for the second element of the pair in 31:16. `r300_reg.h` gives the same offset and a comment that the swizzle pattern is set in immediate mode.
   Observed: a PM4 header is stored at 0x21e0 by the override-rendering routines (16 sites), and at 0x21e4 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the observed entry 1.
+- **0x21e4** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` entry 1 (R3xx p. 76): the swizzle word for the second pair of stream elements.
+  `__R300NoGCSetOverrideRendering` (`fglrx_dri64.so`, sha256 f3342b45, at 0x7ba780) stores header 0x879 at 0x7ba93c
+  and its data word at 0x7ba954, in the block that the flag bit 18 of the word at +24 of its second argument enables
+  (the test at 0x7ba910). The word is the one the routine also stores for entry 0 (header 0x878, store at 0x7ba908): 0xfa88fa88
+  when flag bit 26 is set and 0xfb08fa88 when it is clear. The low half is x, y, z, one with all four components enabled;
+  the high half is the same in the first case and x, y, zero, one in the second. Established.
+  The block's other store, to 0x2154 (header 0x855), carries 0x2702 or 0x2701: type 2 or 1, destination vector 7
+  and the last-vector bit, which marks this pair as the end of the vertex stream. Inferred.
 - **0x2200** `VAP_PVS_VECTOR_INDX_REG` (R3xx p. 80; `r300_reg.h` `R300_VAP_PVS_VECTOR_INDX_REG`): AMD's R3xx reference (page 80) gives the octword offset in vector memory where the next write begins, in bits 10:0. `r300_reg.h` puts the shader code start at 0 and the constant start at 512 in the same index space.
   Observed: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
 - **0x2204** `VAP_PVS_VECTOR_DATA_REG` (R3xx p. 80; `r300_reg.h` none): no public name in the tables read. AMD's R3xx reference (page 80) gives a 32-bit data word for vector memory, used for shader code and constant writes. No driver routine stores a packet header for it. Inferred.
@@ -1998,6 +2100,20 @@ grade rests on that too.
   Observed: a PM4 header is stored at 0x2230 and at 0x2234 (entry 1) by `__R300SetCopyTexturePixelShaderNonIL` in `fglrx_dri64.so` (1 site each).
   Entries 14 and 15 (0x2268 and 0x226c) are stored in `fglrx_dri.so`: 0x2268 by `__deTriangleStrip2SL` and `__deTriangles2SL`, and 0x226c by two unnamed routines (8 sites each for the two offsets).
   Established for the entries observed.
+- **0x2268** `VAP_PVS_FLOW_CNTL_ADDRS_[0-15]` entry 14 (R3xx p. 78): a cached one-word state update inside two draw loops.
+  `__deTriangles2SL` (`fglrx_dri.so`, sha256 f455f9d5) loads header 0x89a at 0x9d5c08 and 0x9d6788, and
+  `__deTriangleStrip2SL` at 0x9d71e4 and 0x9d7cf8, and each stores it with a cached word. Before the store the code tests bit 31 of an array
+  descriptor word, compares it with bit 4 of the cached word (kept at -32652 from a context pointer saved on the stack) and, when they differ,
+  rewrites bit 4 and emits the pair. The module's symbol table places this code inside `__R200TCLProcessFastMultiDrawElements`. Established.
+  The public header for the older chips names this offset `SE_TCL_TEXTURE_PROC_CTL` and bit 4 `TEXMAT_0_ENABLE`
+  (xf86-video-ati `radeon_reg.h`, commit 008eb209), which fits a draw loop that switches one transform flag per array;
+  the R3xx layout is an address field and does not describe a flag toggle of this kind. Inferred.
+- **0x226c** `VAP_PVS_FLOW_CNTL_ADDRS_[0-15]` entry 15 (R3xx p. 78): the same kind of one-bit state update, at a second site.
+  In `fglrx_dri.so` (sha256 f455f9d5) the code at 0xa94c28 loads header 0x89b and stores it at 0xa94c50 with a cached word
+  kept at +30844 of the context (stored at 0xa94c58), after changing bit 4 of the cached word when bit 31 of an array
+  descriptor word differs from a saved value (compare at 0xa94c14 to 0xa94c20). The module's symbol table places this code
+  inside `__R100TCLProcessFastMultiDrawElements`. Established. The public header for the older chips
+  names the offset `SE_TCL_LIGHT_MODEL_CTL` with bit 4 `RESCALE_NORMALS`, again a mode flag. Inferred.
 - **0x2284** `VAP_PVS_STATE_FLUSH_REG` (R3xx p. 80; `r300_reg.h` `R300_VAP_PVS_STATE_FLUSH_REG`): a write-only register whose write forces a flush of the vertex shader's state control for its code and constant memories. Established.
 - **0x2288** `VAP_PVS_VTX_TIMEOUT_REG` (R3xx p. 80; `r300_reg.h` `VAP_PVS_VTX_TIMEOUT_REG`): AMD's R3xx reference (page 80) gives a 32-bit core-clock count, default 0xffffffff, that bounds how long the input controller waits for the next vertex before it submits what it has.
   `r300_reg.h` gives two chip-specific values, 0x00750000 and 0x0000ffff, which AMD does not list.
