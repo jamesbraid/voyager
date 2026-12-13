@@ -2,6 +2,8 @@
 
 Which pixel formats the colour buffer, the Z buffer and the texture sampler of the R3xx and R420 accept, how each is laid out in memory, how a write or a fetch converts to and from the shader's values, and the smallest set Linux `radeon`, Mesa's `r300` Gallium driver and the X server need. It sits beside [the tiled surface page](r300-tiling.md), which owns the address of a pixel; this page owns what the bytes at that address mean. It is written so a model can add a format without guessing.
 
+Inferred rules that touch the formats (the Z-unit clear of a partly covered micro block, the macro switch per mip level) have second sources and tests in [inferred rules](r300-inferred-rules.md).
+
 **Grades.** *established*: stated by AMD's published register references, or read in full in the named public file at the revision below. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it; a model picks a value and documents it. Mesa and Linux describe what the chips accept; AMD's text is the only statement of what they do, and it is terse. Nothing here is a capture of silicon or of the closed fglrx driver, and no IRIX file was read.
 
 **Sources.**

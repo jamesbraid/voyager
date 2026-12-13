@@ -121,7 +121,7 @@ So **the R420's STATUS word at capability +4 and at the 0xf5c mirror is unknown*
 | `CONFIG_APER_SIZE` (0x108), `CONFIG_MEMSIZE` (0xf8) | `real_vram_size = CONFIG_MEMSIZE`; zero is replaced by 8 MiB and written back; `mc_vram_size = max(real, aperture)` | `r100_vram_init_sizes` | established (code) |
 | Visible VRAM | `min(2 * CONFIG_APER_SIZE, BAR 0)` on the R420 (the `HDP_APER_CNTL` write, step 1 of 1.1); one `CONFIG_APER_SIZE` for a multifunction R350 | `r100_get_accessible_vram` | established (code) |
 | Memory-controller indirect port | `MC_IND_INDEX` (0x1f8): address bits 6:0, write enable bit 8; `MC_IND_DATA` (0x1fc) | `r420d.h`; `r420_mc_rreg`, `r420_mc_wreg` | established (code); the registers behind it are *unknown* |
-| Location registers | `MC_FB_LOCATION` bits 15:0 start and 31:16 top in 64 KiB; `MC_AGP_LOCATION` the same; `AGP_BASE` the bus address of the aperture | `r300_mc_program` | established (code) |
+| Location registers | `MC_FB_LOCATION` bits 15:0 start and 31:16 top in 64 KiB; `MC_AGP_LOCATION` the same; `AGP_BASE` the bus address of the aperture | `r300_mc_program` | established (code). The decode `bus = card - AGP_START + AGP_BASE`, an empty window when start is above top, and the AGP-enable bit are in [inferred rules](r300-inferred-rules.md#9-rule-8-the-gtt-address-decode): established for later parts' references, inferred for these chips; overlap and the enable's effect unknown |
 
 ### 2.4 Pipes, tiling registers and the 6 vertex engines
 

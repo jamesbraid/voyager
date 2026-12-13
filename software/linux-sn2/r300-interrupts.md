@@ -2,6 +2,8 @@
 
 Which interrupt sources the legacy general interrupt registers of the R300, R350 and R420 carry, which of them the Linux `radeon` driver enables and acknowledges and how, which kernel paths wait for an interrupt and which do not, and what the kernel does when the card's interrupt never reaches it. It sits beside [the probe and mode-set page](radeon-r350-probe-and-modeset.md#11-is-the-card-interrupt-required), which first listed the waits; this page owns the register bits and the full account. How the line reaches a processor on a Prism is on the platform side (the chips repository, `platforms/sn2/prism-t2-kernel.md`).
 
+Other inferred R300, R350 and R420 rules (tiling, points, the GTT address decode) are in [inferred rules](r300-inferred-rules.md).
+
 **Grades.** *established*: read in full in the named public file at the named revision. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it. Linux names the bits and their use; no AMD document held here defines `GEN_INT_CNTL` or `GEN_INT_STATUS` at offsets `0x40` and `0x44` (section 7), so every bit position below is a software expectation.
 
 **Sources.** Linux `linux-sn2` commit `eb5ca12536d3` (the kernel of the Prism live image), `drivers/gpu/drm/radeon/`: `radeon_reg.h`, `r100d.h`, `r100.c`, `r300.c`, `radeon_irq_kms.c`, `radeon_fence.c`, `radeon_asic.c`, `radeon_kms.c`, `radeon_connectors.c`; `drivers/gpu/drm/drm_vblank.c`. Line numbers refer to that commit. AMD *Radeon R3xx 3D Register Reference* revision 1.0, *Radeon R5xx Acceleration* revision 1.5 and the M56 register reference revision 0.03o, searched as text.
