@@ -203,6 +203,8 @@ so.
 | 0x3f8 | `CRTC2_GEN_CNTL` | exact | read 4, write 4 | 95 | `R6TMDSTransmitLinux` at 0x445480 | 6 | see below |
 | 0x400 | `OV0_Y_X_START` | common | write 4 | 2 | `FIREGL_ShowOverlay` at 0x43df00 | 1 | see below |
 | 0x404 | `OV0_Y_X_END` | common | write 4 | 4 | `FIREGL_ShowOverlay` at 0x43df00 | 1 | see below |
+| 0x3c4 | `SEQ8_IDX` | saved +204 written back | CRTC register reload | VGA sequencer index put back | at 0x41bde0 | Inferred |
+| 0x3c8 | `DAC_W_INDEX` | saved +220 written back | CRTC register reload, palette | VGA DAC write index put back | at 0x41bdec | Inferred |
 | 0x410 | `OV0_REG_LOAD_CNTL` | common | read 4, write 4 | 6 | static code at 0x437c3c | 0 | unknown |
 | 0x420 | `OV0_SCALE_CNTL` | exact | read 4, write 4 | 12 | `FIREGL_HideOverlay` at 0x43db80 | 2 | see below |
 | 0x424 | `OV0_V_INC` | common | write 4 | 2 | `FIREGL_ShowOverlay` at 0x43df00 | 1 | see below |
@@ -1571,6 +1573,15 @@ Four values that this page already records are decoded by the header and checked
   beyond the value 1024.
 - **Pipe-count values other than 3** (`rv300`, `r420`) and **tile sizes other than 16** are inferred from the public
   headers; the code writes only 0x17.
+- **Words of the shader instruction tables and of three vertex-array elements.** The ALU address and instruction
+  tables (four elements each from 0x46c4, 0x47c4, 0x48c4 and 0x49c4), the texture-instruction elements at 0x462c and
+  0x4630 and the vertex elements at 0x21e4, 0x2268 and 0x226c are reached by packets, but the words are assembled at
+  run time from operands. Routes tried: a scan of every header-shaped constant in `fglrx_dri.so` for these offsets,
+  which finds none; a read of the constants in the builder at 0x821a00 and in the pixel-map setup routine at 0x820c80;
+  AMD's field tables for each register. Tracing the builder's operands to its callers would settle the words.
+- **Display registers with two public names or none.** 0x6c has two Linux names, and 0x87c, 0x880, 0x884, 0x1700
+  and 0x26ac have none. Their entries above say what the code stores and stop there. The M56 and R5xx references
+  name none of them.
 
 ## Not in the tables
 
@@ -2186,7 +2197,7 @@ The next table covers the interpolator, code-address, output-format and render-t
 
 ### Display and engine registers written by the X module
 
-These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's. The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores a scratch address plus 512 as the read-pointer address and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
+These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's, except 0x3c4 and 0x3c8, where Linux has two names and the M56 reference's VGA port names (a later chip) are used. The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores a scratch address plus 512 as the read-pointer address and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
 
 | Offset | Name | Value | Use | Effect | Site | Rating |
 |---|---|---|---|---|---|---|

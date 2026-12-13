@@ -84,8 +84,8 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":83,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":84,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":85,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":86,"section":"`fglrx_drv.so`","state":"Partial"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"located","row":87,"section":"`fglrx_drv.so`","state":"Partial"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":86,"section":"`fglrx_drv.so`","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":87,"section":"`fglrx_drv.so`","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":88,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":89,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":90,"section":"Registers read in full","state":"Done"}
@@ -217,7 +217,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":218,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":219,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":220,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":221,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":221,"section":"What is still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":222,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":223,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":224,"section":"Vertex assembly and processing (VAP)","state":"Done"}
@@ -227,8 +227,8 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":228,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":229,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":230,"section":"Elements of the register arrays","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":231,"section":"Vertex assembly and processing (VAP)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":232,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":231,"section":"What is still unknown, and what would settle it","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":232,"section":"What is still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":233,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":234,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":235,"section":"Vertex assembly and processing (VAP)","state":"Done"}
@@ -339,7 +339,7 @@
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":340,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":341,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":342,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":343,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#what-is-still-unknown-and-what-would-settle-it","grade":"named-only","row":343,"section":"What is still unknown, and what would settle it","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":344,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":345,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":346,"section":"Elements of the register arrays","state":"Done"}
