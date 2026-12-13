@@ -76,7 +76,7 @@ after the tables reads a set of registers against their bit definitions to check
 
 ## Access tables
 
-The tables list every offset the replay resolved. Each row stands for a register the code reaches through the
+The tables list every offset the access trace resolved. The trace follows each routine's register values from a known base address to every load and store it reaches. Each row stands for a register the code reaches through the
 configured base. Rows of the X module count dummy reads (loads into register zero, used to flush a posted
 write) as reads.
 
@@ -741,18 +741,18 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   where bits 9:0 are the horizontal total and bits 24:16 the horizontal displayed count). The save routine at 0x41d3c0
   reads the word at 0x41d3e0 through the aperture and writes it to +84 of its record at 0x41d3e4. The restore routine
   at 0x41bd00 reads +84 at 0x41bd38 and writes the word to the aperture at 0x41bd3c. Neither side masks or shifts it,
-  so every bit of the word round-trips. The replay finds only these two sites. Established.
+  so every bit of the word round-trips. The trace finds only these two sites. Established.
 - **0x204** in `fglrx_drv.so`: the public `CRTC_H_SYNC_STRT_WID` (common; `RADEON_CRTC_H_SYNC_STRT_WID` in
   `radeon_reg.h`, where bits 2:0 are `RADEON_CRTC_H_SYNC_STRT_PIX`, bits 12:3 `RADEON_CRTC_H_SYNC_STRT_CHAR`,
   bits 21:16 `RADEON_CRTC_H_SYNC_WID` and bit 23 `RADEON_CRTC_H_SYNC_POL`). Save side: 0x41d3c0 copies the aperture
   word at 0x41d3e8 into +88 with the store at 0x41d3ec. Restore side: 0x41bd00 takes +88 at 0x41bd40 and writes the
   aperture at 0x41bd44 unmasked. The four fields come back exactly as saved, because neither side tests a bit. Both
-  bodies were read end to end, and the replay resolves no third site. Established.
+  bodies were read end to end, and the trace resolves no third site. Established.
 - **0x208** in `fglrx_drv.so`: the public `CRTC_V_TOTAL_DISP` (common; `RADEON_CRTC_V_TOTAL_DISP` in `radeon_reg.h`,
   where bits 10:0 are `RADEON_CRTC_V_TOTAL` and bits 26:16 `RADEON_CRTC_V_DISP`). The leaf save at 0x41d3c0 loads the
   aperture word at 0x41d3f0 and keeps it in +92 (store at 0x41d3f4). Later the code at 0x41bd00 fetches +92 at 0x41bd48
   and stores it to the aperture at 0x41bd4c, copying all 32 bits. The vertical total and display count therefore pass
-  through this pair as one value. The replay lists these two sites and no others. Established.
+  through this pair as one value. The trace lists these two sites and no others. Established.
 - **0x20c** in `fglrx_drv.so`: the public `CRTC_V_SYNC_STRT_WID` (common; `RADEON_CRTC_V_SYNC_STRT_WID` in `radeon_reg.h`,
   where bits 10:0 are `RADEON_CRTC_V_SYNC_STRT`, bits 20:16 `RADEON_CRTC_V_SYNC_WID` and bit 23
   `RADEON_CRTC_V_SYNC_POL`). At 0x41d3f8 the save body at 0x41d3c0 takes the aperture word and keeps it at +96 (store
@@ -770,7 +770,7 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   `RADEON_DISP_LIN_TRANS_BYPASS`, bits 23:16 `RADEON_DISP_GRPH_ALPHA_MASK` and bits 31:24
   `RADEON_DISP_OV0_ALPHA_MASK`). The routine at 0x41d3c0 reads the aperture word at 0x41d420 and writes it to +136 at
   0x41d424. The restore at 0x41bd00 reads +136 at 0x41bd70 and writes the aperture at 0x41bd74, so the alpha-mode,
-  offset-enable and alpha-mask fields are copied as whole bits. The replay finds two sites. Established.
+  offset-enable and alpha-mask fields are copied as whole bits. The trace finds two sites. Established.
 - **0x540** in `fglrx_drv.so`: the public `SUBPIC_CNTL` (common; `RADEON_SUBPIC_CNTL` in `radeon_reg.h`, which carries a
   `/* ? */` comment on the offset and defines no bits). The routine at 0x41d2c0 takes the aperture word at 0x41d2e8 and
   writes it to +24 at 0x41d2ec. The routine at 0x41bc00 reads +24 at 0x41bc40 and writes the aperture at 0x41bc44 with
@@ -828,7 +828,7 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
 - **0x2d4** in `fglrx_drv.so`: the public `LVDS_PLL_CNTL` (common, `radeon_reg.h`), with HSYNC_DELAY in bits
   31:28 (mask 0xf << 28), LVDS_PLL_EN at bit 16 and LVDS_PLL_RESET at bit 17. The one site is a read in the
   save routine at 0x41d440: the word is loaded at 0x41d488 and stored to +232 of its record at 0x41d48c. The
-  replay lists no store to this register. Inferred.
+  trace lists no store to this register. Inferred.
 - **0x300** in `fglrx_drv.so`: the public `CRTC2_H_TOTAL_DISP` (common, `radeon_reg.h`), with the horizontal
   total in bits 9:0 (mask 0x3ff) and the horizontal displayed count in bits 24:16 (mask 0x1ff << 16). Three
   sites. The restore routine entered at 0x41be00 stores the word at +152 of its record in a1 to this register
@@ -960,7 +960,7 @@ r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the 
   The store at 0x42156c stores the word at +4 of the record in a0 (loaded at 0x421568) to register 0x194 through base register a6, which was not traced further.
   AMD's M56 register reference (a later chip) lists 0x194 as `GPIO_STRENGTH`, with an NMOS drive field in bits 3:0 and a PMOS field in bits 7:4, directly before `GPIOPAD_MASK` (0x198), `GPIOPAD_A` (0x19c), `GPIOPAD_EN` (0x1a0) and `GPIOPAD_Y` (0x1a4), the neighbours this module also accesses.
   That layout is the basis for the name here; it is not proved for the R300 or R350.
-  The accesses at 0x421a10 and 0x4497c8 use other bases and are not claimed. The replay's two sites in the code at 0x41bc00 remain unplaced.
+  The accesses at 0x421a10 and 0x4497c8 use other bases and are not claimed. The trace's two sites in the code at 0x41bc00 remain unplaced.
 - **0x294** in `fglrx.o`: no public name. In `_r6x_EnableStereo` at 0x13b4c (260 bytes) the enable path ORs 0x3000
   into the word (the store at 0x13be8), and the disable path ANDs it with 0xffffcfff (the store at 0x13c40). Both
   use the aperture from device record +1000. So bits 13:12 form a field that stereo switches on and off as a unit.
@@ -1609,7 +1609,7 @@ Four values that this page already records are decoded by the header and checked
 
 - **The compositor I2C engine, 0x2e0, 0x2e4 and 0x2e8.** `fglrxCompositorI2cRegRead` at 0x5738 reaches them
   through the dword accessors by indexes 184 to 186, with the aperture loaded from board record +656 at 0x57a4. The
-  replay does not resolve calls made through addresses built with `dsll32` and `dadd`, so these rows are absent
+  trace does not resolve calls made through addresses built with `dsll32` and `dadd`, so these rows are absent
   from `mmio.jsonl`. `radeon_reg.h` names the three `DVI_I2C_CNTL_0`, `DVI_I2C_CNTL_1` and `DVI_I2C_DATA`
   (and, at the same offsets, `DDA_CONFIG`, `DDA_ON_OFF` and `VGA_DDA_CONFIG`; the I2C names fit the code). The
   routine writes the first as (old value AND 0xfbff) OR 0x0aff0327, the second as (old value AND 0xffffff80) OR
@@ -1628,10 +1628,10 @@ Four values that this page already records are decoded by the header and checked
   outside the objects read here.
 - **Pointers derived from the aperture.** `firegl_addmap` also stores the aperture plus 0x40 at device record
   +400 and the aperture plus 0x898 at device record +992. Loads through those fields are not resolved.
-- **Unresolved sites.** The replay found accesses through a base it knows but with an offset it could not
+- **Unresolved sites.** The trace found accesses through a base it knows but with an offset it could not
   trace; `inventory/summary.json` counts them. The X module's routines that take the aperture as a parameter other
   than the two PLL helpers are among them.
-- **Base rules match by field offset.** The replay takes any 32-bit load at +48 in `fglrx_drv.so` (and any
+- **Base rules match by field offset.** The trace takes any 32-bit load at +48 in `fglrx_drv.so` (and any
   64-bit load at +656 or +1000 in `fglrx.o`) as the aperture base, so a load of another record's field at the same
   displacement would also yield rows. 177 of the 197 offsets in the X module have a public register name (exact,
   common, or a lane of one), which a stray structure field would rarely do; the 9 conflicts and 11 offsets with no
