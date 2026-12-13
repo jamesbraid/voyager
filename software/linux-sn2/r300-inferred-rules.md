@@ -12,37 +12,37 @@ Eight rules a model of the R300, R350 and R420 had to choose, because the first 
 - Mesa tag `mesa-26.2.4` (commit `96cb43121031`), `src/gallium/drivers/r300/`, `src/amd/common/ac_guardband.[ch]`, `src/mesa/main/points.c`, `src/util/macros.h`; Mesa history of `r300_texture_desc.c` (commit ids named in the text). Line numbers refer to the tag.
 - xf86-video-ati head `f317c8908e87`: `src/radeon_bo_helper.c`, `src/drmmode_display.c`.
 - Linux `linux-sn2` commit `eb5ca12536d3551d919e5cb07a8b8eb0c2eafe03`, `drivers/gpu/drm/radeon/`, `drivers/char/agp/`, `include/uapi/linux/pci_regs.h`.
-- Routes with no result: libdrm's `radeon_surface.c` (R600 and later only); Linux surface-register code (sets the CPU aperture bits, never computes an address); the public emulator sources held locally (none contains an R3xx or R4xx model, so there is no emulator tiling or point code to compare); no IRIX source and no shipped binary was read for this page.
+- Routes with no result: libdrm's `radeon_surface.c` (R600 and later only); Linux surface-register code (sets the CPU aperture bits, never computes an address); the public emulator sources held locally (none contains an R3xx or R4xx model, so there is no emulator tiling or point code to compare). No IRIX source was read for this page and no shipped binary was opened for it. Two facts about the shipped IRIX 6.5.30 driver, `usr/X11R6/lib/modules/dri/fglrx_dri64.so` (sha256 `f3342b4598e524338af90dcc208f08f93423ed3c49f19e47feb2bf40c625ef2e`), come from earlier pages that read it and are cited by address: the tiled-address routine at 0x7da320 ([tiled scan-out](../../devices/display/tiled-scanout.md)) and the edge-rule value stored at 0x7d81b0 ([state loaders](../model-contract/r300-stream-state-loaders.md)).
 
 ## 1. Summary
 
 | # | Rule | Second source | Agrees | Grade now | Test |
 |---|---|---|---|---|---|
-| 1 | Odd tile counts: Mesa pads to an even count; does the block order depend on the count | Mesa history, X driver pitch alignment, AMD texture chapter | partly | padding: software expectation; dependence: unknown | read-back tables at 1, 3, 4, 5 tiles per row |
-| 2 | Sampler macro switch, height test and `>` against `>=` | X driver `RADEONMacroSwitch`, Mesa history, AMD `MACRO_SWITCH` | height yes; R350 `>=` conflicts | software expectation | one mip chain, four levels |
+| 1 | Odd tile counts: Mesa pads macro-tiled, stride-addressed, non-3D resources to an even count; does the block order depend on the count | Mesa history, X driver pitch alignment, AMD texture chapter | partly | padding: software expectation; dependence: unknown | read-back tables at 1, 3, 4, 5 tiles per row |
+| 2 | Sampler macro switch, height test and `>` against `>=` | X driver `RADEONMacroSwitch`, Mesa history, AMD `MACRO_SWITCH` | height yes; R300 `>` yes; R350 conflicts | software expectation | one mip chain, four levels |
 | 3 | Z-unit clear: whole micro blocks or exact rectangle | AMD `ZB_CB_CLEAR` text (R3xx and R5xx) | neither is contradicted | untouched part is undefined (established); exact rectangle is an approximation | 5 by 3 corner clear on a sentinel-filled buffer |
 | 4 | Which edge is the top of a point | AMD `SC_SCISSOR` vocabulary, Mesa clip-rectangle note | yes, indirectly | inferred | one 2 by 2 point on a pixel centre |
 | 5 | Rounding of a vertex-supplied size | AMD point text, R6xx size and rounding fields | no source | unknown (truncate is an approximation) | two fractional sizes |
 | 6 | Clamp order when `MIN_SIZE` > `MAX_SIZE` | Mesa's `CLAMP` | not hardware | unknown | two sizes with min above max |
-| 7 | Guard-band discard form `\|x\| > adjust * w` | Mesa guard-band code and comment, R3xx register text | form yes; boundary no source | form: software expectation; boundary: unknown | three centres at and beside the limit, with w of 1 and 2 |
+| 7 | Guard-band discard form `\|x\| > adjust * w` | Mesa guard-band code, shared guard-band comment for later AMD parts, R3xx register text | later AMD parts only; boundary no source | form: inferred; boundary: unknown | three centres at and beside the limit, with w of 1 and 2 |
 | 8 | GTT address decode | M56 and RS690 text, Linux, AGP command register | formula yes | formula: established for the references, inferred for R300; overlap and enable: unknown | AGP base offset, overlap and enable qtest |
 
 ## 2. Rule 1: odd numbers of macro tiles per row
 
-**What Mesa pads to.** `r300_texture_get_stride` rounds the width up to a multiple of **two** macro-tile widths, so an odd count `n` becomes `n + 1`, and only when the level is macro tiled and the texture is stride addressed (`TXPITCH_EN`, any non-power-of-two width) and is not 3D (`r300_texture_desc.c:140-146`; the 3D exclusion is commit `648dfe88f49`, 2026-03-27, "this is intended only for NPOT 2D textures"). Power-of-two textures and render targets are not padded, so a macro-tiled level one tile wide (an odd count of 1) is laid out and sampled without padding in every Mesa mip chain.
+**What Mesa pads to.** `r300_texture_get_stride` rounds the width up to a whole macro tile and then, when the level is macro tiled, the resource is stride addressed and it is not 3D, up to a multiple of **two** macro-tile widths, so an odd count `n` becomes `n + 1` (`r300_texture_desc.c:141-147`; the 3D exclusion is commit `648dfe88f49`, 2026-03-27, "this is intended only for NPOT 2D textures"). Stride addressing (`TXPITCH_EN`) is decided once per resource from its base width, not per level: a non-power-of-two width, or a caller-supplied stride that differs from the width (`r300_setup_flags`, :282-289). So in a mip chain of a non-power-of-two base every macro-tiled level is brought to an even count, including a level one macro tile wide, which becomes two (on R350 and later such a level is macro tiled, rule 2). The test has no bind-flag check, so a render target is padded like a texture. Mesa skips the padding only for a power-of-two width and for a resource whose stride the caller supplies (:116-117); a one-tile level of a power-of-two chain therefore stays at an odd count of 1.
 
 **Second sources.**
 
 | Source | What it says | Agrees with the page's reading |
 |---|---|---|
-| Mesa commit `0763fb947a3` (2026-02-13) and its merge request | the message blames "flaky rendering/readback in parallel stress runs" with macro-tiled NPOT textures and adds "I was not able to find anything about this in the docs". The same commit deletes the expected-failure and flake lists of the RV410, RV530 and RS740 test-farm boards (391 lines in six files, among them texture tests listed as plain failures), so the farm saw hard failures as well as flakes. No R3xx board is among them | the odd count really misbehaves on those R4xx and R5xx parts, and only in the sampler's stride-addressed path: render targets (not padded, odd counts allowed) and power-of-two textures are untouched. The commit does not say what the hardware does with the count, and a count of 1 is never padded |
+| Mesa commit `0763fb947a3` (2026-02-13) and its merge request | the message blames "flaky rendering/readback in parallel stress runs" with macro-tiled NPOT textures and adds "I was not able to find anything about this in the docs". The same commit deletes the expected-failure and flake lists of the RV410, RV530 and RS740 test-farm boards (391 lines in six files, among them texture tests listed as plain failures), so the farm saw hard failures as well as flakes. No R3xx board is among them | the odd count really misbehaves on those R4xx and R5xx parts, in something that reads or writes a stride-addressed surface. The padding covers every macro-tiled, stride-addressed, non-3D resource, render targets included, so the commit does not say which unit misreads the count or what the hardware does with it |
 | xf86-video-ati `drmmode_get_pitch_align`, `drmmode_display.c:2370-2373` | for every tiled pre-R600 surface the pitch is a multiple of `256 / bytes per pixel` pixels, i.e. 256 bytes. Mesa's commit `58b773bd9a4` (2024-03-13) ports it for scan-out. 256 bytes is two macro tiles when the macro tile is 128 bytes wide (32-bit macro and micro) and one when it is 256 bytes (macro only, micro linear) | partly. The X driver gives an even count for the common macro-and-micro case and any count for macro-only, so it does not enforce parity either |
 | AMD R5xx p. 13 to 14 | "each row of macro-tiles is aligned to 2K bytes"; micro tiles "are re-ordered within a macro-tile to improve dram locality". Silent on tile counts | no statement either way |
-| Shipped-driver routine read for [tiled scan-out](../../devices/display/tiled-scanout.md) | block index from coordinate bits only; the tile index takes the pitch. It was run on random pitches in a CPU emulator, never on silicon, and every pitch a driver feeds it is a multiple of 256 bytes | the formula's coordinate form holds for that routine; whether odd counts were among the random pitches is not recorded there |
+| IRIX 6.5.30 `fglrx_dri64.so` (sha256 `f3342b45...ef2e`), tiled-address routine at 0x7da320, read in full for [tiled scan-out](../../devices/display/tiled-scanout.md) | block index from coordinate bits only; the tile index takes the pitch. It was run on random pitches in a CPU emulator, never on silicon | the formula's coordinate form holds for that routine; whether odd counts were among the random pitches is not recorded there |
 
-**Grade.** The padding rule is a *software expectation* (established as code). The question "does the block order depend on the column and row coordinates, or on the macro tile's index, or is only the sampler's stride-addressed path affected" stays **unknown**: every public tiled-surface path is either 256-byte aligned (even count for macro and micro) or one tile wide, and the one odd-count failure on record is in the sampler on three boards that are not R350s.
+**Grade.** The padding rule is a *software expectation* (established as code). The question "does the block order depend on the column and row coordinates, or on the macro tile's index, or is only the sampler's stride-addressed path affected" stays **unknown**: every public tiled-surface path gives an even count except a one-tile power-of-two surface and a caller-supplied stride (the X driver's 256-byte alignment is even only for macro and micro tiling), and the one odd-count failure on record comes from Mesa's test farm on three boards that are not R350s, with the failing unit not named.
 
-**Alternatives.** The formula of [tiled surfaces, section 4.2](r300-tiling.md) uses the tile's column parity (`mbx` bit 3) in block-index bit 5 and its row parity (`mby` bit 3) in bit 4, so byte-offset bits 10 and 9 of a macro tile. A: those two bits come from the column and row coordinates (the formula). B: they come from bits 0 and 1 of the tile's index `t = row * n + col` (a swizzle driven by the tile's address). A and B agree when `n` = 2 (`t0` is the column parity, `t1` the row parity), so the two-tile 64 by 64 surfaces tested so far cannot tell them apart. C: A for colour and depth buffers, but the sampler's stride-addressed path misreads odd counts (what the Mesa commit works around).
+**Alternatives.** The formula of [tiled surfaces, section 4.2](r300-tiling.md) uses the tile's column parity (`mbx` bit 3) in block-index bit 5 and its row parity (`mby` bit 3) in bit 4, so byte-offset bits 10 and 9 of a macro tile. A: those two bits come from the column and row coordinates (the formula). B: they come from bits 0 and 1 of the tile's index `t = row * n + col` (a swizzle driven by the tile's address). A and B agree when `n` = 2 (`t0` is the column parity, `t1` the row parity), so the two-tile 64 by 64 surfaces tested so far cannot tell them apart. C: A for colour and depth buffers, but the sampler's stride-addressed path misreads odd counts (what the Mesa commit may be working around; it pads render targets too, so the commit alone does not pick C).
 
 **Cheapest test: a read-back table.** A guest program writes dword `i` at byte `4 * i` of a source and draws it 1:1, nearest, into a linear target, with `TX_OFFSET` = 0xc (macro and micro, 32 bit). The target then holds the address of each texel. Use widths of 1, 3, 4 and 5 macro tiles (32, 96, 128 and 160 pixels) and two tile rows (32 rows), at the pitch the width gives, with `TXPITCH_EN` clear where the width is a power of two and set otherwise. Then the same patterns written as colour buffers and read raw by the CPU, and, for 3 and 5 tiles, the texture read again with `TXPITCH_EN` set at the same pitch.
 
@@ -62,28 +62,38 @@ C gives the A tables for every colour-buffer and depth table and for the texture
 | Source | Rule | Dimensions tested |
 |---|---|---|
 | AMD R5xx p. 222, `TX_FILTER1.MACRO_SWITCH` (bit 22) | clear = "RV350 mode ... switch to macro-linear when image width is < 8 micro-tiles", so macro tiled at width of 8 micro tiles or more (`>=`); set = switch when width <= 8 | width only |
-| Mesa `r300_texture_macro_switch`, `r300_texture_desc.c:74-101` | `texdim >= tile` when `rv350_mode`, else `texdim > tile`; `rv350_mode = family >= CHIP_R350` (:225, :479) | width and height (:238-239, :529-530) |
+| Mesa `r300_texture_macro_switch`, `r300_texture_desc.c:74-101` | `>=` (`texdim >= tile`) only when `rv350_mode`, `>` otherwise (:95-100); `rv350_mode = family >= CHIP_R350` (:225, :479). Mesa's family enum runs R300, R350, RV350, ... (`amd_family.h:21-25`), so R300 is strict and R350 and every later R3xx and R4xx part is `>=` | width and height, both required (:237-239 per level, :529-530 for the base level) |
 | Mesa history | commit `57a1395ec3f` (2010-02-19) turned macro tiling off when the base level is shorter than a macro tile: "otherwise incorrect rendering occurs (no idea why)"; `a43618fdc4e` (2010-03-27, a bug-tracker report) applied the height test to every mip level of a non-square texture, which had been tested on width alone; `311ab3d468e` (2010-09-25) moved the R350 to the `>=` mode: "MACRO_SWITCH on R350 appears to use the RV350 mode by default" | each change followed an observed failure |
-| xf86-video-ati `RADEONMacroSwitch`, `radeon_bo_helper.c:74-93`, called at :252-258 | `width >= tilew && height >= tileh` when `family >= CHIP_FAMILY_RV350`, else strict `>`; `tilew` and `tileh` are the micro block times 8; the comment says small pixmaps must not be macro tiled "because samplers automatically switch to macrolinear" | width and height |
+| xf86-video-ati `RADEONMacroSwitch`, `radeon_bo_helper.c:74-93`, called at :252-258 | `width >= tilew && height >= tileh` when `family >= CHIP_FAMILY_RV350`, else strict `>` on both; `tilew` and `tileh` are the micro block times 8; the comment says small pixmaps must not be macro tiled "because samplers automatically switch to macrolinear". Its enum runs R300, R350, RV350, RV380, R420 (`radeon_probe.h:68-72`), so R300 and R350 are strict and RV350 and later `>=` | width and height |
 
-**Agreement.** The height test appears in both public drivers and in no AMD text; the first public use of it was a failure fix on real parts. The X driver carries the same table and the same comment ("See TX_FILTER1_n.MACRO_SWITCH") as Mesa, so it is probably a copy and not a separate observation; Mesa's own height test was added after a visible failure. For a chip in the RV350 mode all three sources give `>=` on width. The R350 itself is the conflict: Mesa puts it in the `>=` group on the strength of a bug fix, the X driver leaves it strict. The R5xx text does not say which chips power up in which mode.
+**Agreement.** The height test appears in both public drivers and in no AMD text; the first public use of it was a failure fix on real parts. The X driver carries the same table and the same comment ("See TX_FILTER1_n.MACRO_SWITCH") as Mesa, so it is probably a copy and not a separate observation; Mesa's own height test was added after a visible failure.
 
-**Grade.** *software expectation* for "test width and height" (was *unknown*), *software expectation* for R350 `>=` (the X driver disagrees; unchanged), and the AMD width-only wording stays an open difference only for a level that is wide enough and too short.
+Per chip, with both dimensions tested in both drivers:
+
+| Chip | Mesa | X driver | AMD R5xx text |
+|---|---|---|---|
+| R300 | `>` | `>` | the R3xx guide's `TX_FILTER1` (R3xx p. 51 to 52) ends at bit 14, no `MACRO_SWITCH`; the R5xx set mode is the width-only `>` |
+| R350 | `>=` | `>` (R350 sorts below RV350 in its enum) | not stated |
+| RV350 and later R3xx, R4xx | `>=` | `>=` | RV350 mode (field clear): width-only `>=` |
+
+R300 and RV350 agree between the drivers. The R350 is the conflict: Mesa puts it in the `>=` group on the strength of a bug fix (commit `311ab3d468e`), the X driver leaves it strict. The R5xx text does not say which chips power up in which mode, and it states the rule on width alone.
+
+**Grade.** *software expectation* for "test width and height" (was *unknown*), for R300 `>` and for RV350 and later `>=`; *software expectation* for R350 `>=` too (the X driver disagrees; unchanged). The AMD width-only wording stays an open difference only for a level that is wide enough and too short.
 
 **Cheapest test.** A 128 by 32 ARGB8888 texture, macro and micro tiled, `TX_OFFSET` = 0xc, levels 0 to 3 (128 by 32, 64 by 16, 32 by 8, 16 by 4). Fill each level's memory with its own dword index and sample it 1:1 with the level forced; the result is the level's address table, which is macro-tiled or macro-linear. The macro tile at 32 bits with micro tiling is 32 by 16 pixels.
 
 | Alternative | L0 128x32 | L1 64x16 | L2 32x8 | L3 16x4 |
 |---|---|---|---|---|
-| A: `>=`, width and height (Mesa, R350) | macro | macro | linear | linear |
-| B: `>`, width and height (R300; X driver for R350) | macro | linear | linear | linear |
+| A: `>=`, width and height (Mesa for R350 and later; X driver for RV350 and later) | macro | macro | linear | linear |
+| B: `>`, width and height (R300 in both drivers; X driver for R350) | macro | linear | linear | linear |
 | C: `>=`, width only (AMD wording, RV350 mode) | macro | macro | macro | linear |
-| D: `>`, width only | macro | macro | linear | linear |
+| D: `>`, width only (AMD wording, set mode) | macro | macro | linear | linear |
 
 A and D agree on this chain; add a second chain 64 by 32 (levels 64x32, 32x16, 16x8): A gives macro, macro, linear; D gives macro, linear, linear.
 
 ## 4. Rule 3: whole micro blocks or exact rectangle in the Z-unit clear
 
-**Second source.** AMD R3xx p. 92 (`ZB_BW_CNTL.ZB_CB_CLEAR`) and R5xx p. 144 (same text, plus section 10.8.4 "CBZB Color Clear"): "Since the Z buffer does not have any write masks in the cache, full micro-tiles need to be written. If a partial micro-tile is touched, then the un-touched part will be unknowns." The Z cache runs in write-allocate mode, with no read-modify-write.
+**Second source.** AMD R3xx p. 92 and R5xx p. 279 (`ZB_BW_CNTL.ZB_CB_CLEAR`, the same text in both; R5xx p. 144, section 10.8.4 "CBZB Color Clear", describes the technique and does not carry the sentence below): "Since the Z buffer does not have any write masks in the cache, full micro-tiles need to be written. If a partial micro-tile is touched, then the un-touched part will be unknowns." The Z cache runs in write-allocate mode, with no read-modify-write.
 
 **Agreement.** Neither alternative is contradicted. The text says a touched micro-tile is written whole and that the part of it outside the requested rectangle is **undefined**; it does not say the clear value fills it. An earlier reading took "full micro-tiles need to be written" to mean the clear value lands on every pixel of every touched micro block. The text supports "the block is written, the outside part is undefined", of which the exact-rectangle model is one permitted outcome (the outside part keeps its old contents) and whole-block fill is another.
 
@@ -106,7 +116,7 @@ Keep the exact rectangle unless a poison fill is wanted for catching guests that
 **Second sources.**
 
 - AMD R3xx p. 42, `SC_SCISSOR0` field `YS0` "Upper edge of scissor rectangle" and `SC_SCISSOR1` field `YS1` "Lower edge". The rectangle is inclusive, and the observed 1024 by 768 clear programs `YS0` = 1440 and `YS1` = 1440 + 767, so the upper edge is the smaller y. Mesa's clip-rectangle note, `r300_reg.h:1366`: "the top-left corner of the framebuffer is at (1440, 1440)" for clipping and scissors.
-- R3xx p. 36 to 37, `SC_EDGERULE`: the field text and its table disagree on polarity (the prose says a set bit means "in", the table lists the all-zero value as everything in and entry 1 as "HB-out"). The same value, 0x2da49525, is written by Mesa (`r300_context.c:351`, unchanged since the 2004 classic driver) and by the shipped IRIX driver ([3D state](../model-contract/r300-stream-3d-state.md)), so both drivers set `ER_POINT` = 9.
+- R3xx p. 36 to 37, `SC_EDGERULE`: the field text and its table disagree on polarity (the prose says a set bit means "in", the table lists the all-zero value as everything in and entry 1 as "HB-out"). The same value, 0x2da49525, is written by Mesa (`r300_context.c:351`, unchanged since the 2004 classic driver) and by the IRIX 6.5.30 `fglrx_dri64.so` (sha256 `f3342b45...ef2e`, routine at 0x7d81b0, [state loaders](../model-contract/r300-stream-state-loaders.md)), so both drivers set `ER_POINT` = 9.
 
 **Agreement.** The hardware's own scissor vocabulary calls the smaller y "upper", which supports reading "horizontal top" as the smaller y; nothing states that `SC_EDGERULE` uses the same word the same way. The polarity contradiction stays.
 
@@ -157,13 +167,13 @@ Four distinct sets.
 
 **Second sources.**
 
-- Mesa `r300_update_guardband_state`, `r300_state.c:59-156`: the discard value is `1 + distance / (2 * scale)` per axis, one plus the half point size over the viewport half-extent, capped at the guard band; the zero-distance case resets to 1.0 (:68-78).
-- Mesa `ac_guardband.h:12-27, 56-70`, the shared code for later AMD parts whose registers descend from these: the discard fields are "clip-space X and Y distance from (0, 0)"; triangles use 1, "exactly the edge of the viewport", points and lines use 1 plus the half size "because point and line culling is done against the point or line center"; a primitive "fully outside the rectangle boundary" is culled and one partly outside is kept.
+- Mesa `r300_update_guardband_state`, `r300_state.c:59-156`: the discard value is `1 + distance / (2 * scale)` per axis, one plus the half point size over the viewport half-extent, capped at the guard band; the zero-distance case resets to 1.0 (:68-78). The function only computes the register value. It has no test of a primitive against it, and nothing in it mentions the point's centre.
+- Mesa `ac_guardband.h:12-27`, the shared code for later AMD parts whose registers descend from these: the discard fields are "clip-space X and Y distance from (0, 0)"; triangles use 1, "exactly the edge of the viewport", points and lines use 1 plus the half size "because point and line culling is done against the point or line center"; a primitive "fully outside the rectangle boundary" is culled and one partly outside is kept. This is the only statement of a centre test, and it is about those later parts.
 - R3xx p. 72 to 73: `VAP_GB_*_DISC_ADJ` "should be set to 1.0 for no guard band".
 
-**Agreement.** All three fit a test of the centre's clip-space coordinate against `adjust` times `w`: 1.0 means the viewport edge, a larger value widens it by the half size. None states whether the comparison is strict, or whether `w` is used rather than its magnitude for a negative `w`.
+**Agreement.** Mesa's R300 code and the R3xx text agree on the value (1.0 is the viewport edge, a larger value widens it by the half size) and say nothing about the test. The later-AMD comment supplies a centre test against that value, which is the form `|x| > adjust * w`, and Mesa's choice of a half-size margin only makes sense under it. Carrying that form to the R300 is a reading of a later part's text, not a statement about the R300. None of the sources states whether the comparison is strict, or whether `w` or its magnitude is used for a negative `w`.
 
-**Grade.** The form: *software expectation* (was *inferred*). The boundary (`>` or `>=`) and the sign of `w`: *unknown*.
+**Grade.** The form: *inferred* (supporting context: the shared later-AMD comment and Mesa's margin formula; no R3xx source states the test). The boundary (`>` or `>=`) and the sign of `w`: *unknown*.
 
 **Cheapest test.** A 64 by 64 viewport (scale 32), `VAP_GB_HORZ_DISC_ADJ` = 1.25 (limit at pixel x = -8), a 40-pixel vertex-sized point whose centre is placed at x = -7.5, -8.0 and -8.5, and the same three with clip `w` = 2 (clip x = 2 * ndc).
 
@@ -202,7 +212,7 @@ M56 and RS690 are later parts and reach the registers through an indirect port; 
 ## 10. What changed on the other pages
 
 - [Tiled surfaces](r300-tiling.md): sections 4.4, 5.3, 6.2 and 9 now carry the padding rule's scope, the height test's two sources, and the undefined part of a partly covered micro block.
-- [Points](r300-points.md): sections 3 and 8 carry the grades for the top edge, the clamp order, and the discard form.
+- [Points](r300-points.md): sections 3 and 8 carry the grades for the top edge, the clamp order, and the discard form (inferred, as before).
 - [The R420 delta](r420-delta.md): the location-register row points at the AGP window formula and its grade.
 
 ## 11. Not done
