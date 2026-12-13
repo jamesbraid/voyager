@@ -4,6 +4,8 @@ Which pixel formats the colour buffer, the Z buffer and the texture sampler of t
 
 Inferred rules that touch the formats (the Z-unit clear of a partly covered micro block, the macro switch per mip level) have second sources and tests in [inferred rules](r300-inferred-rules.md).
 
+Multisample buffers, Hyper-Z and the CMASK and Z-mask tables are out of scope for the default Mesa path: see [out of scope](r300-out-of-scope.md).
+
 **Grades.** *established*: stated by AMD's published register references, or read in full in the named public file at the revision below. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it; a model picks a value and documents it. Mesa and Linux describe what the chips accept; AMD's text is the only statement of what they do, and it is terse. Nothing here is a capture of silicon or of the closed fglrx driver, and no IRIX file was read.
 
 **Sources.**

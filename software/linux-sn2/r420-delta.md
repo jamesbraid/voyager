@@ -380,6 +380,8 @@ Pass criteria beyond the 15 pixels: `dmesg` shows `Loading R400 Microcode` and `
 | `eglkms` | the same triangle on the scan-out once the tiling gaps are closed; with the R420's VGA text window still enabled the console behind it may differ | derived |
 | Not expected | Hyper-Z, CMASK fast clears, MSAA, `RADEON_HYPERZ`: off by default | software expectation |
 
+Why these and scan-out from system memory are out of scope, and what would turn each on: [out of scope](r300-out-of-scope.md).
+
 ## 7. Engine work packages
 
 Each package names the behaviour, the registers and the test.

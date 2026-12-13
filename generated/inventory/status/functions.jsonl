@@ -29393,7 +29393,7 @@
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsg.md#readings-usrdiagssgbinolsg","grade":"located","row":52953,"section":"Readings: `usr/diags/SG/bin/olsg`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":52954,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":52955,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":52956,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-out-of-scope.md#34-msaa-offered-as-visuals-never-selected-by-the-default-clients","grade":"named-only","row":52956,"section":"3.4 MSAA: offered as visuals, never selected by the default clients","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":52957,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":52958,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":52959,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
@@ -30138,7 +30138,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libGL.so-roles-haiku.md#role-readings-usrgfxarchip35voyager32libglso","grade":"understood","row":60153,"section":"Role readings: `usr/gfx/arch/IP35VOYAGER32/libGL.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libGL.so-roles-haiku.md#role-readings-usrgfxarchip35voyager32libglso","grade":"understood","row":60154,"section":"Role readings: `usr/gfx/arch/IP35VOYAGER32/libGL.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":60155,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":60156,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-out-of-scope.md#34-msaa-offered-as-visuals-never-selected-by-the-default-clients","grade":"named-only","row":60156,"section":"3.4 MSAA: offered as visuals, never selected by the default clients","state":"To do"}
 {"doc":"","grade":"named-only","row":60157,"section":"","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":60158,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":60159,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
@@ -30517,7 +30517,7 @@
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER32-libGL.so-roles-haiku.md#role-readings-usrgfxarchip35voyager32libglso","grade":"understood","row":66563,"section":"Role readings: `usr/gfx/arch/IP35VOYAGER32/libGL.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER64-libGL.so-roles-haiku.md#role-readings-usrgfxarchip35voyager64libglso","grade":"understood","row":66564,"section":"Role readings: `usr/gfx/arch/IP35VOYAGER64/libGL.so`","state":"Done"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"located","row":66565,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"Partial"}
-{"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":66566,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
+{"doc":"software/linux-sn2/r300-out-of-scope.md#34-msaa-offered-as-visuals-never-selected-by-the-default-clients","grade":"named-only","row":66566,"section":"3.4 MSAA: offered as visuals, never selected by the default clients","state":"To do"}
 {"doc":"","grade":"named-only","row":66567,"section":"","state":"To do"}
 {"doc":"software/diagnostics/readings/usr-diags-SG-bin-olsgsys.md#readings-usrdiagssgbinolsgsys","grade":"named-only","row":66568,"section":"Readings: `usr/diags/SG/bin/olsgsys`","state":"To do"}
 {"doc":"software/opengl/readings/usr-gfx-arch-IP35VOYAGER-libGL.so.md#readings-usrgfxarchip35voyagerlibglso","grade":"named-only","row":66569,"section":"Readings: `usr/gfx/arch/IP35VOYAGER/libGL.so`","state":"To do"}
