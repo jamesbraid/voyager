@@ -8,12 +8,12 @@ whose routine addresses differ (for example the submit routine is at 0x8c7f80 th
 agrees where both were read, and section 6 says what was cross-checked. Register definitions: AMD *Radeon R3xx 3D Register
 Reference* rev 1.0, `SC` block ([sc](../../devices/sc/registers.md)). Grades follow `AGENTS.md` section 5.
 
-Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx_dri64.so` f3342b4598e52433. An address with no build named is in the 6.5.30 image of that file.
+Image hashes (SHA-256, first 16 digits): `fglrx_dri64.so` f3342b4598e52433. An address with no build named is in the 6.5.30 image of that file.
 
 Method: Decompiler listings of each named routine, with the disassembly of the whole `.text` as
 the check for every constant and for the stores that name a routine (a disassembly scan for the register index of the rule,
-4340, found each routine below and no other outside the R200-family and R100-family routines, which use a different register map). Routines are named by address; three of them have no symbol of
-their own and are placed by the symbol they sit next to.
+4340, found each routine below and no other outside the `__R200*` and `__R100*` routines, which use a different register map). Routines are named by their shipped symbol; three of them have no symbol of
+their own and are named by address and the symbol they sit next to.
 
 ## 1. Every writer of SC_CLIP_RULE
 
@@ -24,19 +24,19 @@ so 0xfffe (all but bit 0) is "inside at least one rectangle", 0xffff is "everyth
 
 | # | Routine (6.5.22 address) | Value | When | Read |
 |---|---|---|---|---|
-| 1 | routine (0x8f1240) | 0xfffe | first word of a submit that has 1 or more rectangles | whole routine |
-| 2 | routine at 0x8c7f80 | 0xffff | a submit whose rectangle count is negative (instead of the list) | whole routine |
-| 3 | routine at 0x8c7f80 | 0xffff | last packet of every submit, followed by `SET_SCISSORS` | whole routine |
-| 4 | routine (0x7d2000) | 0xffffffff | once, before the full-surface rectangle draw of an accumulation-buffer clear | whole routine |
-| 5 | routine (0x7dc000) | 0xffffffff | only when bit 12 (0x1000) of the descriptor word at descriptor +0x18 is set | whole routine |
-| 6 | routine (0x7cee80) | 0xffffffff | in both arms of the final state block (rule, scissor and `SC_SCREENDOOR` set open before the resolve rectangle) | the final state block and its set-up read; the long middle of the 5484-byte routine not read |
-| 7 | unnamed routine at 0x86dec0, in the code that follows the symbol at 0x8480e0 | 0xffffffff | only when bit 12 (0x1000) of the descriptor word at +0x18 is set | whole routine |
-| 8 | unnamed routine at 0x8a8a80, in the code that follows the symbol at 0x880690 | 0xffff | always (the routine is a fixed state block for the read-back) | whole routine |
+| 1 | `__R300DRMSubmitPM4` (0x8f1240) | 0xfffe | first word of a submit that has 1 or more rectangles | whole routine |
+| 2 | `__R300DRMSubmitPM4` | 0xffff | a submit whose rectangle count is negative (instead of the list) | whole routine |
+| 3 | `__R300DRMSubmitPM4` | 0xffff | last packet of every submit, followed by `SET_SCISSORS` | whole routine |
+| 4 | `__R300AccumClear` (0x7d2000) | 0xffffffff | once, before the full-surface rectangle draw of an accumulation-buffer clear | whole routine |
+| 5 | `__R300NoGCSetOverrideRendering` (0x7dc000) | 0xffffffff | only when bit 12 (0x1000) of the descriptor word at descriptor +0x18 is set | whole routine |
+| 6 | `__R300ResolveMultisampledColorBuffer` (0x7cee80) | 0xffffffff | in both arms of the final state block (rule, scissor and `SC_SCREENDOOR` set open before the resolve rectangle) | the final state block and its set-up read; the long middle of the 5484-byte routine not read |
+| 7 | unnamed routine at 0x86dec0, in the code that follows the symbol `__R300_Imaging_DrawTexRectDWords` | 0xffffffff | only when bit 12 (0x1000) of the descriptor word at +0x18 is set | whole routine |
+| 8 | unnamed routine at 0x8a8a80, in the code that follows the symbol `__R300FastReadPixels` | 0xffff | always (the routine is a fixed state block for the read-back) | whole routine |
 
-All of rows 1 to 8 are **established** for the value written and the condition shown. The routine at 0x7bcb40
+All of rows 1 to 8 are **established** for the value written and the condition shown. The `__R300SetOverrideRendering`
 routine and the other routines the 6.5.30 page listed as holding the rule's register index by constant scan do **not** write the rule
-in 6.5.22 as read here: the routine at 0x7bcb40 writes, of the `SC` registers, only the two scissor registers (section 3), and the two symbols
-The routine at 0x8480e0 and the routine at 0x880690 are 92 and 752 byte stubs whose real bodies are the unnamed
+in 6.5.22 as read here: `__R300SetOverrideRendering` writes, of the `SC` registers, only the two scissor registers (section 3), and the two symbols
+`__R300_Imaging_DrawTexRectDWords` and `__R300FastReadPixels` are 92 and 752 byte stubs whose real bodies are the unnamed
 routines of rows 7 and 8 (the symbol sizes in the file do not cover them). No other routine of the file holds the constant
 4340 as an immediate. A model should expect exactly three values, 0xfffe, 0xffff and 0xffffffff; no value outside them is
 written by the R300 stream.
@@ -84,10 +84,10 @@ addresses and the packet word values, which are repeated here so the page stands
 `SC_SCISSOR0` (0x43e0, top-left) and `SC_SCISSOR1` (0x43e4, bottom-right), x in bits 12:0 and y in bits 25:13, each loaded by a
 one-register packet (headers 0x10f8 and 0x10f9). **Established** for the writers below.
 
-- **The routine (0x7f3cc0, whole routine).** Emits the two packets with the values held in two shadow words
-  of the GL context (offsets 0x54fbc and 0x54f70). Called from the routine at 0x7cf5a0, the routine at 0x7d5270,
-  The routine at 0x7bd370 and the routine at 0x7d80e0.
-- **The routine (0x7fa200, whole routine) and the routine (0x7f9f40, whole routine)** compute
+- **`__R300WriteScissorRegisters` (0x7f3cc0, whole routine).** Emits the two packets with the values held in two shadow words
+  of the GL context (offsets 0x54fbc and 0x54f70). Called from `__R300UpdateHWState`, `__R300LoadContext`,
+  `__R300CompleteOverrideRendering` and `__R300ReenableGuardBandClipping`.
+- **`__R300SetScissorStateNoGuardBand` (0x7fa200, whole routine) and `__R300UpdateScissorState` (0x7f9f40, whole routine)** compute
   the shadow words. With the drawable origin (context +0x7600, +0x7604) and the GL scissor rectangle (+0x3ee40 to +0x3ee4c):
   left = scissor x minus origin x, clamped at 0 (the guard-band variant also clamps against the guard rectangle at +0xea8 to
   +0xeb4); right = exclusive right edge minus origin minus 1 (inclusive), clamped to the drawable's width word at +0x7618;
@@ -98,55 +98,55 @@ one-register packet (headers 0x10f8 and 0x10f9). **Established** for the writers
   record at its +0x20 is also above 0xa60, 0xa60 minus the width is added to both x fields (masked to 13 bits). **Established**
   for the arithmetic; the purpose (wrapping the x field for very wide surfaces) is **inferred**.
 - **Empty scissor.** When the context word at +0x545f0 is nonzero, both shadow words become 0x2001 in their low 26 bits (x = 1,
-  y = 1, **unbiased**) and the routine at 0x7d7b90 also sets bit 1 of the state-dirty word at +0x54bd0. With the biased
+  y = 1, **unbiased**) and `__R300UpdateScissorState` also sets bit 1 of the state-dirty word at +0x54bd0. With the biased
   coordinate system that is the point (1 - 1440, 1 - 1440), outside any drawable: nothing passes. **Inferred** reading of an
   **established** value; the word at +0x545f0 is **unknown** (set where all drawing is to be suppressed).
 - **Open scissor.** The override-rendering routines open the scissor in raw coordinates without a bias: raw top-left 0 and raw
-  bottom-right 0x3ffffff (x and y both 0x1fff). **Established** for the routine at 0x7ba780 (writes 0 and 0x3ffffff
-  directly), the routine at 0x7bcb40 (clears the shadow's low 26 bits and ORs in 0x3ffffff; its helper at 0x7dd840
+  bottom-right 0x3ffffff (x and y both 0x1fff). **Established** for `__R300NoGCSetOverrideRendering` (writes 0 and 0x3ffffff
+  directly), `__R300SetOverrideRendering` (clears the shadow's low 26 bits and ORs in 0x3ffffff; its helper at 0x7dd840
   writes `RB3D_COLOR_CHANNEL_MASK`, 0x4e0c, and for some formats 0x4e48, not a scissor register),
-  The routine at 0x7adcd0, the routine of row 7 (unless bit 19 of its fourth argument is set) and the routine of
+  `__R300ResolveMultisampledColorBuffer`, the routine of row 7 (unless bit 19 of its fourth argument is set) and the routine of
   row 8, which keeps the top six bits and sets the low 26.
-- **`SC_SCREENDOOR` (0x43e8, dword 0x10fa)** is set to 0xffffff by the routine at 0x7adcd0 and by
-  The routine at 0x7b0d30's state block (value 0xffffff; the shadow at +0x54fc4 holds 0xffffff, written by the routine at 0x7d5270 and
-  The routine at 0x7cf5a0). **Established** for the value in those routines.
+- **`SC_SCREENDOOR` (0x43e8, dword 0x10fa)** is set to 0xffffff by `__R300ResolveMultisampledColorBuffer` and by
+  `__R300AccumClear`'s state block (value 0xffffff; the shadow at +0x54fc4 holds 0xffffff, written by `__R300LoadContext` and
+  `__R300UpdateHWState`). **Established** for the value in those routines.
 
 ## 4. The bias: 1440 or 1088, and what the record word is
 
-**Which bias.** The routine at 0x7d7e20 and the routine at 0x7d7b90 add **1440 (0x5a0)** when the word at +0xad8 of the
+**Which bias.** `__R300SetScissorStateNoGuardBand` and `__R300UpdateScissorState` add **1440 (0x5a0)** when the word at +0xad8 of the
 *hardware context* is 12 and **1088 (0x440)** for any other value. The hardware context is the record the GL context points
 at through its word at +0x43790.
 
-**What the word is.** The routine (0x7fa600, called from the routine at 0x827a20 each time the context is made current) copies
+**What the word is.** `__R300InitRegs` (0x7fa600, called from `__R300MakeCurrent` each time the context is made current) copies
 the hardware-context word at +0xac8 into the GL context's word at +0x54fb4 and sets the +0xad8 word to **12 when bit 16 of that
 copy is clear and 16 when it is set**. **Established.** The +0xac8 word is a **copy of `GB_TILE_CONFIG` (register 0x4018)**:
-The routine (0x75e580, whole tail read) reads it with the routine at 0x542910 (handle, 0x1006, ...), a read at dword index
+`__R300InitDrawable` (0x75e580, whole tail read) reads it with `__glDRMReadRegister(handle, 0x1006, ...)`, a read at dword index
 0x1006 of the mapped register aperture (byte offset 0x4018), straight into hardware-context +0xac8. **Established.** Bit 16 of
 `GB_TILE_CONFIG` is the subpixel precision select: 0 = 1/12 pixel, 1 = 1/16 pixel (AMD R3xx 3D Register Reference rev 1.0,
 printed page 31, **established**; Mesa and Linux call it `R300_GB_TILE_CONFIG_SUBPIXEL_1_12` / `_1_16`, software
 expectation). So the stored 12 and 16 are the **subpixel denominators**
-(and the routine at 0x7b0d30 uses the stored word to scale the width and height it writes to `GA_POINT_SIZE` for its clear rectangle,
+(and `__R300AccumClear` uses the stored word to scale the width and height it writes to `GA_POINT_SIZE` for its clear rectangle,
 which only makes sense for a subpixel denominator; **established** in that routine), and the two biases are the two precisions' offsets of
 the framebuffer origin in the scissor and clip coordinate space. (Mesa and Linux 2.6.30 use only the 1/12 precision and bias 1440.)
 
-**What stops the 1088 arm.** Immediately after the read, the routine at 0x73db90 masks the stored copy with 0xfffeffff, which
+**What stops the 1088 arm.** Immediately after the read, `__R300InitDrawable` masks the stored copy with 0xfffeffff, which
 **clears bit 16**, then sets the neighbouring words (+0xacc = 0x800, +0xad0 = 0x800, +0xad4 = 0x1000). **Established.** The same
-masking and read are present in the 6.5.30 build's routine at 0x73db90 (cross-checked in its instruction listing: the read of
-index 4102 into +2784 and the 0xfffeffff mask before the store). The routine at 0x7d5270 programs `GB_TILE_CONFIG` (header
+masking and read are present in the 6.5.30 build's `__R300InitDrawable` (cross-checked in its instruction listing: the read of
+index 4102 into +2784 and the 0xfffeffff mask before the store). `__R300LoadContext` programs `GB_TILE_CONFIG` (header
 0x1006) from the GL context's copy at +0x54fb4, so the register the chip runs with is the copy with bit 16 clear
 (**established** for the store from the copy; that the chip then has 1/12 precision follows from the AMD field and is
 **inferred** only in that no other write to the register was found. The constant 0x1006 as a packet header also occurs in
-The routine at 0x7adcd0, which loads the hardware-context copy at +0xac8 next to the header (**inferred**: the store of that value into the packet was not
-traced), and in the routine at 0x7ba780 and the row-7 routine, which write a word
+`__R300ResolveMultisampledColorBuffer`, which loads the hardware-context copy at +0xac8 next to the header (**inferred**: the store of that value into the packet was not
+traced), and in `__R300NoGCSetOverrideRendering` and the row-7 routine, which write a word
 held in their own descriptor at +0x4c; the descriptor is filled by the routine at 0x7de140 from a context shadow whose meaning
 was not resolved (**unknown**), so those two writers are not shown to preserve the clear bit. They are the restore packets of
 the override-rendering sequences, which re-load state the module saved, so the likely value is the copy with bit 16 clear
 (**inferred**). `__glSoftResetContext` also sets the +0xac8 word, to 0x901 (bit 16 clear), in both builds.
 
 **Answer for an Onyx4.** On the R300 and R350 cards of an Onyx4 the GL module's copy of `GB_TILE_CONFIG` always has bit 16
-clear, so the routine at 0x7d81b0 always stores 12 and **both the clip rectangles and the 3D scissor use the bias 1440**. The
+clear, so `__R300InitRegs` always stores 12 and **both the clip rectangles and the 3D scissor use the bias 1440**. The
 1088 arm and the "16" value are not reachable from any path of the 6.5.22 or 6.5.30 builds that was read, because the only code that
-stores the +0xac8 word either takes the register value with bit 16 cleared (the routine at 0x73db90) or stores a constant with the
+stores the +0xac8 word either takes the register value with bit 16 cleared (`__R300InitDrawable`) or stores a constant with the
 bit clear (`__glSoftResetContext`). **Established** for the code read; **inferred** that no other writer of that word exists
 (a disassembly search of the whole `.text` for stores at that offset found only these two sites and unrelated stack stores).
 Section 8's note that "an engine should take each bias as the programmed value" still holds in the sense that an engine
@@ -160,13 +160,13 @@ shipped stream does.
 
 ## 5. Other readings from the routines above
 
-- **Guard band.** The routine at 0x7d8010 calls the no-guard-band scissor routine and writes the scissor
-  registers; the routine at 0x7d80e0 restores the guard-band form with the routine at 0x7d7b90. Both are
+- **Guard band.** `__R300TemporarilyDisableGuardBandClipping` calls the no-guard-band scissor routine and writes the scissor
+  registers; `__R300ReenableGuardBandClipping` restores the guard-band form with `__R300UpdateScissorState`. Both are
   **inferred** (callee names and call sites read; bodies are short wrappers).
 - **`SC_CLIP_RULE` is 16 bits** in AMD's table; the stream's 32-bit 0xffffffff writes set the reserved upper half. A model
   should mask on write. **Inferred** (no read of the register is made by the stream).
 - **What the stream never does:** it never writes `SC_CLIPRECT_*` outside the submit routine (an index scan for 0x10ec to 0x10f3 as
-  headers found only the routine at 0x8c7f80), and never reads any `SC` register back.
+  headers found only `__R300DRMSubmitPM4`), and never reads any `SC` register back.
 
 ## 6. Cross-check against the 6.5.30 reading
 

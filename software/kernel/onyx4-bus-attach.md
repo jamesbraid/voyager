@@ -4,7 +4,7 @@ Verdict for the **Onyx4 UltimateVision G2 and G2N bricks under IRIX 6.5.30**, gr
 SGI Prism, which is a different attach with a different answer ([the inventory](../products/sgi-ati-inventory.md)).
 Grades are the ones in `AGENTS.md` section 5; "software expectation" marks what public driver code would do.
 
-Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
+Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
 ## Read again from the IRIX 6.5.22 kernel
 
@@ -19,10 +19,10 @@ handler acknowledges nothing; the L1 type 0x56/0x30 is the CG-brick.
 
 1. **IRIX drives the card as a plain PCI function; it never uses AGP.** **Established** for the shipped software
    (every claim below is a whole routine read, or a symbol or string scan of a whole object):
-   - The routine at 0xbdc finds the card through the PCI layer (`pciio_driver_register` for the ID table, `pciio_config_get`
+   - `fglrx_attach` finds the card through the PCI layer (`pciio_driver_register` for the ID table, `pciio_config_get`
      for identity, `pciio_pio_addr` for BARs 0 to 2, the expansion ROM and the legacy windows, `pciio_intr_alloc` with
      both interrupt lines for the interrupt) and reads and writes PCI configuration space as an ordinary function
-     ([kernel-attach.md](kernel-attach.md#routine-at-0xbdc-in-order), steps 1 to 11).
+     ([kernel-attach.md](kernel-attach.md#fglrx_attach-in-order), steps 1 to 11).
    - The X module parks the AGP window: `AGP_BASE` (0x170) and `MC_AGP_LOCATION` (0x14c) both become 0xffffffff, and no
      routine of the kernel object or X module touches the chip's GART registers `AIC_*` (0x1d0 to 0x1e0) or
      `AGP_CNTL` (0x174) ([kernel-attach.md](kernel-attach.md#command-processor-start-up-x-server-module)). The card reaches
@@ -40,13 +40,13 @@ handler acknowledges nothing; the L1 type 0x56/0x30 is the CG-brick.
      entry for the node. Both are **observed**. The printed "function" is the PROM's locator, not proven to be the raw PCI
      function number; neither capture is paired with a `gfxinfo`, so which chip a given card is stays in the inventory
      page.
-   - The kernel's pipe walker and the routine at 0x12c0 accept exactly two bridge parts as the card's parent: a PIC (part
+   - The kernel's pipe walker and `vga_check_for_pic` accept exactly two bridge parts as the card's parent: a PIC (part
      0xd102 for bus 0 or 0xd112 for bus 1) or an XBridge (0xd002); nothing else is accepted
-     ([kernel-attach.md](kernel-attach.md#the-pipe-list-gfxsaklconfigo), the routine at 0x12c0). **Established** as code.
+     ([kernel-attach.md](kernel-attach.md#the-pipe-list-gfxsaklconfigo), `vga_check_for_pic`). **Established** as code.
      Which of the two a G2 carries is **inferred** to be a PIC, not established: the PROM prints the generic word `Bridge` for the widget, and a
      revision 3 part is in neither the code nor a public table, but the only code that treats the graphics brick type specially is the PIC's
      ([r300-kernel-topology.md](r300-kernel-topology.md#widgets-and-the-pic)).
-   - Which of the routine at 0xbdc's two mapping paths an Onyx4 takes is **inferred**: the PROM inventory lists the VGA adapter
+   - Which of `fglrx_attach`'s two mapping paths an Onyx4 takes is **inferred**: the PROM inventory lists the VGA adapter
      directly under the bridge entry and no PCI-to-PCI bridge between them, so the card is the bridge's own device (the
      flag-0 path, BARs through the bridge's per-device windows). The routine's flag-1 path, one connection point
      further, is for a card behind a bridge and is not shown by any capture.
@@ -112,27 +112,27 @@ patch ships `sg2.bin` and `sg3.bin`, see the end) and from the 6.5.30 readings a
 read earlier; the 6.5.22 PROM was not read here.
 
 1. **Kernel `vga.a`: executes it, and fails the attach without it.** **Established** (whole routines read in the 6.5.22
-   build). The routine at 0x11d0 builds an x86 emulator context (`xf86InitInt10`), runs the ROM's init entry
-   (`xf86ExecX86int10`), then sets VESA mode 0x107 (1280x1024) through the routine at 0xf10 (two emulated `int 0x10` calls,
-   AX = 0x4f02 then 0x4f03). The routine at 0x1018 accepts an image only if bytes 0 and 1 are 0x55 0xaa (or bytes 3 and 2, as a
+   build). `vga_init_board` builds an x86 emulator context (`xf86InitInt10`), runs the ROM's init entry
+   (`xf86ExecX86int10`), then sets VESA mode 0x107 (1280x1024) through `vga_set_vesa_mode` (two emulated `int 0x10` calls,
+   AX = 0x4f02 then 0x4f03). `vga_shadow_bios` accepts an image only if bytes 0 and 1 are 0x55 0xaa (or bytes 3 and 2, as a
    word-swapped image), then copies it. A missing ROM, a bad signature, a failed context or init, or a failed mode set logs
-   a message and the routine at 0x574 takes its failure path, which frees the board and returns an error (read from the branch structure; the cleanup call order was not traced further). The checksum routine `bios_checksum` is defined but no
+   a message and `vga_attach` takes its failure path, which frees the board and returns an error (read from the branch structure; the cleanup call order was not traced further). The checksum routine `bios_checksum` is defined but no
    member of `vga.a` calls it: the 8-bit sum is **not** checked here.
 2. **IP35 PROM: the same.** **Established** in the 6.5.30 image (see
    [the PROM's VGA bring-up](kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg)): it enables the ROM through
    configuration offset 0x30, checks 0x55 0xaa, copies 64 KB to offset 0xc0000 of an emulated PC and calls the init entry
    at offset 3 with the bus, device and function in AX, then the same VBE calls. No FCode image is looked for and none is in
    the images (option-roms.md). Whether it does this for every graphics board or only the console pipe is still open.
-3. **Kernel `fglrx.o` the routine at 0xbdc: probes and copies it, but a bad ROM is not fatal.** **Established.** It reads
+3. **Kernel `fglrx.o` `fglrx_attach`: probes and copies it, but a bad ROM is not fatal.** **Established.** It reads
    configuration offset 0x30, writes all ones to size it, enables it, maps it, and on a 0x55 0xaa image copies it into
    kernel memory. A missing, unmappable or badly signed ROM only logs ("ROM NOT VALID", "ROM present - but sig NOT VALID",
    "cannot get to ROM space", with an "endian swapped" note) and the attach goes on. The copy is exported to user space as a
-   mappable region (map key 0x8050, in the routine at 0x4084); that is the only use of it in the kernel object, which has no table
+   mappable region (map key 0x8050, in `fglrx_map`); that is the only use of it in the kernel object, which has no table
    parser (**established** by the strings and by every access of the three record words that hold it).
-4. **X module `fglrx_drv.so`: parses it, and `PreInit` fails without it.** **Established** for the routine at 0x413f40
-   (whole), the PLL routine (whole) and their caller at 0x4189c0. It reads 64 KB (0x10000 bytes) from the legacy video
+4. **X module `fglrx_drv.so`: parses it, and `PreInit` fails without it.** **Established** for `R200GetBIOSParameters`
+   (whole), the PLL routine (whole) and their caller `R200PreInit`. It reads 64 KB (0x10000 bytes) from the legacy video
    BIOS address 0xc0000 (a "BIOS address override" option can change the base) into a buffer. If that fails it prints
-   "Failed to access Video BIOS!"; if bytes 0 and 1 are not 0x55 0xaa it fails silently; either returns 0, and the routine at 0x4189c0
+   "Failed to access Video BIOS!"; if bytes 0 and 1 are not 0x55 0xaa it fails silently; either returns 0, and `R200PreInit`
    then prints "GetBIOSParameter failed" and abandons the card. The fields it reads, all in the legacy ATI table that the
    word at ROM offset 0x48 points to (T, `option-roms.md`; slot names are Linux's, **inferred** for the meaning):
    - ROM 0x00, 0x01 (signature), 0x48 and 0x49 (the pointer T);
@@ -160,7 +160,7 @@ read earlier; the 6.5.22 PROM was not read here.
 the connector pointer at +0x50 and zeros at +0x32 and +0x40; a PLL block and connector block at those pointers; and an x86 init
 entry at offset 3 that returns, installs an `int 0x10` handler, and answers AX = 0x4f02 and 0x4f03 with AL = 0x4f. The chip
 state the real init establishes is **unknown** and would have to be given by the model's reset values. That the minimal
-x86 stub above is enough is **inferred**, and the test differs by caller. The kernel's routine at 0xf10 returns 0 when AL is not 0x4f after 4f02 and otherwise the BX of 4f03, and the routine at 0x11d0 fails the attach on a zero return, so the stub must answer 4f02 with AL = 0x4f and 4f03 with a non-zero BX. The IP35 PROM only prints a note for a bad AL after 4f02 and carries on; it fails on a zero BX after 4f03 (BX is never compared with the requested mode; [ip35-prom-graphics.md](../firmware/ip35-prom-graphics.md)). Neither the PROM nor `vga.a` enables bus mastering or assigns the memory BARs: the bridge code in `pcibr.o` does both before any driver attach ([r300-kernel-attach.md](r300-kernel-attach.md#how-the-card-is-found)).
+x86 stub above is enough is **inferred**, and the test differs by caller. The kernel's `vga_set_vesa_mode` returns 0 when AL is not 0x4f after 4f02 and otherwise the BX of 4f03, and `vga_init_board` fails the attach on a zero return, so the stub must answer 4f02 with AL = 0x4f and 4f03 with a non-zero BX. The IP35 PROM only prints a note for a bad AL after 4f02 and carries on; it fails on a zero BX after 4f03 (BX is never compared with the requested mode; [ip35-prom-graphics.md](../firmware/ip35-prom-graphics.md)). Neither the PROM nor `vga.a` enables bus mastering or assigns the memory BARs: the bridge code in `pcibr.o` does both before any driver attach ([r300-kernel-attach.md](r300-kernel-attach.md#how-the-card-is-found)).
 
 **Holdings.** The Onyx4 patch carries two ROM images, so the claim that none is held is not right: `usr/gfx/ucode/VOYAGER/sg2.bin`
 (PCI 1002:4e47) and `sg3.bin` (1002:4e4b), each 45056 bytes, valid 0x55 0xaa and PCIR headers, 8-bit sum 0, PLL, connector

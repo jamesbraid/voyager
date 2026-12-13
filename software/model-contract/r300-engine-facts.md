@@ -5,7 +5,7 @@ with every statement graded and cited. The bus the chip sits on is in
 [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md); shader words and fp24 are in
 [r300-shader-formats.md](../opengl/r300-shader-formats.md).
 
-Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121, `is1.o` 0a1a158cda310067. An address with no build named is in the 6.5.30 image of that file.
+Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121, `is1.o` 0a1a158cda310067. An address with no build named is in the 6.5.30 image of that file.
 
 Grades follow `AGENTS.md` section 5. **Established** here means a published AMD document read for the statement
 (title, revision and printed page given), or a whole shipped routine read (cited in the page that reads it).
@@ -18,7 +18,7 @@ text presents as common to R3xx to R5xx (section 5.1), and each use is marked.
 
 **Established** (R5xx, command processor register list, printed page 150: `CP_IB2_BASE` at 0x730, bits 31:2, and
 `CP_IB2_BUFSZ` at 0x734, bits 22:0, size in dwords; the same document defines `CP_IB_BASE` 0x738 and `CP_IB_BUFSZ` 0x73c).
-This closes the open question about the routine at 0x854320.
+This closes the open question about `__R300TCLInsertIndirectBuffer`.
 
 - R5xx section 5.6 (printed pages 21 to 22): the primary stream (the ring) can jump to indirect buffer 1; a stream in
   indirect buffer 1 can jump to indirect buffer 2; each returns to its caller when its size is used up.
@@ -116,7 +116,7 @@ SGI's porting guide lists "Hyper-Z III" (8x8 depth blocks, lossless compression,
   gives up to 6:1 and Z compression up to 48:1 by AMD's feature summary for the R5xx family (R5xx 1.2).
 - **What IRIX does.** The kernel splits the card's memory into Z mask, Hi-Z, colour mask and visible and invisible
   regions (**established** as kernel behaviour, [r300-acceptance-set.md](r300-acceptance-set.md) section 5);
-  The routine at 0x7bedd0 builds 0x32 and 0x37 and the routine at 0x7ad420 builds 0x38 (**inferred**, a constant scan with
+  `__R300FastZStencilClear` builds 0x32 and 0x37 and `__R300ClearCMask` builds 0x38 (**inferred**, a constant scan with
   the routine names). The chip behaviour is **unknown** where neither AMD document nor a read of a whole IRIX routine
   gives it.
 - **What a model needs.** Compression may be skipped only if no guest-visible read can distinguish: a CPU read of the
@@ -156,7 +156,7 @@ there. In short:
   (eight scratch registers, `SCRATCH_REG0` at 0x15e0 in the public headers) it copies the value to host memory at `SCRATCH_ADDR` (0x774) plus the
   register number, masked by `SCRATCH_UMSK` (0x770); the driver polls that memory (R5xx 5.9, printed pages 24 to 25).
   IRIX writes the scratch registers from the ring after each submit (the time stamp, **established** in
-  The routine at 0x8c7f80) and programs `SCRATCH_ADDR`/`SCRATCH_UMSK` at start ([r300-acceptance-set.md](r300-acceptance-set.md)).
+  `__R300DRMSubmitPM4`) and programs `SCRATCH_ADDR`/`SCRATCH_UMSK` at start ([r300-acceptance-set.md](r300-acceptance-set.md)).
   The R5xx guide adds a scratch interrupt (>= compare of a register pair), which is stated for R5xx only: unknown for R300.
   Whether IRIX waits on a stamp by polling or by an interrupt, and the user-side half (`glWaitTimestampATI` and its
   trackers) are **unknown** and already an open question.
@@ -167,20 +167,20 @@ there. In short:
 ## 7. What ImageSync and the compositor connect to
 
 - **ImageSync** is a PCI card in the *host*, not in a brick (007-4634-002, **established** as the guide's statement; IS1
-  and IS2 hardware revisions are told apart by bits 7:6 of the PCI revision byte, the routine at 0xd04). Its driver `is1.o` finds
+  and IS2 hardware revisions are told apart by bits 7:6 of the PCI revision byte, `is1_attach`). Its driver `is1.o` finds
   the sync master by switching graphics pipes one at a time: it clears the CRTC enable and cursor bits (25 and 16) in
   `CRTC_GEN_CNTL` (0x50) and `CRTC2_GEN_CNTL` (0x3f8), reads the two vertical-line counters (0x210 and 0x310), then
   re-enables each pipe in turn and watches a status bit of its own register block (offset 0x74, after writing 0x2a), with a
-  2 ms wait, and logs "check DB9 cabling" when none gives sync (the routine at 0x2df4, **established** as code read in
+  2 ms wait, and logs "check DB9 cabling" when none gives sync (`is1_hsync_discovery`, **established** as code read in
   full; [image-sync-functions.md](../kernel/image-sync-functions.md)). So what it connects to, on the chip side, is each
   pipe's two CRTC enables and line counters, through the FireGL driver's register accessors; the external side is
   DB9 sync cabling. What bit 0 and 0x2a mean in its registers is **inferred** only (detect incoming sync) and its
   register offsets 0x1c to 0x74 are not decoded.
 - **The compositor** (the scalable-graphics hyperpipe compositor) is reached from the graphics board, not from ImageSync:
-  The routine at 0xbdc probes an optional compositor from the board record's word at +328 (bits 15:8 compositor index,
-  bits 1:0 port), the routine at 0x5de0 matches boards to compositor slots and ports, and the kernel reads the
+  `fglrx_attach` probes an optional compositor from the board record's word at +328 (bits 15:8 compositor index,
+  bits 1:0 port), `fglrx_hpipe_discover` matches boards to compositor slots and ports, and the kernel reads the
   compositor's identity and tile registers through a serial bus on the board's bus-controller registers
-  (the routine at 0x5738, the routine at 0x6520)
+  (`fglrxCompositorI2cRegRead`, `fglrx_program_compositor_tiling`)
   ([kernel-drm-functions.md](../kernel/kernel-drm-functions.md)). **Established** as code read in full for those
   routines; the compositor's own registers and its wiring to the pipes' digital outputs are **unknown**. SGI
   multipipe software (`sgcombine`, `SGIOMPdmx_dri.so`) runs on top; its routines are stubs and wrappers as read, so the
@@ -188,8 +188,8 @@ there. In short:
 
 ## 8. Clip rectangles, the clip rule, the scissor and SET_SCISSORS
 
-Read from `fglrx_dri64.so` (IRIX 6.5.30, n64): the routine at 0x8c7f80 (whole routine),
-The routine at 0x7d1ab0 and the routine at 0x7d7e20, both whole. Register
+Read from `fglrx_dri64.so` (IRIX 6.5.30, n64): `__R300DRMSubmitPM4` (0x8c7f80, whole routine),
+`__R300WriteScissorRegisters` (0x7d1ab0) and `__R300SetScissorStateNoGuardBand` (0x7d7e20), both whole. Register
 definitions: AMD R3xx 3D Register Reference rev 1.0 and R5xx Acceleration rev 1.5, the `SC` block
 ([sc](../../devices/sc/registers.md)).
 
@@ -199,7 +199,7 @@ The corresponding bit in this 16-bit number specifies whether the pixel is visib
 visibility of pixels whose inside-flags equal n. Neither document says which rectangle is flag bit 0; Mesa's `r300_reg.h`
 says rectangle k is bit k (software expectation), and it does not matter for the value below.
 
-1. **Which rectangles, and the 0xfffe rule.** **Established** for the routine at 0x8c7f80, per submit:
+1. **Which rectangles, and the 0xfffe rule.** **Established** for `__R300DRMSubmitPM4`, per submit:
    - It writes `SC_CLIP_RULE` = **0xfffe** once, first (type-0 header 0x10f4). 0xfffe has every bit set except bit 0, so a
      pixel is visible if it is inside **at least one** of the four rectangles and hidden only when outside all four: the
      union of the rectangles.
@@ -216,8 +216,8 @@ says rectangle k is bit k (software expectation), and it does not matter for the
      visible) and then the same flush and jump.
    - After the last batch it writes rule **0xffff** again and a `SET_SCISSORS` packet (below). A model must therefore
      keep the rule per submit, not as a one-time setting: it is 0xfffe only between the first write and the last.
-   - Other R300 routines (the routine at 0x7adcd0, the routine at 0x7b0d30, the routine at 0x7bcb40,
-     The routine at 0x8480e0, the routine at 0x880690) also contain the rule's register index; those writes
+   - Other R300 routines (`__R300ResolveMultisampledColorBuffer`, `__R300AccumClear`, `__R300SetOverrideRendering`,
+     `__R300_Imaging_DrawTexRectDWords`, `__R300FastReadPixels`) also contain the rule's register index; those writes
      were found by constant scan only, values not read (**inferred**). The rectangle registers are written only by the
      submit routine.
 2. **Coordinate convention.** **Established**: IRIX uses the **same bias of 1440 as Linux and Mesa, on both axes, with
@@ -230,7 +230,7 @@ says rectangle k is bit k (software expectation), and it does not matter for the
    measured from the top) is not changed by this routine: **inferred** to be top-left, as the registers are.
    (The routine's guard that clamps x0 and y0 at zero tests an unsigned halfword and never fires.)
 3. **SET_SCISSORS and the 3D scissor.**
-   - **What IRIX emits for SET_SCISSORS (established):** The routine at 0x8c7f80 writes the packet (header 0xc0011e00) at two
+   - **What IRIX emits for SET_SCISSORS (established):** `__R300DRMSubmitPM4` writes the packet (header 0xc0011e00) at two
      sites (the normal and the negative-count path), each with the words **0 and 0x1fff1fff**, once at the end of each
      submit, to open the window fully. No other
      R300 routine builds that header (a constant scan found the rest of the 0x1e00 hits unrelated).
@@ -241,19 +241,19 @@ says rectangle k is bit k (software expectation), and it does not matter for the
      They are not the 3D scissor's layout (x in 12:0, y in 25:13, biased). So the packet is read as the 2D clip, and
      **an engine that treats it as the 3D scissor is wrong in layout and in effect**; for IRIX's only values (0 and
      0x1fff1fff) the difference is invisible, because both leave the 2D clip fully open.
-   - **What IRIX uses for the 3D scissor instead (established):** The routine at 0x7d1ab0 writes `SC_SCISSOR0` (0x43e0)
+   - **What IRIX uses for the 3D scissor instead (established):** `__R300WriteScissorRegisters` writes `SC_SCISSOR0` (0x43e0)
      and `SC_SCISSOR1` (0x43e4) as two separate type-0 single-register writes (headers 0x10f8 and 0x10f9) from state words
-     that routine at 0x7d7e20 builds: the GL scissor rectangle minus the drawable origin, clamped to the
+     that `__R300SetScissorStateNoGuardBand` builds: the GL scissor rectangle minus the drawable origin, clamped to the
      drawable, top-left as x and y, bottom-right as the exclusive edge minus one (inclusive), plus a **bias that is 1440 or
      1088**. The routine adds 1440 when the word at +2800 of the driver record is 12 and 1088 otherwise
-     (the routine at 0x7d7b90 has the same split: **inferred** from its constants, not read in full). The routine at 0x7d81b0
+     (`__R300UpdateScissorState` has the same split: **inferred** from its constants, not read in full). `__R300InitRegs`
      sets that word to 16 when the high half of the record word at +2784 is non-zero and to 12 when it is zero
      (**established**). What the +2784 word is, and which value an Onyx4 R300 or R350 ends up with, is **unknown**. The clip
      rectangles above always use 1440, so a scissor of 1088 and a rectangle of 1440 meet only if the origin of the
      visible area moves with it; an engine should take each bias as the programmed value, not assume 1440 everywhere.
      A further adjustment for drawables larger than 2656 pixels is present in the code and not decoded.
-   - `SC_SCREENDOOR` (0x43e8) is not touched by SET_SCISSORS: constant scans put its writes in the routine at 0x7cf5a0,
-     The routine at 0x7d5270 and the multisample routines (**inferred**, values not read).
+   - `SC_SCREENDOOR` (0x43e8) is not touched by SET_SCISSORS: constant scans put its writes in `__R300UpdateHWState`,
+     `__R300LoadContext` and the multisample routines (**inferred**, values not read).
 
 Open items (also in [open-questions.md](../../questions/open-questions.md)): the +2784 word and the 1440-or-1088 choice on
 an Onyx4; the values of the other rule writers; and a direct confirmation, from a whole IRIX routine that uses 2D
@@ -268,8 +268,8 @@ Read from the 6.5.22 `fglrx_dri64.so` and `fglrx_drv.so` of patch SG0005448; the
 the page there is the later reading.
 
 - **The scissor bias (section 8, open item).** The record word at +2784 (6.5.30; +0xac8 in 6.5.22) is a copy of `GB_TILE_CONFIG` read
-  through the mapped register aperture, and the routine at 0x73db90 clears its bit 16 (the 1/12 versus 1/16 subpixel select) right after
-  the read, so the routine at 0x7d81b0 always stores the subpixel denominator 12 and **the 3D scissor and the clip rectangles both use the
+  through the mapped register aperture, and `__R300InitDrawable` clears its bit 16 (the 1/12 versus 1/16 subpixel select) right after
+  the read, so `__R300InitRegs` always stores the subpixel denominator 12 and **the 3D scissor and the clip rectangles both use the
   bias 1440** on an Onyx4. The 1088 arm is not reached by any path read. Established for the code read in both builds.
 - **Clip-rule writers (section 8, open item).** Eight writer sites are read in full: the submit routine (0xfffe, then 0xffff), the
   accumulation clear, the override-rendering restore, the multisample resolve and an imaging-draw state block (0xffffffff), and a
@@ -280,4 +280,4 @@ the page there is the later reading.
   (microcode dispatch read in [r300-stream-pm4-packets.md](r300-stream-pm4-packets.md); inferred). 0x25, 0x29, 0x2a and 0x2c are not used by the R300 routines.
 - **Ring ownership (section 2).** The GL module writes the ring itself and writes `CP_RB_WPTR` through a user mapping; there is no
   submit ioctl. The X module programs the ring registers, `SCRATCH_ADDR` (the status page) and `SCRATCH_UMSK` (0x3f) at start-up
-  (the routine at 0x42c4c0), and the chip's read-pointer write-back is at status page +0x200 and the time stamp at +8.
+  (`FGLInitCP`), and the chip's read-pointer write-back is at status page +0x200 and the time stamp at +8.

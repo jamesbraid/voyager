@@ -8,7 +8,7 @@ which bridge and chip registers set up the ring. Sources, grades and method are 
 `bridge.h` (the Bridge, whose Device register layout the shared `pcibr` code uses for all four bridge types); offsets and values
 are **established** from the code.
 
-Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
+Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
 ## Short answers
 
@@ -24,17 +24,17 @@ Routines of shipped binaries are cited by address, not by symbol name. Image has
 
 ## How a kernel buffer becomes a bus address
 
-**Established** for the routine (`fglrx.o`, 0xb0b0) and the routine (0xb484), the only two routines
+**Established** for `fglrx_irix_kern_addmap` (`fglrx.o`, 0xb0b0) and `__ke_pci_alloc_consistent` (0xb484), the only two routines
 that map memory for the card (called from `drm_alloc_pages`, 0xd984, and `drm_alloc_pages_consistent`, 0xdcd0):
 
-1. Allocate the pages on the card's node (the routine at 0xaed4 with the node halfword at record +0x1e0 and flag 0x8000).
+1. Allocate the pages on the card's node (`fglrx_irix_kern_malloc_node` with the node halfword at record +0x1e0 and flag 0x8000).
 2. Take the physical address (`kvtophys`).
 3. `pciio_dma_addr(dev, 0, phys, size, &dmamap, 0x2022)` with the card's PCI device at record +0x198. The flag word is
    0x2000 + 0x20 + 0x2: "clear byte swap" (public name `PCIIO_WORD_VALUES`), "data" (prefetch on, `PCIIO_DMA_DATA`), "do not sleep"
    (`PCIIO_NOSLEEP`) in the public Linux 2.6 SN `pciio.h` names (**software expectation**; the code's tests of each bit match
    those meanings, read in `pcibr.o`). There is no 64-bit flag (0x40) and no fixed-window flag (0x1) in it.
 4. Keep a 0x50-byte record (kernel address at +0x28, size +0x30, dma-map handle +0x40, **bus address +0x48**) in an AVL tree under a lock; the
-   ioctls hand the bus address to user space as the map's address and the routine at 0xb6d4 releases it with
+   ioctls hand the bus address to user space as the map's address and `fglrx_irix_kern_freemap` releases it with
    `pciio_dmamap_done`/`pciio_dmamap_free`.
 
 `pciio_dma_addr` (`pciio.o`, 0x31c) is: ask `pciio_dmatrans_addr` for a direct translation; if that returns 0, allocate a
@@ -55,7 +55,7 @@ up are the NASID. **Established.**
 - So **PCI 0x80000000 + n maps to physical (node base) + n for n below 2 GB.** `pcibr_dmatrans_addr` returns
   `(host address - base) | 0x80000000` only when the host address lies in that 2 GB, in the same widget target, and the whole
   span fits. A buffer outside the window makes the direct attempt fail and `pciio_dma_addr` falls back to the translated path.
-- To use it the bridge ORs the mask 0x8f8000 into the slot's **Device(n)** (the routine at 0x100088, `pcibr.o` 0x0, the "try set device"
+- To use it the bridge ORs the mask 0x8f8000 into the slot's **Device(n)** (`FUN_00100088`, `pcibr.o` 0x0, the "try set device"
   routine with a reference count per mode): bits 23, 19, 18, 17, 16 and 15 (Linux `DIR_WRGA_EN`, `SWAP_DIR`, `PREF`, `PRECISE`, `COH`,
   `BARRIER`). The flags then adjust it: "data" (0x20) clears bit 15 and sets bit 18; "command" (0x10) the opposite; write-gather
   flags toggle bits 24 and 23; **"clear byte swap" (0x2000) clears bit 19** (on a Bridge it also clears bit 20); "set byte swap"
@@ -69,7 +69,7 @@ up are the NASID. **Established.**
 |---|---|
 | What selects direct versus translated? | The PCI address the card is given: 0x80000000 and up is the direct window, 0x40000000 to 0x7fffffff is the translated window, and 64-bit addresses carry attributes in the top byte. Not a Device bit. |
 | What is Device bit 19? | Byte swap for data in the direct 32-bit window (`SWAP_DIR`, software expectation). The translated window has its own swap, bit 20 (`SWAP_PMU`) on a Bridge and **PCI address bit 29** on an XBridge or PIC (`pcibr_dmamap_alloc` ORs 0x20000000 into the address when swap is wanted). 64-bit direct addresses carry swap in **address bit 55**. |
-| What does IRIX write for the R300? | No bit 19 or 20 write at all on a PIC for translated or 64-bit mappings (the routine at 0x100088 rewrites the mask 0x898000 to 0x818000 and 0x1100000 to 0x1000000 for types other than the Bridge). For the 32-bit direct mapping, bit 19 is cleared (flag 0x2000). |
+| What does IRIX write for the R300? | No bit 19 or 20 write at all on a PIC for translated or 64-bit mappings (`FUN_00100088` rewrites the mask 0x898000 to 0x818000 and 0x1100000 to 0x1000000 for types other than the Bridge). For the 32-bit direct mapping, bit 19 is cleared (flag 0x2000). |
 | What is its value at attach? | `pcibr_slot_device_init` (0xdbf0) writes Device(n) = (old with bit 27 cleared) OR 0x00010000, plus 0x02000000 unless the bridge is a PIC of revision 1. Bit 19 is not set. The old value is what the PROM left (**unknown**). |
 | Which bit is 25 then? | Linux `VIRTUAL_EN`. The same bit is selected by the "virtual channel 1" flag (0x2000000) and appears as bit 57 of 64-bit addresses, so it is the XBridge/PIC virtual-channel select, not an address-translation enable (**inferred** from those three uses). |
 
@@ -92,7 +92,7 @@ up are the NASID. **Established.**
 
 `pic_attach2` sets the bridge's default DMA flags (soft +0x7c) to 0x40 (64-bit) when the bus is in PCI-X mode (status bit 33), else 0. That default
 is ORed into every request, so on a PCI-X bus the R300's flags become 0x2062 and the first attempt is a 64-bit address:
-The routine (0x2228) builds the attribute byte (bit 59 prefetch for "data", bit 58 precise, bit 57 virtual channel 1, bit 56
+`FUN_001022b0` (0x2228) builds the attribute byte (bit 59 prefetch for "data", bit 58 precise, bit 57 virtual channel 1, bit 56
 barrier, bit 55 swap; Linux `PCI64_ATTR_*`), the bridge ORs in the host address (48 bits) and the target widget in bits 63:60, and
 Device(n) gets the mask 0x818000 on a PIC. In PCI-X mode the attribute word is masked to bits 56 and 57. Whether a G2's PIC buses
 run in PCI-X mode is **unknown** (the code reads the mode bit; no capture shows it).
@@ -105,8 +105,8 @@ carry "set byte swap" (0x1000) and cleared when they do not (`DEV_SWAP`). The R3
 Windows are 2 MB for slots 0 and 1 and 1 MB for slots 2 and up; slot n of bus 0 is at bridge offset 0x200000 + 0x200000 n for
 n below 2 and 0x400000 + 0x100000 n otherwise, bus 1 starting at +0xa00000/+0xe00000 in place of 0x200000/0x600000; the
 configuration window is at +0x20000 + 0x1000 (device number), +0x820000 on bus 1. `vga.a` overwrites the low word of
-Device(slot) directly (the routine at 0x18ac, and the routine at 0x18ec; 32-bit store at Device + 4) with values
-the PROM supplied in the pipe record to point the window at the legacy I/O or the frame buffer (the routine at 0x1a90,
+Device(slot) directly (`vga_setbridge_to_legacy_io`, 0x18ac, and `vga_setbridge_to_lfb`, 0x18ec; 32-bit store at Device + 4) with values
+the PROM supplied in the pipe record to point the window at the legacy I/O or the frame buffer (`vga_change_big_window`, 0x1a90,
 toggles Control bit 22).
 
 ## Every bridge write, in order, for a PIC (type 2) bus
@@ -128,7 +128,7 @@ timeout bit clear (0x3ff) for revisions below 4; it has no per-bus second block.
 
 ## Ring and scratch registers set by the X module
 
-**Established** for the 6.5.22 patch's `fglrx_drv.so` (the routine at 0x42c4c0, the routine at 0x42c3c0, the routine at 0x42c300 and the four routines they call);
+**Established** for the 6.5.22 patch's `fglrx_drv.so` (`FGLInitCP`, `FGLStartCP`, `FGLEnableCP` and the four routines they call);
 the kernel is not involved except for the memory. Names are the public Radeon and R5xx guide names by offset (**software
 expectation**). Values common to R300-class boards (device types 0x2c, 0x2d, 0x34 in the module):
 
@@ -145,21 +145,21 @@ expectation**). Values common to R300-class boards (device types 0x2c, 0x2d, 0x3
 | `CP_CSQ_CNTL` | 0x740 | top nibble 8 (bus-master mode for the ring and indirect streams); cleared to 0 to stop |
 | `CP_RB_WPTR` | 0x714 | loaded from `CP_RB_RPTR` (0x710) at start so the ring starts empty |
 
-The ring state block is 0xe78 bytes (the routine at 0x42c4c0 clears that many; the routine at 0x17600 rejects a smaller map); the ring must be at
+The ring state block is 0xe78 bytes (`FGLInitCP` clears that many; `firegl_cp_init` rejects a smaller map); the ring must be at
 least 0xd000 dwords (**established**, an error message otherwise). The values of 0x6c, 0x4c and the other fields filled by the two
 per-chip routines (0x42c700 for R200-class, 0x42c780 for R300-class) are parameters of the module's own packet writer and are not
 register values. How the 6.5.30 module differs is in [kernel-attach.md](kernel-attach.md#command-processor-start-up-x-server-module).
 Because the bus address comes from the bridge, **a model must map CP_RB_BASE, CP_RB_RPTR_ADDR and SCRATCH_ADDR to host memory
 through the bridge's direct and translated windows as above**, and honour bit 55 (swap) per address on 64-bit mappings.
 
-### Routine at 0x17600 and indirect buffers
+### firegl_cp_init and indirect buffers
 
-The routine (`fglrx.o`, 0x171ec; DRM ioctl 0x53) takes a 32-byte block from user space naming three maps (the state block, a
+`firegl_cp_init` (`fglrx.o`, 0x171ec; DRM ioctl 0x53) takes a 32-byte block from user space naming three maps (the state block, a
 second map the kernel maps into its own address space, and the buffer pool), a buffer count (at most 256) and a per-buffer size,
 checks that the state map is at least 0xe78 bytes and the pool at least count times size, and builds a table of count buffer
 descriptors (40 bytes each: pointer into the state block, into a per-buffer table at +0x678, kernel address, size, bus address,
 each buffer's address advancing by the buffer size; the last address field is **inferred** to be the pool map's bus address). It does not touch a register. The ring is also written from the kernel:
-The routine (0x116e0) appends a short fixed packet sequence and padding (decode not done), writes `CP_RB_WPTR`, and polls the state block's read pointer (word at +0x200) with a long timeout; the routine (0x1320c) rebuilds ring state on a CP reset and reads
+`firegl_PM4WaitForIdle` (0x116e0) appends a short fixed packet sequence and padding (decode not done), writes `CP_RB_WPTR`, and polls the state block's read pointer (word at +0x200) with a long timeout; `_r6x_resetPM4` (0x1320c) rebuilds ring state on a CP reset and reads
 `CP_STAT` and `RBBM_STATUS`. How the **second indirect buffer** and the packets that use it reach the chip is in the
 [engine-facts page](../model-contract/r300-engine-facts.md#1-the-second-indirect-buffer-0x730-and-0x734-are-cp_ib2_base-and-cp_ib2_bufsz);
 the 6.5.22 kernel adds no register write for it.

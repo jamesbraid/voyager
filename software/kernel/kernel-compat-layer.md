@@ -1,8 +1,8 @@
 # Linux compatibility layer in the kernel driver (IP35)
 
-`usr/cpu/sysgen/IP35boot/fglrx.o` is ATI's FireGL kernel driver built for IRIX. ATI's portable code expects Linux kernel services (PCI lookups, wait queues, semaphores, atomics, copy to and from user memory), so the object carries a layer of small routines that supply them from IRIX kernel calls: the `pci_` and `irix_pci_` routines, and the `__ke_` routines (the prefix is the one the driver's assertion strings use). Each address below is a `.text` offset in the unstripped 64-bit MIPS IV object. "Board record" is the per-board record the routine at 0xbdc fills ([kernel-attach.md](kernel-attach.md)); "record +N" is byte N of it.
+`usr/cpu/sysgen/IP35boot/fglrx.o` is ATI's FireGL kernel driver built for IRIX. ATI's portable code expects Linux kernel services (PCI lookups, wait queues, semaphores, atomics, copy to and from user memory), so the object carries a layer of small routines that supply them from IRIX kernel calls: the `pci_` and `irix_pci_` routines, and the `__ke_` routines (the prefix is the one the driver's assertion strings use). Each address below is a `.text` offset in the unstripped 64-bit MIPS IV object. "Board record" is the per-board record `fglrx_attach` fills ([kernel-attach.md](kernel-attach.md)); "record +N" is byte N of it.
 
-Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26. An address with no build named is in the 6.5.30 image of that file.
+Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26. An address with no build named is in the 6.5.30 image of that file.
 
 None of the routines on this page touches a chip register. They show which IRIX kernel services ATI's code ends up using.
 
@@ -17,7 +17,7 @@ The three `pci_find_` routines return the address of record +440 on a match and 
   Else it compares the halfword at record +452 with the vendor and the halfword at record +454 with the device.
   Both equal: it returns the record address plus 440; otherwise 0.
   It never walks a list, so it can only confirm that one given board matches.
-  **Inferred:** record +452 and +454 are the vendor and device halves of the PCI ID copies the routine at 0xbdc stores at +452 to +460 (step 9 of [the routine at 0xbdc in order](kernel-attach.md#routine-at-0xbdc-in-order)).
+  **Inferred:** record +452 and +454 are the vendor and device halves of the PCI ID copies `fglrx_attach` stores at +452 to +460 (step 9 of [fglrx_attach in order](kernel-attach.md#fglrx_attach-in-order)).
 - `pci_find_subsys` (`fglrx.o`, address 0x4c84, 284 bytes):
   **established.** Takes a vendor ID, a device ID, a subsystem vendor ID, a subsystem device ID and a handle, in that order (the handle is the fifth argument).
   Same null-handle report as `pci_find_device`, with the name `pci_find_subsys`.
@@ -32,27 +32,27 @@ The three `pci_find_` routines return the address of record +440 on a match and 
   Otherwise it loads the doubleword at handle +24 (zero gives 0), compares the word at record +460 with a0 and returns the record address plus 440 on equality, else 0.
   **Inferred:** record +460 is the class word among the ID copies stored at +452 to +460.
 - `pci_find_slot` (`fglrx.o`, address 0x4ea4, 8 bytes):
-  **established.** Two instructions: it returns 0 whatever its arguments are, so a lookup by bus and slot never finds a board. The routine at 0x9bf4 calls it and returns 0 on this result, so that check always reports no device.
+  **established.** Two instructions: it returns 0 whatever its arguments are, so a lookup by bus and slot never finds a board. `__ke_check_pci` (address 0x9bf4) calls it and returns 0 on this result, so that check always reports no device.
 - `pci_find_capability` (`fglrx.o`, address 0x4eac, 8 bytes):
   **established.** Two instructions, identical in shape to `pci_find_slot`: it returns 0 for any arguments, so ATI's code never sees a PCI capability on this board through it.
-- The routine at 0x4f50 (`fglrx.o`, 488 bytes, 32-byte frame):
+- `irix_pci_read_config_by_size` (`fglrx.o`, address 0x4f50, 488 bytes, 32-byte frame):
   **established.** The arguments are a handle, a configuration offset, a destination pointer and a size in bytes, in that order.
   A null handle reports through `cmn_err` ("%s: called with pcidev=NULL !", naming this routine), calls `conbuf_flush(3)` and `debug("ring")` when the halfword `kdebug` is nonzero, and returns 0.
   When the doubleword at handle +24 is zero it reports "%s: bdata=NULL" the same way and returns 19.
   Otherwise it calls `pciio_config_get` with the word at record +408 as its first argument, the offset unchanged and the size as the third, then stores the result through a2 as a byte for size 1, a halfword for size 2 and a word for size 4 (any other size stores nothing) and returns 0.
 - `pci_read_config_byte` (`fglrx.o`, address 0x4eb4, 52 bytes):
-  **established.** Sets the fourth argument to 1 and calls the routine at 0x4f50 with the first three unchanged, returning its result.
+  **established.** Sets the fourth argument to 1 and calls `irix_pci_read_config_by_size` (address 0x4f50) with the first three unchanged, returning its result.
 - `pci_read_config_word` (`fglrx.o`, address 0x4ee8, 52 bytes):
-  **established.** The same call to the routine at 0x4f50 with the fourth argument set to 2: a 16-bit configuration read stored through a2.
+  **established.** The same call to `irix_pci_read_config_by_size` with the fourth argument set to 2: a 16-bit configuration read stored through a2.
 - `pci_read_config_dword` (`fglrx.o`, address 0x4f1c, 52 bytes):
-  **established.** The same call to the routine at 0x4f50 with the fourth argument set to 4: a 32-bit configuration read stored through a2.
-- The routine at 0x51dc (`fglrx.o`, 468 bytes, 16-byte frame):
+  **established.** The same call to `irix_pci_read_config_by_size` with the fourth argument set to 4: a 32-bit configuration read stored through a2.
+- `irix_pci_write_config_by_size` (`fglrx.o`, address 0x51dc, 468 bytes, 16-byte frame):
   **established.** The arguments are a handle, a configuration offset, a value and a size in bytes, in that order.
   A null handle gives the `cmn_err` report ("%s: called with pcidev=NULL !", naming this routine), the same `conbuf_flush` and `debug` calls under `kdebug`, and 0.
   A zero doubleword at handle +24 gives "%s: bdata=NULL" and 19.
   Otherwise it calls `pciio_config_set` with the word at record +408, the offset, the size and the value, in that order, ignores that call's result and returns 0.
 - `pci_write_config_byte` (`fglrx.o`, address 0x5138, 52 bytes):
-  **established.** Sets the fourth argument to 1 and calls the routine at 0x51dc with the first three unchanged; the value is not masked and the result is returned.
+  **established.** Sets the fourth argument to 1 and calls `irix_pci_write_config_by_size` (address 0x51dc) with the first three unchanged; the value is not masked and the result is returned.
 - `pci_write_config_word` (`fglrx.o`, address 0x516c, 52 bytes):
   **established.** The same call with the fourth argument set to 2 and the value passed unmasked.
 - `pci_write_config_dword` (`fglrx.o`, address 0x51a0, 60 bytes):
@@ -63,54 +63,54 @@ The three `pci_find_` routines return the address of record +440 on a match and 
 
 Where a routine below takes a file or inode argument, the offsets are the ones its body loads or stores.
 
-- The routine at 0x9414 (`fglrx.o`, 116 bytes):
-  **established.** Calls the routine at 0xad68 (defined in this object) with a size argument of 40 and a flag argument of 256.
+- `__ke_alloc_wait_queue_head_struct` (`fglrx.o`, address 0x9414, 116 bytes):
+  **established.** Calls `fglrx_irix_kmem_alloc` (defined in this object at address 0xad68) with a size argument of 40 and a flag argument of 256.
   A zero result is returned as is.
   Otherwise it calls `init_waitqueue_head` with the new block and returns the block.
-- The routine at 0x9488 (`fglrx.o`, 104 bytes):
+- `__ke_free_wait_queue_head_struct` (`fglrx.o`, address 0x9488, 104 bytes):
   **established.** A null argument returns at once with no value set.
-  Otherwise it calls `clear_waitqueue_head` on the block and then the routine at 0xb308 on the same pointer.
-- The routine at 0x94f0 (`fglrx.o`, 52 bytes):
+  Otherwise it calls `clear_waitqueue_head` on the block and then `fglrx_irix_kmem_free` on the same pointer.
+- `__ke_wake_up_interruptible` (`fglrx.o`, address 0x94f0, 52 bytes):
   **established.** Calls `wake_up_interruptible` with the caller's arguments untouched and returns its result: a straight forward to the kernel-side wait queue routine.
-- The routine at 0x9524 (`fglrx.o`, 52 bytes):
-  **established.** Calls the routine at 0xa768 with the caller's arguments untouched and returns its result.
-- The routine at 0x9558 (`fglrx.o`, 52 bytes):
-  **established.** Calls the routine at 0xa964 with the caller's arguments untouched and returns its result.
-- The routine at 0x958c (`fglrx.o`, 8 bytes):
+- `__ke_get_queue_mutex` (`fglrx.o`, address 0x9524, 52 bytes):
+  **established.** Calls `get_queue_mutex` with the caller's arguments untouched and returns its result.
+- `__ke_sleep_on_queue` (`fglrx.o`, address 0x9558, 52 bytes):
+  **established.** Calls `sleep_on_queue` with the caller's arguments untouched and returns its result.
+- `__ke_getdevice` (`fglrx.o`, address 0x958c, 8 bytes):
   **established.** Returns the zero-extended word (`lwu`) at +72 of its argument; it calls nothing.
-- The routine at 0x9594 (`fglrx.o`, 12 bytes):
+- `__ke_inode_rdev_minor` (`fglrx.o`, address 0x9594, 12 bytes):
   **established.** Loads the word at +8 of the inode argument and returns its low 8 bits (mask 0xff).
-- The routine at 0x95a0 (`fglrx.o`, 8 bytes):
+- `__ke_get_file_priv` (`fglrx.o`, address 0x95a0, 8 bytes):
   **established.** Returns the doubleword at +8 of the file argument.
-- The routine at 0x95a8 (`fglrx.o`, 8 bytes):
-  **established.** Stores its second argument (a1) as the doubleword at +8 of the file argument, the counterpart of the routine at 0x95a0.
-- The routine at 0x95b0 (`fglrx.o`, 8 bytes):
+- `__ke_set_file_priv` (`fglrx.o`, address 0x95a8, 8 bytes):
+  **established.** Stores its second argument (a1) as the doubleword at +8 of the file argument, the counterpart of `__ke_get_file_priv` at address 0x95a0.
+- `__ke_get_file_bdata` (`fglrx.o`, address 0x95b0, 8 bytes):
   **established.** Returns the doubleword at +0 of the file argument; it calls nothing and sets no other value.
-- The routine at 0x95b8 (`fglrx.o`, 16 bytes):
+- `__ke_file_rw_open` (`fglrx.o`, address 0x95b8, 16 bytes):
   **established.** Loads the word at +16 of the file argument, keeps its low two bits and returns 1 when either is set, 0 when both are clear (`andi` with 3, then `sltu` against zero).
-- The routine at 0x95c8 (`fglrx.o`, 8 bytes):
+- `__ke_file_counter` (`fglrx.o`, address 0x95c8, 8 bytes):
   **established.** Returns the word at +32 of the file argument.
-- The routine at 0x95d0 (`fglrx.o`, 52 bytes):
+- `__ke_getpid` (`fglrx.o`, address 0x95d0, 52 bytes):
   **established.** Calls `curthreadhandle` and returns its result, so ATI's process identity is the IRIX current thread handle, not a process ID.
-- The routine at 0x9604 (`fglrx.o`, 56 bytes):
+- `__ke_geteuid` (`fglrx.o`, address 0x9604, 56 bytes):
   **established.** Calls `get_current_cred` and returns the word at +8 of the credential record it hands back; the body shows only that load.
   **Inferred:** the word is the effective user ID, because the Linux call this stands in for returns one.
 
 ## Time, address translation and error codes
 
-- The routine at 0x963c (`fglrx.o`, 32 bytes):
+- `__ke_jiffies` (`fglrx.o`, address 0x963c, 32 bytes):
   **established.** Returns the 32-bit word at `lbolt`, an undefined symbol the IRIX kernel provides, so ATI's tick counter is the IRIX tick count at the kernel's own rate; a 32-bit load, with no scaling.
-- The routine at 0x965c (`fglrx.o`, 52 bytes):
+- `__ke_udelay` (`fglrx.o`, address 0x965c, 52 bytes):
   **established.** Calls `us_delay` with its argument truncated to 32 bits (`sll` by 0) and returns its result: microseconds map one to one.
-- The routine at 0x9690 (`fglrx.o`, 72 bytes):
+- `__ke_mdelay` (`fglrx.o`, address 0x9690, 72 bytes):
   **established.** Multiplies its argument by 1000 using shifts and adds (the sequence is 125 times the value, shifted left by 3), truncates to 32 bits and calls `us_delay` with it, so milliseconds become microseconds.
-- The routine at 0x96d8 (`fglrx.o`, 52 bytes):
-  **established.** Calls the routine at 0xb624 with the caller's arguments untouched and returns its result: the routine is defined in this object (address 0xb624, 176 bytes), so the bus-address lookup is driver code, not a fixed offset added here.
-- The routine at 0x970c (`fglrx.o`, 52 bytes):
-  **established.** Calls the routine at 0xaa18 with the caller's arguments untouched and returns its result; the routine at 0xaa18 is defined in this object (444 bytes).
-- The routine at 0x9740 (`fglrx.o`, 32 bytes):
+- `__ke_virt_to_bus` (`fglrx.o`, address 0x96d8, 52 bytes):
+  **established.** Calls `fglrx_irix_kern_findmap` with the caller's arguments untouched and returns its result: the routine is defined in this object (address 0xb624, 176 bytes), so the bus-address lookup is driver code, not a fixed offset added here.
+- `__ke_virt_to_phys` (`fglrx.o`, address 0x970c, 52 bytes):
+  **established.** Calls `irix_vtop` with the caller's arguments untouched and returns its result; `irix_vtop` is defined in this object (address 0xaa18, 444 bytes).
+- `__ke_high_memory` (`fglrx.o`, address 0x9740, 32 bytes):
   **established.** Returns the doubleword at `high_memory`, a global defined in this object's own `.bss` at offset 0x80040 (8 bytes); this routine only reads it.
-- The routine at 0x9760 (`fglrx.o`, 148 bytes):
+- `__ke_error_code` (`fglrx.o`, address 0x9760, 148 bytes):
   **established.** Maps a small code to a constant.
   An unsigned argument of 12 or more returns 14.
   Otherwise it jumps through a table of twelve doublewords in `.rodata` at 0x1718, indexed by the argument.
@@ -121,45 +121,45 @@ Where a routine below takes a file or inode argument, the offsets are the ones i
   Index 9 gives 4, index 10 gives 14 and index 11 gives 84.
   Index 7 is the one that returns 1: its target is the plain return at 0x979c, and the 1 comes from the `li v0,1` in the delay slot of the table jump at 0x9790.
   The table entries are `.text` addresses read from the object's data dump.
-- The routine at 0x97f4 (`fglrx.o`, 8 bytes):
+- `__ke_mod_inc_use_count` (`fglrx.o`, address 0x97f4, 8 bytes):
   **established.** Two instructions, a return and a delay-slot `nop`: no use count is kept.
   **Inferred:** the driver is linked into the kernel configuration and is never unloaded by a count.
-- The routine at 0x97fc (`fglrx.o`, 8 bytes):
-  **established.** The same two instructions as the routine at 0x97f4: it changes nothing.
+- `__ke_mod_dec_use_count` (`fglrx.o`, address 0x97fc, 8 bytes):
+  **established.** The same two instructions as `__ke_mod_inc_use_count` at 0x97f4: it changes nothing.
 
 ## Semaphores
 
-- The routine at 0x9804 (`fglrx.o`, 64 bytes):
+- `__ke_down_struct_sem` (`fglrx.o`, address 0x9804, 64 bytes):
   **established.** Takes a structure pointer (a0) and an index (a1).
-  Calls `psema` with the address a0 + 16 x index + 176 as its first argument and 25 as its second, and returns its result; the element address is the structure address plus 176 plus 16 times the index, a 16-byte stride that matches the constant the routine at 0x98b8 returns.
-- The routine at 0x9844 (`fglrx.o`, 60 bytes):
+  Calls `psema` with the address a0 + 16 x index + 176 as its first argument and 25 as its second, and returns its result; the element address is the structure address plus 176 plus 16 times the index, a 16-byte stride that matches the constant `__ke_sema_size` (address 0x98b8) returns.
+- `__ke_up_struct_sem` (`fglrx.o`, address 0x9844, 60 bytes):
   **established.** Takes a structure pointer (a0) and an index (a1).
-  Calls `vsema` with the address a0 + 16 x index + 176 as its only argument and returns its result: the release counterpart of the routine at 0x9804, on the same element.
-- The routine at 0x9880 (`fglrx.o`, 56 bytes):
+  Calls `vsema` with the address a0 + 16 x index + 176 as its only argument and returns its result: the release counterpart of `__ke_down_struct_sem` at address 0x9804, on the same element.
+- `__ke_sema_init` (`fglrx.o`, address 0x9880, 56 bytes):
   **established.** Calls `init_sema` with its own first two arguments unchanged, the third set to 0 and the fourth set to -1, and returns its result.
-- The routine at 0x98b8 (`fglrx.o`, 8 bytes):
+- `__ke_sema_size` (`fglrx.o`, address 0x98b8, 8 bytes):
   **established.** Returns the constant 16, the byte size ATI's code allocates for one semaphore.
   It reads no memory.
 
 
 ## Forwards to kernel library routines (fglrx.o)
 
-Each routine here saves the return address, calls one kernel library routine with its own arguments untouched, restores the return address and returns that routine's result. The thirteen instruction words of each match the routine at 0x94f0 (code hash 89adc03be8aa); only the relocation of the call differs, and the callee named below is that relocation's symbol.
+Each routine here saves the return address, calls one kernel library routine with its own arguments untouched, restores the return address and returns that routine's result. The thirteen instruction words of each match `__ke_wake_up_interruptible` at 0x94f0 (code hash 89adc03be8aa); only the relocation of the call differs, and the callee named below is that relocation's symbol.
 
-- The routine at 0x98f4 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `vsema` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x99b4 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `test_and_set_int` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9cd4 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_find_device` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9d3c (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to the routine at 0xb308 and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9dac (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to the routine at 0xb114 and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9f08 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `memset` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9f84 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strlen` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9fb8 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strcpy` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0x9fec (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strncpy` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa020 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strcmp` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa054 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strncmp` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa198 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_read_config_byte` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa1cc (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_read_config_word` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa200 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_read_config_dword` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa234 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_write_config_byte` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa268 (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_write_config_word` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
-- The routine at 0xa29c (`fglrx.o`, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_write_config_dword` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_up` (`fglrx.o`, address 0x98f4, 52 bytes): **established.** Forwards the caller's arguments unchanged to `vsema` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_atomic_set` (`fglrx.o`, address 0x99b4, 52 bytes): **established.** Forwards the caller's arguments unchanged to `test_and_set_int` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_find_device` (`fglrx.o`, address 0x9cd4, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_find_device` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_free_s` (`fglrx.o`, address 0x9d3c, 52 bytes): **established.** Forwards the caller's arguments unchanged to `fglrx_irix_kmem_free` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_vfree` (`fglrx.o`, address 0x9dac, 52 bytes): **established.** Forwards the caller's arguments unchanged to `fglrx_irix_kern_free` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_memset` (`fglrx.o`, address 0x9f08, 52 bytes): **established.** Forwards the caller's arguments unchanged to `memset` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_strlen` (`fglrx.o`, address 0x9f84, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strlen` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_strcpy` (`fglrx.o`, address 0x9fb8, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strcpy` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_strncpy` (`fglrx.o`, address 0x9fec, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strncpy` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_strcmp` (`fglrx.o`, address 0xa020, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strcmp` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_strncmp` (`fglrx.o`, address 0xa054, 52 bytes): **established.** Forwards the caller's arguments unchanged to `strncmp` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_read_config_byte` (`fglrx.o`, address 0xa198, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_read_config_byte` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_read_config_word` (`fglrx.o`, address 0xa1cc, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_read_config_word` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_read_config_dword` (`fglrx.o`, address 0xa200, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_read_config_dword` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_write_config_byte` (`fglrx.o`, address 0xa234, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_write_config_byte` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_write_config_word` (`fglrx.o`, address 0xa268, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_write_config_word` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.
+- `__ke_pci_write_config_dword` (`fglrx.o`, address 0xa29c, 52 bytes): **established.** Forwards the caller's arguments unchanged to `pci_write_config_dword` and returns that call's result. Apart from its 16-byte stack frame, the return-address register and the two temporaries that build the callee's address, it writes no register or memory.

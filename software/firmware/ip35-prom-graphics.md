@@ -2,7 +2,7 @@
 
 What the IP35 PROM does to an Onyx4 FireGL card before any kernel code runs, read in the PROM images of IRIX 6.5.22 and IRIX 6.5.30: how it finds the card, which parts of the card's PCI configuration space it touches, the x86 interpreter it runs the card's option ROM in (memory map, port forwarding, interrupt vectors, the two calls it makes), every field of the ROM it reads, what it leaves behind for the text console, and what differs between the two releases. The kernel half of the same story is [Kernel attach path](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg); this page adds the emulator, the console and the 6.5.22 comparison, and corrects two points of that section (see [Corrections](#corrections-to-earlier-pages)). Labels follow `AGENTS.md` section 5, with the two extra grades the brief asks for: **observed** (a published capture), **software expectation** (what public driver code would do).
 
-Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
+Image hashes (SHA-256, first 16 digits): `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
 ## Method and images
 
@@ -225,7 +225,7 @@ The Onyx 4 capture's own console (PROM 6.210; the poster says the display works 
 ## Corrections to earlier pages
 
 1. [kernel-attach.md](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg) says a result whose AL is not 0x4f after the mode set prints `VESA mode switch failed`. Read again here, **established**: AL not 0x4f after 4f02 prints the "requested VESA mode ... not supported" message and the PROM carries on; `VESA mode switch failed` is printed when the BX returned by 4f03 is zero.
-2. [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom) says "only the return value of the mode set is tested" for a minimal stub. For the PROM the tested value is BX after 4f03 (non-zero), not AL after 4f02. For the kernel's routine at 0xf10 that page's wording stands; the PROM's tests differ from the kernel's.
+2. [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom) says "only the return value of the mode set is tested" for a minimal stub. For the PROM the tested value is BX after 4f03 (non-zero), not AL after 4f02. For the kernel's `vga_set_vesa_mode` that page's wording stands; the PROM's tests differ from the kernel's.
 
 ## Gaps
 
