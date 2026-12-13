@@ -2,11 +2,13 @@
 
 What the IP35 PROM does to an Onyx4 FireGL card before any kernel code runs, read in the PROM images of IRIX 6.5.22 and IRIX 6.5.30: how it finds the card, which parts of the card's PCI configuration space it touches, the x86 interpreter it runs the card's option ROM in (memory map, port forwarding, interrupt vectors, the two calls it makes), every field of the ROM it reads, what it leaves behind for the text console, and what differs between the two releases. The kernel half of the same story is [Kernel attach path](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg); this page adds the emulator, the console and the 6.5.22 comparison, and corrects two points of that section (see [Corrections](#corrections-to-earlier-pages)). Labels follow `AGENTS.md` section 5, with the two extra grades the brief asks for: **observed** (a published capture), **software expectation** (what public driver code would do).
 
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
+
 ## Method and images
 
 - Images: `usr/cpu/firmware/ip35prom.img` of IRIX 6.5.22 (PROM version 6.170, built 6 August 2003; image 1,477,560 bytes) and of IRIX 6.5.30 (PROM version 6.210, built 26 August 2004; 1,480,360 bytes). **Established** from the version strings in each image and the container header. A later 6.211 image (patch media) was not read.
 - Layout, **established** for both: after the container header, an uncompressed node-PROM part loaded at physical 0x1fc00000 (572,336 bytes in 6.5.30, 561,536 in 6.5.22), then a gzip stream that inflates to a big-endian 64-bit MIPS image loaded at 0xc000000013000000 (entry 0x13000140). Everything graphical is in the inflated image. Addresses below are the low 32 bits of its virtual addresses; 6.5.30 first, 6.5.22 in brackets.
-- Tools: **Ghidra** (headless, decompiler) for every reading, with **objdump** (MIPS64 big-endian, binary input) as the check on the constants quoted: the VESA numbers 0x4f02, 0x4f03, 0x107, 0x105, the sizes 0x500x0x400 and 0x400x0x300, the vendor 0x1002, the ROM base 0x200001 and the offsets 0x30, 0x14, 0x20000 and 0x820000 all agree between the two. Control flow, struct offsets and the 6.5.22 comparison rest on Ghidra alone.
+- Method: a headless decompiler for every reading, with a MIPS64 big-endian disassembly of the binary as the check on the constants quoted: the VESA numbers 0x4f02, 0x4f03, 0x107, 0x105, the sizes 0x500x0x400 and 0x400x0x300, the vendor 0x1002, the ROM base 0x200001 and the offsets 0x30, 0x14, 0x20000 and 0x820000 all agree between the two. Control flow, struct offsets and the 6.5.22 comparison rest on the decompiler alone.
 - Comparison: the inflated images have 2,308 (6.5.30) and 2,267 (6.5.22) recovered functions; 1,843 of the 6.5.30 functions have a textually identical decompilation (after masking addresses and variable names) in 6.5.22. Every routine on the graphics path was then compared one by one; see [what differs](#what-differs-between-6522-and-6530).
 - The routine names are descriptive and mine; the images have no symbols. Identifiers in backticks are quoted PROM message text, not routine names.
 
@@ -134,7 +136,7 @@ It reads no PCIR pointer, no length byte at offset 2, no checksum, no legacy-tab
 
 ## How the PROM decides a brick holds graphics, and what a model must present
 
-The graphics board record the console code uses (type 0x2f) is created by the node PROM while it discovers I/O widgets, not by the console code. This section reads that chain in the node-PROM part of 6.5.30 (6.5.22 addresses in brackets; the routines are named by me). **Established** unless marked; decompilation checked by objdump on the constants listed in [Method and images](#method-and-images): the 0x2f and 0x35 stores, the 0x56 test, the type map and the class test.
+The graphics board record the console code uses (type 0x2f) is created by the node PROM while it discovers I/O widgets, not by the console code. This section reads that chain in the node-PROM part of 6.5.30 (6.5.22 addresses in brackets; the routines are named by me). **Established** unless marked; decompilation checked in the disassembly on the constants listed in [Method and images](#method-and-images): the 0x2f and 0x35 stores, the 0x56 test, the type map and the class test.
 
 ### The chain, in order
 
@@ -223,7 +225,7 @@ The Onyx 4 capture's own console (PROM 6.210; the poster says the display works 
 ## Corrections to earlier pages
 
 1. [kernel-attach.md](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg) says a result whose AL is not 0x4f after the mode set prints `VESA mode switch failed`. Read again here, **established**: AL not 0x4f after 4f02 prints the "requested VESA mode ... not supported" message and the PROM carries on; `VESA mode switch failed` is printed when the BX returned by 4f03 is zero.
-2. [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom) says "only the return value of the mode set is tested" for a minimal stub. For the PROM the tested value is BX after 4f03 (non-zero), not AL after 4f02. For the kernel's `vga_set_vesa_mode` that page's wording stands; the PROM's tests differ from the kernel's.
+2. [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom) says "only the return value of the mode set is tested" for a minimal stub. For the PROM the tested value is BX after 4f03 (non-zero), not AL after 4f02. For the kernel's routine at 0xf10 that page's wording stands; the PROM's tests differ from the kernel's.
 
 ## Gaps
 

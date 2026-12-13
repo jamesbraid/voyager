@@ -2,6 +2,8 @@
 
 The services the 6.5.22 `sg2.bin` and `sg3.bin` install through the video interrupt: the standard `int 0x10` function table, the VBE (`ah` = 0x4f) functions, and the vendor function group (`ah` = 0xa0), with what each programs and which modes they support, mode 0x107 in particular. Where the code is the same as in the 6.5.30 images, the full account of each handler is in [option-roms.md](../../software/ucode/option-roms.md#the-video-entry-and-its-tables) and this page gives only the 6.5.22 addresses and differences.
 
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
+
 Grades are explained in [README.md](README.md#grades). **Observed** means seen in a run of the ROM's own code under a CPU emulation with a model standing in for the chip ([init-sequence.md](init-sequence.md#method)): it shows what the ROM does with the answers the model gives (every read returns the last value written, detection reads return zero), and is not a hardware capture. Register names are the pinned Linux names (**software expectation**) unless marked otherwise.
 
 ## Vectors and entry
@@ -112,7 +114,7 @@ For the sg2 6.5.22 model run the other 1280 by 1024 modes read: 0x119 pitch 2560
 
 ## The IRIX VGA layer's mode 0x107
 
-**Established** from the kernel side ([onyx4-bus-attach.md](../../software/kernel/onyx4-bus-attach.md)): `vga_init_board` runs the ROM's init entry in its x86 emulation and `vga_set_vesa_mode` then makes two emulated `int 0x10` calls, AX = 0x4f02 (mode 0x107) and AX = 0x4f03. Both 6.5.22 images support it: it is in the mode list and has a record (the sg2 model run returns AX = 0x004f for a set of 0x107 and of 0x4107, and function 0x03 returned AX = 0x004f with BX = 0x4107 after the latter); the sg2 model run's mode set programs the 1280 by 1024 at 8 bits per pixel timing above. The sg3 mode set was not run to completion in the model. **Not established:** that the chip state the kernel's later code expects follows from this sequence on a board; the model's register file only echoes writes.
+**Established** from the kernel side ([onyx4-bus-attach.md](../../software/kernel/onyx4-bus-attach.md)): the routine at 0x11d0 runs the ROM's init entry in its x86 emulation and the routine at 0xf10 then makes two emulated `int 0x10` calls, AX = 0x4f02 (mode 0x107) and AX = 0x4f03. Both 6.5.22 images support it: it is in the mode list and has a record (the sg2 model run returns AX = 0x004f for a set of 0x107 and of 0x4107, and function 0x03 returned AX = 0x004f with BX = 0x4107 after the latter); the sg2 model run's mode set programs the 1280 by 1024 at 8 bits per pixel timing above. The sg3 mode set was not run to completion in the model. **Not established:** that the chip state the kernel's later code expects follows from this sequence on a board; the model's register file only echoes writes.
 
 ## Vendor functions (`ah` = 0xa0)
 

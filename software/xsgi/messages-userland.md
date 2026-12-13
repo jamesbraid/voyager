@@ -21,7 +21,7 @@ Status: partial. See [what is missing](#what-is-missing).
 
 ## How the rows are found
 
-`tools/message_sites_elf.py` runs `retools/tools/facts.py` on every function symbol of a file, in one process. For each call it reads the callee and the argument registers from the fact sheet. A call is a site when its callee is one of the printers in the script, the format argument is a constant address, and the address is a string in the file.
+A script in this repository's `tools/` directory takes the call facts of every function symbol of a file, in one process. For each call it reads the callee and the argument registers from the fact sheet. A call is a site when its callee is one of the printers in the script, the format argument is a constant address, and the address is a string in the file.
 
 The guard is picked in this order:
 
@@ -66,9 +66,4 @@ Of the 354 sites, 14 have a written condition. Those are the priority rows: the 
 - `libfglrxdrm.so` routine `_stub`: the fact sheet fails on it (`'Routine' object has no attribute 'in_states'`).
 - The `fglrx.o` kernel object: catalogued in the kernel-driver table, not here.
 
-To regenerate the table, from the repository root inside the toolchain environment, run the generator once per file and keep one header row:
-
-    python3 tools/message_sites_elf.py root/usr/X11R6/lib/modules/drivers/fglrx_drv.so fglrx_drv.so --conditions software/xsgi/messages-userland-conditions.tsv > OUT-a.tsv
-    python3 tools/message_sites_elf.py root/usr/diags/SG/bin/biosemu biosemu --conditions software/xsgi/messages-userland-conditions.tsv > OUT-b.tsv
-
-Repeat for `libfglrxdrm.so`, `olsgsys`, `vpm` and `sg2flash` (paths in references/irix-files.md), then concatenate the outputs under one header. Keep the scratch outputs out of the repository.
+To regenerate the table, from the repository root inside the toolchain environment, run the generator once per file with the conditions file `software/xsgi/messages-userland-conditions.tsv`, starting with `fglrx_drv.so` and `biosemu`, and keep one header row. Repeat for `libfglrxdrm.so`, `olsgsys`, `vpm` and `sg2flash` (paths in references/irix-files.md), then concatenate the outputs under one header. Keep the scratch outputs out of the repository.

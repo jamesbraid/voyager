@@ -7,6 +7,8 @@ ImageSync sits. Sources, grades and method are in [r300-kernel-attach.md](r300-k
 objects are the 6.5.22 base release's, `l1_command.o` is from the same set, the rest from patch SG0005448. It extends
 [onyx4-bus-attach.md](onyx4-bus-attach.md) and answers its open L1 question.
 
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `is1.o` 0a1a158cda310067, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
+
 ## Widgets and the PIC
 
 - **One XIO widget carries the bridge.** A widget's number is bits 31:24 of the bridge's address and its NASID bits 40:33; `pic_attach`
@@ -22,7 +24,7 @@ objects are the 6.5.22 base release's, `l1_command.o` is from the same set, the 
   attach (`pic_attach` names the buses `agp/N`; `pic_attach2`'s type switch has a dedicated case for those two types). The XBridge
   attach (`xbridge_attach`) has a type switch of its own with entries for the other brick types and **none** for 0x30 or 0x56 (they
   fall to its default). The part number and revision the G2's widget reports were not seen in any capture, so a PIC rather
-  than an XBridge is **inferred**, not established; `vga_check_for_pic` and `pcibr` accept either.
+  than an XBridge is **inferred**, not established; the routine at 0x12c0 and `pcibr` accept either.
 - **A PIC is one chip with two PCI buses, two "heads" in the soft state.** `pic_attach` builds two bus vertices and calls `pic_attach2`
   twice, once with the widget's register block (bus 0) and once with the block 0x800000 above it (bus 1), each with its own
   0xac0-byte soft state (bus number at +0x48), and cross-links them (+0x40 of each points at the other). **Established.** Each bus has **four
@@ -42,7 +44,7 @@ objects are the 6.5.22 base release's, `l1_command.o` is from the same set, the 
 - **Only function 0 gets a driver.** `fglrx_devids` and `vga_devids` list IDs; neither lists a secondary-function ID, and the
   secondary head's ID was not found in any table of the objects read (**established** for the tables, **inferred** that function 1 is
   therefore unclaimed). The second display head is driven through function 0's registers (`CRTC2_*` at 0x3f8 and up in the same
-  register window), which is what `firegl_sync_dacs` and the interrupt code do.
+  register window), which is what the routine at 0x1f5e8 and the interrupt code do.
 - **Slot and bus for each pipe: inferred.** The pipe list's bus-kind byte (from the PROM's component record, bits 13:12 of its
   halfword at +0x24) adds 0x800000 to the card's bus address when it is 1, which is bus 1 of a PIC; a record whose PIC part number
   is 0xd102 or 0xd112 sets a flag the early-console code checks. With two pipes per brick, two buses per PIC and the names
@@ -78,21 +80,21 @@ by the PIC code (a type not in its switch only logs "Unknown bricktype" and carr
 
 ## ImageSync
 
-- **Where.** A PCI card in the *host*, not in a graphics brick: `is1_reg` (`is1.o`, 0x904) registers SGI (vendor 0x10a9) devices
-  **0x100c** and **0x100f** under the prefix `is1_`; `is1_attach` (0xcb8) reads the vendor and device words, the revision byte (bits
+- **Where.** A PCI card in the *host*, not in a graphics brick: the routine (`is1.o`, 0x904) registers SGI (vendor 0x10a9) devices
+  **0x100c** and **0x100f** under the prefix `is1_`; the routine (0xcb8) reads the vendor and device words, the revision byte (bits
   7:6 select the hardware generation, as in 6.5.30), the subsystem pair, maps its configuration window and the BAR 0 register
-  window, and connects `is1_intr` (0x3b9c) (**established**). The guide places ImageSync and base I/O in host PCI slots
+  window, and connects the routine (0x3b9c) (**established**). The guide places ImageSync and base I/O in host PCI slots
   ([onyx4-bus-attach.md](onyx4-bus-attach.md#verdict) item 4).
-- **How it reaches the pipes.** Through the FireGL driver's per-pipe register accessors, not through the bridge: `is1_intr` writes
+- **How it reaches the pipes.** Through the FireGL driver's per-pipe register accessors, not through the bridge: the routine at 0x4158 writes
   `CRTC_GEN_CNTL` (0x50) and `CRTC2_GEN_CNTL` (0x3f8) of the pipe it is resynchronising with bit 25 and bit 16 cleared (mask
   0xfdfeffff) and then restores them, and the discovery routine in the 6.5.30 entry reads the line counters. The 6.5.22 `is1.o`
-  differs in size from the 6.5.30 object (`is1_attach` 2268 bytes against 2324, `is1_intr` 1140 against 856, `is1_ioctl` 2896 against
+  differs in size from the 6.5.30 object (the routine at 0xd04 2268 bytes against 2324, the routine at 0x4158 1140 against 856, the routine at 0x217c 2896 against
   2940), so it is a different build; the function-by-function comparison was **not** done. [image-sync-functions.md](image-sync-functions.md)
   is the 6.5.30 reading.
 - **Interrupt.** The card's interrupt goes through the host's own PCI bridge like any other PCI function, by the same pin and
   Int_Addr mechanism as in [r300-kernel-interrupts.md](r300-kernel-interrupts.md#delivery-through-the-pic-inta-and-intb).
-- **Hyperpipe compositor** (not ImageSync): `fglrx_hpipe_discover` and the `fglrx_hp_*` ioctls (0x66670014 to 0x6667001c) bind pipes
-  to compositor slots; `fglrxProbeCompositor` is called at the end of attach ([r300-kernel-vga-gfx.md](r300-kernel-vga-gfx.md)).
+- **Hyperpipe compositor** (not ImageSync): the routine at 0x5de0 and the hyperpipe ioctls (0x66670014 to 0x6667001c) bind pipes
+  to compositor slots; the routine at 0x5ac0 is called at the end of attach ([r300-kernel-vga-gfx.md](r300-kernel-vga-gfx.md)).
 
 ## Gaps
 

@@ -42,7 +42,7 @@
 {"doc":"references/binaries.md#vga-console-and-x86-emulator-archive","grade":"understood","row":42,"section":"VGA console and x86 emulator archive","state":"Done"}
 {"doc":"references/binaries.md#vga-console-and-x86-emulator-archive","grade":"understood","row":43,"section":"VGA console and x86 emulator archive","state":"Done"}
 {"doc":"references/binaries.md#vga-console-and-x86-emulator-archive","grade":"understood","row":44,"section":"VGA console and x86 emulator archive","state":"Done"}
-{"doc":"references/binaries.md#vga-console-and-x86-emulator-archive","grade":"understood","row":45,"section":"VGA console and x86 emulator archive","state":"Done"}
+{"doc":"software/kernel/kernel-attach.md#the-console-text-port-routines-vgaavga_tporto","grade":"understood","row":45,"section":"The console text-port routines (`vga.a(vga_tport.o)`)","state":"Done"}
 {"doc":"references/binaries.md#vga-console-and-x86-emulator-archive","grade":"understood","row":46,"section":"VGA console and x86 emulator archive","state":"Done"}
 {"doc":"references/binaries.md#vga-console-and-x86-emulator-archive","grade":"understood","row":47,"section":"VGA console and x86 emulator archive","state":"Done"}
 {"doc":"references/binaries.md#host-and-board-kernel-objects","grade":"understood","row":48,"section":"Host and board kernel objects","state":"Done"}

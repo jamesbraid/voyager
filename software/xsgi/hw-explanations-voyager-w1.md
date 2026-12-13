@@ -2,19 +2,21 @@
 
 Each entry says what one routine does to the hardware and cites the instruction addresses it rests on. The facts come from the routine bodies in the shipped binaries and from the linked register and ioctl rows of the inventory. Meanings that come from a datasheet or a callee are marked Inferred, and open points are marked Unknown with the route that would settle them.
 
-- `ATITVODispatch` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x446240 (n32).
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx_drv.so` 4f9aef0ff9030121, `libfglrxdrm.so` 0ba17b47a0ec2581. An address with no build named is in the 6.5.30 image of that file.
+
+- The routine at 0x446240 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a dispatcher that routes one request to a TV-output handler, going by the `ATITVO`
   prefix that all six callee symbols carry, with no committed callee notes linked to say more. It
   reads the pointer at +0x8 of its first argument (`lw` at 0x446244) and then the byte at +0x1 of the record it points to (`lbu` at 0x446250), then compares that byte with 0 through 5 in turn
   (the `beq` instructions at 0x44626c, 0x446278, 0x446280, 0x446288, 0x446290 and 0x446298). A
-  byte of 0 calls `ProcATITVOEnableDisable` (0x4462e8), 1 calls `ProcATITVOSetStandard`
-  (0x446308), 2 calls `ProcATITVOGetData` (0x446320), 3 calls `ProcATITVOAdjustPosition`
-  (0x446338), 4 calls `ProcATITVOAdjustSize` (0x446350) and 5 calls `ProcATITVOAdjustColor`
+  byte of 0 calls the routine at 0x445700 (0x4462e8), 1 calls the routine at 0x445840
+  (0x446308), 2 calls the routine at 0x445a00 (0x446320), 3 calls the routine at 0x445d80
+  (0x446338), 4 calls the routine at 0x445b80 (0x446350) and 5 calls the routine at 0x446040
   (0x4462c8). Each call passes a0 to a2 unchanged, the byte as a3, the constants 3, 4 and 5 in a4
   to a6 (set at 0x44625c, 0x446248 and 0x446254), and 1 in a7 for every handler except
-  `ProcATITVOEnableDisable`. A byte outside 0 to 5 returns 1 at 0x4462a4 without a call, and a
+  The routine at 0x445700. A byte outside 0 to 5 returns 1 at 0x4462a4 without a call, and a
   handler's v0 is returned as this routine's v0 (0x4462b4, 0x4462d8, 0x4462f8), with f0 also set
-  on the `ProcATITVOAdjustColor` and `ProcATITVOEnableDisable` returns. The routine's own
+  on the routine at 0x446040 and the routine at 0x445700 returns. The routine's own
   accesses are limited to its frame and its argument record: the saves of ra and gp at sp-0x8 and
   sp-0x10 (0x446260, 0x446268), and the callee addresses it loads from the word at 0x46710c (the
   `lw` at 0x446284, among others), so this routine itself accesses no device register. Unknown:
@@ -23,52 +25,52 @@ Each entry says what one routine does to the hardware and cites the instruction 
   settle it. Unknown: the handling in each handler of the constants 3, 4, 5 and 1 passed in a4 to
   a7; the handler entries would settle it.
   Evidence grade: inferred.
-- `AtomicUpdateLock` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x43a4c0 (n32).
+- The routine at 0x43a4c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Sets the 0x1 bit of the word at +0x410 in the block reached through a0+0xf8 and then +0x30, and then
   polls the 0x8 bit of that word until it is set. The word is read at 0x43a4d0, OR'd with 0x1
   (immediate at 0x43a4d4) and stored back by the `sw` at 0x43a4d8, then reloaded at 0x43a4dc and tested
   against 0x8 (immediate at 0x43a4e0) by the `beq` at 0x43a4e4. Inferred: the word at +0x410 is a device
   register, since the linked mmio row for offset 0x410 lists 4-byte reads and writes at 6 sites. While
-  the 0x8 bit is clear, the loop at 0x43a500 calls FGLMDelay with a0 set to 0xa (the delay slot at
-  0x43a504), reloads the word at 0x43a508 and tests the bit again at 0x43a510. Inferred: FGLMDelay
-  busy-waits for a count scaled by the measured CPU speed, per the committed callee note for FGLMDelay.
+  the 0x8 bit is clear, the loop at 0x43a500 calls the routine at 0x424640 with a0 set to 0xa (the delay slot at
+  0x43a504), reloads the word at 0x43a508 and tests the bit again at 0x43a510. Inferred: the routine at 0x424640
+  busy-waits for a count scaled by the measured CPU speed, per the committed callee note for the routine at 0x424640.
   Once the 0x8 bit is set, the first test returns the word with 0x1 set (`jr ra` at 0x43a4f0), and a
-  return after one or more delays hands back the value FGLMDelay last returned (path from 0x43a518).
+  return after one or more delays hands back the value the routine at 0x424640 last returned (path from 0x43a518).
   Unknown: which field the 0x1 bit at +0x410 sets and which field the 0x8 bit tests; a datasheet field
   table for the register at +0x410 would settle it, since the linked row gives only the offset and access
   widths. Unknown: the time one count of 0xa takes on the machine; the callee note gives only the scaling,
   so a timed run of the delay would settle it.
   Evidence grade: inferred.
-- `FGLRXDispatch` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x42fa40 (n32).
+- The routine at 0x42fa40 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a request dispatcher that routes one selector to one of eleven handlers, going by the
   `ProcFGL` prefix that all eleven callee symbols carry, with no committed callee notes linked to
   say more. It reads the pointer at +0x8 of its first argument (`lw` at 0x42fa44) and then the byte at +0x1 of the record it points to (`lbu` at 0x42fa4c), and returns 1 at once when that
   byte is 0xb or more (0x42fa6c, 0x42fa88). Below 0xb it indexes the table at 0x460d00 with the
   byte (the byte is scaled by 4 at 0x42fa64 and the `addu` at 0x42fa70 adds it to the table base, the `lw` at 0x42fa74 loads the
   word there and the `jr` at 0x42fa78 jumps through it), and each of the table's eleven targets
-  is a block that calls one callee: `ProcFGLGetDriverData` (0x42faa8), `ProcFGLCheckBuffers`
-  (0x42fac8), `ProcFGLGetPLLValue` (0x42fae4), `ProcFGLSetRegisterValue` (0x42fb08),
-  `ProcFGLGetRegisterValue` (0x42fb24), `ProcFGLVidModeGetGammaRampSize` (0x42fb48),
-  `ProcFGLVidModeGetGammaRamp` (0x42fb64), `ProcFGLVidModeSetGammaRamp` (0x42fb88),
-  `ProcFGLVidModePanelSetGammaData` (0x42fba8), `ProcFGLSetDisplaySettings` (0x42fbc8) and
-  `ProcFGLGetDisplaySettings` (0x42fbe4), each with a0 unchanged and a3 from the entry. The nine
-  callees other than `ProcFGLVidModeSetGammaRamp` and `ProcFGLVidModePanelSetGammaData` return to
+  is a block that calls one callee: the routine at 0x42eb00 (0x42faa8), the routine at 0x42f700
+  (0x42fac8), the routine at 0x42f600 (0x42fae4), the routine at 0x42f500 (0x42fb08),
+  The routine at 0x42f400 (0x42fb24), the routine at 0x42f340 (0x42fb48),
+  The routine at 0x42f280 (0x42fb64), the routine at 0x42f100 (0x42fb88),
+  The routine at 0x42ef00 (0x42fba8), the routine at 0x42edc0 (0x42fbc8) and
+  The routine at 0x42ecc0 (0x42fbe4), each with a0 unchanged and a3 from the entry. The nine
+  callees other than the routine at 0x42f100 and the routine at 0x42ef00 return to
   the common exit at 0x42fa98 with their v0; those two return directly at 0x42fb98 and 0x42fbb8,
   with f0 also set. The routine's own accesses are its request record, its frame saves of gp and
   ra at sp-0x10 and sp-0x8 (0x42fa54, 0x42fa7c), the table global at 0x467144 (the `lw` at
   0x42fa5c), and the callee addresses it loads through gp from 0x467108 (the `lw` at 0x42faa0,
   among others), so it accesses no device register itself. The words of the table at 0x460d00 in index order send selector 0 to the block that calls
-  `ProcFGLGetDriverData`, 1 to `ProcFGLGetDisplaySettings`, 2 to `ProcFGLSetDisplaySettings`, 3 to
-  `ProcFGLVidModePanelSetGammaData`, 4 to `ProcFGLVidModeSetGammaRamp`, 5 to `ProcFGLVidModeGetGammaRamp`, 6
-  to `ProcFGLVidModeGetGammaRampSize`, 7 to `ProcFGLGetRegisterValue`, 8 to `ProcFGLSetRegisterValue`, 9 to
-  `ProcFGLGetPLLValue` and the last index to `ProcFGLCheckBuffers`; each table word is the address of the block's
+  The routine at 0x42eb00, 1 to the routine at 0x42ecc0, 2 to the routine at 0x42edc0, 3 to
+  The routine at 0x42ef00, 4 to the routine at 0x42f100, 5 to the routine at 0x42f280, 6
+  to the routine at 0x42f340, 7 to the routine at 0x42f400, 8 to the routine at 0x42f500, 9 to
+  The routine at 0x42f600 and the last index to the routine at 0x42f700; each table word is the address of the block's
   first instruction, which sits 8 bytes before the call listed above.
   Unknown: whether any of the eleven
   callees at 0x42eb00, 0x42f700, 0x42f600, 0x42f500, 0x42f400, 0x42f340, 0x42f280, 0x42f100,
   0x42ef00, 0x42edc0 and 0x42ecc0 reaches a device register; a reviewed entry for each of those
   eleven addresses would settle it.
   Evidence grade: inferred.
-- `FrameLockSyncronize` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x421080 (n32).
+- The routine at 0x421080 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Returns at once when the word at +0x2460 of the block reached through a0+0xf8 is zero; otherwise it edits
   the words at +0x1ac and +0x50 of the sub-block at +0x30 of that block, then waits on the word at +0x1a4 of
   the sub-block for the 0x10000 bit. The 0x8 bit of the word at +0x48 of the outer block picks the +0x1ac edit:
@@ -87,7 +89,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   word at +0x2460 of the outer block stands for; the bundle has no caller, so a caller's test of that word or
   a datasheet field table would settle it.
   Evidence grade: inferred.
-- `InTVFifo` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x440040 (n32).
+- The routine at 0x440040 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Loads a value into the low bits of the word at +0x848 in the block reached through a0+0xf8 and then +0x30,
   polls the 0x2000 bit of that word for at most 0x64 steps, then zeroes it and returns the word at +0x840.
   The first store, the `sw` at 0x440060, writes the old +0x848 word with its low 9 bits replaced by the low 9
@@ -102,7 +104,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   in a device register block. Unknown: which field the 0x2000 bit of +0x848 and the word at +0x840 stand for;
   a datasheet field table for these two registers would settle it.
   Evidence grade: inferred.
-- `OutTVFifo` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x43ffc0 (n32).
+- The routine at 0x43ffc0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Takes two values from its arguments, writes them to two words of the block reached through a0+0xf8 and
   then +0x30, and polls for a completion bit. The `sw` at 0x43ffd4 stores the third argument masked with 0xfffffff
   (built at 0x43ffc4 and 0x43ffcc) at +0x844. The stores to +0x848 are the second argument
@@ -118,7 +120,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   and writes at 0x848 (12 sites). Unknown: the field layout of the word at +0x844 and which field the 0x8000
   bit of +0x848 tests; a datasheet field table for those registers would settle it.
   Evidence grade: inferred.
-- `ProcATITVOEnableDisable` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x445700 (n32).
+- The routine at 0x445700 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Reads the pointer at +0x8 of the structure passed in a0, takes an index from +0x4 and a selector from +0x8
   of that pointer, and returns the word at +0x28 of a0 on every path. An index at or above the word at
   `screenInfo`+0x30 returns at once (`beq` at 0x44572c); otherwise the block is reached through `screenInfo`
@@ -139,9 +141,9 @@ Each entry says what one routine does to the hardware and cites the instruction 
   the record passed with length 0x24, and the device-side condition that selectors 0 and 1 stand for; the
   bundle has no callee note for WriteToClient and no datasheet excerpt for either.
   Evidence grade: inferred.
-- `ProcFGLCheckBuffers` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x42f700 (n32).
+- The routine at 0x42f700 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a per-screen request that turns the overlay and stereo switches on or off for one buffer
-  choice, because the committed entries for `QBS_EnableOverlay` and `QBS_EnableStereo` describe those
+  choice, because the committed entries for the routine at 0x43f0c0 and the routine at 0x43f440 describe those
   switches and the labels at 0x460cf0 to 0x460cc0 name four buffers.
   The index at +0x4 of the body, compared unsigned with the word at +0x30 of `screenInfo` (`bne` at
   0x42f724), sends a bad index to `ErrorF` with the text at 0x460b20 (`jalr` at 0x42f73c); a valid index
@@ -159,7 +161,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   +0x1bb8 for selector 3. The `sw` at 0x42f834 stores that value, or zero on the selector 3 path that skips the
   calls, in the delay slot of the `WriteToClient` call with length 0x20 (`jalr` at 0x42f830).
   On selector 0, the word at +0x23f8 of the private pointer is tested (`lw` at 0x42f858); when it is
-  nonzero, `QBS_EnableOverlay` and `QBS_EnableStereo` are called with the screen record and a1 set to 1
+  nonzero, the routine at 0x43f0c0 and the routine at 0x43f440 are called with the screen record and a1 set to 1
   (`jalr` at 0x42f880 and 0x42f890). Selectors 1 and 2 always call both with a1 set to 0 (`jalr` at
   0x42f920, 0x42f930, 0x42f970 and 0x42f980). Selector 3 tests bit 1 of the word at +0x1b2c of the private
   pointer (mask 2 at 0x42f8c8): when it is clear, the path at 0x42f9a0 calls both with a1 set to 0; when it
@@ -168,11 +170,11 @@ Each entry says what one routine does to the hardware and cites the instruction 
   selectors 0 and 1 (`jalr` at 0x42f8a4 and 0x42f940), 0x460ce0 for selector 2 (0x42f990) and 0x460cd0
   for selector 3 (0x42f9e0). Every path returns the word at +0x28 of the context.
   Unknown: whether the word stored at +0x224 of the pointer at +0x30 of the +0xf8 record (`sw` at
-  0x42f834) is the register that the committed entry for `QBS_EnableStereo` writes at 0x228, since the
+  0x42f834) is the register that the committed entry for the routine at 0x43f440 writes at 0x228, since the
   linked row lists offset 0x224 with four-byte reads and writes at six sites and names no window or
   register.
   Evidence grade: inferred.
-- `ProcFGLGetDriverData` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x42eb00 (n32).
+- The routine at 0x42eb00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a client request that replies with a 0x38-byte block of header bytes and fields copied from
   one screen's private record and from the entity-private object for that screen, because the reply
   length is 0x38 and the error text names the extension and a wrong screen number.
@@ -199,7 +201,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   name) is the same field as the word at +0xf8 of the screen record that the `lw` at 0x42eb50 follows,
   since the row names no window and the bundle does not tie the two together.
   Evidence grade: inferred.
-- `ProcFGLGetRegisterValue` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x42f400 (n32).
+- The routine at 0x42f400 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a client request that replies with one 32-bit word read at a client-chosen offset from the block
   at the end of a screen record's pointer chain, because the reply is a 0x20-byte block sent by `WriteToClient`
   and the error text names the extension and a wrong screen number.
@@ -219,7 +221,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   datasheet excerpt or callee note covers the word at +0x30 of the record at +0xf8; a linked row or a
   callee note for that record's layout would settle it.
   Evidence grade: inferred.
-- `ProcFGLSetRegisterValue` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x42f500 (n32).
+- The routine at 0x42f500 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a client request that writes one word from its body at a client-chosen offset into the block at
   the end of a screen record's pointer chain and then acknowledges with a 0x20-byte reply, because the
   written value comes from the body at +0xc and the error text names the extension and a wrong screen number.
@@ -238,8 +240,8 @@ Each entry says what one routine does to the hardware and cites the instruction 
   at +0x30 of the +0xf8 record plus the client's offset and the bundle gives no linked row, datasheet excerpt
   or callee note for either.
   Evidence grade: inferred.
-- `R200Blank` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x410ec0 (n32).
-  Inferred: the blank-control step for one display device, because its exits tail-jump to `is1Unblank`
+- The routine at 0x410ec0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
+  Inferred: the blank-control step for one display device, because its exits tail-jump to the routine at 0x453a80
   with the word at +0xc of the first argument as that callee's first argument and 0 as its second, and the
   register edits before the jump depend on mode words in the device record.
   The device record is the pointer at +0xf8 of the first argument (`lw` at 0x410ed0); the pointer at +0x30
@@ -254,29 +256,29 @@ Each entry says what one routine does to the hardware and cites the instruction 
   of these then reach 0x410f70, as does any other value. There the byte at +0x5d is read (`lbu` at 0x410f70) and the word at +0x60 (`lw` at 0x410f7c); a zero byte goes straight to the tail jump, otherwise the word at
   +0x60 chooses 4 or 5 (clear bit 0 of +0x88c, `sw` at 0x41107c), 1 or 3 (set the 0x800000 bit of +0x3f8, `sw`
   at 0x410fbc) or no edit (`beq` at 0x410f88 through 0x410fa0).
-  Every path ends by tail-jumping to `is1Unblank` with a0 loaded from the word at +0xc of the first argument and
+  Every path ends by tail-jumping to the routine at 0x453a80 with a0 loaded from the word at +0xc of the first argument and
   a1 set to 0 (`jr` at 0x410f40, 0x410fec and 0x411028).
   Inferred: the words at +0x54, +0x2d0, +0x3f8 and +0x88c are device registers, since the linked rows give
   four-byte reads and writes at 29, 25, 102 and 51 sites.
-  Unknown: which field each edited bit stands for, and the handling by `is1Unblank` of the zero it receives; no
+  Unknown: which field each edited bit stands for, and the handling by the routine at 0x453a80 of the zero it receives; no
   linked row names a window or register and no committed entry covers the unnamed routine at 0x40f740 or
-  `is1Unblank`.
+  The routine at 0x453a80.
   Evidence grade: inferred.
-- `R200CloseScreen` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x4231c0 (n32).
+- The routine at 0x4231c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it tears down one R200 screen's records, since the committed notes say
-  `R200DRICloseScreen` is the direct-rendering screen-close hook and `R200SGIVCDetach` detaches
+  The routine at 0x42ad40 is the direct-rendering screen-close hook and the routine at 0x447c80 detaches
   compositor support from a screen. After it loads the screen record from the `xf86Screens` entry
   at the index in a0 (0x4231e4, 0x4231f8) and takes the driver record from its +0xf8 word
-  (0x42320c), it calls `R200SGIVCDetach` with the second argument (0x423208), calls
-  `QBS_EnableOverlay` with 0 and `QBS_EnableStereo` with 1 on the screen record when the driver
-  record's +0x23f8 word is nonzero (0x42322c, 0x42323c), calls `R200UnmapFB` on the screen record
-  (0x42324c), and calls `R200DRICloseScreen` with the second argument (0x423260) when the driver
+  (0x42320c), it calls the routine at 0x447c80 with the second argument (0x423208), calls
+  The routine at 0x43f0c0 with 0 and the routine at 0x43f440 with 1 on the screen record when the driver
+  record's +0x23f8 word is nonzero (0x42322c, 0x42323c), calls the routine at 0x410d00 on the screen record
+  (0x42324c), and calls the routine at 0x42ad40 with the second argument (0x423260) when the driver
   record's +0x19a4 word is nonzero, zeroing that word afterwards (0x423268). When the byte at
   +0x5a of the driver record is zero and the screen's +0x10c word is nonzero and its +0x48 word
   is 0x20, it calls `Xfree` (0x423424) on the driver record's +0x2084 word if that word is
   nonzero, with the +0x10c word, the +0x48 word and 0x20 as the other arguments, and zeroes
-  +0x2084 (0x423430); it calls `R200RestoreConsoleModeRegs` on the screen record when the
-  screen's +0x368 word is nonzero (0x423288), and `R200UnmapMMIO` on the screen record when the
+  +0x2084 (0x423430); it calls the routine at 0x41dcc0 on the screen record when the
+  screen's +0x368 word is nonzero (0x423288), and the routine at 0x410ac0 on the screen record when the
   driver record's +0x30 word is nonzero (0x423378). It destroys four records in turn, each only
   when its word is nonzero, and zeroes each word afterwards: `XAADestroyInfoRec` on the +0x18f4
   word (0x4232a8), `Xfree` on +0x192c (0x4232c0), `xf86DestroyCursorInfoRec` on +0x18fc
@@ -287,29 +289,29 @@ Each entry says what one routine does to the hardware and cites the instruction 
   `xf86ClearPrimInitDone` on the first word of the pointer stored at the screen's +0xdc
   (0x423310), stores the driver record's +0x18e8 word into +0x158 of the second argument
   (0x42331c), stores the +0x18e4 word into +0x80 of the second argument (0x423330), calls through
-  the +0x18e4 pointer with the screen index (0x42332c), and calls `StopFrameLock` on the screen
+  the +0x18e4 pointer with the screen index (0x42332c), and calls the routine at 0x421000 on the screen
   record (0x423350) only when the +0x2458 and +0x2460 words are both nonzero. Unknown: the value
   left in v0 at the return at 0x423370, which is whatever the last call on the path left, since
-  `StopFrameLock`, `xf86ServerIsExiting` and the callee at the +0x18e4 pointer have no committed
-  entries linked; those entries would settle it. Unknown: whether `R200UnmapFB`,
-  `R200RestoreConsoleModeRegs`, `XAADestroyInfoRec`, `xf86DestroyCursorInfoRec`,
+  The routine at 0x421000, `xf86ServerIsExiting` and the callee at the +0x18e4 pointer have no committed
+  entries linked; those entries would settle it. Unknown: whether the routine at 0x410d00,
+  The routine at 0x41dcc0, `XAADestroyInfoRec`, `xf86DestroyCursorInfoRec`,
   `xf86ClearPrimInitDone` and `xf86DeleteMode` touch device registers; committed notes for those
   six routines would settle it. Unknown: whether the second argument is the screen number that
-  `R200DRICloseScreen` takes, as its committed note describes, or the server screen pointer that
-  `R200SGIVCDetach` takes, since this routine passes the same second argument to both.
+  The routine at 0x42ad40 takes, as its committed note describes, or the server screen pointer that
+  The routine at 0x447c80 takes, since this routine passes the same second argument to both.
   Evidence grade: inferred.
-- `R200CrtIsPhysicallyConnected` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x411740 (n32).
+- The routine at 0x411740 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Acts on the device block at +0xf8 of arg0 and the mmio block at its +0x30 pointer, reading the word
   at +0xa0 of the device block and choosing from it which PLL reads and register writes run.
   With arg1 zero, a word at +0xa0 equal to 0x8 returns 0 at 0x411bfc (the `beq` at 0x4118e4). Any
-  other value calls `R200INPLL` with 0x2d (the `jalr` at 0x4118ec) and then loops on a byte write of 0xad (the `sb`
+  other value calls the routine at 0x410dc0 with 0x2d (the `jalr` at 0x4118ec) and then loops on a byte write of 0xad (the `sb`
   at 0x411930) and a reread (the `bne` at 0x411954).
-  With arg1 nonzero, it reads PLL register 0x8 twice through `R200INPLL` (the `jalr` at 0x41176c and
+  With arg1 nonzero, it reads PLL register 0x8 twice through the routine at 0x410dc0 (the `jalr` at 0x41176c and
   0x411784), then writes 0x88 to the byte at +0xb of the mmio block (the `sb` at 0x4117ac) and rereads the word at +0x8 (the `lw`
   at 0x4117b0) until its value masked with 0xbf (immediates at 0x4117b4 and 0x4117c8) equals 0x88 (the `bne` at
   0x4117cc).
   Inferred: the byte at +0xb and the word at +0x8 are the index byte and its word for each PLL access,
-  because the callee note for `R200INPLL` puts its index into the last byte of the word at +0x8 and
+  because the callee note for the routine at 0x410dc0 puts its index into the last byte of the word at +0x8 and
   returns the word at +0xc, and the linked mmio rows give offsets 0x8, 0xb and 0xc.
   The routine stores 0x880213 and 0x880203 into the word at +0x88c (the `sw` at 0x411a00 and 0x411a60,
   with 0x411ad8 storing 0x880213 again), and it calls `xf86usleep` with 0xc350 (the `jalr` at 0x4119fc),
@@ -324,7 +326,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   routine returns 1 when bit 0x20 of the last word it read from +0x88c was set and 0 otherwise (the `sltu`
   just before the return at 0x411b9c), apart from the early return of 0 at 0x411bfc.
   Evidence grade: inferred.
-- `R200DisplayDDCConnected` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x411300 (n32).
+- The routine at 0x411300 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Acts on the device block at +0xf8 of arg0, with the mmio block at its +0x30 pointer, and on the
   record at arg2 that receives a result word; arg1 selects a register offset, the routine polls that
   register, and on one path it calls `xf86DoEDID_DDC2`.
@@ -356,7 +358,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: which signal each cleared or set bit of the polled register stands for; no linked row or datasheet
   excerpt names the register, so a register map for the device block would settle it.
   Evidence grade: inferred.
-- `R200EnableDisplay` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41dec0 (n32).
+- The routine at 0x41dec0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Rewrites bit masks in register words of the device block at +0xf8 of arg0 and of its mmio block at
   +0x30, choosing the words and masks from the selector word at +0x10 of the sub-record at +0xc of
   arg1 and from the flag in a2.
@@ -394,25 +396,25 @@ Each entry says what one routine does to the hardware and cites the instruction 
   +0xe48 are; the linked mmio rows give those offsets without register names and no datasheet excerpt
   covers them, so a register map for the block would settle it.
   Evidence grade: established.
-- `R200EnterVTFBDev` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x423080 (n32).
+- The routine at 0x423080 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: a per-screen restore step that calls `fbdevHWEnterVT` first, then reprograms the
   palette and the 2D engine default state, the engine part going by the committed note for
-  `R200EngineRestore`. It loads the screen record from the `xf86Screens` entry at the index in a0
+  The routine at 0x40a780. It loads the screen record from the `xf86Screens` entry at the index in a0
   (the `lw` at 0x42309c and the `lw` at 0x4230b0), and takes the driver record from the word at
   +0xf8 of that screen record (0x4230bc). It calls `fbdevHWEnterVT` (0x4230b8) with its four
-  argument registers unchanged, then calls `R200RestorePalette` (0x4230cc) with the screen record
+  argument registers unchanged, then calls the routine at 0x41ce40 (0x4230cc) with the screen record
   and the address of the driver record's +0x1bc word. It then reads the word at +0x18f8 of the
-  driver record (0x4230d4) and, when that word is nonzero, calls `R200EngineRestore` with the
+  driver record (0x4230d4) and, when that word is nonzero, calls the routine at 0x40a780 with the
   screen record (0x4230e0); otherwise it skips the call, and it returns 1 at 0x4230fc either way.
-  Inferred: the committed note for `R200EngineRestore` says it programs the 2D engine's default
+  Inferred: the committed note for the routine at 0x40a780 says it programs the 2D engine's default
   state, starting with register 0x3428 (`RB2D_DSTCACHE_MODE`), so the call at 0x4230e0 reprograms
   that state. Unknown: the register writes made by `fbdevHWEnterVT` at 0x4230b8 and by
-  `R200RestorePalette` at 0x4230cc, which the committed notes do not cover; a note for each of
+  The routine at 0x41ce40 (at 0x4230cc), which the committed notes do not cover; a note for each of
   those two routines would settle it. Unknown: what the word at +0x18f8 of the driver record
   holds beyond its nonzero test here, since no field table is linked; the code that stores that
   word would settle it.
   Evidence grade: inferred.
-- `R200HideCursor` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40e200 (n32).
+- The routine at 0x40e200 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Updates register words of the device block reached from arg0, after first calling
   `xf86EnableAccess` with the same four arguments.
   It loads the block pointer at +0xf8 of arg0 (the `lw` at 0x40e220), the pointer at +0x30 of that
@@ -431,7 +433,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   +0x3f8 are; the linked mmio rows give offsets 0x50 and 0x3f8 with 4-byte reads and writes and no
   register name, so a register map for the device block would settle it.
   Evidence grade: established.
-- `R200I2CGetBits` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x4158c0 (n32).
+- The routine at 0x4158c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Samples one device word and hands back two of its bits as 0 or 1 through the pointers in a1 and a2 of
   the caller.
   The screen record is picked by indexing the array that `xf86Screens` points to with the word at
@@ -449,7 +451,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   since no linked row or datasheet excerpt covers offset 0x1a0 or the word at +0x30; a register map for the
   device block would settle it.
   Evidence grade: inferred.
-- `R200I2CPutBits` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x415940 (n32).
+- The routine at 0x415940 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Rewrites two bits of one 32-bit word, each set when its argument is zero, that the first argument leads to: the word at +0x4 of that
   argument, shifted left by 0x2, indexes the table `xf86Screens` (the `lw` at 0x415960), the pointer
   at +0xf8 of the selected entry is loaded (0x415964), and the target address is the sum of the words
@@ -470,21 +472,21 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the value in v0 at the returns at 0x415998 and 0x4159b0, which the bundle prints as `?`;
   a trace of v0 on those two paths would settle it.
   Evidence grade: established.
-- `R200LeaveVTFBDev` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x423140 (n32).
-  Inferred: it is the adapter-side step for giving up the display, because it calls `R200SavePalette`
+- The routine at 0x423140 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
+  Inferred: it is the adapter-side step for giving up the display, because it calls the routine at 0x41d6c0
   on the screen record and then hands its entry arguments to the framebuffer leave call
   `fbdevHWLeaveVT`, and those two calls are the only calls in the body.
   It reads the screen record pointer from `xf86Screens` at the index in a0 (`lw` at 0x423158 and
   0x423168), then reads the driver block pointer from that record at +0xf8 (`lw` at 0x423174).
-  It calls `R200SavePalette` through `bgezall` at 0x423188 with the screen record as a0 and the driver
+  It calls the routine at 0x41d6c0 through `bgezall` at 0x423188 with the screen record as a0 and the driver
   block pointer plus 0x1bc as a1, the addition sitting in the delay slot at 0x42318c.
   It then calls `fbdevHWLeaveVT` through the GOT at 0x423198 with the entry a0 and a1, and returns that
   call's result in v0 at 0x4231ac.
-  Unknown: the register writes made by the routine at 0x41d6c0 (`R200SavePalette`) to the screen record
+  Unknown: the register writes made by the routine at 0x41d6c0 to the screen record
   and to the block at +0x1bc, which that routine's own entry would settle.
   Unknown: the device-side work of `fbdevHWLeaveVT`, which a note for that routine would settle.
   Evidence grade: inferred.
-- `R200LoadCursorImage` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40dc00 (n32).
+- The routine at 0x40dc00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Copies bytes from the buffer that the second argument points to into a destination at the sum of
   the words at +0x34 and +0x1900 of the record at +0xf8 of the first argument, after calling
   `xf86EnableAccess` with the four arguments passed through (`jalr` at 0x40dc40).
@@ -515,39 +517,39 @@ Each entry says what one routine does to the hardware and cites the instruction 
   register that the destination sum addresses; the bundle has no field table or linked row for either, so a datasheet field table for
   the record would settle the first.
   Evidence grade: established.
-- `R200ModeInit` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x422040 (n32).
+- The routine at 0x422040 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it is the per-screen mode-set step of the adapter driver, acting on the screen record and
   its driver block, because it runs init, blank, restore-mode, unblank, frame-lock and DAC-sync calls
   on that record in that order.
   It loads the driver block pointer from the screen record at +0xf8 (`lw` at 0x422054) and calls
-  `R200Init` through `bgezall` at 0x422068 with the entry a0, a1 and a3 and the driver block pointer
-  plus 0xd50 as a2; if `R200Init` returns 0, the routine returns 0 at 0x422110 (`beq` at 0x422070).
-  Otherwise it writes 1 to the screen record at +0x368 (`sw` at 0x422080), then calls `R200Blank`
-  (`jalr` at 0x422084), `R200RestoreMode` (`bgezall` at 0x422098) and `R200Unblank` (`jalr` at
+  The routine at 0x421600 through `bgezall` at 0x422068 with the entry a0, a1 and a3 and the driver block pointer
+  plus 0xd50 as a2; if the routine at 0x421600 returns 0, the routine returns 0 at 0x422110 (`beq` at 0x422070).
+  Otherwise it writes 1 to the screen record at +0x368 (`sw` at 0x422080), then calls the routine at 0x410ec0
+  (`jalr` at 0x422084), the routine at 0x41cf40 (`bgezall` at 0x422098) and the routine at 0x411080 (`jalr` at
   0x4220a8), each with the screen record as a0.
   It then reads the word at +0x1e8c of the driver block (`lw` at 0x4220b0); when that word is 2 or
-  more, unsigned, the branch at 0x4220b8 goes to the `firegl_SyncDacs` path at 0x422118, and below 2 it
+  more, unsigned, the branch at 0x4220b8 goes to the routine at 0x403080 path at 0x422118, and below 2 it
   goes to the check at 0x4220c0.
   The check at 0x4220c0 reads the words at +0x2458 and +0x2460 (`lw` at 0x4220c0 and 0x4220d0) and
-  calls `FrameLockSyncronize` through `bgezall` at 0x4220e0 only when both are nonzero (branches at
+  calls the routine at 0x421080 through `bgezall` at 0x4220e0 only when both are nonzero (branches at
   0x4220c8 and 0x4220d4); the `sw` in the delay slot at 0x4220cc stores the entry a1 at +0x1998 each
   time the check is reached.
-  The `firegl_SyncDacs` path loads the word at +0x19ac of the driver block as its argument (`lw` at
+  The routine at 0x403080 path loads the word at +0x19ac of the driver block as its argument (`lw` at
   0x422120); a zero return goes back to the check at 0x4220c0 (branch at 0x422124), and a nonzero
   return ends the routine with 0 at 0x422138.
-  Inferred: the committed note for `firegl_SyncDacs` gives its ioctl request as 0x20006461 with no
+  Inferred: the committed note for the routine at 0x403080 gives its ioctl request as 0x20006461 with no
   payload and a return of 0 on success or the negated errno on failure, so the zero test at 0x422124
   tests that ioctl's result.
-  Unknown: the device-side work of `R200Init`, `R200Blank`, `R200RestoreMode`, `R200Unblank` and
-  `FrameLockSyncronize`, and the field that each driver-block word at +0x1e8c, +0x1998, +0x2458,
+  Unknown: the device-side work of the routine at 0x421600, the routine at 0x410ec0, the routine at 0x41cf40, the routine at 0x411080 and
+  The routine at 0x421080, and the field that each driver-block word at +0x1e8c, +0x1998, +0x2458,
   +0x2460 and +0x19ac holds, which notes for each callee and a layout of the driver block would settle.
   Evidence grade: inferred.
-- `R200PLL2WriteUpdate` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41c4c0 (n32).
+- The routine at 0x41c4c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: this routine writes one PLL register through the index and data pair that the callee note
-  for `R200INPLL` describes, which places the index byte at +0xb of the word at +0x8 and the returned
+  for the routine at 0x410dc0 describes, which places the index byte at +0xb of the word at +0x8 and the returned
   word at +0xc.
   It loads the window pointer from +0xf8 of the first argument's record and then from +0x30 of that
-  record (`lw` at 0x41c4d4 and 0x41c4ec), then calls `R200INPLL` three times with 0x2b as the second
+  record (`lw` at 0x41c4d4 and 0x41c4ec), then calls the routine at 0x410dc0 three times with 0x2b as the second
   argument (calls at 0x41c4e8, 0x41c504 and 0x41c520); the first call also receives the third and
   fourth arguments as they came in.
   A bit-0x8000 test after each call decides whether the call repeats: the call at 0x41c504 runs again
@@ -567,12 +569,12 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the values of the third and fourth arguments at the calls at 0x41c504 and 0x41c520, which
   the bundle prints as `?`; tracing a2 and a3 at those sites would close it.
   Evidence grade: inferred.
-- `R200PLLWriteUpdate` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41c380 (n32).
+- The routine at 0x41c380 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: this routine writes one PLL register through an index and data pair, because the callee
-  note for `R200INPLL` describes offsets +0x8, +0xb and +0xc as the word that holds the index byte,
+  note for the routine at 0x410dc0 describes offsets +0x8, +0xb and +0xc as the word that holds the index byte,
   the index byte at +0xb, and the data word at +0xc of a PLL read.
   The routine loads the window pointer from +0xf8 and then +0x30 of its first argument's record
-  (`lw` at 0x41c394 and 0x41c3ac), then calls `R200INPLL` three times with 0x3 as the second argument
+  (`lw` at 0x41c394 and 0x41c3ac), then calls the routine at 0x410dc0 three times with 0x3 as the second argument
   (calls at 0x41c3a8, 0x41c3c4 and 0x41c3e0), passing its own third and fourth arguments through on
   the first call.
   It repeats the call at 0x41c3c4 while bit 0x8000 of the returned word is set (`bne` at 0x41c3d0),
@@ -583,7 +585,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   0x41c3e8, masked the same way at 0x41c3f4, already equals 0x83 (`beq` at 0x41c400), the write is skipped.
   Inferred: per the callee note, the byte at +0xb is the index byte, and the low bits of 0x83 are
   0x3, the index the calls pass, so the byte write selects that index before the data word is written.
-  Once the masked word at +0x8 equals 0x83, the routine stores the word that `R200INPLL` returned, with
+  Once the masked word at +0x8 equals 0x83, the routine stores the word that routine at 0x410dc0 returned, with
   0x8000 ORed in, at +0xc (`sw` at 0x41c430), and returns the returned word unchanged (`jr ra` at
   0x41c438).
   Unknown: the field that the bit of 0x83 outside the index mask controls, why the compare ignores
@@ -594,7 +596,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   0x41c3e0), which the bundle prints as `?`; a trace of registers a2 and a3 at those two calls
   would settle it.
   Evidence grade: inferred.
-- `R200RestoreCommonRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41bc00 (n32).
+- The routine at 0x41bc00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Copies ten words from the record that the second argument points to into the window whose pointer
   sits at +0x30 of the record at +0xf8 of the first argument, at window offsets +0x230, +0x234, +0x238,
   +0x420, +0x540, +0xc40, +0x94, +0x950, +0x9c0 and +0x30 (the `lw`/`sw` pairs from 0x41bc20 through
@@ -620,25 +622,25 @@ Each entry says what one routine does to the hardware and cites the instruction 
   register at +0x7c of the window selects; no field table in the bundle names them, so
   a layout for that record and a register table for the window would settle it.
   Evidence grade: inferred.
-- `R200RestoreConsoleModeRegs` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41dcc0 (n32).
+- The routine at 0x41dcc0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it returns the R200 adapter at arg0 to a legacy display state, since it calls the VGA
-  register helpers and `fbdevHWRestore` and brackets the restore with `R200Blank` and `R200Unblank`.
+  register helpers and `fbdevHWRestore` and brackets the restore with the routine at 0x410ec0 and the routine at 0x411080.
   It first calls `vgaHWGetIndex` with its own four arguments (the `jalr` at 0x41dce0), then reads the
   word at the address that arg0 +0xfc holds plus four times the returned value (the `lw` at
   0x41dcf8) and keeps it in the frame. If the driver-record word at +0x18 is nonzero (the `beq` at
   0x41dcfc), it tail-calls `fbdevHWRestore` (the `jr` at 0x41dd18) with arg0 and four times the index.
-  Otherwise it sets the byte at driver +0x5b to 1 (the `sb` at 0x41dd2c) and calls `R200Blank`
+  Otherwise it sets the byte at driver +0x5b to 1 (the `sb` at 0x41dd2c) and calls the routine at 0x410ec0
   (0x410ec0) with arg0, four times the index and 1 as a2 (the `jalr` at 0x41dd30). If the byte at
   driver +0x5a is zero, it copies the driver words at +0x200, +0x1fc, +0x1f8, +0x1f4, +0x1f0 and +0x224
   into the block at +0x194, +0x1a8, +0x8, +0xf0, +0x16c4 and +0x228 (the `sw` at 0x41de58 through
   0x41de84), through the block pointer that the `ld` at 0x41de50 reloads from the frame slot the `sd`
-  at 0x41dce4 filled. Both cases then call `R200RestoreMode` (0x41cf40) with arg0 and the address of
+  at 0x41dce4 filled. Both cases then call the routine at 0x41cf40 with arg0 and the address of
   driver +0x1bc (the `bgezall` at 0x41dd50). A nonzero byte at +0x5a runs a second round through
   `xf86GetEntityPrivate` (the `jalr` at 0x41dd70) and `vgaHWGetIndex` (the `jalr` at 0x41dd84), then
   reads through pointers taken from that result before the VGA calls below.
   Both paths then run `vgaHWUnlock`, `vgaHWRestore` with 1 in a2, and `vgaHWLock` (the `jalr`s at
-  0x41dda4 through 0x41ddc4, or 0x41de1c through 0x41de40), call `R200Restore2ndTMDSRegisters`
-  (0x41dc40) and `R200RestoreSurface` (0x41dc80) with arg0, and end with a tail call to `R200Unblank`
+  0x41dda4 through 0x41ddc4, or 0x41de1c through 0x41de40), call the routine at 0x41dc40
+  (0x41dc40) and the routine at 0x41dc80 with arg0, and end with a tail call to the routine at 0x411080
   (0x411080) at 0x41de10.
   Unknown: which driver fields the bytes at +0x5a and +0x5b and the word at +0x18 are, and what the
   values they hold select; a reviewed datasheet field table or the code that writes these fields
@@ -647,7 +649,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   0x41dda0 have an unresolved base and no note exists for the handling by `xf86GetEntityPrivate` of
   its arguments; a note for that callee or a field table for the entity record would settle it.
   Evidence grade: inferred.
-- `R200RestoreCrtc2Registers` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41be00 (n32).
+- The routine at 0x41be00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Copies the saved words of the record at a1 into the block at the pointer stored at +0x30 of the
   driver record, which is the word at a0 +0xf8 (the `lw` at 0x41be00 and 0x41be04). The `sw` at
   0x41be1c writes a1 +0x7c to block +0x3f8 merged with the current word there, keeping only the bits
@@ -669,7 +671,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   +0xd68, and whether the block is device register space or a driver copy; the reviewed datasheet
   field table and the block-mapping code would show both.
   Evidence grade: inferred.
-- `R200RestoreCrtcRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41bd00 (n32).
+- The routine at 0x41bd00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Writes a saved record of words from a1 back into the block at the pointer stored at +0x30 of
   the driver record, which is the word at a0 +0xf8 (the `lw` at 0x41bd00 and 0x41bd04). The first
   stores copy a1 +0x48 to block +0x50 (the `sw` at 0x41bd0c), then write a1 +0x4c to block +0x54 and a1 +0x50
@@ -692,7 +694,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   copy; the datasheet table for those offsets, once reviewed, and the block-mapping code would show
   both.
   Evidence grade: inferred.
-- `R200RestoreFPRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41bf00 (n32).
+- The routine at 0x41bf00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Writes a saved record of words from a1 back into the block at the pointer stored at +0x30 of
   the driver record, which is the word at a0 +0xf8 (the `lw` at 0x41bf04 and 0x41bf0c), starting
   with nine stores of a1 +0xb8 through +0xf0 to block +0x250 through +0x2c8 (the `sw` at 0x41bf14
@@ -723,33 +725,33 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: how long the panel needs after the backlight bit is set; the routine only passes a driver word to
   `xf86usleep`. The note on that callee, once written, would settle it.
   Evidence grade: established.
-- `R200RestoreMode` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41cf40 (n32).
+- The routine at 0x41cf40 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it replays a saved mode on one R200 adapter, since it calls the head, PLL, TV and timing
   restore routines in sequence and copies the caller's record into a static buffer that it later
   passes to those restores.
   A driver-record word at +0x4c or +0x60 equal to 4 or 5 (the `beq`s at 0x41cf64 through 0x41cf84)
-  sends it to 0x41d014, which calls `R200RestoreTVRegisters` (0x41c080) with the word at +0x4c as a3
-  and 5 in a4. The byte at +0xbf then decides `SaveTimingCode` (the `jalr` at 0x41d284, record at
-  driver +0x1bc), which sets that byte to 1; the byte at +0x5c then decides `RestoreTimingCode` (the
-  `jalr` at 0x41d218, same record, which clears the byte at +0xbf) or, when nonzero, `LoadTimingCode`
-  and `Set_MV_Mode` (0x41d03c and 0x41d048). Either way the next test is the byte at +0x58.
+  sends it to 0x41d014, which calls the routine at 0x41c080 with the word at +0x4c as a3
+  and 5 in a4. The byte at +0xbf then decides the routine at 0x4400c0 (the `jalr` at 0x41d284, record at
+  driver +0x1bc), which sets that byte to 1; the byte at +0x5c then decides the routine at 0x4401c0 (the
+  `jalr` at 0x41d218, same record, which clears the byte at +0xbf) or, when nonzero, the routine at 0x443c80
+  and the routine at 0x4441c0 (0x41d03c and 0x41d048). Either way the next test is the byte at +0x58.
   A zero byte at driver +0x58 (the `beq` at 0x41cf90) sends it to 0x41d1c0, which calls
-  `R200RestoreCrtcRegisters` (0x41bd00) and `R200RestoreFPRegisters` (0x41bf00) with the caller's
-  record and tail-calls `R200RestorePLLRegisters` (0x41c580).
-  After the `R200RestoreCrtcRegisters` call at 0x41d08c, a nonzero word at +0x1908 of a pointer reloaded from the
+  The routine at 0x41bd00 and the routine at 0x41bf00 with the caller's
+  record and tail-calls the routine at 0x41c580.
+  After the routine at 0x41bd00 call at 0x41d08c, a nonzero word at +0x1908 of a pointer reloaded from the
   frame (`lw` at 0x41d098, `beq` at 0x41d09c) makes it OR the 0x10000 bit into the word at +0x50 of the block at +0x30
   (`sw` at 0x41d0b0).
   A nonzero byte at +0x58 first calls `xf86GetEntityPrivate` (the `jalr` at 0x41cfa8) with the word
   that the pointer at arg0 +0xdc points to and with `gR200EntityIndex`, and keeps in s3 the word at
-  the pointer it returns. With a nonzero byte at +0x5a it then calls `R200RestoreCrtc2Registers`
-  (0x41be00) and `R200RestorePLL2Registers` (0x41cac0) with the caller's records; if the byte at
+  the pointer it returns. With a nonzero byte at +0x5a it then calls the routine at 0x41be00
+  (0x41be00) and the routine at 0x41cac0 with the caller's records; if the byte at
   +0x5c is also zero and s3 +0xc is nonzero, it stores 1 at s3 +0x8 and 0 at s3 +0xc (the `sw` at
-  0x41d064 and 0x41d080) and calls `R200RestoreFPRegisters` and `R200RestorePLLRegisters` with the
+  0x41d064 and 0x41d080) and calls the routine at 0x41bf00 and the routine at 0x41c580 with the
   static buffer at 0x468398.
   With a zero byte at +0x5a it instead tests the fields at s3 +0x0 and +0x8 and the bytes at +0x5c
   and +0x5d, and one path copies the caller's record into the static buffer at 0x468398 with
   `xf86memcpy` (0xb94 bytes, the `jalr` at 0x41d254).
-  Inferred: `SaveTimingCode` and `RestoreTimingCode` are a pair, since the callee notes say the save
+  Inferred: the routine at 0x4400c0 and the routine at 0x4401c0 are a pair, since the callee notes say the save
   reads indexes 401 to 511 into the record at +380 and the restore writes those words back.
   Unknown: which driver-record fields the bytes at +0x58, +0x5a, +0x5c, +0x5d and +0xbf and the words
   at +0x4c and +0x60 are, and what the values 4 and 5 select; a reviewed datasheet field table or
@@ -757,21 +759,21 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the pointer in the frame slot that the load at 0x41d098 reads, which decides whether the OR into
   the block word at +0x50 runs.
   Evidence grade: inferred.
-- `R200RestorePLL2Registers` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41cac0 (n32).
+- The routine at 0x41cac0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it writes words from the record at a1 into the block at +0x30 of the pointer at +0xf8 of
   a0 through an index byte at +0xb and a data word at +0xc, because the committed callee note for
-  `R200INPLL` describes that index and data pair at the same offsets.
+  The routine at 0x410dc0 describes that index and data pair at the same offsets.
   Each key group writes a key to +0xb and rereads the word at +0x8 until a read, masked with 0xbf (after each read), equals that key (the
   first `sb` is at 0x41cb10); the keys run in the order 0xad, 0xaa, 0xab, 0xac, 0xac, 0xae, 0xaa and
   0xad.
-  Each key group comes after a call, in this order: `R200INPLL` with index 0x2d (0x41caf4), 0x2a
+  Each key group comes after a call, in this order: the routine at 0x410dc0 with index 0x2d (0x41caf4), 0x2a
   (0x41cb58), 0x2b (0x41cbc0), 0x2c (0x41cc1c), 0x2c (0x41cc78) and 0x2a (0x41cd38); the two update
   calls at 0x41ccd4 and 0x41cce4 come before the 0xae group; and `xf86usleep` with 0x1388 (0x41cd98)
   comes before the last 0xad group.
-  The eight `sw` stores to +0xc take values set up just before them: the `R200INPLL` return ANDed with
-  -0x4 (0x41cb50, stored at 0x41cb5c), an earlier `R200INPLL` return ORed with 0x30001 (0x41cbc4), the record word at
+  The eight `sw` stores to +0xc take values set up just before them: the routine at 0x410dc0 return ANDed with
+  -0x4 (0x41cb50, stored at 0x41cb5c), an earlier the routine at 0x410dc0 return ORed with 0x30001 (0x41cbc4), the record word at
   a1+0x368 ORed with a constant (0x41cc18), the record word at a1+0x36c ORed with a constant (0x41cc74
-  and 0x41ccd0), the record word at a1+0x370 (0x41cd3c), the `R200INPLL` return ANDed with a mask built by the `ori` of 0xfffc at 0x41cd90 (stored at 0x41cd9c), and the record word at a1+0x374 (0x41cdf4).
+  and 0x41ccd0), the record word at a1+0x370 (0x41cd3c), the routine at 0x410dc0 return ANDed with a mask built by the `ori` of 0xfffc at 0x41cd90 (stored at 0x41cd9c), and the record word at a1+0x374 (0x41cdf4).
   The loops have no counter or limit, so each one repeats until a read matches its key, and the
   routine ends with a tail jump to `sginap` with 0x1 at 0x41cdfc.
   Unknown: the register behind each index (0x2d, 0x2a, 0x2b and 0x2c) and the fields that the keys
@@ -780,9 +782,9 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the device-side changes made by the two update calls at 0x41ccd4 and 0x41cce4 and by the
   `xf86usleep` call at 0x41cd98; no committed note covers those three callees.
   Evidence grade: inferred.
-- `R200RestorePLLRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41c580 (n32).
+- The routine at 0x41c580 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it writes the adapter's PLL registers from values in the caller's record at a1, because
-  the committed note for `R200INPLL` gives an index and data pair as the way one PLL register is read,
+  the committed note for the routine at 0x410dc0 gives an index and data pair as the way one PLL register is read,
   and this routine stores through that same aperture block with values taken from a1.
   It loads the driver block pointer from the screen record at +0xf8 (`lw` at 0x41c588), then the
   aperture block pointer from the driver block at +0x30 (`lw` at 0x41c5b8), and the stores that follow
@@ -790,61 +792,61 @@ Each entry says what one routine does to the hardware and cites the instruction 
   that word masked with 0xbf equals the byte written (the 0xbf immediates in the loops).
   It skips the first index read and its checks when the word at +0xa0 of the driver block (`lw` at
   0x41c58c) is 0x2c, 0x34 or 0x2d (branches at 0x41c5b4, 0x41c5c0 and 0x41c5c8).
-  Otherwise it reads index 0x3 through `R200INPLL` (`jalr` at 0x41c5d4) and compares the result masked with
+  Otherwise it reads index 0x3 through the routine at 0x410dc0 (`jalr` at 0x41c5d4) and compares the result masked with
   0x3ff (at 0x41c5e0) against the word at +0x34c of the record at a1 (`bne` at 0x41c5e4); on a match it
   reads index 0x7 (`jalr` at 0x41c5f0), masks that result with a value built from 0x7 and 0x7ff (0x41c5fc and
   0x41c600) and compares it against the word at +0x350 (`bne` at 0x41c610). Only when both match does it return
   the second read's value at 0x41c624; when either test fails, it goes on to the write sequence.
   Inferred: the byte stores of 0x88, 0x82, 0x83, 0x87 and 0x89 to +0xb of the aperture block (`sb` at
-  0x41c658, 0x41c6c0, 0x41c758, 0x41c810 and 0x41c8e4) select PLL indexes, because the `R200INPLL` note
+  0x41c658, 0x41c6c0, 0x41c758, 0x41c810 and 0x41c8e4) select PLL indexes, because the routine at 0x410dc0 note
   gives +0xb as the index byte; the word stores to +0xc at 0x41c780 and 0x41c920 take their values from
   a1 at +0x34c and +0x354 (`lw` at 0x41c728 and 0x41c914).
-  It ORs the `R200INPLL` result with 0x30001 or 0x3 before storing it at +0xc (`sw` at 0x41c6f4 and
+  It ORs the routine at 0x410dc0 result with 0x30001 or 0x3 before storing it at +0xc (`sw` at 0x41c6f4 and
   0x41c9e4), and it reads the word at +0x8, ORs in 0x300 and stores it back there (`sw` at 0x41c704).
-  Later it calls `R200PLLWriteUpdate` (`bgezall` at 0x41c8b8) and `R200PLLWaitForReadUpdateComplete`
+  Later it calls the routine at 0x41c380 (`bgezall` at 0x41c8b8) and the routine at 0x41c300
   (`bgezall` at 0x41c8c8), calls `xf86usleep` with 0x1388 (`jalr` at 0x41c97c), and ends with a tail
   jump to `sginap` with 1 (`jr` at 0x41c9f8).
-  Unknown: the device-side work of `R200PLLWriteUpdate`, `R200PLLWaitForReadUpdateComplete` and
+  Unknown: the device-side work of the routine at 0x41c380, the routine at 0x41c300 and
   `xf86usleep`, and which PLL register each index value (0x2, 0x3, 0x7, 0x8, 0x82, 0x83, 0x87, 0x88 and
-  0x89) selects, given that the `R200INPLL` note masks its index with 0x3f and these direct byte stores
+  0x89) selects, given that the routine at 0x410dc0 note masks its index with 0x3f and these direct byte stores
   carry no such mask; a datasheet register table for the PLL index would settle it.
   Evidence grade: inferred.
-- `R200RestorePalette` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41ce40 (n32).
+- The routine at 0x41ce40 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it writes two runs of words to offset 0xb4 of the block at +0x30 of the pointer at +0xf8
   of a0, because the linked mmio rows list offsets 0x7c, 0xb3 and 0xb4 of that block as register
   accesses.
   It returns at once when the word at a1+0x384 is zero (the `beq` at 0x41ce58); otherwise it sets bit
   0x20 of the word at +0x7c (the `sw` at 0x41ce88) and clears the byte at +0xb3 (the `sb` at 0x41ce94).
   The first run starts with the pointer s3 equal to a1 and continues until s3 equals
-  a1+0x400 (`s2`, set at 0x41ce90): each pass calls `FGLMDelay` with 0x32 (the `jalr`
+  a1+0x400 (`s2`, set at 0x41ce90): each pass calls the routine at 0x424640 with 0x32 (the `jalr`
   at 0x41ce9c), reads the word at s3+0x788 (the `lw` at 0x41cea4), keeps only its low 24 bits (mask built
   from 0xff and 0xffff at 0x41ce80 and 0x41ce8c), writes that to +0xb4 (the `sw` at 0x41ceb4) and adds 4 to s3.
-  Inferred: `FGLMDelay` busy-waits for a count scaled by the measured CPU speed, per its committed
+  Inferred: the routine at 0x424640 busy-waits for a count scaled by the measured CPU speed, per its committed
   callee note, so each pass waits before its write.
   After that run the word at +0x7c is reloaded (the `lw` at 0x41ceb8) and stored back with bit 0x20 cleared
   (mask -0x21 at 0x41cebc, the `sw` at 0x41cec4), s3 is set back to a1, the byte at +0xb3 is
   cleared again (the `sb` at 0x41cecc), and the second run repeats the pattern from 0x41ced0 with the word at
   s3+0x388 in place of s3+0x788, over the same range.
-  The return at 0x41cf0c gives the value of the last `FGLMDelay` call on the loop path (v0 =
-  ret(FGLMDelay) at 0x41cf00).
+  The return at 0x41cf0c gives the value of the last the routine at 0x424640 call on the loop path (v0 =
+  ret(the routine at 0x424640) at 0x41cf00).
   Inferred: the access table in [registers.md](../../devices/display/bit-layouts.md) names these offsets: 0x7c is the public
   `DAC_CNTL2`, where bit 5 (0x20) is `RADEON_DAC2_PALETTE_ACC_CTL` in the public X.Org register header, set
   here around the palette writes and cleared after; 0xb0 is `PALETTE_INDEX` and the byte at +0xb3 is its low
   lane (byte 3 of the big-endian word), so each run first zeroes the palette index and then streams words into
   0xb4, `PALETTE_DATA`. Public names describe public chips, not necessarily this board.
   Evidence grade: inferred.
-- `R200RestoreTVRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41c080 (n32).
+- The routine at 0x41c080 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it copies words from the record at a1 into a register block at offset 0x30 of the structure
   at +0xf8 of a0, with PLL index writes between the copies, because the linked mmio rows list those
-  offsets as register accesses and the committed callee note for `R200INPLL` describes the index byte
+  offsets as register accesses and the committed callee note for the routine at 0x410dc0 describes the index byte
   at +0xb and the data word at +0xc.
   It returns at once unless the word at +0xb4 of that structure equals 3 (the `bne` at 0x41c094), and
   it also returns when bit 0x1 of the word at a1+0xfc is set (the `beq` at 0x41c0a8).
-  After its `R300_Multiplex` call with 1 (0x41c0cc), it copies six record words into the block (the
+  After its routine at 0x411c40 call with 1 (0x41c0cc), it copies six record words into the block (the
   `sw` at 0x41c0dc through 0x41c10c), and the word at +0x800 receives the record word at a1+0xfc ORed
   with 0x3 (0x41c0ec).
-  It then calls `R200INPLL` with index 0x21 (0x41c114) and runs a key loop that writes 0xa1 to +0xb
-  (the `sb` at 0x41c140) and rereads +0x8 until a read, masked with 0xbf, equals 0xa1; then it calls `R200INPLL` with index
+  It then calls the routine at 0x410dc0 with index 0x21 (0x41c114) and runs a key loop that writes 0xa1 to +0xb
+  (the `sb` at 0x41c140) and rereads +0x8 until a read, masked with 0xbf, equals 0xa1; then it calls the routine at 0x410dc0 with index
   0x22 (0x41c174) before a key loop with 0xa2 (the `sb` at 0x41c194), and with index 0x20 (0x41c1cc)
   before a key loop with 0xa0 (the `sb` at 0x41c1ec). The other two key loops compare the masked read the same way. Each key loop is skipped when its first read
   already matches.
@@ -856,11 +858,11 @@ Each entry says what one routine does to the hardware and cites the instruction 
   0x41c0ec.
   The routine ends by calling `xf86usleep` with 0xc350 (0x41c2a0) and returns its result in v0 (0x41c2c4),
   while the two early branches at 0x41c094 and 0x41c0a8 return at 0x41c0b4 without making these calls.
-  Unknown: the device-side work of `R300_Multiplex` and of the `R200INPLL` calls with indices 0x21, 0x22
-  and 0x20, since no committed note covers `R300_Multiplex` and the datasheet excerpts name no register
+  Unknown: the device-side work of the routine at 0x411c40 and of the routine at 0x410dc0 calls with indices 0x21, 0x22
+  and 0x20, since no committed note covers the routine at 0x411c40 and the datasheet excerpts name no register
   for those indices.
   Evidence grade: inferred.
-- `R200SaveCommonRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d2c0 (n32).
+- The routine at 0x41d2c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   It copies eleven four-byte words from the block at +0x30 of the pointer at +0xf8 of a0 into the
   record that the caller passes in a1.
   Inferred: that block holds device registers, because the linked mmio rows list offsets 0x30, 0x40,
@@ -881,7 +883,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   excerpts name no register at any of them; a reviewed datasheet with a register map for this chip
   would settle it.
   Evidence grade: inferred.
-- `R200SaveConsoleModeRegs` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41da80 (n32).
+- The routine at 0x41da80 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: the block at +0x30 of the structure at +0xf8 of a0 holds device registers, because the linked
   mmio rows list offsets 0x7c, 0x8, 0x3f8 and 0x88c among those it reads as register accesses, and the
   routine copies words out of it into offsets 0x1f0 to 0x530 of that same structure.
@@ -895,17 +897,17 @@ Each entry says what one routine does to the hardware and cites the instruction 
   words from the block saved at 0x41daa4 into the structure at +0x1f0, +0x1f4, +0x1f8, +0x1fc, +0x200,
   +0x224, +0x280 and +0x2b4.
   On either path the routine then copies twelve words from the block saved at 0x41daa4 into the structure
-  at +0x238 through +0x26c (the `sw` at 0x41daf4 through 0x41db58), calls `R200INPLL` with index 0x2d
+  at +0x238 through +0x26c (the `sw` at 0x41daf4 through 0x41db58), calls the routine at 0x410dc0 with index 0x2d
   (0x41db54) and stores the result at +0x530 (the `sw` at 0x41db6c).
-  It then calls `R200SaveMode` (0x41db70) with the entry a0 and the address of +0x1bc in the structure,
-  calls `R200Save2ndTMDSRegs` (0x41db88), and ends with a tail jump to the routine at 0x41d380 (the `bgezl` at 0x41dbac), so it has no return of its own.
-  Inferred: `R200INPLL` reads one PLL register through an index and data pair, per its committed callee
+  It then calls the routine at 0x41d900 (0x41db70) with the entry a0 and the address of +0x1bc in the structure,
+  calls the routine at 0x41d340 (0x41db88), and ends with a tail jump to the routine at 0x41d380 (the `bgezl` at 0x41dbac), so it has no return of its own.
+  Inferred: the routine at 0x410dc0 reads one PLL register through an index and data pair, per its committed callee
   note, so the value stored at +0x530 is a PLL register read.
   Unknown: the device-side work of the vgaHW routines (`vgaHWGetIndex`, `vgaHWUnlock`, `vgaHWSave` and
-  `vgaHWLock`) and of `R200SaveMode` and `R200Save2ndTMDSRegs`, since no committed note covers any of
+  `vgaHWLock`) and of the routine at 0x41d900 and the routine at 0x41d340, since no committed note covers any of
   these six callees.
   Evidence grade: inferred.
-- `R200SaveCrtc2Registers` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d4c0 (n32).
+- The routine at 0x41d4c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Copies words from the inner block into the caller's block at a1, where the outer block is the
   pointer at +0xf8 of a0 and the inner block is the pointer at +0x30 of the outer block. Each word is
   one `lw` from the inner block and one `sw` to a1, in a straight line: +0x7c goes to +0x80, +0xd64 to
@@ -920,7 +922,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the code that sets the outer and inner pointers, and the code that reads the copy at a1;
   the callers of this routine in the binary would settle it.
   Evidence grade: inferred.
-- `R200SaveCrtcRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d3c0 (n32).
+- The routine at 0x41d3c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Moves words from the inner block to the caller's block at a1, reaching the inner block through the
   pointer at +0xf8 of a0 and then the pointer at +0x30 of that block. Source +0x50 through +0x58 go to
   a1 +0x48 through +0x50, +0x200 through +0x20c go to +0x54 through +0x60, +0x224 and +0x228 go to +0x64
@@ -933,7 +935,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   a datasheet line per offset with the window would settle it. Unknown: who fills the two pointers and
   who reads the copy at a1, which the bundle does not list; the callers in the binary would settle it.
   Evidence grade: inferred.
-- `R200SaveFPRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d440 (n32).
+- The routine at 0x41d440 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Takes the inner block, which is the pointer at +0x30 of the word at +0xf8 of a0, and copies a run of
   its words into the caller's block at a1. The loads from +0x250 through +0x2a4 and the +0x24 load
   feed stores in load order to a1 +0xb8 through +0xf0, skipping some 4-byte slots, and the +0x24 word
@@ -946,7 +948,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the setup of the two pointers and the readers of the copy at a1; a list of callers in the
   binary would settle it.
   Evidence grade: inferred.
-- `R200SaveMode` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d900 (n32).
+- The routine at 0x41d900 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it stages a 0xb94-byte block into the driver block at +0xd50, copying it from this block's
   +0x1bc or from the block that `xf86GetEntityPrivate` leads to, and when the flag is zero it calls a
   set of routines on the screen record first; the reason is the copy sites and the callee list, since
@@ -969,7 +971,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the field at +0x5a of the driver block, and the layout of the 0xb94-byte block at +0x1bc,
   which a layout of the driver block would settle.
   Evidence grade: inferred.
-- `R200SavePalette` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d6c0 (n32).
+- The routine at 0x41d6c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Reads words out of the device into the caller's record a1 in two runs, and returns v0 = a1+0x400. The
   device block is the pointer at +0x30 of the structure that a0 reaches through +0xf8. The store at 0x41d6e0
   writes the word at +0x7c of the block with the 0x20 bit ORed in, and the store at 0x41d6ec zeroes the word
@@ -987,9 +989,9 @@ Each entry says what one routine does to the hardware and cites the instruction 
   `PALETTE_DATA`, so the routine reads the palette out of the device from index zero. Public names describe
   public chips, not necessarily this board.
   Evidence grade: inferred.
-- `R200SaveScreen` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x422140 (n32).
+- The routine at 0x422140 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it blanks or unblanks one screen, because it selects the screen record from `xf86Screens`
-  by the index in its first argument and then calls `R200Unblank` or `R200Blank` on that record
+  by the index in its first argument and then calls the routine at 0x411080 or the routine at 0x410ec0 on that record
   according to the result of `xf86IsUnblank`; the reason is those calls and the branch on that result.
   It reads the index word at the address in a0 (`lw` at 0x422160) and loads the screen record from
   `xf86Screens` at that index (`lw` at 0x422164 and 0x42217c).
@@ -999,16 +1001,16 @@ Each entry says what one routine does to the hardware and cites the instruction 
   It returns 1 at 0x4221cc without any blank or unblank call when the screen record pointer is zero
   (branch at 0x422194) or the word at +0x368 of the record is zero (`lw` at 0x42219c, branch at
   0x4221a0).
-  Otherwise it calls `R200Unblank` (`jalr` at 0x4221b4) when the `xf86IsUnblank` result was nonzero, and
-  `R200Blank` (`jalr` at 0x4221dc) when it was zero (branch at 0x4221a8), each with the screen record in
+  Otherwise it calls the routine at 0x411080 (`jalr` at 0x4221b4) when the `xf86IsUnblank` result was nonzero, and
+  The routine at 0x410ec0 (`jalr` at 0x4221dc) when it was zero (branch at 0x4221a8), each with the screen record in
   a0; every path returns 1 (`jr` at 0x4221cc).
   Unknown: the content of the word at +0x368 of the screen record that gates these calls, which a
   layout of the screen record would settle.
-  Unknown: the device-side work of `R200Blank`, `R200Unblank`, `xf86IsUnblank` and
+  Unknown: the device-side work of the routine at 0x410ec0, the routine at 0x411080, `xf86IsUnblank` and
   `SetTimeSinceLastInputEvent`, which notes for each of them would settle.
   Evidence grade: inferred.
-- `R200SaveTVRegisters` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41d7c0 (n32).
-  Copies words from the inner block and the results of two calls to `R200INPLL` into the caller's
+- The routine at 0x41d7c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
+  Copies words from the inner block and the results of two calls to the routine at 0x410dc0 into the caller's
   block at a1, and does so only when the word at +0xb4 of the outer block (the pointer at +0xf8 of a0)
   is 3; the inner block is the pointer at +0x30 of the outer block. Any other value falls through to
   the return at 0x41d7e4 after only the stack stores at 0x41d7cc, 0x41d7d0 and 0x41d7e0. When the word
@@ -1022,7 +1024,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   because the inner pointer is stored at 0x41d7e0 and reloaded into a7 at 0x41d830, and the inner
   offsets 0x20 and 0x800 through 0x8ac are device registers, since the inventory links them to mmio
   rows (0x20 as a read only, the others as 4-byte reads and writes) with no window or register names.
-  Inferred: each `R200INPLL` call reads one register through an index and data pair, which the callee
+  Inferred: each routine at 0x410dc0 call reads one register through an index and data pair, which the callee
   note gives as the byte at register 0x8 and the word at register 0xc, so the two calls use the
   indices 0x21 and 0x22 (the constants at 0x41d808 and 0x41d820). Unknown: which device registers the
   indices 0x21 and 0x22 address, since the bundle has no register name or datasheet line for them; a
@@ -1030,7 +1032,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   at the second call at 0x41d824 and of v0 at the return at 0x41d8f4, which the bundle gives as '?';
   tracing those registers through the first call would settle them.
   Evidence grade: inferred.
-- `R200SetupForScreenToScreenCopy` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40b080 (n32).
+- The routine at 0x40b080 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Saves the arguments a1 and a2 in the driver record at +0x1920 and +0x1924 (`sw` at 0x40b0cc and 0x40b0d0) and
   then writes its setup words into the block that the driver record points to at +0x30.
   The word at +0x146c is built from the entry of `R200_ROP` selected by a3 (index shifted left by 0x3, first word
@@ -1043,11 +1045,11 @@ Each entry says what one routine does to the hardware and cites the instruction 
   0x40b198) and the word at +0x202c to +0x1700 (`sw` at 0x40b2bc).
   When a5 is -1 (`beq` at 0x40b140 and 0x40b2b8), control goes to the return at 0x40b1c4 and skips the later
   stores of that route.
-  Calls to `R200WaitForFifoFunction` sit at 0x40b158, 0x40b1dc and 0x40b2d0 with a1 = 3, and at 0x40b310 with
+  Calls to the routine at 0x40a300 sit at 0x40b158, 0x40b1dc and 0x40b2d0 with a1 = 3, and at 0x40b310 with
   a1 = 9; each runs only when the count at +0x190c is below 3, or below 9 for the last call.
   The stores of the count at +0x190c are minus 3 at 0x40b100, 0x40b174 and 0x40b2e0, and minus 9 at 0x40b21c on
   the path that skips the last call.
-  Inferred: `R200WaitForFifoFunction`'s note calls the count at +6412 the free-entry count of the command FIFO,
+  Inferred: the routine at 0x40a300's note calls the count at +6412 the free-entry count of the command FIFO,
   so the three-entry and nine-entry reservations above come out of that count.
   Inferred: the access table in [registers.md](../../devices/display/bit-layouts.md) names +0x1404 `DST_OFFSET`, +0x1408 `DST_PITCH`,
   +0x146c `DP_GUI_MASTER_CNTL` and +0x1704 `FLUSH_1` (public names, so what the offsets are is settled to
@@ -1057,7 +1059,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   is the register tables of the AMD R5xx acceleration guide, looked up by offset 0x1700, and then the other
   callers of the stored word at driver record +0x202c.
   Evidence grade: inferred.
-- `R200SetupForSolidFill` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40ac40 (n32).
+- The routine at 0x40ac40 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Writes four words into the block that the driver record points to at +0x30, after a count check at +0x190c
   that waits for FIFO room when the count is below 4.
   It branches on bit 0x4000 of the word at +0x1fe4 (`beq` at 0x40ac6c) and, when that bit is set, on the word
@@ -1073,13 +1075,13 @@ Each entry says what one routine does to the hardware and cites the instruction 
   When the bit is set and the word at +0x23f8 is zero, control goes to a second copy from 0x40ad0c with its
   own wait call (`jalr` at 0x40ad30), and that copy ends by writing the word at +0x202c shifted left by 0x3 and
   ORed with 0x3 to +0x16c0 (`sw` at 0x40ad9c).
-  Inferred: the note on `R200WaitForFifoFunction` gives the count at driver record +6412 as the masked free
+  Inferred: the note on the routine at 0x40a300 gives the count at driver record +6412 as the masked free
   command-FIFO count, so the four-entry check takes four free FIFO entries for the words written here.
   Unknown: the device-side fields of the words at +0x146c, +0x147c, +0x16c0 and +0x16cc, the content of the word
   at +0x191c that is ORed into the +0x146c word, and the value that `jr ra` at 0x40ad04 returns on the route that
   skips the wait; the linked rows give offsets only, and the bundle gives that return value as unresolved.
   Evidence grade: inferred.
-- `R200ShowCursor` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40e2c0 (n32).
+- The routine at 0x40e2c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Acts on the block that the driver record points to at +0x30 and on the driver record itself: it sets bit
   0x10000 in one or both of two block words and writes 1 to the driver-record word at +0x1908 (`sw` at 0x40e360,
   0x40e38c and 0x40e3b8).
@@ -1102,7 +1104,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the handling by `xf86EnableAccess` of its four argument registers, since the bundle has no committed
   entry for that routine.
   Evidence grade: established.
-- `R200SubsequentScreenToScreenCopy` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40b340 (n32).
+- The routine at 0x40b340 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Writes three words into the block that the driver record points to at +0x30 and lowers the count at
   +0x190c by 3, after waiting for FIFO room when that count is below 3.
   It tests the words at +0x1920 and +0x1924 of the driver record (`lw` at 0x40b34c and 0x40b394). When the
@@ -1110,7 +1112,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   (0x40b424 through 0x40b42c), and the delay slot at 0x40b434 subtracts 1 from the a1 copy; when the second
   is negative (`bltz` at 0x40b3a4), it adds a6 to the copies of a4 and a2 and subtracts 1 from each
   (0x40b438 through 0x40b448). The adjusted copies are the ones packed below.
-  When the count is below 3 (`slti` at 0x40b3a8, `bne` at 0x40b3ac), it calls `R200WaitForFifoFunction`
+  When the count is below 3 (`slti` at 0x40b3a8, `bne` at 0x40b3ac), it calls the routine at 0x40a300
   with a1 = 3 (`jalr` at 0x40b410), then re-reads the count (`lw` at 0x40b420).
   Both paths then store the count minus 3 in its place (`sw` at 0x40b3cc, with the -0x3 immediate at
   0x40b3c8) and write three packed words: a1 ORed with a2 shifted left by 0x10 to +0x1434 (`sw` at 0x40b3f4),
@@ -1118,7 +1120,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   to +0x143c (`sw` at 0x40b3fc), each shift being the immediate 0x10 at 0x40b3b8, 0x40b3c0 and 0x40b3d4.
   The path that skips the wait returns the constant 0x63da8 in v0 (`jr ra` at 0x40b404), and the other
   path returns the wait's value.
-  Inferred: by the note on `R200WaitForFifoFunction`, the count at driver record +6412 is the masked free
+  Inferred: by the note on the routine at 0x40a300, the count at driver record +6412 is the masked free
   command-FIFO count, so the three words here are paid for out of it.
   Inferred: the access table in [registers.md](../../devices/display/bit-layouts.md) names +0x1434 `SRC_Y_X`, +0x1438 `DST_Y_X` and
   +0x143c `DST_HEIGHT_WIDTH` (exact in both public tables). The routine's own stores show each word packed
@@ -1126,7 +1128,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   first-named quantity (Y, or height) in the high half, which agrees with the shift but is the public
   layout's reading, not something the routine states.
   Evidence grade: inferred.
-- `R200SubsequentSolidFillRect` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40adc0 (n32).
+- The routine at 0x40adc0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Acts on the block that the driver record points to at +0x30: it packs argument pairs into two words of
   that block and, when the count kept at +0x190c of the driver record is below 2, waits for FIFO room first.
   It loads the count (`lw` at 0x40adcc) and branches when it is below 2 (`bne` at 0x40adec, taken on a
@@ -1134,10 +1136,10 @@ Each entry says what one routine does to the hardware and cites the instruction 
   When the count is not below 2, it stores the count minus 2 in its place (`sw` at 0x40adfc), writes
   `a1 | (a2 << 0x10)` to +0x1438 and `a4 | (a3 << 0x10)` to +0x1598 of the block (`sw` at 0x40ae0c and
   0x40ae14), and returns the second packed word in v0 (`jr ra` at 0x40ae18).
-  When the count is below 2, it calls `R200WaitForFifoFunction` with a1 = 2 (`jalr` at 0x40ae38), re-reads
+  When the count is below 2, it calls the routine at 0x40a300 with a1 = 2 (`jalr` at 0x40ae38), re-reads
   the count (`lw` at 0x40ae54), stores the count minus 2 in its place (`sw` at 0x40ae60), and returns the
   wait's value (`jr ra` at 0x40ae84).
-  Inferred: the note on `R200WaitForFifoFunction` says that routine waits until the engine has at least the
+  Inferred: the note on the routine at 0x40a300 says that routine waits until the engine has at least the
   requested number of free command-FIFO entries and stores the masked count at driver record +6412 on every
   pass, so the count here is the free command-FIFO count.
   On the wait path the arguments and the block pointer were saved in the frame before the call (`sd` at 0x40ae24
@@ -1148,7 +1150,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   half order than `DST_HEIGHT_WIDTH`. Both stores write a pair of 16-bit halves packed by a shift of 16; which
   half holds which quantity is the public names' reading of the order, not stated by the routine.
   Evidence grade: inferred.
-- `R200Unblank` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x411080 (n32).
+- The routine at 0x411080 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it writes words of a block in an X11R6 driver module, at offsets +0x2d0, +0x54,
   +0x3f8 and +0x88c, because the inventory links those four offsets to it as register rows.
   It first passes the structure at +0xf8 of its first argument to the unnamed routine at
@@ -1174,11 +1176,11 @@ Each entry says what one routine does to the hardware and cites the instruction 
   +0x2d0 store (0x411210) clears the bit selected by the mask -0x3 set at 0x411208; and the +0x54 store
   (0x411220) clears the bit selected by the mask -0x401 set at 0x411120.
   The `bgezall` at 0x4110a4 tests the zero register, so the call to the unnamed routine at 0x40f740 is always made.
-  Unknown: the content of the unnamed routine at 0x40f740 and of `is1Unblank` at
+  Unknown: the content of the unnamed routine at 0x40f740 and of the routine at 0x453a80 at
   0x453a80, which have no notes; the register names behind +0x2d0, +0x54, +0x3f8 and +0x88c are
   also outside the bundle.
   Evidence grade: inferred.
-- `R200_DGABlank` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40f300 (n32).
+- The routine at 0x40f300 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it writes device register words in an X11R6 driver module, reached through the
   structure at +0xf8 of its first argument and the block pointer at +0x30 of that structure,
   because the inventory links the offsets +0x54, +0x2d0 and +0x3f8 of that block to it as
@@ -1198,10 +1200,10 @@ Each entry says what one routine does to the hardware and cites the instruction 
   block belongs to, since the register rows carry offsets and no names; the register table of a
   reviewed datasheet for that block would settle it.
   Evidence grade: inferred.
-- `R200_DGAOpenFramebuffer` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40f240 (n32).
+- The routine at 0x40f240 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Its own accesses go through its arguments, its frame and a pointer loaded from +248 of `a0`, and
   the bundle links no device register row to any of them.
-  It calls `R200_DGABlank` at 0x40f280 unconditionally (a `bgezall` on the zero register) with `a0` to `a3` still holding their entry values, then sets
+  It calls the routine at 0x40f300 (at 0x40f280) unconditionally (a `bgezall` on the zero register) with `a0` to `a3` still holding their entry values, then sets
   `v0` to 1 at 0x40f2c0 and returns it through `jr ra` at 0x40f2cc.
   The word at +248 of `a0` is saved to frame +0x18 (`sd` at 0x40f274) and reloaded into `v1` (`ld` at
   0x40f2a4), and the loads and stores below go through `v1`.
@@ -1212,35 +1214,35 @@ Each entry says what one routine does to the hardware and cites the instruction 
   `v1` +0x1958 (`sw` at 0x40f2c8).
   Unknown: the values held in the fields at `v1` +0x1b80, +0x1b88 and +0x1958, which the bundle does
   not give and no datasheet excerpt or linked row names.
-  Unknown: what the callee `R200_DGABlank` changes on the device, since the bundle has no note for
+  Unknown: what the callee at 0x40f300 changes on the device, since the bundle has no note for
   it; its own bundle would settle that.
   Evidence grade: established.
-- `R200_DGASetMode` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40eb00 (n32).
+- The routine at 0x40eb00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it switches the screen to a mode, because it works on the driver record at +248 of its
-  screen argument `a0` (the `R200SwitchMode` note gives that record), on the mode record in `a1`
+  screen argument `a0` (the routine at 0x422200 note gives that record), on the mode record in `a1`
   (the same note calls `a1` the new mode record), and it calls routines whose notes describe a mode
   switch, a command-processor ring start or stop, an engine state setup and a frame-origin move.
   With `a1` nonzero (`bne` at 0x40eb3c), it copies the 0x18-byte block at driver +0x1984 into the
   table at 0x468218 only when the word at +0x1954 is zero (`jalr` at 0x40ed44) and sets that word
   to 1 (`sw` at 0x40ed54), then stores the mode record's +0x28 and +0x24 words at +0x1984 and +0x1988
   (`sw` at 0x40ebf8 and 0x40ec00), stores more words at +0x1990 and +0x1994 (`sw` at 0x40ec4c and
-  0x40ec30), and calls `R200SwitchMode` with the mode record's +4 word as its mode (`jalr` at
+  0x40ec30), and calls the routine at 0x422200 with the mode record's +4 word as its mode (`jalr` at
   0x40ec54).
   With `a1` zero, it copies 0x18 bytes from the table at 0x468218 plus 0x18 times the word at +0x1954 (shift and
-  subtract at 0x40eb54 through 0x40eb60) into the driver block at +0x1984 when that word is nonzero (`jalr` at 0x40eb68), calls `R200SwitchMode`
+  subtract at 0x40eb54 through 0x40eb60) into the driver block at +0x1984 when that word is nonzero (`jalr` at 0x40eb68), calls the routine at 0x422200
   with the word at driver +0x1998 as the mode and stores that word at screen +0xcc (`jalr` at
-  0x40eb80, `sw` at 0x40eb84), and before returning calls `R200AdjustFrame` with zero in `a1` to
+  0x40eb80, `sw` at 0x40eb84), and before returning calls the routine at 0x422680 with zero in `a1` to
   `a3` (`jalr` at 0x40ebd8) and stores zero at +0x1954 (`sw` at 0x40ebe8).
   `DRILock` (with the word at +8 of `a0` as its first argument, `jalr` at 0x40ece8 and 0x40ed70) runs
-  only when the word at +0x19a4 is nonzero and the byte at +0x5a is zero, `FGLStartCP` (with the
+  only when the word at +0x19a4 is nonzero and the byte at +0x5a is zero, the routine at 0x42c3c0 (with the
   driver pointer and 1 or 0 as its arguments, `jalr` at 0x40ebc0, 0x40ed00, 0x40ed18 and 0x40ed88)
-  runs only when the word at +0x19a4 is nonzero, and `R200EngineInit` (`jalr` at 0x40ecd4 and
+  runs only when the word at +0x19a4 is nonzero, and the routine at 0x40aa40 (`jalr` at 0x40ecd4 and
   0x40ed5c) runs whenever the word at +0x18f0 is zero.
-  Every path ends in the block that calls `R200_DGAUnblank` (`bgezall` at 0x40eca8) and returns the
+  Every path ends in the block that calls the routine at 0x40f3c0 (`bgezall` at 0x40eca8) and returns the
   constant 1 in `v0` (`jr ra` at 0x40ecc0).
-  Unknown: whether `DRILock` and `R200_DGAUnblank` touch device registers, since the bundle has no
+  Unknown: whether `DRILock` and the routine at 0x40f3c0 touch device registers, since the bundle has no
   callee note for either; their own bundles would settle that.
-  The `bgezall` at 0x40eca8 tests the zero register, so `R200_DGAUnblank` is always called.
+  The `bgezall` at 0x40eca8 tests the zero register, so the routine at 0x40f3c0 is always called.
   The words at +0x198c, +0x1990 and +0x1994 are computed from the mode record: the `sw` at 0x40ec18 stores
   the mode record's +0x1c word divided by its +0x28 word shifted right by 3, the `sw` at 0x40ec4c stores the
   +0x28 word itself, and the `sw` at 0x40ec30 stores the +0x28 word divided by 8 with rounding toward zero
@@ -1248,7 +1250,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the content of the table at 0x468218 and of the fields at +0x1954 and +0x1998, which no datasheet
   excerpt or linked row names.
   Evidence grade: inferred.
-- `R200_DGAUnblank` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40f3c0 (n32).
+- The routine at 0x40f3c0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it updates three register words of a block in an X11R6 driver module, located
   through the structure at +0xf8 of its first argument and the block pointer at +0x30 of that
   structure, because the inventory lists the offsets +0x54, +0x2d0 and +0x3f8 of that block as
@@ -1271,29 +1273,29 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the content of v0 at the three returns, at 0x40f3f8, 0x40f410 and 0x40f478, since
   none of them has a value in the bundle.
   Evidence grade: inferred.
-- `R200_DGAWaitForIdle` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x40edc0 (n32).
+- The routine at 0x40edc0 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it waits on a word in a block of an X11R6 driver module before the 2D destination
-  cache flush, because the callee note for `R200EngineFlush` describes that flush and the
+  cache flush, because the callee note for the routine at 0x40a540 describes that flush and the
   inventory links offset 0xe40 of the block to this routine as a read row. It takes the
   structure at +0xf8 of its first argument and then the block pointer at +0x30 of that structure
-  (the `lw` at 0x40ede0 and 0x40edf4), and calls `FGLMDelay` with 0x1f4 once on entry (the
+  (the `lw` at 0x40ede0 and 0x40edf4), and calls the routine at 0x424640 with 0x1f4 once on entry (the
   `jalr` at 0x40edf0). It then reads the block word at +0xe40 in five consecutive samples, at
   0x40edfc, 0x40ee0c, 0x40ee1c, 0x40ee2c and 0x40ee3c, and each sample leaves for 0x40ee4c as
   soon as bit 31 is clear (the `beq` at 0x40ee04, 0x40ee14, 0x40ee24 and 0x40ee34). The loop
   goes back to 0x40edfc only when the fifth sample also has bit 31 set (the `bne` at 0x40ee44),
-  and that path updates no counter. On exit it calls `R200EngineFlush` with the entry value of
+  and that path updates no counter. On exit it calls the routine at 0x40a540 with the entry value of
   its first argument (the `jalr` at 0x40ee4c) and returns the v0 that call leaves (the `jr` at
   0x40ee64).
-  Inferred: the callee note for `FGLMDelay` describes a busy-wait scaled by the measured CPU
+  Inferred: the callee note for the routine at 0x424640 describes a busy-wait scaled by the measured CPU
   speed, so the 0x1f4 call is a wait before the first sample, and the note for
-  `R200EngineFlush` describes the exit call as a flush that waits for the cache to finish.
+  The routine at 0x40a540 describes the exit call as a flush that waits for the cache to finish.
   Unknown: the register name and the bit 31 field at offset 0xe40, since the register row
   carries no name; the register table of a reviewed datasheet for the block would settle it.
   Unknown: whether the sampling can go on without end, because the loop back has no bound in
   the bundle; the device-side condition that clears bit 31 is not in the bundle, and a capture
   of the block word during the wait would settle it.
   Evidence grade: inferred.
-- `R300_Multiplex` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x411c40 (n32).
+- The routine at 0x411c40 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: it updates six register words, at offsets from +0x198 to +0x1b0, of a block in an
   X11R6 driver module, because the inventory links those six offsets to it as register rows
   with no names. It reads the structure at +0xf8 of its first argument, the word at +0xa0 of
@@ -1323,7 +1325,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the register names and bit fields behind the six offsets, since the register rows
   carry offsets only; a reviewed datasheet register table for the block would settle them.
   Evidence grade: inferred.
-- `RADEONGetTVInfo` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x412680 (n32).
+- The routine at 0x412680 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Inferred: the routine fills TV settings into the record at [a0+0xf8], because the strings it
   logs name TV standards and TV size, position and colour adjustments (0x45d010 to 0x45d128). It
   returns 0 unless the word at +0xb4 of that record is 3 (`beq` at 0x412718) and the word at +0xb0
@@ -1365,7 +1367,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   device-visible state, since the only linked mmio row, at +0x28, names no window or register; the
   readers of the record's fields in the driver would settle it.
   Evidence grade: inferred.
-- `SGIVC_set_gui_vline` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x41a680 (n32).
+- The routine at 0x41a680 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Writes one packed value into one or both of the words at +0x218 and +0x318 of the block whose pointer is
   the word at +0x30 of the record at [a0+0xf8]; the second argument a1 chooses which. The block pointer is
   loaded from that record (`lw` at 0x41a680 and 0x41a68c), and the value comes from the word X at +0x6c of
@@ -1382,7 +1384,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   left at the returns at 0x41a6c4 and 0x41a6cc; a listing of the caller that tests v0 would settle
   it.
   Evidence grade: established.
-- `StartFrameLock` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x420f00 (n32).
+- The routine at 0x420f00 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Updates six words at +0x198, +0x19c, +0x1a0, +0x1a8, +0x1ac and +0x1b0 of the block whose
   pointer is the word at +0x30 of the record at [a0+0xf8], and picks one of two update sequences
   by whether the word at +0x245c of that record is zero (`lw` at 0x420f04, `beq` at 0x420f0c). In
@@ -1403,7 +1405,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   0x420fd4; the readers of that record field in the driver would settle it. Unknown: the v0 value
   at the return at 0x420fd4; the test of v0 in each caller would settle it.
   Evidence grade: established.
-- `StopFrameLock` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x421000 (n32).
+- The routine at 0x421000 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Clears bits in the words at +0x198, +0x19c, +0x1a0, +0x1ac and +0x1b0 of the block whose pointer is
   the word at +0x30 of the record at [a0+0xf8], then zeroes the word at +0x2460 of that record, with no branch
   in between. It first ORs 0x3000 into +0x198 (`sw` at 0x421010). It then ANDs the words at +0x19c (`sw` at
@@ -1418,7 +1420,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   Unknown: the v0 value that the return at 0x421058 leaves, which is the +0x198 word written at 0x421054; the
   tests of v0 in its callers would settle how it is used.
   Evidence grade: established.
-- `Switch_Table` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x443e40 (n32).
+- The routine at 0x443e40 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   Reads, then rewrites, the word at +0x8ac of the block whose pointer is the word at +0x30 of the
   record at [a0+0xf8], and the argument a1 chooses the constants set before that update. A1 of 0
   (`beq` at 0x443e58) sets t1 and t3 to 0 and a7 to 0xffffffffe0ffffff (0x443ea4 to 0x443eb4), and
@@ -1443,7 +1445,7 @@ Each entry says what one routine does to the hardware and cites the instruction 
   but names no window or register. Unknown: the v0 value that the return at 0x443f14 leaves
   for an a1 outside 0 to 3; a caller that reads v0 back would settle it.
   Evidence grade: established.
-- `r200_RegisterRingBufferLocation` in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` at 0x42bf80 (n32).
+- The routine at 0x42bf80 in `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (n32).
   It acts on the first argument's record at +0x44, +0x700, +0x704 and +0x718, the second
   argument's record at +0x48, +0xd4, +0xe0 and +0xe4, and the third argument's word at +0x210. The `ld` at 0x42c030
   reads a doubleword from the second argument at +0x48. The `sw` at 0x42c03c writes the low 32 bits of it to the
@@ -1451,18 +1453,18 @@ Each entry says what one routine does to the hardware and cites the instruction 
   ordering barriers between these stores. The `sw` at 0x42bfb0 writes the first argument's +0x718 word as the second argument's +0xe0 word
   ORed with the top bits of the old +0x718 word kept by a mask built from the `lui` of 0xf000 at 0x42bf9c.
   The first argument's +0x704 word is loaded at 0x42bfbc, and the
-  routine calls `LogBase2` (0x42bfc4) on every path with the third argument's +0x210 word, loaded in the delay
+  routine calls the routine at 0x42bf40 (0x42bfc4) on every path with the third argument's +0x210 word, loaded in the delay
   slot at 0x42bfc8. The +0x704 word is then rebuilt: its old bits are masked with the value built from 0xfff3
-  and 0xc0c0 (0x42bfd0, 0x42bfdc), the `LogBase2` result minus 1 limited to six bits (`addiu` at 0x42bfd8, mask
+  and 0xc0c0 (0x42bfd0, 0x42bfdc), the routine at 0x42bf40 result minus 1 limited to six bits (`addiu` at 0x42bfd8, mask
   0x3f at 0x42bfe0) and 0x3f00 (0x42bff8) are ORed in, and the word is stored at 0x42c024. When the second
   argument's +0xe4 word is not 4 (the `bne` at 0x42bff4 goes to 0x42c020), that word shifted left by 0x12 is
-  also ORed in and the routine returns the `LogBase2` value. When +0xe4 is 4 the routine returns 2 (the constant
+  also ORed in and the routine returns the routine at 0x42bf40 value. When +0xe4 is 4 the routine returns 2 (the constant
   at 0x42c000) and the +0xd4 word, limited to three bits (mask 7 at 0x42c004), picks the extra bit: 2 ORs in
   0x40000 (0x42c060), 1 adds nothing, and any other value ORs in 0x80000 (0x42c01c).
   Unknown: whether
   the first argument is a device register block, since the inventory links offsets 0x44, 0x700,
   0x704 and 0x718 to mmio rows that carry no register names; a committed entry for a caller that
-  passes the record would settle it. Unknown: the value `LogBase2` returns for the third
-  argument's +0x210 word, since no committed entry for `LogBase2` is linked; that entry would
+  passes the record would settle it. Unknown: the value the routine at 0x42bf40 returns for the third
+  argument's +0x210 word, since no committed entry for the routine at 0x42bf40 is linked; that entry would
   settle it.
   Evidence grade: established.

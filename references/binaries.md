@@ -2,6 +2,8 @@
 
 One entry per file in the install set, in the order of [the binaries table](../generated/inventory/binaries.jsonl). Each entry names the file by its install path and says what the file is and what was read in it. Counts and section facts come from `readelf` on the file as shipped. "Defined" means a symbol with a value in the file; "undefined" means a name the file imports. A role built from names and from the calls listed here is **inferred**. A fact read from the whole file, or from a routine's whole body, is **established**. Routine addresses are `.text` offsets in the named object unless the entry says otherwise.
 
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `biosemu` 589569f016c63086, `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `is1.o` 0a1a158cda310067, `libfglrxdrm.so` 0ba17b47a0ec2581, `olsg` 21d56f822203d9ae, `olsgsys` 2e766e00fe126c9f, `sg2flash` e5b75230221c1d7e, `sgcombine` 77d0273d5f4e91ec, `vga.a(vga_init.o)` 97e6d38797999733, `vga.a(vga_tport.o)` 12e6ed1f380f5e3d, `vpm` ba0a41031ce56458. An address with no build named is in the 6.5.30 image of that file.
+
 ## X server and its modules
 
 - `etc/X11/gen-XF86Config` (Perl script, 889 lines, 28551 bytes): **inferred** from the lines read.
@@ -59,10 +61,10 @@ One entry per file in the install set, in the order of [the binaries table](../g
 - `usr/X11R6/lib/modules/drivers/fglrx_drv.so` (N32 shared object, 700708 bytes): **inferred** to be the X server driver module for the card.
   It exports 178 defined functions and 34 objects, and imports 364 names.
   Its only `NEEDED` entry is `libc.so.1`.
-  The exports include 13 `vfmt*` routines that read format files for three board families, such as `vfmtFindSG2FormatFile`.
-  They also include 15 `SDB*` symbol-database routines and 15 `is1*` routines for the image-sync option, such as `is1Attach`.
-  Overlay and stereo entries include `FIREGL_InitOverlay` and `QBS_EnableStereo`.
-  66 exports carry the `R200` prefix, for example `R200Probe`, and none carry `R300`.
+  The exports include 13 `vfmt*` routines that read format files for three board families, such as the routine at 0x456110.
+  They also include 15 `SDB*` symbol-database routines and 15 `is1*` routines for the image-sync option, such as the routine at 0x451bc0.
+  Overlay and stereo entries include the routine at 0x43dc40 and the routine at 0x43f440.
+  66 exports carry the `R200` prefix, for example the routine at 0x424900, and none carry `R300`.
 
 - `usr/X11R6/lib/modules/extensions/fglrx_glx.so` (N32 shared object, 12841224 bytes): **inferred** to be the server-side GLX extension of the same driver.
   It defines 9703 functions and 134 objects, and imports 113 names.
@@ -96,7 +98,7 @@ One entry per file in the install set, in the order of [the binaries table](../g
 
 - `usr/X11R6/lib/modules/irix/libfglrxdrm.so` (N32 shared object, 31128 bytes): **inferred** to be the card's kernel-interface code.
   All 45 of its defined functions start with `firegl_`.
-  They include `firegl_InitDRM`, `firegl_InitCP` and `firegl_PM4Alloc`.
+  They include the routine at 0x402c40, the routine at 0x402a00 and the routine at 0x403680.
   It imports 12 names: `drmMap`, `drmUnmap`, `drmMalloc` and `drmFree`.
   It also imports six `xf86` wrappers for I/O and strings, and `sginap`, which is the IRIX sleep primitive.
 
@@ -145,8 +147,8 @@ One entry per file in the install set, in the order of [the binaries table](../g
 All objects in this section are 64-bit MIPS-IV relocatable files with DWARF debug sections and no `.mdebug` section, checked with `readelf -S` on each.
 
 - `usr/cpu/sysgen/IP35boot/fglrx.o` (REL, 567504 bytes): **established** that it defines 308 global functions and 25 objects, and imports 145 names.
-  `fglrx_init` is the routine at address 0x84, 1172 bytes long.
-  It calls `kmem_zalloc` at addresses 0xe8 and 0x114, and `find_fglrx_pipe` at 0x1e0.
+  The routine at 0x84 is 1172 bytes long.
+  It calls `kmem_zalloc` at addresses 0xe8 and 0x114, and the routine at 0x0 (at 0x1e0).
   It calls `GfxRegisterBoard` at 0x264 and `init_mutex` at 0x344.
   It calls `mrlock_init` at 0x388 and 0x3b0, and `kmem_zone_init` at 0x420.
   Its only branch-likely site is 0x3f4, and its return path from 0x4e0 leaves through `pciio_iterate` at 0x510.
@@ -161,11 +163,11 @@ All objects in this section are 64-bit MIPS-IV relocatable files with DWARF debu
   **Inferred** that it is the hub-side PROM and memory-count driver, which publishes its device nodes through `hwgraph_char_device_add`.
 
 - `usr/cpu/sysgen/IP35boot/is1.o` (REL, 88232 bytes): **established** that it defines 40 global functions and imports 70 names.
-  The imports include `FGLRXReadRegister`, `FGLRXWriteRegister` and `fglrx_intr_list`.
+  The imports include the routine at 0x4908, the routine at 0x4950 and the routine at 0xad8.
   Those are the register and interrupt entries of `fglrx.o`.
-  `is1_reg` at address 0x93c (176 bytes) makes one call, `pciio_driver_register` at 0x9b4.
+  The routine at 0x93c (176 bytes) makes one call, `pciio_driver_register` at 0x9b4.
   It returns 0 from the path that leaves at 0x9e4.
-  **Inferred** that it is the image-sync driver, because its exports `is1_genlock_interrupt`, `is1_fire_swapready` and `is1_sync_pipes_request` name genlock and swap-ready work.
+  **Inferred** that it is the image-sync driver, because its exports the routine at 0x3cf4, the routine at 0x142b0 and the routine at 0x31a4 name genlock and swap-ready work.
 
 - `usr/cpu/sysgen/IP35boot/kernel.o` (REL, 1288752 bytes): **established** that it defines 1177 global functions and imports 320 names.
   It carries a full `.symtab` and DWARF data.
@@ -398,39 +400,39 @@ All objects in this section are 64-bit MIPS-IV relocatable files with DWARF debu
   It sets no return value.
   **Inferred** from the callee order (setup, run, finish) that these routines bracket each real-mode BIOS call. The emulator's own routines were not read.
 
-- `usr/cpu/sysgen/IP35boot/vga.a(vga_tport.o)` (13012 bytes): **established** from the symbol table that it defines `vga_tport_lock_init` and `vga_blankscreen`.
-  It also defines the local routines `vga_color` and `vga_pnt2i`, and six others.
+- `usr/cpu/sysgen/IP35boot/vga.a(vga_tport.o)` (13012 bytes): **established** from the symbol table that it defines the routine at 0x0 and the routine at 0x548.
+  It also defines the local routines the routine at 0x30 and the routine at 0x58c, and six others.
   It defines the words `vga_tport_mute` and `vga_tport_inuse`, and the lock `vga_tport_lock`.
   It defines the table `vga_htp_fncs`.
   It imports `mutex_spinlock` and `mutex_spinunlock`.
   It imports `spinlock_init` and `wbflush`.
   It imports three bridge-mode routines.
-  `vga_tport_lock_init` at 0x0 (48 bytes) sets `vga_tport_mute` to 1.
+  The routine at 0x0 (48 bytes) sets `vga_tport_mute` to 1.
   It calls `wbflush` and sets `vga_tport_inuse` to 0.
   It calls `spinlock_init` on `vga_tport_lock`.
   **Inferred** that this initialises the TPort lock and its mute and in-use words. The whole body was read.
-  `vga_blankscreen` at 0x548 (68 bytes) returns at once when `vga_tport_mute` is nonzero.
+  The routine at 0x548 (68 bytes) returns at once when `vga_tport_mute` is nonzero.
   Otherwise it takes `vga_tport_lock` with `mutex_spinlock`.
   It stores `vga_tport_inuse` plus one, then stores zero back to `vga_tport_inuse`.
   It releases the lock with `mutex_spinunlock`, passing the new count.
   It makes no other call, so the body never reaches a drawing routine. The body only takes and releases the lock, whatever the routine's name says.
-  `vga_color` at 0x30 (84 bytes) follows the same mute check and lock pattern.
+  The routine at 0x30 (84 bytes) follows the same mute check and lock pattern.
   It then stores the low byte of its second argument at offset 8 of the pointer in the gp-relative slot -30712.
-  **Inferred** that the mute and in-use words gate the TPort access path, with the lock held while `vga_color` writes its byte.
+  **Inferred** that the mute and in-use words gate the TPort access path, with the lock held while the routine at 0x30 writes its byte.
 - `usr/cpu/sysgen/IP35boot/vga.a(vga_idbg.o)` (1220 bytes): **established** from its section table and symbol table that it has no code section and defines no symbol.
   It holds only DWARF debug sections, with the `.debug_info` section at offset 0x1c8 in the file.
   The unit it describes has one compile unit name. That name is not recorded here.
 
 - `usr/cpu/sysgen/IP35boot/vga.a(vga_init.o)` (REL, 31492 bytes): **established** from the symbol table that it defines 24 function symbols.
-  `vga_earlyinit` is at address 0x0 (788 bytes), and `vga_shadow_bios` is at address 0x1018 (340 bytes).
-  `vga_init_board` is at address 0x11d0 (240 bytes), and `vga_restore_bridge` at address 0x192c (48 bytes).
+  The routine at 0x0 is 788 bytes long, and the routine at 0x1018 is 340 bytes long.
+  The routine at 0x11d0 is 240 bytes long, and the routine at 0x192c (48 bytes).
   It has DWARF sections.
   **Inferred** that it is the VGA console set-up that the kernel runs before the PCI layer attaches drivers.
   `software/kernel/kernel-attach.md` gives its routines one by one and the order they run in.
-- `usr/cpu/sysgen/IP35boot/vgastubs.a(vgastubs.o)` (REL, 2916 bytes): **established** from the disassembly that it defines one global function, `vga_earlyinit`.
+- `usr/cpu/sysgen/IP35boot/vgastubs.a(vgastubs.o)` (REL, 2916 bytes): **established** from the disassembly that it defines one global function, the routine at 0x0.
   That function is at address 0x0 and 8 bytes long.
   Its body is `jr ra` followed by `move v0,zero`, so the routine returns 0 and does nothing else.
-  **Inferred** that this member is a stand-in for the `vga_earlyinit` of `vga.a(vga_init.o)`, since both have the same name.
+  **Inferred** that this member is a stand-in for the routine at 0x0 of `vga.a(vga_init.o)`, since both have the same name.
 
 ## Kernel configuration entries
 
@@ -446,13 +448,13 @@ The file ends at a `$$$` line.
   It has soft value 145 and no device count or dependency.
   The `$$$` terminator is at offset 0x183.
   **Inferred** that the prefix is the one `usr/cpu/sysgen/IP35boot/fglrx.o` uses for its routines.
-  That object's `fglrx_init` sits at address 0x84 and is 1172 bytes long.
+  That object's routine at 0x84 is 1172 bytes long.
 - `var/sysgen/master.d/is1` (397 bytes, text): **established** from the whole file.
   The data line, at offset 0x15b, has flag `sc` and prefix `is1_`.
   It lists `fglrx` as its one dependency.
   The `$$$` terminator is at offset 0x188.
   **Inferred** that the dependency makes the image-sync module load after the FireGL module.
-  `usr/cpu/sysgen/IP35boot/is1.o` imports `FGLRXReadRegister`, which the FireGL module provides.
+  `usr/cpu/sysgen/IP35boot/is1.o` imports the routine at 0x4908, which the FireGL module provides.
 - `var/sysgen/master.d/pciio_ppb` (119 bytes, text): **established** from the whole file.
   The data line, at offset 0x59, has flag `nsc` and prefix `pciio_ppb_`.
   Its dependency is `pciio`.
@@ -470,7 +472,7 @@ The file ends at a `$$$` line.
   The comment block carries a revision-control line dated 2003/07/22.
   The data line, at offset 0x86, has flag `oxu` and no prefix, device count or dependency.
   The `$$$` terminator is at offset 0xa7.
-  **Inferred** from the empty prefix that `vga_earlyinit` in `vgastubs.a(vgastubs.o)` keeps its own name.
+  **Inferred** from the empty prefix that routine at 0x0 in `vgastubs.a(vgastubs.o)` keeps its own name.
 
 ## Option ROM images
 
@@ -503,8 +505,8 @@ The 16-bit pointer at offset 0x18 gives the PCI data structure, which starts wit
   It exits 1 with the text "gfxtopology not supported on this platform" when no graphics board is found.
   **Inferred** that it is a read-only report of the graphics pipes for an administrator.
 - `usr/gfx/VOYAGER/bin/sg2flash` (N32 executable, 37560 bytes): **established** from the dynamic symbol table and the strings.
-  It defines eight functions, among them `flash_rom` at address 0x10002f18 (1832 bytes).
-  `do_card` is at 0x1000397c (1976 bytes) and `main` at 0x100036d8 (676 bytes).
+  It defines eight functions, among them the routine at 0x10002f18 (1832 bytes).
+  The routine at 0x1000397c is 1976 bytes long and `main` at 0x100036d8 (676 bytes).
   It imports 27 names from libc.
   Among them are `ioctl` and `mmap`.
   It also imports `open` and `sleep`.
@@ -512,24 +514,24 @@ The 16-bit pointer at offset 0x18 gives the PCI data structure, which starts wit
   Its strings include the flags `flag_rbase`, `flag_verbose` and `flag_force`.
   It also has the flag `flag_query`.
   They also include "READ_STATUS 2 not responding".
-  **Inferred** that `flash_rom` rewrites the card's flash ROM, the step [option-roms.md](../software/ucode/option-roms.md) describes for loading the images.
+  **Inferred** that routine at 0x10002f18 rewrites the card's flash ROM, the step [option-roms.md](../software/ucode/option-roms.md) describes for loading the images.
   **Established** from its table of device IDs ([option-roms.md](../software/ucode/option-roms.md#what-the-irix-software-does-with-the-images-cross-reference)) that the tool is not limited to the FireGL X1: it serves vendor 0x1002 devices 0x4e44, 0x4e47 and 0x4e4b, with images for the X1 (`sg2.bin`) and both X2 revisions (`sg3.bin`, `sg3a.bin`), so the `sg2` in its name is the product family's name, not the X1's.
 - `usr/gfx/VOYAGER/bin/vpm` (N32 executable, 37740 bytes): **established** from the dynamic symbol table and the strings.
   It defines 31 functions, among them `main` at address 0x100022e0 (968 bytes).
-  `dump_board` is at 0x10004c00 (1324 bytes), and `dfCreateDumpFile` at 0x100026b0 (508 bytes).
+  The routine at 0x10004c00 is 1324 bytes long, and the routine at 0x100026b0 (508 bytes).
   Its `df` routines create, write, list, read and mark named sections of a dump file.
-  They include `dfNewSection`, `dfWriteSection` and `dfListSections`.
+  They include the routine at 0x100028b0, the routine at 0x10002a50 and the routine at 0x100031e0.
   It imports 53 names.
   Among them are `popen` and `pclose`.
   It also imports `fwrite` and `signal`.
   Its only `NEEDED` entry is `libc.so.1`.
   **Inferred** that the tool saves system information and board state into a dump file made of those sections.
-  **Established** from the strings and the call order in `main` (0x100022e0): the option string is "ab:h" (at 0x10008808): `-h` prints the usage text, which lists only `-h`; `-b N` selects one board and is checked against the board count ("Illegal value for board_num: %d"); `-a` is accepted and sets a flag that `main` never reads; with no `-b` every board is dumped. It opens `/dev/opengl` and asks it for the board count (message "Couldn't get number of graphics boards" on failure), and the per-board step opens `/dev/dri/fglrx%d`, writes "vpm dump started at %s" to its log, creates the dump file `/usr/adm/crash/diags/gfx/SG/sg2.dump` through `dfCreateDumpFile` (the file's section header text is "konadump %d %d", the same dump-file layout a sibling graphics family's tool uses), runs `save_system_info` and then `dump_board` for each selected board. `save_system_info` runs `versions 'patch*'`, `hinv`, `date`, `uname -a`, `gfxinfo` and `gfxinfo -vv` into sections. `dump_board` writes the sections "clock-regs-board-%d" and "board-overview-%d"; the overview text lists the general interrupt status, ring read and write pointers, the last consumed and retired time stamps, a signature word, the tile configuration, the clock and PLL power-management words, the memory PLL and clock control, and both CRTCs' offset, offset control and tile registers. A bus fault while reading the board is caught by a `SIGBUS` handler (`sigbusHandler`, with `setjmp` and `longjmp`) and reported as "Error accessing board. Bus access timed out". **Inferred** from those strings that `vpm` reads the listed registers to write a diagnostic dump of an SG2 board (the register reads themselves were not traced); the strings do not expand the name `vpm`, and no shipped manual page covers it.
+  **Established** from the strings and the call order in `main` (0x100022e0): the option string is "ab:h" (at 0x10008808): `-h` prints the usage text, which lists only `-h`; `-b N` selects one board and is checked against the board count ("Illegal value for board_num: %d"); `-a` is accepted and sets a flag that `main` never reads; with no `-b` every board is dumped. It opens `/dev/opengl` and asks it for the board count (message "Couldn't get number of graphics boards" on failure), and the per-board step opens `/dev/dri/fglrx%d`, writes "vpm dump started at %s" to its log, creates the dump file `/usr/adm/crash/diags/gfx/SG/sg2.dump` through the routine at 0x100026b0 (the file's section header text is "konadump %d %d", the same dump-file layout a sibling graphics family's tool uses), runs the routine at 0x10004870 and then the routine at 0x10004c00 for each selected board. The routine at 0x10004870 runs `versions 'patch*'`, `hinv`, `date`, `uname -a`, `gfxinfo` and `gfxinfo -vv` into sections. The routine at 0x10004c00 writes the sections "clock-regs-board-%d" and "board-overview-%d"; the overview text lists the general interrupt status, ring read and write pointers, the last consumed and retired time stamps, a signature word, the tile configuration, the clock and PLL power-management words, the memory PLL and clock control, and both CRTCs' offset, offset control and tile registers. A bus fault while reading the board is caught by a `SIGBUS` handler (`sigbusHandler`, with `setjmp` and `longjmp`) and reported as "Error accessing board. Bus access timed out". **Inferred** from those strings that `vpm` reads the listed registers to write a diagnostic dump of an SG2 board (the register reads themselves were not traced); the strings do not expand the name `vpm`, and no shipped manual page covers it.
 - `usr/gfx/sgcombine` (N32 executable, 230584 bytes, stripped): **established** from the dynamic symbol table and the strings.
   It defines 403 functions and imports 251 names.
   Its `NEEDED` list has 15 libraries, among them `libGL.so`, `libGLU.so` and `libXm.so.1`.
   Its strings name a Motif main frame with tiling, video and hardware-target dialogs.
-  They also name a file browser for format files and the readers `vfmtReadCmp1Format` and `vfmtReadCmp1SG2Format`.
+  They also name a file browser for format files and the readers the routine at 0x10021650 and the routine at 0x100219b0.
   **Inferred** that it is an interactive editor for the pipe-combination format files.
 
 ## Diagnostics
@@ -540,7 +542,7 @@ The 16-bit pointer at offset 0x18 gives the PCI data structure, which starts wit
   `setup_system_bios` is at address 0x1000b520 (172 bytes).
   `run_bios_int` is at 0x1000a360 (364 bytes).
   `run_bios_int` returns 0 or 1 at its exit at address 0x1000a4c4.
-  `pciba_enable_rom` is at 0x1000fd00 (132 bytes).
+  The routine at 0x1000fd00 is 132 bytes long.
   Its strings include the usage format `%s - Usage: %s`.
   They include the option text `[ -p ] --- use pciba`.
   They also include "ROM SIGNATURE INVALID: 0x%x,0x%x" and "copied ROM into shadow...".
@@ -548,8 +550,8 @@ The 16-bit pointer at offset 0x18 gives the PCI data structure, which starts wit
 - `usr/diags/SG/bin/olsgsys` (N32 executable, 190372 bytes): **established** from the dynamic symbol table and the strings.
   It defines 173 functions and imports 310 names.
   Its `NEEDED` entries include `libX11.so.1`, `libXsgivc.so` and `libGL.so`.
-  `main` is at address 0x10008a5c (272 bytes), and `TEST_video` at 0x10009d8c (2864 bytes).
-  It has subtest routines such as `TEST_sync`, `TEST_swap` and `TEST_seq_ogl_dma`.
+  `main` is at address 0x10008a5c (272 bytes), and the routine at 0x10009d8c (2864 bytes).
+  It has subtest routines such as the routine at 0x1000f338, the routine at 0x1000cb48 and the routine at 0x1000c22c.
   Its strings include "Display %s is active, screen size %dx%d".
   **Inferred** that it is a test driver that opens an X display and runs the GL, DMA, video and swap subtests.
   Its manual page (`usr/share/catman/u_man/cat1/olsgsys`, formatted text) calls it an online Scalable Graphics diagnostic for SN-MIPS systems with a CG or CGN brick: it discovers the SG2 cards and ImageSync1 boards, checks video checksums, the external swap-ready signal and sync with the ImageSync1 board.
@@ -557,9 +559,9 @@ The 16-bit pointer at offset 0x18 gives the PCI data structure, which starts wit
   It defines 2221 functions and imports 186 names.
   Its `NEEDED` entries include `libX11.so.1`, `libpthread.so`, `libC.so.2` and `libc.so.1`.
   `main` is at address 0x100f7bb4 (1952 bytes).
-  `run_ram_test` is at 0x100b3940 (696 bytes).
-  `run_ram_test` returns 0 or 1 at its exit at address 0x100b3a98.
-  Its strings include the test database names `LoadTestFile` and `CreateTestDefArray`.
+  The routine at 0x100b3940 is 696 bytes long.
+  The routine at 0x100b3940 returns 0 or 1 at its exit at address 0x100b3a98.
+  Its strings include the test database names `LoadTestFile` and the routine at 0x100b2f2c.
   **Inferred** that the program loads a test database file and runs the tests listed in it.
   Its manual page (`usr/share/catman/u_man/cat1/olsg`) describes it as an online Scalable Graphics diagnostic: configuration dumps, sequential and parallel register access, interrupt and ImageSync1 tests, then more than 40 graphics-pipeline tests on each AGP Pro50 card.
 - `usr/diags/SG/data/1280x1024_60.vmts` (text, 746 bytes): **established** from the whole file.

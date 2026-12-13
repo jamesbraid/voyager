@@ -5,6 +5,8 @@ Every register offset that `fglrx.o` and `fglrx_drv.so` reach through the regist
 full result, one row per offset, is [amd-register-match.tsv](amd-register-match.tsv): the earlier name, the AMD
 register, its offset and aperture, width, access, field layout, page, and a verdict.
 
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121. An address with no build named is in the 6.5.30 image of that file.
+
 ## Sources
 
 - **R3xx**: *Radeon R3xx 3D Register Reference Guide*, revision 1.0, 25 February 2008 (AMD, file
@@ -59,7 +61,7 @@ them. It does not show the R300 or R350 has identical reset values or reserved b
 
 ## What the documents settle
 
-- **0x4018 `GB_TILE_CONFIG`** (R3xx page 30). `fglrx_attach` stores 0x17: ENABLE (bit 0) = 1, PIPE_COUNT (3:1) = 3, which
+- **0x4018 `GB_TILE_CONFIG`** (R3xx page 30). The routine at 0xbdc stores 0x17: ENABLE (bit 0) = 1, PIPE_COUNT (3:1) = 3, which
   the document lists as R300 (0 is RV350), and TILE_SIZE (5:4) = 1, 16 pixels. The document lists only R300 (3) and RV350 (0) for the
   pipe count, so it does not say what an R350 takes.
 - **0x429c `GA_SOFT_RESET`** (R3xx page 24): SOFT_RESET_COUNT (15:0), the cycles reset is asserted, default 256, and it also
@@ -67,12 +69,12 @@ them. It does not show the R300 or R350 has identical reset values or reserved b
   the AMD document now says the same.
 - **0x2140 `VAP_CNTL_STATUS`** (R3xx page 72): this settles the two-name conflict. The Linux R300 table says
   `VAP_CNTL_STATUS`, `radeon_reg.h` says `SE_CNTL_STATUS` (the R200 name). The R3xx document has only `VAP_CNTL_STATUS`:
-  VC_SWAP (1:0, the endian swap), PVS_BYPASS (8) and read-only busy bits (11, 24 to 31). `FGLInitCP`'s store of zero clears
+  VC_SWAP (1:0, the endian swap), PVS_BYPASS (8) and read-only busy bits (11, 24 to 31). The routine at 0x42c4c0's store of zero clears
   the swap and the bypass and leaves the busy bits alone. This is the one earlier name corrected. Name and layout:
   established from the R3xx document, which is for this chip. The reading of the store as "no swap, vertex engine in use"
   is inferred. The decode header now carries the register and these fields as `vap_cntl_status`.
 - **0x198, 0x19c, 0x1a0, 0x1a4 `GPIOPAD_*`** (M56 page 2-147): the 18 GPIO pads (bits 17:0, plus GENERICD at bit 18) as
-  mask (use as GPIO), output level, output enable and a read-only input level. `SGIGLXSwapBarrierInit` sets bit 0 of
+  mask (use as GPIO), output level, output enable and a read-only input level. The routine at 0x430740 sets bit 0 of
   the mask and clears bit 0 of the enable: pad 0 is made a GPIO input, which is the swap-barrier line. The routine at
   0x420f00 sets bits 13:12 of the mask and read-modify-writes bits 13:12 of the level and the enable, so pads 12 and 13
   are driven. Grade: the register names and the pad-to-bit layout are inferred for this chip (M56 is a later part); the bit

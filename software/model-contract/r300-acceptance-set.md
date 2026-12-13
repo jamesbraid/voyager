@@ -7,6 +7,8 @@ means 6.5.30 on an IP35 Onyx4 host ([r300-command-stream.md](../opengl/r300-comm
 [kernel-attach.md](../kernel/kernel-attach.md)); "Linux" means the public radeon DRM and Mesa r300
 ([prism-driving.md](../linux-sn2/prism-driving.md)).
 
+Routines of shipped binaries are cited by address, not by symbol name. Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121. An address with no build named is in the 6.5.30 image of that file.
+
 ## 1. Attach and PCI
 
 | Item | IRIX | Linux | Grade |
@@ -24,27 +26,27 @@ means 6.5.30 on an IP35 Onyx4 host ([r300-command-stream.md](../opengl/r300-comm
 
 | Offset (byte) | Value or action | Source | Grade |
 |---|---|---|---|
-| 0x4018 `GB_TILE_CONFIG` | 0x17 (tiling, 16-pixel tiles, R300 pipe count), written twice around a reset | IRIX `fglrx_attach`; Linux `r300_gpu_init` | established / expectation |
-| 0x429c `GA_SOFT_RESET` | 0x400 | IRIX `fglrx_attach` | established |
+| 0x4018 `GB_TILE_CONFIG` | 0x17 (tiling, 16-pixel tiles, R300 pipe count), written twice around a reset | IRIX routine at 0xbdc; Linux `r300_gpu_init` | established / expectation |
+| 0x429c `GA_SOFT_RESET` | 0x400 | IRIX routine at 0xbdc | established |
 | 0x0040 `GEN_INT_CNTL` | 0 (all sources masked) | IRIX attach | established |
 | 0x0050, 0x03f8 CRTC general control | clear bits 25 and 16 (display and cursor off) | IRIX attach | established |
 | 0x0030 `BUS_CNTL` | bit 6 cleared (bus mastering allowed) | IRIX X module | established |
 | 0x0148 `MC_FB_LOCATION`, 0x014c `MC_AGP_LOCATION`, 0x0170 `AGP_BASE` | frame-buffer location written; AGP window parked (0xffffffff) | IRIX X module | established for the AGP words, frame-buffer value open |
 | 0x0e40 `RBBM_STATUS` | polled for idle (bits 16 and 9 clear) | IRIX, Linux | established / expectation |
-| 0x00f0 `RBBM_SOFT_RESET` | VAP, GA then CP (Linux); IRIX uses `GA_SOFT_RESET` and CP reset in `_r6x_resetPM4` | both | expectation / established |
-| 0x1724 (`ISYNC_CNTL` in Linux, `CACHE_CNTL` in the X module's notes) | 3 | IRIX `FGLInitCP` | established |
+| 0x00f0 `RBBM_SOFT_RESET` | VAP, GA then CP (Linux); IRIX uses `GA_SOFT_RESET` and CP reset in the routine at 0x135fc | both | expectation / established |
+| 0x1724 (`ISYNC_CNTL` in Linux, `CACHE_CNTL` in the X module's notes) | 3 | IRIX routine at 0x42c4c0 | established |
 | Display: CRTC, PLL, palette, tiling, overlay registers | X module | [x-driver-functions.md](../xsgi/x-driver-functions.md), [bit-layouts.md](../../devices/display/bit-layouts.md) | established per register |
 
 ## 3. Command processor start-up
 
 | Step | Register traffic | Source | Grade |
 |---|---|---|---|
-| Microcode load | `CP_ME_CNTL` (0x7d0) = 0x401f0000; `CP_ME_RAM_ADDR` (0x7d4) = 0; 256 pairs: `CP_ME_RAM_DATAH` (0x7dc) then `CP_ME_RAM_DATAL` (0x7e0) | IRIX `PM4LoadMicroCode` (R300 table of 2048 bytes for chip codes 44, 45, 52); Linux `r100_cp_load_microcode` (no `CP_ME_CNTL` write) | established / expectation |
-| Ring | `CP_RB_WPTR_DELAY` (0x718), `CP_RB_CNTL` (0x704: buffer size in 5:0, block size 13:8 = 0x3f, max fetch 19:18), `CP_RB_BASE` (0x700), `CP_RB_RPTR_ADDR` (0x70c) with `RB_NO_UPDATE` (bit 27) clear, write 0x2000000 to 0x44 | IRIX `r200_RegisterRingBufferLocation`, `r200_EnableRPTRwriteback` | established |
-| Mode | `CP_CSQ_CNTL` (0x740) top nibble = 8 (primary and indirect bus-master) | IRIX `r200_SetPm4OperationMode` | established |
-| Start | read `CP_RB_RPTR` (0x710), write it to `CP_RB_WPTR` (0x714) | IRIX `FGLStartCP` | established |
+| Microcode load | `CP_ME_CNTL` (0x7d0) = 0x401f0000; `CP_ME_RAM_ADDR` (0x7d4) = 0; 256 pairs: `CP_ME_RAM_DATAH` (0x7dc) then `CP_ME_RAM_DATAL` (0x7e0) | IRIX routine at 0x42bcc0 (R300 table of 2048 bytes for chip codes 44, 45, 52); Linux `r100_cp_load_microcode` (no `CP_ME_CNTL` write) | established / expectation |
+| Ring | `CP_RB_WPTR_DELAY` (0x718), `CP_RB_CNTL` (0x704: buffer size in 5:0, block size 13:8 = 0x3f, max fetch 19:18), `CP_RB_BASE` (0x700), `CP_RB_RPTR_ADDR` (0x70c) with `RB_NO_UPDATE` (bit 27) clear, write 0x2000000 to 0x44 | IRIX routine at 0x42bf80, the routine at 0x42c1c0 | established |
+| Mode | `CP_CSQ_CNTL` (0x740) top nibble = 8 (primary and indirect bus-master) | IRIX routine at 0x42c100 | established |
+| Start | read `CP_RB_RPTR` (0x710), write it to `CP_RB_WPTR` (0x714) | IRIX routine at 0x42c3c0 | established |
 | Time stamp and scratch | `SCRATCH_UMSK` (0x770) = 0x3f, `SCRATCH_ADDR` (0x774); scratch registers 0x15e0 to 0x15ec | IRIX; Linux fences | established / expectation |
-| Ring size | at least 0xd000 dwords (the R300 table) | IRIX `FGLInitCP` | established |
+| Ring size | at least 0xd000 dwords (the R300 table) | IRIX routine at 0x42c4c0 | established |
 
 The ring memory itself is host memory the card reads as bus master; the write pointer is advanced by writing 0x714; the read
 pointer is written back to host memory. Both stacks write packets into the ring from user or kernel space and advance
@@ -57,7 +59,7 @@ Type-0 (register write, with the one-register-write form), type-2 (NOP padding) 
 | Type-3 opcode | Use | IRIX | Linux | Grade |
 |---|---|---|---|---|
 | 0x10 NOP | padding | yes (wrap padding, 0xc0001000 family) | yes | established / expectation |
-| 0x1e SET_SCISSORS | per-submit | yes | not in the checked set | IRIX established (`__R300DRMSubmitPM4`) |
+| 0x1e SET_SCISSORS | per-submit | yes | not in the checked set | IRIX established (the routine at 0x8c7f80) |
 | 0x26 WAIT_FOR_IDLE | submit | yes | via `WAIT_UNTIL` writes | IRIX established |
 | 0x28 3D_DRAW_VBUF, 0x34 3D_DRAW_VBUF_2 | draws | yes | yes | IRIX inferred (opcode scan), Linux expectation |
 | 0x29 3D_DRAW_IMMD, 0x35 3D_DRAW_IMMD_2 | inline vertices (PRIM_WALK 3) | 0x35 in R300 routines, 0x29 only in R200 and R100 ones | both | IRIX inferred, Linux expectation |
@@ -67,8 +69,8 @@ Type-0 (register write, with the one-register-write form), type-2 (NOP padding) 
 | 0x1b BITBLT_MULTI (no settings word), 0x2b, 0x2d | blit rectangle; inline vertex-state data | yes | no | 0x1b established (AMD guide); 0x2b, 0x2d inferred from the microcode table, names unknown |
 
 Indirect buffers: type-0 pair at 0x738 and 0x73c (`CP_IB_BASE`, `CP_IB_BUFSZ`: address, dwords), accepted in both stacks,
-established for IRIX (`__R300DRMSubmitPM4`) and expectation for Linux. IRIX also writes a pair at 0x730 and 0x734 from
-`__R300TCLInsertIndirectBuffer`: `CP_IB2_BASE` and `CP_IB2_BUFSZ`, the second indirect level, **established** by AMD's R5xx
+established for IRIX (the routine at 0x8c7f80) and expectation for Linux. IRIX also writes a pair at 0x730 and 0x734 from
+The routine at 0x854320: `CP_IB2_BASE` and `CP_IB2_BUFSZ`, the second indirect level, **established** by AMD's R5xx
 Acceleration guide rev 1.5 (printed pages 25 and 150); model a ring, indirect 1, indirect 2 stack
 ([r300-engine-facts.md](r300-engine-facts.md#1-the-second-indirect-buffer-0x730-and-0x734-are-cp_ib2_base-and-cp_ib2_bufsz)).
 
@@ -84,10 +86,10 @@ Linux source: `r300_reg_safe.h` and `r300_reg.h`. Grade: inferred for IRIX, expe
 
 | Unit | Contract | Source | Grade |
 |---|---|---|---|
-| Vertex (PVS) | instructions of 4 dwords uploaded at index 0 through 0x2200 then a one-register burst to 0x2208; flush 0x2284 = 0 before; code, const and flow controls at 0x22d0.. ; constants at index 0x200; IRIX caches up to 256 instructions | IRIX `__R300LoadProgram` (read in full); Mesa `r300_emit.c` | established (IRIX), expectation (Mesa) |
+| Vertex (PVS) | instructions of 4 dwords uploaded at index 0 through 0x2200 then a one-register burst to 0x2208; flush 0x2284 = 0 before; code, const and flow controls at 0x22d0.. ; constants at index 0x200; IRIX caches up to 256 instructions | IRIX routine at 0x834b40 (read in full); Mesa `r300_emit.c` | established (IRIX), expectation (Mesa) |
 | Fragment (US) | 64 ALU instructions in four banks, 32 texture instructions, 4 indirections, 32 constants; control words at 0x4600, node pointers at 0x4610 | IRIX constant scan and routine reads; Mesa `r300_screen.c` | inferred (IRIX), expectation (Mesa) |
 | Interpolators (RS) | 0x4300, 0x4310 (8 words), 0x4330 route words | IRIX, Mesa | inferred, expectation |
-| Hyper-Z, multisample | z-mask, Hi-Z, c-mask memories cleared with the clear packets; aperture split in the kernel driver (zmask, hiz, cmask, visible, invisible) | IRIX kernel `firegl_free_buffer_queue` types 2 to 6 | established as kernel behaviour; chip behaviour unknown |
+| Hyper-Z, multisample | z-mask, Hi-Z, c-mask memories cleared with the clear packets; aperture split in the kernel driver (zmask, hiz, cmask, visible, invisible) | IRIX kernel the routine at 0x195e4 types 2 to 6 | established as kernel behaviour; chip behaviour unknown |
 
 The word layouts of both programmable units are in [r300-shader-formats.md](../opengl/r300-shader-formats.md).
 

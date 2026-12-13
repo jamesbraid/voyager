@@ -139,7 +139,7 @@
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":138,"section":"Scan converter and clipping (SC)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":139,"section":"Scan converter and clipping (SC)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":140,"section":"Scan converter and clipping (SC)","state":"Done"}
-{"doc":"software/model-contract/r300-stream-clip-scissor.md#3-the-3d-scissor-registers","grade":"understood","row":141,"section":"3. The 3D scissor registers","state":"Done"}
+{"doc":"software/model-contract/r300-engine-facts.md#8-clip-rectangles-the-clip-rule-the-scissor-and-set_scissors","grade":"understood","row":141,"section":"8. Clip rectangles, the clip rule, the scissor and SET_SCISSORS","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":142,"section":"Texture units (TX)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":143,"section":"Texture units (TX)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":144,"section":"Texture units (TX)","state":"Done"}
