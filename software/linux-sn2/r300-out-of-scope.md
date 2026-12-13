@@ -8,9 +8,9 @@ It sits beside [the tiled surface page](r300-tiling.md) (section 5.2 on Hyper-Z,
 
 **Sources** (line numbers refer to these revisions).
 
-- Linux commit `d89e1d186ec9` (the pin in `references/code/linux`), `drivers/gpu/drm/radeon/`.
+- Linux commit `d89e1d186ec9`, `drivers/gpu/drm/radeon/`.
 - Mesa tag `mesa-26.2.4` (commit `96cb43121031`), `src/gallium/drivers/r300/`, `src/gallium/winsys/radeon/drm/`, `src/gallium/frontends/dri/`, `src/gbm/backends/dri/`, `src/glx/`, `src/egl/main/`.
-- xf86-video-ati 6.14.6 (commit `008eb209d506`, the pin in `references/code/xf86-video-ati`), `src/`.
+- xf86-video-ati 6.14.6 (commit `008eb209d506`), `src/`.
 - Mesa demos commit `0f757c7b016a` (`src/xdemos/glxgears.c`, `src/egl/opengles2/es2gears.c`, `src/egl/eglut/eglut.c`, `src/egl/opengl/eglkms.c`).
 - AMD *Radeon R3xx 3D Register Reference*, revision 1.0 ("R3xx p. N") and the register match table [amd-register-match.tsv](../../devices/display/amd-register-match.tsv).
 
@@ -36,7 +36,7 @@ Every path that gives the CRTC an address pins the buffer in the VRAM domain. Th
 | Legacy CRTC mode set (R300, R350, R420) | `radeon_bo_pin_restricted(rbo, RADEON_GEM_DOMAIN_VRAM, 1 << 27, ...)`, "Only 27 bit offset for legacy CRTC" | `radeon_legacy_crtc.c:420-422` | established |
 | Page flip | `radeon_bo_pin_restricted(new_rbo, RADEON_GEM_DOMAIN_VRAM, ASIC_IS_AVIVO ? 0 : 1 << 27, ...)` | `radeon_display.c:528-530` | established |
 | fbdev (console) buffer | allocated in `RADEON_GEM_DOMAIN_VRAM`, then pinned there, untiled | `radeon_fbdev.c:80-82, 117-119` | established |
-| Dumb buffer (the generic allocation for a plain frame buffer) | `radeon_gem_object_create(..., RADEON_GEM_DOMAIN_VRAM, ...)` | `radeon_gem.c:857-858` | established |
+| Dumb buffer (the generic allocation for a plain frame buffer) | `radeon_gem_object_create(..., RADEON_GEM_DOMAIN_VRAM, ...)`, a create in VRAM (the pin comes later, at scan-out) | `radeon_gem.c:857-858` | established |
 | Cursor | pinned in VRAM | `radeon_cursor.c:316` | established |
 | AtomBIOS CRTC (AVIVO only; R300 to R420 take the legacy path) | pinned in VRAM | `atombios_crtc.c:1169, 1479` | established |
 
@@ -88,7 +88,7 @@ If a client put a frame buffer in the GTT (it cannot through the code above, but
 - **Mesa asks only for an R500 or with `RADEON_HYPERZ`.** A depth clear that could use Hyper-Z requests ownership only if `is_r500 || debug_get_option_hyperz()`, where the option is the environment variable `RADEON_HYPERZ`, default false (`r300_blit.c:214, 297-301`). On the R300, R350 and R420 the first is false, so by default `r300->hyperz_enabled` stays false.
 - **Everything else follows that flag.** The HiZ and Z-mask offset and pitch registers are written only when it is set (`r300_emit.c:499-506`; the atom is 8 dwords larger only then, `r300_state.c:1048`); the clear atoms (`3D_CLEAR_HIZ`, `3D_CLEAR_ZMASK`) are marked dirty only inside the branch it guards (`r300_blit.c:310-324`); `ZB_BW_CNTL` carries no Hyper-Z bit and `SC_HYPERZ` takes the constant 0x1c with the enable bit clear (`r300_hyperz.c:126-137`, `r300_context.c:374`). The Z-mask and HiZ sizes are still computed for a micro-tiled 32-bit depth buffer (`r300_texture_desc.c:364-418`), which moves no register.
 - **Compositors are excluded in Mesa's own configuration.** The X server, Compiz, GNOME Shell and KWin get `r300_nohiz` and `r300_nozmask` ("Only one app can use Hyperz at a time", `00-r300-defaults.conf`, with the options defined in `r300_debug_options.h:1-2` and applied at `r300_screen.c:680-685`).
-- **The kernel refuses the control bits unless the process owns Hyper-Z.** `ZB_BW_CNTL` bits `HIZ_ENABLE`, `RD_COMP_ENABLE`, `WR_COMP_ENABLE` and `FAST_FILL_ENABLE` fail the stream for a non-owner (`r300.c:1103-1115`); `SC_HYPERZ` bit 0 is silently cleared (`r300.c:1094-1102`); a non-zero `ZB_MASK_OFFSET`, `ZB_ZMASK_PITCH`, `ZB_HIZ_OFFSET`, `ZB_HIZ_PITCH` or `GB_Z_PEQ_CONFIG` fails it (`r300.c:1142-1156`); `3D_CLEAR_HIZ` and `3D_CLEAR_ZMASK` return `-EINVAL` (`r300.c:1263-1267`, `r100.c:2051-2055`). Ownership is first come, first served: `RADEON_INFO_WANT_HYPERZ` sets `hyperz_filp` to the caller if it is free (`radeon_kms.c:194-213, 313-329`), and it is released when the file closes (`radeon_kms.c:709-710`).
+- **The kernel refuses the control bits unless the process owns Hyper-Z.** `ZB_BW_CNTL` bits `HIZ_ENABLE`, `RD_COMP_ENABLE`, `WR_COMP_ENABLE` and `FAST_FILL_ENABLE` fail the stream for a non-owner (`r300.c:1103-1115`); `SC_HYPERZ` bit 0 is silently cleared (`r300.c:1094-1102`); a non-zero `ZB_MASK_OFFSET`, `ZB_ZMASK_PITCH`, `ZB_HIZ_OFFSET`, `ZB_HIZ_PITCH` fails it, and any write of `GB_Z_PEQ_CONFIG` fails on R300 and R350, which sort before RV350 in the family list, while newer families allow zero (`r300.c:1142-1156`); `3D_CLEAR_HIZ` and `3D_CLEAR_ZMASK` return `-EINVAL` (`r300.c:1263-1267`, `r100.c:2051-2055`). Ownership is first come, first served: `RADEON_INFO_WANT_HYPERZ` sets `hyperz_filp` to the caller if it is free (`radeon_kms.c:194-213, 313-329`), and it is released when the file closes (`radeon_kms.c:709-710`).
 
 ### 3.3 CMASK: needs a multisample colour buffer and its own ownership
 
