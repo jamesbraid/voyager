@@ -909,7 +909,7 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   at 0x41c28c after loading +348 at 0x41c288. The save reads the register at 0x41d8bc and copies it to +348 at
   0x41d8c0. Inferred.
 - **0x42c** in `fglrx_drv.so`: the public `OV0_P23_V_ACCUM_INIT` (common, `radeon_reg.h`).
-  `FIREGL_ShowOverlay` at 0x43df00 (1900 bytes) stores at 0x43e320 the value ((w24 + (w28 << 5)) << 15) | 2. w24 and w28 are the words at sp+24 and sp+28 that the call at 0x43e2c0 leaves there, loaded at 0x43e2ec and 0x43e2e8; the shifted w28 is written back to sp+28 at 0x43e310.
+  The routine at 0x43df00 in `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416; 1900 bytes) stores at 0x43e320 the value ((w24 + (w28 << 5)) << 15) | 2. w24 and w28 are the words at sp+24 and sp+28 that the call at 0x43e2c0 leaves there, loaded at 0x43e2ec and 0x43e2e8; the shifted w28 is written back to sp+28 at 0x43e310.
   Bit 1 is set. The pinned tables give no field layout for this register. Inferred.
 - **0x43c** in `fglrx_drv.so`: the public `OV0_BASE_ADDR` (common). In `FIREGL_ShowOverlay` at 0x43df00 (1900 bytes), the store at 0x43e510, in the delay slot of the
   call at 0x43e50c, writes the low word of the doubleword at a5+176, loaded at 0x43e504. a5 is the doubleword at sp+96,
@@ -951,7 +951,7 @@ r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the 
 `0x0350`). A name found in `radeon_reg.h` or Mesa's header alone grades `common`, not `none`.
 
 - **0x194** in `fglrx_drv.so`: **inferred** to be the GPIO pad drive-strength register.
-  In `R200ScreenInit` the load at 0x41dc08 and the store at 0x41de58 save and restore it with the registers around it: the saving block loads, from one base pointer that it also uses for the words at 0x16c4, 0xf0, 0x8, 0x1a8 (`MDGPIO_MASK`), 0x288 and 0x88c, and stores each into the driver's saved-state area (the load of 0x194 goes to saved-state +512, and the matching `lw` at 0x41de54 reads it back); the restore block does the same in reverse through a pointer from the stack.
+  In the routine at 0x41a700 in `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) the load at 0x41dc08 and the store at 0x41de58 save and restore it with the registers around it: the saving block loads, from one base pointer that it also uses for the words at 0x16c4, 0xf0, 0x8, 0x1a8 (`MDGPIO_MASK`), 0x288 and 0x88c, and stores each into the driver's saved-state area (the load of 0x194 goes to saved-state +512, and the matching `lw` at 0x41de54 reads it back); the restore block does the same in reverse through a pointer from the stack.
   A base that serves 0x16c4 and 0x8 is the register aperture, so these two are register accesses, which the earlier trace did not establish.
   The store at 0x42156c stores the word at +4 of the record in a0 (loaded at 0x421568) to register 0x194 through base register a6, which was not traced further.
   AMD's M56 register reference (a later chip) lists 0x194 as `GPIO_STRENGTH`, with an NMOS drive field in bits 3:0 and a PMOS field in bits 7:4, directly before `GPIOPAD_MASK` (0x198), `GPIOPAD_A` (0x19c), `GPIOPAD_EN` (0x1a0) and `GPIOPAD_Y` (0x1a4), the neighbours this module also accesses.
@@ -2102,7 +2102,7 @@ The registers from 0x2300 to 0x24ac are the immediate-vertex ports. AMD's descri
   Observed: `fglrx_dri.so` builds the one-word header 0x917 for it at 0x7aa47c in the glEdgeFlag handler and at 0x7b4f14 in the wireframe triangle routine. Inferred.
 - **0x2460** `VAP_VTX_ST_USR_CLR_R` register (R3xx p. 91; `r300_reg.h` none):
   Red word of the current colour, the primary colour that glColor sets (AMD calls it the user colour). Colour writes cover 0x2460 to 0x246c in the order R, G, B and A.
-  Observed: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux names 0x2464 the colour R register, one word later than the driver's red.
+  Observed: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux's `r300_reg.h` (line 367) names 0x2464 `R300_VAP_VTX_COLOR_R`, one word later than the driver's red.
 - **0x2464** `VAP_VTX_ST_USR_CLR_G` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_R`):
   Green word of the current colour, the second float of a colour write.
   Observed: the three-word header 0x20918 starts at 0x2460, so green is its second word (0x77afd8 in `fglrx_dri.so`). Inferred.
@@ -2138,7 +2138,7 @@ The registers from 0x2300 to 0x24ac are the immediate-vertex ports. AMD's descri
   Observed: `fglrx_dri.so` builds that header at 0x7b9424 and stores its third float at 0x7b9450. Inferred.
 - **0x24ac** `VAP_VTX_ST_END_OF_PKT` register (R3xx p. 87; `r300_reg.h` `R300_VAP_VTX_END_OF_PKT`):
   End-of-packet port. Writing 0 after the last vertex of a primitive closes the packet; AMD's vertex-flow text says an end-of-packet flag rides with the last vector.
-  Observed: `fglrx_dri.so` builds the one-word header 0x92b at 0x795f6c, and stores a zero word after it at 0x7c5058 when a draw-arrays routine finishes. Inferred.
+  Observed: in `fglrx_dri.so` (sha256 f455f9d53d95b6e421b0c8d6d5305872f423959308f1ca3dc68743c42a020609) one routine builds the one-word header 0x92b at 0x795f6c, stores it at 0x795f70 and stores a zero word after it at 0x795f7c; a draw-arrays routine builds the same header at 0x7c4fc4, stores it at 0x7c5054 and stores the zero word at 0x7c5058 when it finishes. Inferred.
 
 ### Elements of the register arrays
 
@@ -2197,7 +2197,7 @@ The next table covers the interpolator, code-address, output-format and render-t
 
 ### Display and engine registers written by the X module
 
-These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's, except 0x3c4 and 0x3c8, where Linux has two names and the M56 reference's VGA port names (a later chip) are used. The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores a scratch address plus 512 as the read-pointer address and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
+These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's, except 0x3c4 and 0x3c8, where Linux has two names and the M56 reference's VGA port names (a later chip) are used. The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores the word at +44 of its second argument plus 512 as the read-pointer address (what that word holds is not established) and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
 
 | Offset | Name | Value | Use | Effect | Site | Rating |
 |---|---|---|---|---|---|---|
@@ -2245,7 +2245,7 @@ These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff9030121
 | 0x1c3c | `RB3D_CNTL` | `0x0` | engine start-up | 3D control cleared | at 0x40ab78 | Inferred |
 | 0x700 | `CP_RB_BASE` | ring base from the record | ring registration | start of command ring | at 0x42c03c | Inferred |
 | 0x704 | `CP_RB_CNTL` | size, block and fetch fields | ring registration | ring size and fetch mode | at 0x42c024; bit 27 cleared at 0x42c1e0 | Inferred |
-| 0x70c | `CP_RB_RPTR_ADDR` | scratch address plus 512 | read pointer writeback | where the chip stores its read pointer | at 0x42c1cc | Inferred |
+| 0x70c | `CP_RB_RPTR_ADDR` | word at +44 of the second argument plus 512 | read pointer writeback | where the chip stores its read pointer | at 0x42c1cc | Inferred |
 | 0x718 | `CP_RB_WPTR_DELAY` | keeps bits 31:28 | ring registration | write pointer delay | at 0x42bfb0 | Inferred |
 
 ### Shader constant registers written by the pixel-shader builder
