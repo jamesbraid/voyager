@@ -306,6 +306,9 @@ so.
 | 0x1704 | `FLUSH_1` | common | write 4 | 1 | static code at 0x40ac40 | 0 | unknown |
 | 0x1724 | `CACHE_CNTL` | common | write 4 | 1 | `FGLInitCP` at 0x42c4c0 | 0 | see below |
 | 0x1c3c | `RB3D_CNTL` | common | write 4 | 1 | `R200EngineInit` at 0x40aa40 | 0 | unknown |
+| 0x20 | `TV_PLL_FINE_CNTL` | read | saved with TV state | TV clock fine adjust | at 0x41d7fc | Inferred |
+| 0x840 | `TV_HOST_READ_DATA` | read | encoder RAM read | returns one encoder RAM word | at 0x4400a8 | Inferred |
+| 0xf08 | `REVISION_ID` | read | pre-init configuration | chip revision number | at 0x414e50 | Inferred |
 | 0x2140 | `VAP_CNTL_STATUS` or `SE_CNTL_STATUS` | conflict | write 4 | 1 | `FGLInitCP` at 0x42c4c0 | 0 | see below |
 | 0x26ac | none | none | read 4, write 4 | 2 | `FGLInitCP` at 0x42c4c0 | 0 | unknown |
 | 0x3428 | `RB2D_DSTCACHE_MODE` | common | write 4 | 1 | `R200EngineRestore` at 0x40a780 | 0 | see below |
