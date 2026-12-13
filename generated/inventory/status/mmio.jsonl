@@ -213,7 +213,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":214,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":215,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":216,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":217,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":217,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":218,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":219,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":220,"section":"Vertex assembly and processing (VAP)","state":"Done"}
@@ -226,7 +226,7 @@
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":227,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":228,"section":"Vertex assembly and processing (VAP)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":229,"section":"Vertex assembly and processing (VAP)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":230,"section":"Vertex assembly and processing (VAP)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":230,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":231,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"named-only","row":232,"section":"Vertex assembly and processing (VAP)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#vertex-assembly-and-processing-vap","grade":"understood","row":233,"section":"Vertex assembly and processing (VAP)","state":"Done"}
@@ -295,13 +295,13 @@
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":296,"section":"Rasterizer (RS)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":297,"section":"Rasterizer (RS)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":298,"section":"Rasterizer (RS)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":299,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":300,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":301,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":302,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":303,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":304,"section":"Rasterizer (RS)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"named-only","row":305,"section":"Rasterizer (RS)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":299,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":300,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":301,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":302,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":303,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":304,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":305,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#rasterizer-rs","grade":"understood","row":306,"section":"Rasterizer (RS)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":307,"section":"Scan converter and clipping (SC)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":308,"section":"Scan converter and clipping (SC)","state":"Done"}
@@ -309,41 +309,41 @@
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":310,"section":"Scan converter and clipping (SC)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":311,"section":"Scan converter and clipping (SC)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#scan-converter-and-clipping-sc","grade":"understood","row":312,"section":"Scan converter and clipping (SC)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":313,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":314,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":315,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":316,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":317,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":318,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":319,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":320,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":321,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":322,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":323,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":324,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":325,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":326,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":327,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":328,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":313,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":314,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":315,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":316,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":317,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":318,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":319,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":320,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":321,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":322,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":323,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":324,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":325,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":326,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":327,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":328,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":329,"section":"Texture units (TX)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":330,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":331,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":332,"section":"Texture units (TX)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"named-only","row":333,"section":"Texture units (TX)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":330,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":331,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":332,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":333,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":334,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":335,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":336,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":337,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":338,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":339,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":340,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":338,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":339,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":340,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":341,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":342,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":343,"section":"Fragment shader (US)","state":"To do"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":344,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":345,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":346,"section":"Fragment shader (US)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":347,"section":"Fragment shader (US)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":345,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":346,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":347,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":348,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":349,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"named-only","row":350,"section":"Fragment shader (US)","state":"To do"}
@@ -412,13 +412,13 @@
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":413,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":414,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":415,"section":"Colour buffer (CB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":416,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":417,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":418,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":416,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":417,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":418,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":419,"section":"Colour buffer (CB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":420,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":421,"section":"Colour buffer (CB)","state":"To do"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"named-only","row":422,"section":"Colour buffer (CB)","state":"To do"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":420,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":421,"section":"Elements of the register arrays","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#elements-of-the-register-arrays","grade":"understood","row":422,"section":"Elements of the register arrays","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":423,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":424,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":425,"section":"Colour buffer (CB)","state":"Done"}

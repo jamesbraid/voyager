@@ -2125,3 +2125,58 @@ The registers from 0x2300 to 0x24ac are the immediate-vertex ports. AMD's descri
 - **0x24ac** `VAP_VTX_ST_END_OF_PKT` register (R3xx p. 87; `r300_reg.h` `R300_VAP_VTX_END_OF_PKT`):
   End-of-packet port. Writing 0 after the last vertex of a primitive closes the packet; AMD's vertex-flow text says an end-of-packet flag rides with the last vector.
   Observed: `fglrx_dri.so` builds the one-word header 0x92b at 0x795f6c, and stores a zero word after it at 0x7c5058 when a draw-arrays routine finishes. Inferred.
+
+### Elements of the register arrays
+
+The entries above describe each array through its first register. The tables here give the later elements the 6.5.30 `fglrx_dri.so` writes, one row each, with the value or the header the driver builds and the address where it builds it. Every row gives the unit or element number in its own cell, and the Rating column says how far the row is read.
+
+The first table covers the four texture units that the pixel-map setup routine at 0x820c80 programs (488 bytes, read in full). It writes units 1 to 4, one register at a time, as one-register type-0 headers (0x1101 to 0x1104 for the first filter register of each unit, 0x1111 to 0x1114, 0x1121 to 0x1124, 0x1131 to 0x1134 and 0x1151 to 0x1154 for the others) each followed by one data word. The format words select a single 32-bit float component per unit and route it to the red, green, blue and alpha input of the shader in turn, which reads as one channel of a pixel-map lookup per unit, an inference from the single-channel formats. AMD's field tables for the four register kinds are R3xx p. 50 to 57.
+
+| Offset | Element | Unit | Value | Setting | Effect | Header at | Rating |
+|---|---|---|---|---|---|---|---|
+| 0x4404 | `TX_FILTER0_1` | 1 | `0x10000a90` | S wraps, T and R clamp | point filter, no mip, unit 1 | at 0x820cd8 | Established |
+| 0x4408 | `TX_FILTER0_2` | 2 | `0x20000a90` | S wraps, T and R clamp | point filter, no mip, unit 2 | at 0x820d48 | Established |
+| 0x440c | `TX_FILTER0_3` | 3 | `0x30000a90` | S wraps, T and R clamp | point filter, no mip, unit 3 | at 0x820dcc | Established |
+| 0x4410 | `TX_FILTER0_4` | 4 | `0x40000a90` | S wraps, T and R clamp | point filter, no mip, unit 4 | at 0x820e44 | Established |
+| 0x4444 | `TX_FILTER1_1` | 1 | `0x00000000` | no chroma key, unit 1 | no LOD bias, plain rounding | at 0x820ccc | Established |
+| 0x4448 | `TX_FILTER1_2` | 2 | `0x00000000` | no chroma key, unit 2 | no LOD bias, plain rounding | at 0x820d1c | Established |
+| 0x444c | `TX_FILTER1_3` | 3 | `0x00000000` | no chroma key, unit 3 | no LOD bias, plain rounding | at 0x820da8 | Established |
+| 0x4450 | `TX_FILTER1_4` | 4 | `0x00000000` | no chroma key, unit 4 | no LOD bias, plain rounding | at 0x820e2c | Established |
+| 0x4484 | `TX_FORMAT0_1` | 1 | computed | width from context +2828 | height field 1, unit 1 | at 0x820cbc | Inferred |
+| 0x4488 | `TX_FORMAT0_2` | 2 | computed | width from context +2840 | height field 1, unit 2 | at 0x820d28 | Inferred |
+| 0x448c | `TX_FORMAT0_3` | 3 | computed | width from context +2852 | height field 1, unit 3 | at 0x820db0 | Inferred |
+| 0x4490 | `TX_FORMAT0_4` | 4 | computed | width from context +2864 | height field 1, unit 4 | at 0x820e24 | Inferred |
+| 0x44c4 | `TX_FORMAT1_1` | 1 | `0x0012081b` | 32-bit float texel, red only | other channels read zero | at 0x820ce4 | Established |
+| 0x44c8 | `TX_FORMAT1_2` | 2 | `0x0010481b` | 32-bit float texel, green only | other channels read zero | at 0x820d14 | Established |
+| 0x44cc | `TX_FORMAT1_3` | 3 | `0x0002481b` | 32-bit float texel, blue only | other channels read zero | at 0x820da0 | Established |
+| 0x44d0 | `TX_FORMAT1_4` | 4 | `0x0012401b` | 32-bit float texel, alpha only | other channels read zero | at 0x820e10 | Established |
+| 0x4544 | `TX_OFFSET_1` | 1 | computed | base plus 8 times stride | map address of unit 1 | at 0x820ca8 | Inferred |
+| 0x4548 | `TX_OFFSET_2` | 2 | computed | base plus 12 times stride | map address of unit 2 | at 0x820d5c | Inferred |
+| 0x454c | `TX_OFFSET_3` | 3 | computed | base plus 16 times stride | map address of unit 3 | at 0x820d90 | Inferred |
+| 0x4550 | `TX_OFFSET_4` | 4 | computed | base plus 20 times stride | map address of unit 4 | at 0x820dfc | Inferred |
+
+The next table covers the interpolator, code-address, output-format and render-target arrays whose later elements the driver writes inside a longer packet. A row names the packet header and where the driver builds it. Values come from the shader program record and the context, so no literal is given.
+
+| Offset | Element | Index | Words | Setting | Effect | Header at | Rating |
+|---|---|---|---|---|---|---|---|
+| 0x4314 | `RS_IP_1` | 1 | 8 from 0x4310 | texture pointer, interpolator 1 | colour pointer and swizzle 1 | at 0x6f98dc | Inferred |
+| 0x4318 | `RS_IP_2` | 2 | 8 from 0x4310 | texture pointer, interpolator 2 | colour pointer and swizzle 2 | at 0x6f98dc | Inferred |
+| 0x431c | `RS_IP_3` | 3 | 8 from 0x4310 | texture pointer, interpolator 3 | colour pointer and swizzle 3 | at 0x6f98dc | Inferred |
+| 0x4320 | `RS_IP_4` | 4 | 8 from 0x4310 | texture pointer, interpolator 4 | colour pointer and swizzle 4 | at 0x6f98dc | Inferred |
+| 0x4324 | `RS_IP_5` | 5 | 8 from 0x4310 | texture pointer, interpolator 5 | colour pointer and swizzle 5 | at 0x6f98dc | Inferred |
+| 0x4328 | `RS_IP_6` | 6 | 8 from 0x4310 | texture pointer, interpolator 6 | colour pointer and swizzle 6 | at 0x6f98dc | Inferred |
+| 0x432c | `RS_IP_7` | 7 | 8 from 0x4310 | texture pointer, interpolator 7 | colour pointer and swizzle 7 | at 0x6f98dc | Inferred |
+| 0x4614 | `US_CODE_ADDR_1` | 1 | 4 from 0x4610 | ALU segment of level 1 | texture segment of level 1 | at 0x6f94e4 | Inferred |
+| 0x4618 | `US_CODE_ADDR_2` | 2 | 4 from 0x4610 | ALU segment of level 2 | texture segment of level 2 | at 0x6f94e4 | Inferred |
+| 0x461c | `US_CODE_ADDR_3` | 3 | 4 from 0x4610 | ALU segment of level 3 | texture segment of level 3 | at 0x6f94e4 | Inferred |
+| 0x46a8 | `US_OUT_FMT_1` | 1 | 4 from 0x46a4 | output format of target 1 | component select, target 1 | at 0x76df90 | Inferred |
+| 0x46ac | `US_OUT_FMT_2` | 2 | 4 from 0x46a4 | output format of target 2 | component select, target 2 | at 0x76df90 | Inferred |
+| 0x46b0 | `US_OUT_FMT_3` | 3 | 4 from 0x46a4 | output format of target 3 | component select, target 3 | at 0x76df90 | Inferred |
+| 0x4e2c | `RB3D_COLOROFFSET1` | 1 | 1 | base address of target 1 | header 0x138b | at 0x76e3c0 | Inferred |
+| 0x4e30 | `RB3D_COLOROFFSET2` | 2 | 1 | base address of target 2 | header 0x138c | at 0x76e3b0 | Inferred |
+| 0x4e34 | `RB3D_COLOROFFSET3` | 3 | 1 | base address of target 3 | header 0x138d | at 0x76e3dc | Inferred |
+| 0x4e3c | `RB3D_COLORPITCH1` | 1 | 1 | pitch and format of target 1 | header 0x138f | at 0x76e3b8 | Inferred |
+| 0x4e40 | `RB3D_COLORPITCH2` | 2 | 1 | pitch and format of target 2 | header 0x1390 | at 0x76e3d0 | Inferred |
+| 0x4e44 | `RB3D_COLORPITCH3` | 3 | 1 | pitch and format of target 3 | header 0x1391 | at 0x76e3e8 | Inferred |
+| 0x2154 | `VAP_PROG_STREAM_CNTL_1` | 1 | 1 | stream word of element pair 1 | header 0x855 | at 0x76d66c | Inferred |
+| 0x2234 | `VAP_PVS_FLOW_CNTL_ADDRS_1` | 1 | 5 from 0x2224 | flow-control address word 1 | header 0x40889 | at 0x76dbc8 | Inferred |
