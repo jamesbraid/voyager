@@ -2180,3 +2180,56 @@ The next table covers the interpolator, code-address, output-format and render-t
 | 0x4e44 | `RB3D_COLORPITCH3` | 3 | 1 | pitch and format of target 3 | header 0x1391 | at 0x76e3e8 | Inferred |
 | 0x2154 | `VAP_PROG_STREAM_CNTL_1` | 1 | 1 | stream word of element pair 1 | header 0x855 | at 0x76d66c | Inferred |
 | 0x2234 | `VAP_PVS_FLOW_CNTL_ADDRS_1` | 1 | 5 from 0x2224 | flow-control address word 1 | header 0x40889 | at 0x76dbc8 | Inferred |
+
+### Display and engine registers written by the X module
+
+These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's. The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores a scratch address plus 512 as the read-pointer address and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
+
+| Offset | Name | Value | Use | Effect | Site | Rating |
+|---|---|---|---|---|---|---|
+| 0x54 | `CRTC_EXT_CNTL` | `0x400` and `0x8000` ORed | blank path, CRT probe | display off, CRT on | at 0x41104c and 0x4117e4 | Inferred |
+| 0xb4 | `PALETTE_DATA` | one word per entry | palette load loop | writes colour table entries | at 0x4196c8 | Inferred |
+| 0x1a8 | `MDGPIO_MASK` | saved copy written back | console mode restore | puts the GPIO mask back | at 0x41de60 | Inferred |
+| 0x1ac | `MDGPIO_A` | `0x400` ORed | frame lock sync | raises GPIO output bit 10 | at 0x4210b0 | Inferred |
+| 0x1b0 | `MDGPIO_EN` | `0x4000` or `0x80000` ORed | multiplexer setup | enables one GPIO output | at 0x411cc4 | Inferred |
+| 0x220 | `CRTC_OFFSET_RIGHT` | frame offset | stereo frame adjust | right-eye scan-out start | at 0x4229b8 | Inferred |
+| 0x224 | `CRTC_OFFSET` | frame offset | frame adjust | scan-out start address | at 0x42299c | Inferred |
+| 0x228 | `CRTC_OFFSET_CNTL` | bits changed in place | stereo enable | offset control bits | at 0x43f468 and 0x422974 | Inferred |
+| 0x22c | `CRTC_PITCH` | saved +112 written back | CRTC register restore | scan-out pitch put back | at 0x41bd6c | Inferred |
+| 0x280 | `DAC_EXT_CNTL` | saved +640 written back | CRT presence probe | DAC control put back | at 0x4118d4 | Inferred |
+| 0x284 | `FP_GEN_CNTL` | `0x5` ORed | panel power-up | flat panel on, TMDS on | at 0x41e148 | Inferred |
+| 0x2d0 | `LVDS_GEN_CNTL` | `0x2` ORed | display blank | LVDS display disable | at 0x41103c | Inferred |
+| 0x324 | `CRTC2_OFFSET` | frame offset | second head adjust | second scan-out start | at 0x422770 | Inferred |
+| 0x328 | `CRTC2_OFFSET_CNTL` | field update in place | second head offset | second offset control | at 0x42277c | Inferred |
+| 0x410 | `OV0_REG_LOAD_CNTL` | `0x1` ORed | overlay update lock | locks overlay register load | at 0x43a4d8 | Inferred |
+| 0x428 | `OV0_P1_V_ACCUM_INIT` | set per frame | overlay show | vertical accumulator start | at 0x43e298 | Inferred |
+| 0x440 | `OV0_VID_BUF0_BASE_ADRS` | buffer address | overlay show or move | overlay buffer 0 base | at 0x43e49c | Inferred |
+| 0x494 | `OV0_P1_X_START_END` | plane 1 span | overlay show, plane 1 | first plane x range | at 0x43e460 | Inferred |
+| 0x498 | `OV0_P2_X_START_END` | plane 2 span | overlay show, plane 2 | second plane x range | at 0x43e464 | Inferred |
+| 0x49c | `OV0_P3_X_START_END` | plane 3 span | overlay show, plane 3 | third plane x range | at 0x43e468 | Inferred |
+| 0x4e4 | `OV0_VIDEO_KEY_CLR_LOW` | `0xff004` | source colour key | low end of key colour | at 0x43d814 | Inferred |
+| 0x4e8 | `OV0_VIDEO_KEY_CLR_HIGH` | `0x3ffc07` | source colour key | high end of key colour | at 0x43d820 | Inferred |
+| 0x4f4 | `OV0_KEY_CNTL` | key mode word | destination key set | key compare control | at 0x43d720 | Inferred |
+| 0x800 | `TV_MASTER_CNTL` | saved +2048 written back | CRT presence probe | TV encoder master control | at 0x411b70 | Inferred |
+| 0x82c | `TV_FTOTAL` | saved +320 written back | TV register restore | frame total lines | at 0x41c10c | Inferred |
+| 0x834 | `TV_FRESTART` | saved +316 written back | TV timing restore | frame restart position | at 0x41c104 | Inferred |
+| 0x838 | `TV_HRESTART` | saved +312 written back | TV timing reload | line restart position | at 0x41c0f4 | Inferred |
+| 0x83c | `TV_VRESTART` | saved +308 written back | TV restart restore | vertical restart position | at 0x41c0fc | Inferred |
+| 0x844 | `TV_HOST_WRITE_DATA` | one word per store | encoder RAM write | data for encoder RAM | at 0x43ffd4 | Inferred |
+| 0x848 | `TV_HOST_RD_WT_CNTL` | `0x0` stored to idle | encoder RAM access | starts host read or write | at 0x4400a0 | Inferred |
+| 0x85c | `TV_Y_RISE_CNTL` | saved +368 written back | TV luma restore | luma rise control | at 0x41c274 | Inferred |
+| 0x888 | `TV_PRE_DAC_MUX_CNTL` | `0x1806667` or `0x1f56667` | TV connect probe | selects DAC inputs | at 0x4119e4 | Inferred |
+| 0x88c | `TV_DAC_CNTL` | masked update | blank and probe | TV DAC power control | at 0x41101c | Inferred |
+| 0x8ac | `TV_UV_ADR` | `0xc8` | timing code reload | chroma table address | at 0x44021c | Inferred |
+| 0xb00 | `SURFACE_CNTL` | `0x100` ORed | cursor image load | surface translation disable | at 0x40dc60 | Inferred |
+| 0xd14 | `DISP_HW_DEBUG` | saved +132 written back | CRTC register reload | display debug word | at 0x41bdc8 | Inferred |
+| 0xd64 | `DISP_OUTPUT_CNTL` | saved +144 written back | CRTC output reload | display output routing | at 0x41bdac | Inferred |
+| 0xd6c | `DISP_TV_OUT_CNTL` | saved +148 written back | TV output reload | TV output routing | at 0x41c0dc | Inferred |
+| 0x16c0 | `DP_CNTL` | `0x3` | solid fill setup | left to right, top to bottom | at 0x40acfc | Inferred |
+| 0x16e0 | `DEFAULT_OFFSET` | default offset routine result | buffer select | 2D destination base | at 0x40ccf8 | Inferred |
+| 0x1704 | `FLUSH_1` | `0x1` | screen copy setup | 2D engine flush | at 0x40b28c | Inferred |
+| 0x1c3c | `RB3D_CNTL` | `0x0` | engine start-up | 3D control cleared | at 0x40ab78 | Inferred |
+| 0x700 | `CP_RB_BASE` | ring base from the record | ring registration | start of command ring | at 0x42c03c | Inferred |
+| 0x704 | `CP_RB_CNTL` | size, block and fetch fields | ring registration | ring size and fetch mode | at 0x42c024; bit 27 cleared at 0x42c1e0 | Inferred |
+| 0x70c | `CP_RB_RPTR_ADDR` | scratch address plus 512 | read pointer writeback | where the chip stores its read pointer | at 0x42c1cc | Inferred |
+| 0x718 | `CP_RB_WPTR_DELAY` | keeps bits 31:28 | ring registration | write pointer delay | at 0x42bfb0 | Inferred |
