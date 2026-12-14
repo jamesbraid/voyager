@@ -77,8 +77,8 @@ The PCI bus clock and width the cards run at are neither read nor set by `fglrx.
    2. register 0x429c = 0x400
    3. register 0x4018 = 0x17
    4. register 0x0040 = 0
-   5. register 0x0050: read, AND 0xfdfeffff, write
-   6. register 0x03f8: read, AND 0xfdfeffff, write
+   5. registers 0x0050 and 0x03f8: read both
+   6. register 0x0050, then 0x03f8: write the old value AND 0xfdfeffff (the disassembly reads both before either write; the values written are the same as for a read-modify-write of each in turn, [board-attachment.md](../../devices/display/board-attachment.md))
 
    Names, **established** from the public references by offset and field: 0x4018 is `GB_TILE_CONFIG` (Linux `r300_reg.h`); 0x17 sets `R300_GB_TILE_ENABLE`, the R300 pipe count (3 in bits 3:1) and 16-pixel tiles (`R300_GB_TILE_SIZE_16`). 0x429c is `GA_SOFT_RESET` (R3xx 3D Register Reference: count in cycles, bits 15:0, and the write also asserts the RB3D soft reset), so 0x400 asks for a 1024-cycle reset. 0x40 is `RADEON_GEN_INT_CNTL`, so every interrupt source is masked. 0x50 and 0x3f8 are `RADEON_CRTC_GEN_CNTL` and `RADEON_CRTC2_GEN_CNTL`; the mask clears bit 25 (`RADEON_CRTC_EN`, `RADEON_CRTC2_EN`) and bit 16 (`RADEON_CRTC_CUR_EN`, `RADEON_CRTC2_CUR_EN`), turning both display controllers and both cursors off. Why `GB_TILE_CONFIG` is written on both sides of the reset is **unknown**; the code does not say.
 9. `fglrx_attach`: record fields for the Linux layer. **established.** Copies the 4-byte name "SG2" from `.rodata` +0x3f0 into record +224 and stores 32-bit copies of the window addresses masked to 14 bits (+264 to +288), of the sizes (+292 to +316) and of the PCI IDs (+452 to +460) for ATI's code. The attach returns 0 or 5 (step 16).
