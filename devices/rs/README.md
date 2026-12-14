@@ -1,0 +1,89 @@
+# rs: rasterizer (interpolator) registers
+
+The rasterizer (RS) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) is the interpolation stage between the scan converter and the fragment shader: it takes the colours, texture coordinates and w the setup unit produced for a primitive and delivers them, interpolated to each pixel, to the shader's register stack. Other names: "RS_*" in the public headers, the interpolator, the rasterizer input packet, "RS_IP" (input packet) and "RS_INST" (rasterizer instruction) tables. In the IRIX 3D driver the loaders `__R300UpdateHWState` and `__R300LoadContext` write `RS_COUNT` and the `RS_IP` table.
+
+The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md). The fragment shader that consumes the results is [us](../us/README.md).
+
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+
+## What the unit does
+
+- **`RS_COUNT`** describes the rasterizer input packet: `IT_COUNT` (6:0) texture address components (0 to 32), `IC_COUNT` (10:7) colours (0 to 4), `W_COUNT` (11) whether a w value is present, `W_ADDR` (17:12) its position in the packet, `HIRES_EN` (18) high-resolution texture coordinate output when q is 1. Established.
+- **`RS_INST_COUNT`**: `INST_COUNT` (3:0) rasterizer instructions (1 to 16), `W_EN` (4) generate w, `TX_OFFSET` (7:5) a texture coordinate offset of range/8K up to range/512K (0 means 0.0) that reduces periodic errors on texels sampled exactly on their edges. Established.
+- **`RS_IP_0` to `RS_IP_7`** say where each of up to eight texture addresses and four colours comes from in the packet: `TEX_PTR` (5:0), `COL_PTR` (8:6), `COL_FMT` (12:9: 0 RGBA, 1 RGB0, 2 RGB1, 4 only alpha with 0s, 5 all 0, 6 all 0 with alpha 1, 8 alpha with 1s, 9 and 10 constant), and `SEL_S`, `SEL_T`, `SEL_R`, `SEL_Q` (3 bits each: component 0 to 3, 4 = 0.0, 5 = 1.0). Established.
+- **`RS_INST_0` to `RS_INST_15`** say what each rasterizer instruction outputs: `TEX_ID`, `TEX_CN` (write enable), `TEX_ADDR` (destination in the pixel stack frame), `COL_ID`, `COL_CN`, `COL_ADDR`, `TEX_ADJ` (sample at real or adjusted pixel centres), `COL_BIAS` (bits 24:23, marked unused). Established.
+- **A baseline.** The unit always rasterises at least one 2D texture and one colour per primitive; for none, set the vertex formats to none and `RS_COUNT` to 0, and the rasterised values are wrong, so the shader must ignore them (R5xx 10.2.2). Established as AMD text.
+
+## Register map
+
+Four register groups in [registers.toml](registers.toml): `count` (0x4300), `inst_count` (0x4304), `ip` (0x4310, 8 entries) and `inst` (0x4330, 16 entries), from the R3xx reference (grade established). Linux and Mesa agree on the offsets.
+
+## Reset values
+
+AMD's default column (**established** as AMD text, **inferred** for these boards): every field of every RS register is 0x0. A value read after the IRIX 3D stack has run is not a reset value.
+
+## What IRIX does
+
+- **`RS_COUNT` and `RS_IP_0..7`** are written in the vertex-format block of `__R300UpdateHWState` (when its flag bit 0x100000 is clear); the same block writes the vertex size and output format ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Established** for the routines read.
+- **`RS_INST_COUNT` and `RS_INST_*`** are written together with the fragment program: type-0 packets reach 0x4304 and 0x4330 (the route words of the public Linux and Mesa names `R300_RS_ROUTE_0`); the state initialiser does not zero-fill the table. **Inferred** (a constant scan of the packet writers and the command stream reading, [3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)); the values written were not decoded (**unknown**, settled by reading the routine that builds the fragment program's packets).
+- **Shader coupling.** The destination addresses in `RS_INST` and the fragment program's texture inputs must agree ([us](../us/README.md#what-irix-does), [shader formats](../../software/opengl/r300-shader-formats.md#fragment-shader-us-words)).
+
+## Bring-up sequence and ordering
+
+Written through the ring like the other raster state ([bring-up](../cp/README.md#bring-up-through-the-command-processor)). The RS registers are not on AMD's stall lists. A change to the packet layout takes effect for primitives after it; the vertex format registers in the VAP and `RS_COUNT` must describe the same packet ([vap](../vap/README.md#what-the-unit-does)).
+
+## Interrupts, DMA and byte order
+
+The RS raises no interrupt and masters no bus. Registers are 32-bit little-endian words with 8, 16 or 32-bit access; there is no swap control ([byte order](../cp/README.md#byte-order)).
+
+## Error behaviour
+
+No register reports an error. `COL_FMT` values 3, 7 and 11 to 15, `SEL_*` values 6 and 7, and `INST_COUNT` of 0 are not in the value tables; the result is **unknown**, settled by an AMD document defining them. An `IT_COUNT` or `IC_COUNT` that disagrees with the vertex format gives wrong interpolants (AMD notes the rasterised extras are "wrong").
+
+## Timing and ordering
+
+See [bring-up](#bring-up-sequence-and-ordering) and [stalls](../cp/README.md#timing-and-ordering-of-3d-register-writes). Writes to the RS block before the first primitive of a draw are ordered with that draw.
+
+## Revision differences
+
+R300 and R350 carry the same RS registers in public code. R5xx adds shader model 3 state outside this unit's registers and the `PS3_VTX_FMT` hang ([errata](#errata-and-driver-workarounds)); R420 changes nothing in the RS tables in the public drivers ([R420 delta](../../software/linux-sn2/r420-delta.md#36-points-lines-and-the-rest-of-setup)).
+
+## Pixel formats and arithmetic
+
+- **Colour formats** are the `COL_FMT` expansions above: fewer than four components are filled with 0 or 1 constants.
+- **Interpolation precision.** Texture coordinates are interpolated in a form the R3xx guide does not specify beyond `HIRES_EN` ("high resolution texture coordinate output when q is equal to 1") and `TX_OFFSET` (range-relative offset); the number of bits is **unknown**, settled by a published AMD document on the interpolator or a readback of a known gradient.
+
+## Algorithms
+
+Perspective-correct interpolation of colours and texture addresses per instruction, one `RS_INST` per output; texture addresses can be sampled at adjusted pixel centres (`TEX_ADJ`). The exact interpolation equations are not published for the R3xx; **unknown**.
+
+## Errata and driver workarounds
+
+- **Non-textured, non-coloured primitives:** set `RS_COUNT` to 0 and the vertex formats to none, and make the shader ignore the extras (R5xx 10.2.2). **Inferred** for the R300 (the baseline wording says "R300 always does at least one").
+- **`PS3_VTX_FMT` and `PS3_TEX_SOURCE`** (R5xx 10.9.5) can give bad textures or hangs if followed directly by a `VF_CNTL` write; two intervening register writes avoid it. R5xx only.
+- No RS erratum is recorded for the R300 or R350 in public drivers.
+
+## Board wiring
+
+Not applicable: the unit is inside the chip and has no pins.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
+| interrupts | Not applicable: the unit raises no interrupt ([Interrupts, DMA and byte order](#interrupts-dma-and-byte-order)) |
+| DMA and descriptor formats | Not applicable: the unit masters no bus and reads no descriptors ([Interrupts, DMA and byte order](#interrupts-dma-and-byte-order)) |
+| byte order | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What IRIX does](#what-irix-does) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | Not applicable: the unit is inside the chip and has no pins |
+
+Checklist: complete

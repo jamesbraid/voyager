@@ -1,0 +1,94 @@
+# tx: texture unit registers
+
+The texture unit (TX) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) fetches and filters texels for the fragment shader's texture instructions. Other names: "TX_*" in the public headers, the texture sampler, the texture cache, "texture state" for map 0 to 15. It has 16 texture maps; each map has its own filter, format, offset, chroma-key and border-colour registers. In the IRIX GL module `__R300UpdateHWTexState` writes the per-unit state and the texture manager places the surfaces.
+
+The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Texel formats, tiling and the sampler rules have their own pages: [formats](../../software/linux-sn2/r300-formats.md#4-textures) and [tiling](../../software/linux-sn2/r300-tiling.md#6-textures). Shared facts (bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md); the shader that issues the lookups is [us](../us/README.md).
+
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+
+## What the unit does
+
+- **Global.** `TX_ENABLE` (0x4104): one enable bit per map, 0 to 15. `TX_INVALTAGS` (0x4100) invalidates the texture cache tags. Established (R3xx page 48 for the enable bits).
+- **`TX_FILTER0_n`** (0x4400 + 4n): `CLAMP_S`, `CLAMP_T`, `CLAMP_R` (3 bits each: 0 wrap, 1 mirror, 2 clamp to last texel, 3 mirror-once to last texel, 4 clamp half way to border, 5 mirror-once half way to border, 6 clamp to border, 7 mirror-once to border), `MAG_FILTER` (10:9) and `MIN_FILTER` (12:11) (1 point, 2 linear), `MIP_FILTER` (14:13: 0 none, 1 point, 2 linear), `VOL_FILTER` (16:15), `MAX_MIP_LEVEL` (20:17: finest level to use, 0 is largest) and `ID` (31:28, logical id of this physical map). Established.
+- **`TX_FILTER1_n`** (0x4440): `CHROMA_KEY_MODE` (1:0: 0 off, 1 kill the pixel if any sample matches, 2 set the sample to 0 if it matches), `MC_ROUND` (2: +0.5 or MPEG4 +0.25 rounding), `LOD_BIAS` (12:3, S4.5, -16.0 to 15.99, added to the computed LOD before clamping) and `MC_COORD_TRUNCATE` (14: truncate coordinate fractions to 0.0 and 0.5 for MPEG). Established.
+- **`TX_FORMAT0_n`** (0x4480): `TXWIDTH` (10:0), `TXHEIGHT` (21:11), `TXDEPTH` (25:22), `NUM_LEVELS` (29:26), `PROJECTED` (30), `TXPITCH_EN` (31). **`TX_FORMAT1_n`** (0x44c0): `TXFORMAT` (4:0), `SIGNED_COMP0` to `3` (8:5), `SEL_ALPHA`, `SEL_RED`, `SEL_GREEN`, `SEL_BLUE` (3 bits each: component 0 to 3, 4 = 0, 5 = 1), `GAMMA` (21), `YUV_TO_RGB` (23:22), `SWAP_YUV` (24), `TEX_COORD_TYPE` (26:25) and `CACHE` (31:27). **`TX_FORMAT2_n`** (0x4500): `TXPITCH` (13:0). Established.
+- **`TX_OFFSET_n`** (0x4540): `ENDIAN_SWAP` (1:0), `MACRO_TILE` (2), `MICRO_TILE` (4:3), `TXOFFSET` (31:5, the surface address, so 32-byte aligned). **`TX_CHROMA_KEY_n`** (0x4580) and **`TX_BORDER_COLOR_n`** (0x45c0) hold 32-bit values. Established.
+
+## Register map
+
+The groups in [registers.toml](registers.toml) are the global pair and the eight 16-entry tables above, from the R3xx reference (grade established); the extra entry for `offset` at 0xc is a vector description of the table stride. Linux and Mesa agree on every offset. Access is 8, 16 or 32 bits (R3xx).
+
+## Reset values
+
+The R3xx default column for every TX field is "none": no reset value is stated. **Unknown**, settled by a register dump of an idle chip or an AMD document with defaults. Drivers write every field before use; IRIX zero-fills `TX_FILTER0` (16 words at 0x4400) and writes `TX_INVALTAGS` at initialisation ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)).
+
+## What IRIX does
+
+- **Per-unit state.** `__R300UpdateHWTexState` writes, for each of the 16 units as separate single-register packets, `TX_FILTER0`, `TX_FILTER1`, `TX_FORMAT0`, `TX_FORMAT1`, `TX_OFFSET`, `TX_CHROMA_KEY` and `TX_BORDER_COLOR`; `TX_FORMAT2` (pitch) is not on that list. `TX_INVALTAGS` is written after a texture is replaced and `TX_ENABLE` when the set of active units changes ([3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)). **Inferred**: the header arithmetic was read for the first six units and the routine's tail was not.
+- **Offsets** are the card addresses of the surface the texture manager placed ([upload](../../software/model-contract/r300-stream-3d-state.md#8-texture-upload)). Which formats the IRIX stack uses is on the [formats page](../../software/linux-sn2/r300-formats.md#41-tx_format1_ntxformat-0x44c0-to-0x44fc-bits-40).
+
+## Bring-up sequence and ordering
+
+Programmed through the ring after the CP starts ([bring-up](../cp/README.md#bring-up-through-the-command-processor)). A texture replaced in memory needs `TX_INVALTAGS` before the next use. The per-stage stall rules are below.
+
+## Interrupts, DMA and byte order
+
+The TX raises no interrupt. It reads texels from memory by bus-master reads through its cache; no descriptors exist beyond the offset and pitch registers. Registers are 32-bit little-endian words. `TX_OFFSET.ENDIAN_SWAP` swaps texel data: 0 none, 1 16-bit, 2 32-bit, 3 half-dword. Established as AMD text; the value IRIX uses is **unknown**, settled by reading the swap bits in the texture state words. See [byte order](../cp/README.md#byte-order). The bus address space of texture reads is the same question as the vertex fetcher's ([vap](../vap/README.md#interrupts-and-dma)).
+
+## Error behaviour
+
+No register reports an error. Documented rules: a `TXFORMAT` of 15 to 17 is reserved; `MAG_FILTER` and `MIN_FILTER` values 0 and 3 are reserved. An MPEG format used with an unsigned component bit is "a bug" (R5xx 10.6). A chroma key must have the texture's format with unused high bits zero, and AVYU order for all YUV formats (R5xx 10.6). The hardware's reaction to a reserved value is **unknown**, settled by an AMD document defining it.
+
+## Timing and ordering
+
+- **Global registers** (`TX_INVALTAGS`, `TX_PERF`) make the shader wait until the texture unit has flushed completely, on the order of a couple of hundred clocks in the worst case; minimise them.
+- **Stage registers** (everything per map) wait until that map is idle in the texture pipe before the write passes through, so rotating through the 16 sets avoids stalls.
+- Established as AMD text for the R5xx (10.3.2.3); **inferred** for the R300 and R350.
+
+## Revision differences
+
+R300 and R350: 16 maps, same registers. The public driver differs in the macro-tile switch threshold, which decides when a mipmap level of a macro-tiled texture falls back to micro tiling: `>=` on the R350 and `>` on the R300 (**software expectation**; [rule 2](../../software/linux-sn2/r300-inferred-rules.md#3-rule-2-the-samplers-macro-switch), [tiling](../../software/linux-sn2/r300-tiling.md#62-macro-switch-and-mip-levels)). R420: sampler differences in Mesa's texture state ([R420 delta](../../software/linux-sn2/r420-delta.md#35-texture-sampling)). R5xx: more formats and filter4 (10.1.2, 10.1.5), border-colour changes (10.1.6, 10.1.7), `POW2FIX2FLT` (10.1.8).
+
+## Pixel formats and arithmetic
+
+- **`TXFORMAT`** (R3xx page 52, established): 0 `8`, 1 `16`, 2 `4_4`, 3 `8_8`, 4 `16_16`, 5 `3_3_2`, 6 `5_6_5`, 7 `6_5_5`, 8 `11_11_10`, 9 `10_11_11`, 10 `4_4_4_4`, 11 `1_5_5_5`, 12 `8_8_8_8`, 13 `2_10_10_10`, 14 `16_16_16_16`, 15 to 17 reserved, 18 `Y8`, 19 `AVYU444`, 20 `VYUY422`, 21 `YVYU422`, 22 and 23 the MPEG 16-bit forms (implicitly signed), 24 to 26 16-bit float, 27 to 29 32-bit float, 30 `W24_FP`. Components are numbered right to left.
+- **How a texel becomes the shader's value** (signed bits, swizzle selects, gamma, YUV conversion): [formats section 4.3](../../software/linux-sn2/r300-formats.md#43-how-a-texel-becomes-the-shaders-value), block-compressed formats in [4.4](../../software/linux-sn2/r300-formats.md#44-block-compressed-formats), pitch and size bits in [4.5](../../software/linux-sn2/r300-formats.md#45-tx_format0-and-tx_format2-bits-that-go-with-a-format).
+- **Filter arithmetic.** Bilinear and trilinear weights and their precision are not published for the R3xx; the numbers of fractional bits and the rounding of the blend are **unknown**, settled by sampling a known texture at known fractions on silicon. `LOD_BIAS` is S4.5 in mipmap levels.
+
+## Algorithms
+
+- **Clamp and wrap:** the eight `CLAMP_*` modes above, applied per coordinate before the lookup; border modes blend toward or replace with `TX_BORDER_COLOR`.
+- **Mip level selection:** level of detail from derivatives plus `LOD_BIAS`, clamped to `MAX_MIP_LEVEL` and `NUM_LEVELS`; filtering between levels per `MIP_FILTER`.
+- **Address layout:** micro and macro tiling of the texture surface follow the tiling page ([layout](../../software/linux-sn2/r300-tiling.md#4-layout)).
+- **Chroma key:** compare each sample with the key; kill the pixel or zero the sample per `CHROMA_KEY_MODE`.
+
+## Errata and driver workarounds
+
+- **Border colour with non-square mipmaps** and **maximum image extents** changed in R5xx (10.1.3, 10.1.7); not R300 behaviour.
+- **MPEG formats** need the `SIGNED_COMP` bits set explicitly (R5xx 10.6).
+- No TX erratum is recorded for the R300 or R350 in public Linux or Mesa code beyond the macro-switch comparison above, which is a family difference rather than a workaround.
+
+## Board wiring
+
+Not applicable: the unit is inside the chip and has no pins.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | Unknown: AMD's R3xx default column is "none" for every texture field; would be settled by a register dump of an idle chip or an AMD document with defaults ([Reset values](#reset-values)) |
+| bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
+| interrupts | Not applicable: the unit raises no interrupt ([Interrupts, DMA and byte order](#interrupts-dma-and-byte-order)) |
+| DMA and descriptor formats | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |
+| byte order | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Timing and ordering](#timing-and-ordering) |
+| revision differences | [Revision differences](#revision-differences) |
+| software expectations | [What IRIX does](#what-irix-does) |
+| pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
+| board wiring | Not applicable: the unit is inside the chip and has no pins |
+
+Checklist: complete
