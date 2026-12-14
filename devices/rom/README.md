@@ -43,7 +43,7 @@ Register names in the "Linux name" columns are the public Linux names; names mar
 | reset values | [Reset and state after init](host-contract.md#reset-and-state-after-init) |
 | bring-up sequence | [What the ROM expects of its host](host-contract.md#what-the-rom-expects-of-its-host) |
 | interrupts | [Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing) |
-| DMA and descriptor formats | Not applicable: the ROM starts no bus-master transfer and has no descriptors ([Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing)) |
+| DMA and descriptor formats | Not applicable: the ROM's init path starts no bus-master transfer and the image has no descriptors ([Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing)) |
 | byte order | [Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing) |
 | error behaviour | [Error behaviour](host-contract.md#error-behaviour) |
 | timing and ordering | [Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing) |

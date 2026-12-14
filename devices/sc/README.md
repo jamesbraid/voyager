@@ -4,7 +4,7 @@ The scan converter (SC) of the R3xx-class FireGL chips (R300 in the FireGL X1, R
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md). The IRIX clip and scissor handling has its own full reading: [clip rectangles and the scissor](../../software/model-contract/r300-stream-clip-scissor.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -25,10 +25,10 @@ AMD's default column (**established** as AMD text, **inferred** for these boards
 
 ## What IRIX does
 
-- **Clip rule.** Eight routines write `SC_CLIP_RULE`: the submit routine `__R300DRMSubmitPM4` writes 0xfffe first when a submit has rectangles, 0xffff for a negative count and 0xffff last of every submit, followed by `SET_SCISSORS` ([writers](../../software/model-contract/r300-stream-clip-scissor.md#1-every-writer-of-sc_clip_rule)). **Established.**
-- **Clip rectangles and bias.** The submit routine programs the rectangles in window coordinates with a bias, 1440 or 1088 depending on the record word ([the bias](../../software/model-contract/r300-stream-clip-scissor.md#4-the-bias-1440-or-1088-and-what-the-record-word-is)); `SET_SCISSORS` is written with 0 and 0x1fff1fff ([scissors](../../software/model-contract/r300-stream-clip-scissor.md#3-the-3d-scissor-registers)). **Established.**
-- **Edge rule and screen door.** The state initialiser shadows `SC_EDGERULE` = 0x2da49525 under mask 0xc0000000 and `SC_SCREENDOOR` = 0xffffff ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). Mesa writes the same 0x2da49525; the point field decodes to 9. **Established** for the shadow value, **software expectation** for the meaning.
-- **Hyper-Z.** `__R300LoadContext` writes `SC_HYPERZ_EN`; `__R300FastZStencilClear` toggles it with `ZB_BW_CNTL` around a clear ([zb](../zb/README.md#what-irix-does)). **Established** for the routines read in part.
+- **Clip rule.** Eight routines write `SC_CLIP_RULE`: the submit routine `__R300DRMSubmitPM4` writes 0xfffe first when a submit has rectangles, 0xffff for a negative count and 0xffff last of every submit, followed by `SET_SCISSORS` ([writers](../../software/model-contract/r300-stream-clip-scissor.md#1-every-writer-of-sc_clip_rule)). **Software expectation.**
+- **Clip rectangles and bias.** The submit routine programs the rectangles in window coordinates with a bias, 1440 or 1088 depending on the record word ([the bias](../../software/model-contract/r300-stream-clip-scissor.md#4-the-bias-1440-or-1088-and-what-the-record-word-is)); `SET_SCISSORS` is written with 0 and 0x1fff1fff ([scissors](../../software/model-contract/r300-stream-clip-scissor.md#3-the-3d-scissor-registers)). **Software expectation.**
+- **Edge rule and screen door.** The state initialiser shadows `SC_EDGERULE` = 0x2da49525 under mask 0xc0000000 and `SC_SCREENDOOR` = 0xffffff ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). Mesa writes the same 0x2da49525; the point field decodes to 9. **Software expectation** for the shadow value, **software expectation** for the meaning.
+- **Hyper-Z.** `__R300LoadContext` writes `SC_HYPERZ_EN`; `__R300FastZStencilClear` toggles it with `ZB_BW_CNTL` around a clear ([zb](../zb/README.md#what-irix-does)). **Software expectation** for the routines read in part.
 
 ## Bring-up sequence and ordering
 

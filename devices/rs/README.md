@@ -4,7 +4,7 @@ The rasterizer (RS) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md). The fragment shader that consumes the results is [us](../us/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -24,7 +24,7 @@ AMD's default column (**established** as AMD text, **inferred** for these boards
 
 ## What IRIX does
 
-- **`RS_COUNT` and `RS_IP_0..7`** are written in the vertex-format block of `__R300UpdateHWState` (when its flag bit 0x100000 is clear); the same block writes the vertex size and output format ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Established** for the routines read.
+- **`RS_COUNT` and `RS_IP_0..7`** are written in the vertex-format block of `__R300UpdateHWState` (when its flag bit 0x100000 is clear); the same block writes the vertex size and output format ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Software expectation** for the routines read.
 - **`RS_INST_COUNT` and `RS_INST_*`** are written together with the fragment program: type-0 packets reach 0x4304 and 0x4330 (the route words of the public Linux and Mesa names `R300_RS_ROUTE_0`); the state initialiser does not zero-fill the table. **Inferred** (a constant scan of the packet writers and the command stream reading, [3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)); the values written were not decoded (**unknown**, settled by reading the routine that builds the fragment program's packets).
 - **Shader coupling.** The destination addresses in `RS_INST` and the fragment program's texture inputs must agree ([us](../us/README.md#what-irix-does), [shader formats](../../software/opengl/r300-shader-formats.md#fragment-shader-us-words)).
 
@@ -51,11 +51,11 @@ R300 and R350 carry the same RS registers in public code. R5xx adds shader model
 ## Pixel formats and arithmetic
 
 - **Colour formats** are the `COL_FMT` expansions above: fewer than four components are filled with 0 or 1 constants.
-- **Interpolation precision.** Texture coordinates are interpolated in a form the R3xx guide does not specify beyond `HIRES_EN` ("high resolution texture coordinate output when q is equal to 1") and `TX_OFFSET` (range-relative offset); the number of bits is **unknown**, settled by a published AMD document on the interpolator or a readback of a known gradient.
+- **Interpolation precision.** Texture coordinates are interpolated in a form the R3xx guide does not specify beyond `HIRES_EN` ("high resolution texture coordinate output when q is equal to 1") and `TX_OFFSET` (range-relative offset); the number of bits is **unknown**, settled by a published AMD document on the interpolator; no shipped software depends on the bit count.
 
 ## Algorithms
 
-Perspective-correct interpolation of colours and texture addresses per instruction, one `RS_INST` per output; texture addresses can be sampled at adjusted pixel centres (`TEX_ADJ`). The exact interpolation equations are not published for the R3xx; **unknown**.
+One `RS_INST` per output; texture addresses can be sampled at adjusted pixel centres (`TEX_ADJ`, R3xx table). That the interpolation is perspective-correct is **inferred** from the rasterizer's role (the tables name `W_EN` and `HIRES_EN` but state no equation); the exact interpolation equations are not published for the R3xx; **unknown**.
 
 ## Errata and driver workarounds
 

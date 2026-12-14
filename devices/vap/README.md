@@ -4,7 +4,7 @@ The vertex assembler and processor (VAP) is the front end of the R3xx-class Fire
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. `VAP_CNTL_STATUS` (0x2140) is carried by the display unit's tables ([layout](../display/bit-layouts.md#vertex-assembly-and-processing-vap)). The programme words and the vertex shader instruction set are on the [shader formats page](../../software/opengl/r300-shader-formats.md#vertex-shader-pvs-instruction-word). Shared facts (bring-up through the ring, interrupts, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -27,10 +27,10 @@ From AMD's default column (**established** as AMD text, **inferred** for these b
 
 ## What IRIX does
 
-- **Per draw.** `__R300UpdateHWState` writes `VAP_OUT_VTX_FMT_0` and `_1`, `VAP_VTX_SIZE`, `VAP_VTX_STATE_CNTL`, `VAP_CLIP_CNTL` and the status word at 0x2140; the state initialiser shadows `VAP_VTE_CNTL` as 0x43f (x, y, z scale and offset enables and the pre-multiplied formats) ([loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0), [initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Established.**
-- **Draws.** The draw packets build `VAP_VF_CNTL` words (a clear is one point: 0x10031 with an immediate vertex packet) and the vertex pointer packet 0x2f loads the array descriptions ([packets](../../software/model-contract/r300-stream-pm4-packets.md#3d_load_vbpntr-0x2f), [VF_CNTL word](../../software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word)). **Established** for the routines read.
-- **Vertex programmes** reach the PVS through the index and data registers by type-0 packets ([how they reach the PVS](../../software/opengl/r300-command-stream.md#vertex-programs-how-they-reach-the-pvs)); `VAP_PVS_CODE_CNTL_0..2` hold the first, last and constant-base fields. `VAP_PVS_VTX_TIMEOUT_REG` is written in the second state block. **Established** for the registers named; the programme words are on the shader page.
-- **Point sprites** use the vertex state index 0x406 (1030) with four floats on the data port ([points](../../software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule)). **Established** that the writes happen; the radius values were not decoded.
+- **Per draw.** `__R300UpdateHWState` writes `VAP_OUT_VTX_FMT_0` and `_1`, `VAP_VTX_SIZE`, `VAP_VTX_STATE_CNTL`, `VAP_CLIP_CNTL` and the status word at 0x2140; the state initialiser shadows `VAP_VTE_CNTL` as 0x43f (x, y, z scale and offset enables and the pre-multiplied formats) ([loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0), [initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Software expectation.**
+- **Draws.** The draw packets build `VAP_VF_CNTL` words (a clear is one point: 0x10031 with an immediate vertex packet) and the vertex pointer packet 0x2f loads the array descriptions ([packets](../../software/model-contract/r300-stream-pm4-packets.md#3d_load_vbpntr-0x2f), [VF_CNTL word](../../software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word)). **Software expectation** for the routines read.
+- **Vertex programmes** reach the PVS through the index and data registers by type-0 packets ([how they reach the PVS](../../software/opengl/r300-command-stream.md#vertex-programs-how-they-reach-the-pvs)); `VAP_PVS_CODE_CNTL_0..2` hold the first, last and constant-base fields. `VAP_PVS_VTX_TIMEOUT_REG` is written in the second state block. **Software expectation** for the registers named; the programme words are on the shader page.
+- **Point sprites** use the vertex state index 0x406 (1030) with four floats on the data port ([points](../../software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule)). **Software expectation** that the writes happen; the radius values were not decoded.
 - **Status word.** The per-draw loader writes `VAP_CNTL_STATUS` (0x2140), which holds `VC_SWAP`; the value was not decoded, so whether IRIX sets the vertex byte swap is **unknown** ([Byte order](#byte-order)).
 
 ## Bring-up sequence and ordering
@@ -60,7 +60,7 @@ R300 and R350: the VAP registers in the table. R350: four vertex engines. R420: 
 ## Pixel formats and arithmetic
 
 - **Input formats:** the `DATA_TYPE` and normalise table above; packed 10-bit values are 3 x 10 bits (bits 9:0, 19:10, 29:20, w = 1.0) and the 11/11/10 type is x 10:0, y 21:11, z 31:22. Established as AMD text.
-- **Vertex arithmetic:** IEEE single-precision floats in the PVS; the reciprocal engine and the viewport transform are separate units in the busy list. The PVS instruction word and its operations are on the [shader formats page](../../software/opengl/r300-shader-formats.md#vertex-shader-pvs-instruction-word); the exact rounding of the vector and scalar operations is **unknown**, settled by running the instructions against known operands on silicon.
+- **Vertex arithmetic:** the registers hold IEEE single-precision floats (R3xx table), and the PVS computes in single precision (**inferred**); the reciprocal engine and the viewport transform are separate units in the busy list. The PVS instruction word and its operations are on the [shader formats page](../../software/opengl/r300-shader-formats.md#vertex-shader-pvs-instruction-word); the exact rounding of the vector and scalar operations is **unknown**, settled by an AMD document defining the vertex ALU's rounding; no shipped software depends on it.
 
 ## Algorithms
 
@@ -71,7 +71,7 @@ R300 and R350: the VAP registers in the table. R350: four vertex engines. R420: 
 ## Errata and driver workarounds
 
 - **`PS3_VTX_FMT` and `PS3_TEX_SOURCE`** (R5xx 10.9.5): two register writes before a draw avoid hangs. R5xx only.
-- **`VAP_PVS_VTX_TIMEOUT_REG`** keeps its reset of 0xFFFFFFFF in Linux; IRIX writes it in the second state block (value not decoded).
+- **`VAP_PVS_VTX_TIMEOUT_REG`** has a default of 0xFFFFFFFF (R3xx guide); IRIX writes it in the second state block (value not decoded), so what IRIX changes it to is **unknown**.
 - **Short vertex programmes.** Mesa pads a programme to at least four instructions with NOPs on the R3xx because a shorter one "can hard-lock r3xx GPUs" (Mesa comment; **software expectation**, `r3xx_vertprog.c`, [R420 delta](../../software/linux-sn2/r420-delta.md#31-vertex-program-pvs)). The R420 needs no padding.
 - No other VAP erratum is recorded for the R300 or R350 in public Linux or Mesa code.
 

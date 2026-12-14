@@ -8,7 +8,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Software expectation** m
 
 ## What IRIX does
 
-**Established** for the shipped software: no routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches `AIC_*` or `AGP_CNTL` by a constant offset. The X module parks the aperture: the AGP-init stub in `R200DRIScreenInit` sets the two aperture words to size 0 and base -1, so `AGP_BASE` and `MC_AGP_LOCATION` become 0xffffffff. Every buffer the card reads is made reachable with `pciio_dma_addr` and used by its bus address ([onyx4-bus-attach.md](../../software/kernel/onyx4-bus-attach.md#verdict), [r300-kernel-dma.md](../../software/kernel/r300-kernel-dma.md#short-answers)). Accesses through computed offsets were not traced, so a use through a computed register address is not excluded for the kernel object. The registers below therefore describe the chip for a guest that uses them, not what IRIX does.
+**Software expectation** for the shipped software: no routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches `AIC_*` or `AGP_CNTL` by a constant offset. The X module parks the aperture: the AGP-init stub in `R200DRIScreenInit` sets the two aperture words to size 0 and base -1, so `AGP_BASE` and `MC_AGP_LOCATION` become 0xffffffff. Every buffer the card reads is made reachable with `pciio_dma_addr` and used by its bus address ([onyx4-bus-attach.md](../../software/kernel/onyx4-bus-attach.md#verdict), [r300-kernel-dma.md](../../software/kernel/r300-kernel-dma.md#short-answers)). Accesses through computed offsets were not traced, so a use through a computed register address is not excluded for the kernel object. The registers below therefore describe the chip for a guest that uses them, not what IRIX does.
 
 ## Enabling the PCI GART
 
@@ -18,17 +18,17 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Software expectation** m
 
 - **Table.** A single-level table in host memory of 32-bit entries, one per 4 KB page of the range, so its size is the number of 4 KB pages in the range times 4 bytes (**software expectation**, `r100_pci_gart_init`, `radeon_gart_table_ram_alloc`: the R1xx to R3xx chips need the table in system memory). Entry i holds the bus address of page i, stored with a little-endian 32-bit store and no flag bits (`r100_pci_gart_get_page_entry` returns the address unchanged and `r100_pci_gart_set_page` stores its low 32 bits). The table's alignment and what bits 11:0 of an entry mean are **unknown**; Linux writes them as zero and an AMD register reference for these registers would settle them.
 - **Lookup.** **Inferred** from how Linux places the range: the page index is the offset of the request from `AIC_LO_ADDR` in 4 KB units, and a translated request goes to the entry's bus address plus the offset in the page. Linux sets `AIC_LO_ADDR` equal to the start of its GTT and `AIC_HI_ADDR` to its end.
-- **AGP aperture form.** For a window set by `MC_AGP_LOCATION` and `AGP_BASE`, the AMD M56 reference states that the address sent on is the requested address minus the window start plus `AGP_BASE`, with the start on a 4 MB boundary and `AGP_BASE` bits 21:0 zero; a start above the top makes the window non-existent and all addresses go to the PCI or frame buffer side. **Established** for M56 and RS690, **inferred** for R300 and R350 (same fields, same Linux code). The rule for an overlap of the window and the frame-buffer range is **unknown**, and so is the effect of the AGP command enable bit on the card ([r300-inferred-rules.md](../../software/linux-sn2/r300-inferred-rules.md#9-rule-8-the-gtt-address-decode)).
+- **AGP aperture form.** For a window set by `MC_AGP_LOCATION` and `AGP_BASE`, the AMD M56 reference (page 2-3) states that the address sent on is the requested address minus the window start plus `AGP_BASE`, with the start on a 4 MB boundary and `AGP_BASE` bits 21:0 zero; a start above the top makes the window non-existent and all addresses go to the PCI or frame buffer side. **Established** for M56 and RS690, **inferred** for R300 and R350 (same fields, same Linux code). The rule for an overlap of the window and the frame-buffer range is **unknown**, and so is the effect of the AGP command enable bit on the card ([r300-inferred-rules.md](../../software/linux-sn2/r300-inferred-rules.md#9-rule-8-the-gtt-address-decode)).
 
 ## Reset values
 
-**Unknown**: no source read states a reset value for `AGP_CNTL` or any `AIC_*` register, and IRIX never reads them. Linux reads `AIC_CNTL` before setting bits, so it does not assume a value. Would be settled by an AMD register reference that lists these registers with a default column (the R3xx and R5xx guides have none), or by Linux or another driver that writes them unconditionally on a freshly reset chip.
+**Unknown**: no source read states a reset value for `AGP_CNTL` or any `AIC_*` register, and IRIX never reads them. Linux reads `AIC_CNTL` before setting bits, so it does not assume a value. The AMD references held (R3xx, R5xx Acceleration rev 1.5, M56 rev 0.03o, RS690 rev 3.00o) list none of `AGP_CNTL`, `AIC_CNTL`, `AIC_PT_BASE`, `AIC_LO_ADDR` or `AIC_HI_ADDR`. Would be settled by an AMD reference for the R300 with a default column, or by Linux or another driver that writes them unconditionally on a freshly reset chip.
 
 ## Interrupts and DMA
 
 The GART raises no interrupt of its own: no `GEN_INT_STATUS` source belongs to it (the sources are listed in [interrupts-and-waits.md](../display/interrupts-and-waits.md#a-interrupt-sources-and-acknowledge)).
 
-The table is read by the chip as a bus master. The R300 and R350 translate card addresses toward host memory through this table; the card's own memory is not translated. The R420 PCI Express parts (R423, RV410) use a different PCI Express GART through an indirect register port and are not covered here ([r350-r420-delta.md](../display/r350-r420-delta.md#r420-over-r300)). Descriptor formats beyond the table entry above do not exist.
+The table is read by the chip as a bus master. The R300 and R350 translate card addresses toward host memory through this table; the card's own memory is not translated (**software expectation**, Linux `r100_pci_gart_*` and its memory-controller set-up; no AMD text for these registers). The R420 PCI Express parts (R423, RV410) use a different PCI Express GART through an indirect register port and are not covered here (**software expectation**; [r350-r420-delta.md](../display/r350-r420-delta.md#r420-over-r300)). Descriptor formats beyond the table entry above do not exist.
 
 ## Byte order
 
@@ -43,14 +43,14 @@ The table is read by the chip as a bus master. The R300 and R350 translate card 
 
 - R300 and R350 share these registers and the Linux code path; R350 changes nothing here (**software expectation**, `radeon_asic.c` gives both the same ASIC table). R420 adds a PCI Express variant on other register ports.
 - Linux sets bits 19:17 of `AGP_CNTL` (0x000e0000) as a "workaround some hw issues" for chips older than R200 only, so it does not apply to R300 or R350 (**software expectation**, `radeon_agp.c`).
-- Nothing in the shipped IRIX software is a workaround for these registers, because none touches them.
+- No shipped IRIX software is a workaround for these registers: none reaches them by a constant offset.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
-| register map | [Enabling the PCI GART](#enabling-the-pci-gart) |
-| reset values | Unknown: no source states a reset value for any register here ([Reset values](#reset-values)); would be settled by an AMD register reference with a default column for the unit, or a driver that writes them unconditionally on a freshly reset chip |
+| register map | [registers.md](registers.md) (bit meanings in [Enabling the PCI GART](#enabling-the-pci-gart)) |
+| reset values | Unknown: no held AMD document lists these registers and no source states a reset value ([Reset values](#reset-values)); would be settled by an AMD reference for the R300 with a default column, or a driver that writes them unconditionally on a freshly reset chip |
 | bring-up sequence | [Enabling the PCI GART](#enabling-the-pci-gart) |
 | interrupts | Not applicable: no interrupt source of `GEN_INT_STATUS` belongs to the GART ([Interrupts and DMA](#interrupts-and-dma)) |
 | DMA and descriptor formats | [Table format and address translation](#table-format-and-address-translation) |

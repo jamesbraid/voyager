@@ -4,7 +4,7 @@ The setup unit (SU) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. `SU_REG_DEST` (0x42c8) is carried by the [pipes](../pipes/README.md) unit; it is described here because the broadcast rule governs every register of this and the neighbouring blocks. Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -35,7 +35,7 @@ How this broadcast steers the per-pipe Z-pass counters and the Hi-Z RAM is on th
 
 ## What IRIX does
 
-- **Loaders.** `__R300UpdateHWState` writes `SU_POLY_OFFSET_ENABLE` and `SU_CULL_MODE` from shadow words and, when the enable shadow has bit 0 or 1 set, the four polygon-offset registers; `__R300LoadContext` writes `SU_DEPTH_OFFSET` and the rest ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Established** for the routines read.
+- **Loaders.** `__R300UpdateHWState` writes `SU_POLY_OFFSET_ENABLE` and `SU_CULL_MODE` from shadow words and, when the enable shadow has bit 0 or 1 set, the four polygon-offset registers; `__R300LoadContext` writes `SU_DEPTH_OFFSET` and the rest ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Software expectation** for the routines read.
 - **Pipe select.** `__R300ResolveMultisampledColorBuffer` writes `SU_REG_DEST`; the values it writes were not decoded (**unknown**, settled by reading that routine's packet words). No constant-offset write to `SU_REG_DEST` exists at attach or in the CP start-up ([bring-up](../cp/README.md#bring-up-through-the-command-processor)).
 - **Polygon offset values** in the IRIX stream come from GL's `glPolygonOffset`; the per-draw conversion and any units in the shadow words are in the state loader reading.
 - **Not used:** `SU_TEX_WRAP` has no driver site in the kernel object or X module; whether the GL module writes it is **unknown**, settled by scanning that module for stores to 0x42a0.
@@ -62,14 +62,14 @@ R300 and R350 carry the same SU registers in public code. R420 writes `SU_REG_DE
 
 ## Pixel formats and arithmetic
 
-- **Depth path.** Depth is scaled by `SU_DEPTH_SCALE` and offset by `SU_DEPTH_OFFSET` "before conversion to FXP", and the polygon offset is applied after the Z scale and offset in the range 0 to 2^24-1. Established as AMD text for the order and the range; the rounding of the final float-to-fixed conversion is **unknown** (no AMD text), settled by reading back a known depth from a chip.
+- **Depth path.** Depth is scaled by `SU_DEPTH_SCALE` and offset by `SU_DEPTH_OFFSET` "before conversion to FXP", and the polygon offset is applied after the Z scale and offset in the range 0 to 2^24-1. Established as AMD text for the order and the range; the rounding of the final float-to-fixed conversion is **unknown** (no AMD text), settled by an AMD document defining the conversion; no shipped software depends on it.
 - **Polygon offset formula.** AMD says the scale applies to a slope computed in subpixels and the offset is added; that the result is `scale * slope + offset` is **inferred** from that text and the GL definition. The exact slope measure (the larger of the two gradients or their magnitude) is **unknown** from the R3xx text, settled by an AMD document defining the set-up unit's slope.
 
 ## Algorithms
 
-- **Face determination:** cross product of the screen-space edges, XOR `FACE`.
-- **Cylindrical wrap:** per coordinate, interpolate across the shorter path when the bit is set.
-- **Broadcast select:** one bit per pipe, applied to every following register write and read until changed.
+- **Face determination:** the sign of the cross product XORed with `FACE` (R3xx table); that the cross product is of the screen-space edges is **inferred**.
+- **Cylindrical wrap:** per coordinate, interpolate across the shorter path when the bit is set (**inferred** from the name, as above).
+- **Broadcast select:** one bit per pipe, applied to every following register write and read until changed (R3xx table: "register read/write"; that it persists is **inferred**).
 
 ## Errata and driver workarounds
 

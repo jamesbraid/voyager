@@ -4,7 +4,7 @@ The texture unit (TX) of the R3xx-class FireGL chips (R300 in the FireGL X1, R35
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Texel formats, tiling and the sampler rules have their own pages: [formats](../../software/linux-sn2/r300-formats.md#4-textures) and [tiling](../../software/linux-sn2/r300-tiling.md#6-textures). Shared facts (bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md); the shader that issues the lookups is [us](../us/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -20,7 +20,7 @@ The groups in [registers.toml](registers.toml) are the global pair and the eight
 
 ## Reset values
 
-The R3xx default column for every TX field is "none": no reset value is stated. **Unknown**, settled by a register dump of an idle chip or an AMD document with defaults. Drivers write every field before use; IRIX zero-fills `TX_FILTER0` (16 words at 0x4400) and writes `TX_INVALTAGS` at initialisation ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)).
+The R3xx default column for every TX field is "none": no reset value is stated. **Unknown**, settled by an AMD document with defaults or a published register dump of a freshly reset chip. Drivers write every field before use; IRIX zero-fills `TX_FILTER0` (16 words at 0x4400) and writes `TX_INVALTAGS` at initialisation ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)).
 
 ## What IRIX does
 
@@ -47,18 +47,18 @@ No register reports an error. Documented rules: a `TXFORMAT` of 15 to 17 is rese
 
 ## Revision differences
 
-R300 and R350: 16 maps, same registers. The public driver differs in the macro-tile switch threshold, which decides when a mipmap level of a macro-tiled texture falls back to micro tiling: `>=` on the R350 and `>` on the R300 (**software expectation**; [rule 2](../../software/linux-sn2/r300-inferred-rules.md#3-rule-2-the-samplers-macro-switch), [tiling](../../software/linux-sn2/r300-tiling.md#62-macro-switch-and-mip-levels)). R420: sampler differences in Mesa's texture state ([R420 delta](../../software/linux-sn2/r420-delta.md#35-texture-sampling)). R5xx: more formats and filter4 (10.1.2, 10.1.5), border-colour changes (10.1.6, 10.1.7), `POW2FIX2FLT` (10.1.8).
+R300 and R350: 16 maps, same registers. The public driver differs in the macro-tile switch threshold, which decides when a mipmap level of a macro-tiled texture falls back to micro tiling: `>=` on the R350 and `>` on the R300 (**software expectation**; [rule 2](../../software/linux-sn2/r300-inferred-rules.md#3-rule-2-the-samplers-macro-switch), [tiling](../../software/linux-sn2/r300-tiling.md#62-macro-switch-and-mip-levels)). R4xx re-ordered the LOD clamp and bias (R5xx 1.4), so the "added before the clamp" order above is the R300's, from the R3xx table. R420: sampler differences in Mesa's texture state ([R420 delta](../../software/linux-sn2/r420-delta.md#35-texture-sampling)). R5xx: more formats and filter4 (10.1.2, 10.1.5), border-colour changes (10.1.6, 10.1.7), `POW2FIX2FLT` (10.1.8).
 
 ## Pixel formats and arithmetic
 
 - **`TXFORMAT`** (R3xx page 52, established): 0 `8`, 1 `16`, 2 `4_4`, 3 `8_8`, 4 `16_16`, 5 `3_3_2`, 6 `5_6_5`, 7 `6_5_5`, 8 `11_11_10`, 9 `10_11_11`, 10 `4_4_4_4`, 11 `1_5_5_5`, 12 `8_8_8_8`, 13 `2_10_10_10`, 14 `16_16_16_16`, 15 to 17 reserved, 18 `Y8`, 19 `AVYU444`, 20 `VYUY422`, 21 `YVYU422`, 22 and 23 the MPEG 16-bit forms (implicitly signed), 24 to 26 16-bit float, 27 to 29 32-bit float, 30 `W24_FP`. Components are numbered right to left.
 - **How a texel becomes the shader's value** (signed bits, swizzle selects, gamma, YUV conversion): [formats section 4.3](../../software/linux-sn2/r300-formats.md#43-how-a-texel-becomes-the-shaders-value), block-compressed formats in [4.4](../../software/linux-sn2/r300-formats.md#44-block-compressed-formats), pitch and size bits in [4.5](../../software/linux-sn2/r300-formats.md#45-tx_format0-and-tx_format2-bits-that-go-with-a-format).
-- **Filter arithmetic.** Bilinear and trilinear weights and their precision are not published for the R3xx; the numbers of fractional bits and the rounding of the blend are **unknown**, settled by sampling a known texture at known fractions on silicon. `LOD_BIAS` is S4.5 in mipmap levels.
+- **Filter arithmetic.** The R3xx guide gives no weight precision. The R5xx guide (10.1.4, printed page 130) says the R520 has 6 bits of trilinear precision and the R420 had 5; the R300 and R350 figure is not stated and the rounding of the blend is not published, so both are **unknown** (the R420 figure is an **inferred** upper hint at best), settled by a published AMD document on the sampler; no shipped software depends on the exact bits. `LOD_BIAS` is S4.5 in mipmap levels.
 
 ## Algorithms
 
-- **Clamp and wrap:** the eight `CLAMP_*` modes above, applied per coordinate before the lookup; border modes blend toward or replace with `TX_BORDER_COLOR`.
-- **Mip level selection:** level of detail from derivatives plus `LOD_BIAS`, clamped to `MAX_MIP_LEVEL` and `NUM_LEVELS`; filtering between levels per `MIP_FILTER`.
+- **Clamp and wrap:** the eight `CLAMP_*` modes above, applied per coordinate (R3xx table); that this happens before the lookup, and how the border modes blend toward or replace with `TX_BORDER_COLOR`, is **inferred** from the mode names.
+- **Mip level selection:** `LOD_BIAS` is added to the computed LOD before it is clamped (R3xx table); how the LOD is computed from the coordinates is not published (**unknown**); the clamp is to `MAX_MIP_LEVEL` and `NUM_LEVELS` (**inferred** from their descriptions); filtering between levels per `MIP_FILTER`.
 - **Address layout:** micro and macro tiling of the texture surface follow the tiling page ([layout](../../software/linux-sn2/r300-tiling.md#4-layout)).
 - **Chroma key:** compare each sample with the key; kill the pixel or zero the sample per `CHROMA_KEY_MODE`.
 
@@ -77,7 +77,7 @@ Not applicable: the unit is inside the chip and has no pins.
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | Unknown: AMD's R3xx default column is "none" for every texture field; would be settled by a register dump of an idle chip or an AMD document with defaults ([Reset values](#reset-values)) |
+| reset values | Unknown: AMD's R3xx default column is "none" for every texture field; would be settled by an AMD document with defaults or a published register dump of a freshly reset chip ([Reset values](#reset-values)) |
 | bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
 | interrupts | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) (the unit has no interrupt source of its own; the chip-wide sources are in [cp interrupts](../cp/README.md#interrupts)) |
 | DMA and descriptor formats | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |

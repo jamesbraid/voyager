@@ -4,7 +4,7 @@ The fragment shader (US) of the R3xx-class FireGL chips (R300 in the FireGL X1, 
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Instruction word layouts and the fragment arithmetic have their own pages: [shader formats](../../software/opengl/r300-shader-formats.md#fragment-shader-us-words) and [fp24](../../software/linux-sn2/r300-fp24.md). Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md). The units on either side are [rs](../rs/README.md) (inputs) and [tx](../tx/README.md) (texture reads).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -21,13 +21,13 @@ The 18 register groups in [registers.toml](registers.toml) come from the R3xx re
 
 ## Reset values
 
-AMD's default column (**established** as AMD text, **inferred** for these boards): every field is 0x0, including the code memory fields. The instruction memories and constants have no stated power-on contents; reading an unwritten entry is **unknown**, settled by a register dump of an idle chip.
+AMD's default column (**established** as AMD text, **inferred** for these boards): every field is 0x0, including the code memory fields. The instruction memories and constants have no stated power-on contents; reading an unwritten entry is **unknown**, settled by an AMD document stating the power-on contents; the drivers write every entry they use.
 
 ## What IRIX does
 
-- **State initialiser.** `__R300InitRegs` zero-fills `US_TEX_INST` (32 words at 0x4620), the ALU banks (256 words from 0x46c0) and the constants (128 words from 0x4c00), and shadows the colour output formats; `US_OUT_FMT` shadow is 0x1b0f ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Established.**
-- **Programmes.** The pixel shader routines write `US_CONFIG` (3 registers), `US_CODE_ADDR_0..3`, the ALU and texture instruction memories and the constants through type-0 packets ([3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states), [fragment programs](../../software/opengl/r300-command-stream.md#fragment-programs-how-they-reach-the-us-block)). **Established** for the writers read; `US_W_FMT` and `US_CODE_BANK` at 0x46b4 and 0x46b8 are written by the stream too.
-- **Not used:** the 512-instruction banks and the extended ALU addresses (R420 only) are absent from the IRIX stream ([R420 delta](../../software/linux-sn2/r420-delta.md#32-fragment-code-and-the-512-instruction-banks)).
+- **State initialiser.** `__R300InitRegs` zero-fills `US_TEX_INST` (32 words at 0x4620), the ALU banks (256 words from 0x46c0) and the constants (128 words from 0x4c00), and shadows the colour output formats; `US_OUT_FMT` shadow is 0x1b0f ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Software expectation.**
+- **Programmes.** The pixel shader routines write `US_CONFIG` (3 registers), `US_CODE_ADDR_0..3`, the ALU and texture instruction memories and the constants through type-0 packets ([3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states), [fragment programs](../../software/opengl/r300-command-stream.md#fragment-programs-how-they-reach-the-us-block)). **Software expectation** for the writers read; single writes at 0x46b4 (`US_W_FMT`) and 0x46b8 (`US_CODE_BANK` in the public names) are in the stream too (**inferred**, constant scan).
+- **512-instruction banks.** `US_CODE_BANK`, `US_CODE_EXT` and `US_ALU_EXT_ADDR` are R420 registers in Linux and Mesa ([R420 delta](../../software/linux-sn2/r420-delta.md#32-fragment-code-and-the-512-instruction-banks), a page about the public stack only). Whether IRIX programs them is **unknown**: the program loader's constant scan finds a single write at 0x46b8, the offset of `US_CODE_BANK`, and the value was not decoded (settled by reading that routine's packet words).
 
 ## Bring-up sequence and ordering
 
@@ -52,7 +52,7 @@ R300 and R350: 64 ALU instructions and 32 texture instructions in the AMD tables
 ## Pixel formats and arithmetic
 
 - **Output formats** `OUT_FMT`: 0 four 8-bit components, 1 four 10-bit, 2 10-bit gamma, 3 to 5 one, two or four 16-bit integers, 6 and 7 16-bit MPEG, 8 two 4-bit, 9 3-3-2, 10 6-5-6, 11 and 12 11-11-10 and 10-11-11, 13 2-10-10-10, 16 to 18 one, two and four 16-bit floats (S10E5), 19 to 21 one, two and four 32-bit floats (S23E8). Established as AMD text; how they pair with the colour buffer formats is in [formats](../../software/linux-sn2/r300-formats.md#22-us_out_fmt_0-to-us_out_fmt_3-0x46a4-to-0x46b0).
-- **ALU precision.** Constants are 24 bits (`KR`, `KG`, `KB`, `KA` bits 23:0, an S16E7 float, **inferred** from Mesa's `pack_float24`: sign bit 23, exponent 22:16 bias 63, 16-bit mantissa truncated); the ALU computes in this "fp24" format. No AMD document gives the rounding or special-value rules: the measured behaviour of an R300 (add truncates, subtract has no guard bit, multiply error in about [-0.989, +0.125] ulp) is on the [fp24 page](../../software/linux-sn2/r300-fp24.md#3-rounding-and-arithmetic), rated observed from published measurements. An exact bit match is **unknown**; settled by running the ALU instructions on silicon against a known set of operands.
+- **ALU precision.** Constants are 24 bits (`KR`, `KG`, `KB`, `KA` bits 23:0, an S16E7 float, **inferred** from Mesa's `pack_float24`: sign bit 23, exponent 22:16 bias 63, 16-bit mantissa truncated); the ALU computes in this "fp24" format. No AMD document gives the rounding or special-value rules: the measured behaviour of an R300 (add truncates, subtract has no guard bit, multiply error in about [-0.989, +0.125] ulp) is on the [fp24 page](../../software/linux-sn2/r300-fp24.md#3-rounding-and-arithmetic), rated observed from published measurements. An exact bit match is **unknown**; settled by an AMD document defining the ALU's rounding and special values; no shipped software depends on the exact bits.
 
 ## Algorithms
 

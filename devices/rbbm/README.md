@@ -6,8 +6,8 @@ The register map is [registers.toml](registers.toml), graded inferred because na
 
 ## What IRIX does
 
-- **`ISYNC_CNTL` (0x1724).** **Established** as a store (a constant-offset write in the inventory, [mmio.jsonl](../../generated/inventory/mmio.jsonl)): the X module's command-processor initialisation (`FGLInitCP`, 0x42c4c0) writes the value 3 (`li` at 0x42c660, store at 0x42c664) with a register write, not a ring packet ([bit-layouts.md](../display/bit-layouts.md#registers-read-in-full), the 0x1724 entry). Nothing reads it back or changes it. The two bits set are, by the public names, `ANY2D_IDLE3D` (bit 0) and `ANY3D_IDLE2D` (bit 1) (**software expectation**); that they make 3D work wait for 2D idle and the reverse is **inferred** from the names only.
-- **`RBBM_GUICNTL` (0x172c).** No routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches it by a constant offset (**established** for the constant-offset scan; computed offsets were not traced). Linux defines the register and does not use it.
+- **`ISYNC_CNTL` (0x1724).** **Software expectation** as a store (a constant-offset write in the inventory, [mmio.jsonl](../../generated/inventory/mmio.jsonl)): the X module's command-processor initialisation (`FGLInitCP`, 0x42c4c0) writes the value 3 (`li` at 0x42c660, store at 0x42c664) with a register write, not a ring packet ([bit-layouts.md](../display/bit-layouts.md#registers-read-in-full), the 0x1724 entry). Nothing reads it back or changes it. The two bits set are, by the public names, `ANY2D_IDLE3D` (bit 0) and `ANY3D_IDLE2D` (bit 1) (**software expectation**); that they make 3D work wait for 2D idle and the reverse is **inferred** from the names only.
+- **`RBBM_GUICNTL` (0x172c).** No routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches it by a constant offset (**software expectation** for the constant-offset scan; computed offsets were not traced). Linux defines the register and does not use it.
 - **Status and reset registers the unit leaves to the display unit.** `RBBM_STATUS` (0xe40) and `RBBM_SOFT_RESET` (0xf0): [layouts](../display/bit-layouts.md#voyagerrbbm_status-at-0xe40) and [reset sequence](../display/board-attachment.md#display-control).
 
 ## Register map
@@ -17,7 +17,7 @@ The register map is [registers.toml](registers.toml), graded inferred because na
 
 ## Reset values
 
-**Unknown** for both registers: no AMD document or code read states a default, and IRIX writes `ISYNC_CNTL` without reading it first. Would be settled by an AMD register reference with a default column for the R3xx RBBM block (the AMD R3xx 3D Register Reference covers the 3D block only; the R5xx Acceleration guide lists `ISYNC_CNTL` for a later chip), or by a published register dump of an idle R3xx chip.
+**Unknown** for both registers: no AMD document or code read states a default, and IRIX writes `ISYNC_CNTL` without reading it first. The R3xx 3D Register Reference covers the 3D block only; the R5xx Acceleration guide (rev 1.5) names both registers once, in the host-request note in 10.1.14, with no default; M56 and RS690 list neither. Would be settled by an AMD register reference for the R3xx RBBM block with a default column, or by a published register dump of an idle R3xx chip.
 
 ## Bring-up sequence and ordering
 
@@ -27,7 +27,7 @@ The register map is [registers.toml](registers.toml), graded inferred because na
 
 ## Byte order, DMA and interrupts
 
-Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here; IRIX leaves it at its reset value, which is **unknown** (see above). The unit has no DMA or descriptors. The one interrupt tied to engine idleness is `GUI_IDLE` (bit 19 of `GEN_INT_CNTL` and `GEN_INT_STATUS`) in the public headers (**software expectation**: Linux defines it and never enables it); IRIX never enables it and polls `RBBM_STATUS` instead ([polled waits](../display/interrupts-and-waits.md#polled-waits)). Which block raises it is **unknown**; would be settled by AMD's R3xx register reference text for that bit.
+Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). By its name `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here (**software expectation**). IRIX makes no constant-offset write to the register, so its value is whatever reset or firmware left, **unknown** (see above). The unit has no DMA or descriptors. The one interrupt tied to engine idleness is `GUI_IDLE` (bit 19 of `GEN_INT_CNTL` and `GEN_INT_STATUS`) in the public headers (**software expectation**: Linux defines it and never enables it); IRIX never enables it and polls `RBBM_STATUS` instead ([polled waits](../display/interrupts-and-waits.md#polled-waits)). Which block raises it is **unknown**; would be settled by AMD's R3xx register reference text for that bit.
 
 ## Error behaviour
 
@@ -35,14 +35,14 @@ No register here signals an error. The only failure shape is a wait that never e
 
 ## Revision differences and errata
 
-R300 and R350 carry the same registers in the public code. The R5xx headers keep `ISYNC_CNTL` at the same offset (Linux `rv515d.h`). **Software expectation.** No erratum or driver workaround is recorded for either register.
+R300 and R350 carry the same registers in the public code. The R5xx headers keep `ISYNC_CNTL` at the same offset (Linux `rv515d.h`). **Software expectation.** The R5xx guide (10.1.14, **inferred** for the R300) says that before the R5xx, host requests in the 0x1400 to 0x1eff and 0x2000 to 0xffff ranges were queued, and that `ISYNC_CNTL`, `RBBM_GUICNTL` and `WAIT_UNTIL` can be programmed only through queued requests; from the R5xx a host write cannot program them. That is why IRIX's plain register write of `ISYNC_CNTL` is expected to work on the R300 and R350. No erratum or driver workaround is recorded for either register.
 
 ## Behaviour checklist
 
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | Unknown: no default is stated for `RBBM_GUICNTL` or `ISYNC_CNTL` and IRIX writes the latter blind ([Reset values](#reset-values)); would be settled by an AMD register reference with a default column for the R3xx RBBM block, or a published register dump of an idle R3xx chip |
+| reset values | Unknown: no held AMD document states a default for `RBBM_GUICNTL` or `ISYNC_CNTL` and IRIX writes the latter blind ([Reset values](#reset-values)); would be settled by an AMD register reference with a default column for the R3xx RBBM block, or a published register dump of an idle R3xx chip |
 | bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
 | interrupts | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts) (the `GUI_IDLE` bit and why IRIX does not use it) |
 | DMA and descriptor formats | Not applicable: no bus mastering and no descriptors ([Byte order, DMA and interrupts](#byte-order-dma-and-interrupts)) |

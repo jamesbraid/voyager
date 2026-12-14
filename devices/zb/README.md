@@ -4,7 +4,7 @@ The Z buffer unit (ZB) of the R3xx-class FireGL chips (R300 in the FireGL X1, R3
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. The Hi-Z RAM, Z-pass counter and bandwidth registers (`ZB_BW_CNTL`, `ZB_HIZ_*`, `ZB_ZPASS_*`) are carried by the [pipes](../pipes/README.md) unit and described here too, because they belong to this block. Shared facts (bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md). Compression, tiling and the Z formats have their own pages: [engine facts, compression](../../software/model-contract/r300-engine-facts.md#4-compression-hyper-z-z-mask-and-colour-mask), [tiling, depth](../../software/linux-sn2/r300-tiling.md#5-depth), [formats, Z buffer](../../software/linux-sn2/r300-formats.md#3-z-buffer).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it, or a whole IRIX routine was read. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -13,7 +13,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD'
 - **Position in the pipe.** `ZB_ZTOP` (0x4f14): 1 puts Z at the top (after the scan converter, so rejected quads never reach the shader), 0 at the bottom (after the fog unit). Established.
 - **Cache.** `ZB_ZCACHE_CTLSTAT` (0x4f18): `ZC_FLUSH` (0) writes dirty lines, `ZC_FREE` (1) invalidates tags, both together purge; both are sticky and clear themselves; `ZC_BUSY` (31) is described as unused. Established.
 - **Bandwidth.** `ZB_BW_CNTL` (0x4f1c): `HIZ_ENABLE` (0), `HIZ_MIN` (1: update Hi-Z with the minimum, else maximum), `FAST_FILL` (2: use `ZB_DEPTHCLEARVALUE` for blocks whose mask says clear), `RD_COMP_ENABLE` (3), `WR_COMP_ENABLE` (4), `ZB_CB_CLEAR` (5: the Z buffer helps the colour buffer clear part of a region). Established.
-- **Z mask RAM** (`ZB_ZMASK_OFFSET` 0x4f30, `_PITCH` 0x4f34, `_WRINDEX` 0x4f38, `_DWORD` 0x4f3c, `_RDINDEX` 0x4f40): names and offsets are from Mesa only; no AMD document describes them. **Software expectation**; the register contents and index behaviour are **unknown**, settled by an AMD document or a register dump after a Z-mask clear.
+- **Z mask RAM** (`ZB_ZMASK_OFFSET` 0x4f30, `_PITCH` 0x4f34, `_WRINDEX` 0x4f38, `_DWORD` 0x4f3c, `_RDINDEX` 0x4f40): names and offsets are from Mesa only; no AMD document describes them. **Software expectation**; the register contents and index behaviour are **unknown**, settled by an AMD document describing the Z mask RAM.
 
 ## Register map
 
@@ -21,14 +21,14 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD'
 
 ## Reset values
 
-AMD's default column (**established** as AMD text, **inferred** for these boards): every ZB field is 0x0, including `ZB_BW_CNTL`, `ZB_HIZ_*`, `ZB_ZPASS_DATA` and `ZB_ZPASS_ADDR`. The Z mask registers have no stated default (**unknown**). The contents of the Hi-Z RAM, Z mask RAM and Z cache at reset are not stated (**unknown**), settled by reading them on an idle chip. A value read after the IRIX 3D stack has run is not a reset value.
+AMD's default column (**established** as AMD text, **inferred** for these boards): every ZB field is 0x0, including `ZB_BW_CNTL`, `ZB_HIZ_*`, `ZB_ZPASS_DATA` and `ZB_ZPASS_ADDR`. The Z mask registers have no stated default (**unknown**). The contents of the Hi-Z RAM, Z mask RAM and Z cache at reset are not stated (**unknown**), settled by an AMD document stating the power-on contents of these memories. A value read after the IRIX 3D stack has run is not a reset value.
 
 ## What IRIX does
 
-- **State initialiser** `__R300InitRegs` shadows `ZB_CNTL` as 0x10 (front/back stencil select) and `ZB_STENCILREFMASK` as 0xffff00 ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Established.**
+- **State initialiser** `__R300InitRegs` shadows `ZB_CNTL` as 0x10 (front/back stencil select) and `ZB_STENCILREFMASK` as 0xffff00 ([initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Software expectation.**
 - **Per draw** the loaders write `ZB_CNTL`, `ZB_ZSTENCILCNTL`, `ZB_STENCILREFMASK`, `ZB_ZTOP`, `ZB_ZCACHE_CTLSTAT`, `ZB_BW_CNTL` and `ZB_DEPTHCLEARVALUE`; `__R300LoadContext` writes `ZB_FORMAT`, `ZB_DEPTHOFFSET`, `ZB_DEPTHPITCH`, `ZB_ZMASK_OFFSET`, `ZB_ZMASK_PITCH`, the Hi-Z registers and the Z-pass pair in its list ([3D state](../../software/model-contract/r300-stream-3d-state.md#3-what-__r300loadcontext-writes-register-set-inferred)). **Inferred** for the Z-pass pair (a constant scan); the values were not decoded.
-- **Clears.** `__R300FastZStencilClear` writes `ZB_ZCACHE_CTLSTAT` = 3 before a Z-mask clear, clears bit 0 of `ZB_BW_CNTL` around the clear (shadow AND 0xfffffffe, then restored) and emits the clear-Z-mask (0x32) and optional clear-Hi-Z (0x37) packets ([clears](../../software/model-contract/r300-stream-3d-state.md#7-clears)). **Established** for the stores named.
-- **Memory.** The kernel splits the card's local memory into Z mask, Hi-Z, colour mask and visible and invisible frame-buffer regions ([compression](../../software/model-contract/r300-engine-facts.md#4-compression-hyper-z-z-mask-and-colour-mask)). **Established** as kernel behaviour.
+- **Clears.** `__R300FastZStencilClear` writes `ZB_ZCACHE_CTLSTAT` = 3 before a Z-mask clear, clears bit 0 of `ZB_BW_CNTL` around the clear (shadow AND 0xfffffffe, then restored) and emits the clear-Z-mask (0x32) and optional clear-Hi-Z (0x37) packets ([clears](../../software/model-contract/r300-stream-3d-state.md#7-clears)). **Software expectation** for the stores named.
+- **Memory.** The kernel splits the card's local memory into Z mask, Hi-Z, colour mask and visible and invisible frame-buffer regions ([compression](../../software/model-contract/r300-engine-facts.md#4-compression-hyper-z-z-mask-and-colour-mask)). **Software expectation** as kernel behaviour.
 - **No driver site** was found for `ZB_HIZ_WRINDEX`, `ZB_HIZ_DWORD`, `ZB_HIZ_RDINDEX` or `ZB_ZPASS_*` in the kernel object or X module inventory; whether the GL libraries use them is **unknown**, settled by reading the library's occlusion-query emission and its Hi-Z save and restore.
 
 ## Pipes and the Z-pass counters
@@ -36,7 +36,7 @@ AMD's default column (**established** as AMD text, **inferred** for these boards
 - **Two pipes, per-pipe state.** `SU_REG_DEST` (0x42c8) decides which pipe a register write reaches ([su](../su/README.md#pipes-and-register-broadcast)). The ZB keeps per-pipe Z-pass counters and Hi-Z RAMs.
 - **`ZB_ZPASS_DATA` (0x4f58).** The count of samples that passed the Z test since it was last written, per pipe; writing sets the count to the value written. Established (R3xx pages 97 and 98).
 - **`ZB_ZPASS_ADDR` (0x4f5c).** Writing a dword address (bits 31:2) makes each selected pipe store its `ZB_ZPASS_DATA` to memory at that address. A broadcast write makes both pipes store to the same address in no guaranteed order, so software selects pipe 0 with `SU_REG_DEST`, writes one address, selects pipe 1, writes a different address and re-enables both. Established (R3xx page 97). Mesa does that: zero the count at query start, one pipe-select and address pair per pipe at consecutive dwords at query end, and add the words on the host (**software expectation**, Mesa `r300_emit.c`, `r300_query.c`).
-- **How samples divide between the pipes** depends on the tile assignment in `GB_TILE_CONFIG`, which AMD does not describe: **unknown**, and no public source gives it. A driver that sums the per-pipe counts cannot tell; software that reads one pipe alone would. Would be settled by drawing a known rectangle and reading the two counts back on silicon.
+- **How samples divide between the pipes** depends on the tile assignment in `GB_TILE_CONFIG`, which AMD does not describe: **unknown**, and no public source gives it. A driver that sums the per-pipe counts cannot tell; software that reads one pipe alone would. Would be settled by an AMD document describing the tile-to-pipe assignment.
 - **The store is a bus-master write.** Its byte order on this host is **unknown** ([byte order](#interrupts-dma-and-byte-order)); the address space it uses is the same question as the ring's ([cp](../cp/README.md#cp-dma-descriptors)).
 
 ## Hi-Z RAM
@@ -75,7 +75,7 @@ No register reports an error. Documented invalid cases (R5xx 10.4.4): Z fast fil
 
 ## Revision differences
 
-- **R300 and R350:** same ZB registers in public code; Z compression plane format 4x4.
+- **R300 and R350:** same ZB registers in public code (software expectation). The R5xx guide (10.4.9) says 8x8 Z plane compression starts with the RV350, which makes the R300's 4x4; the R350 is not named, so its mode is **inferred** to be 4x4.
 - **RV350 and later:** 8x8 Z plane compression, selected by `GB_Z_PEQ_CONFIG`; when compression is off the mode must be 4x4 so the GA and ZB agree on the plane equation (R5xx 10.4.9); `ZB_FORMAT.PEQ8` is marked unused in the R3xx table. Switching the subpixel mode (1/12 to 1/16) leaves a compressed Z buffer incompatible, so it must be re-initialised (R5xx 10.4.3).
 - **R420:** four pipes make the per-pipe state four-way ([R420 over R300](../display/r350-r420-delta.md#r420-over-r300)). **R5xx:** double Z (10.1.15).
 
@@ -83,7 +83,7 @@ No register reports an error. Documented invalid cases (R5xx 10.4.4): Z fast fil
 
 - **Depth formats:** 16-bit integer, 16-bit compressed 13E3 (by its name a float of 13 mantissa and 3 exponent bits, **inferred**; AMD says only that `INVERT` selects counting leading 0s or leading 1s), 24-bit integer with 8-bit stencil in the low bits. Established as AMD text ([formats](../../software/linux-sn2/r300-formats.md#31-zb_formatdepthformat)).
 - **Hi-Z byte:** an 8-bit value per 4x4 block, minimum or maximum per `HIZ_MIN`, adjusted in the scan converter by `SC_HYPERZ_EN.HZ_ADJ`.
-- **Plane equations and compression:** `PEQ8` selects 7 bytes per plane equation with 1 byte for stencil, or 8 bytes per plane equation with none (R3xx table; the bit is marked unused there); the exact compression algorithm is **unknown**, settled by an AMD document describing it (the R5xx guide gives only the feature list). Where Z is bit-exact against the compare: **unknown** for the rounding of interpolated Z, settled by a depth-readback on silicon.
+- **Plane equations and compression:** `PEQ8` selects 7 bytes per plane equation with 1 byte for stencil, or 8 bytes per plane equation with none (R3xx table; the bit is marked unused there); the exact compression algorithm is **unknown**, settled by an AMD document describing it (the R5xx guide gives only the feature list). Where Z is bit-exact against the compare: **unknown** for the rounding of interpolated Z, settled by an AMD document defining the interpolation and compare precision; no shipped software depends on it.
 
 ## Algorithms
 
