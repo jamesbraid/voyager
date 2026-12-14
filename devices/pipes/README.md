@@ -42,7 +42,7 @@ Software selects pipe 0 with `SU_REG_DEST`, writes one address, selects pipe 1, 
 | `ZB_HIZ_RDINDEX` | 0x4f50 | bits 16:2; each read of `ZB_HIZ_DWORD` advances it by two | established (p. 96) |
 | `ZB_HIZ_PITCH` | 0x4f54 | bits 13:4 | established (p. 96) |
 
-The Hi-Z RAM is on chip, one per pipe; the host can write it (broadcast) and read it back through a self-incrementing index. Which pipe a read returns when both are enabled, the RAM's size (the address is 14 bits wide, so at most 16384 dwords per pipe) and whether `SU_REG_DEST` steers reads are **unknown**; settled by AMD's M56 reference or another public document describing Hi-Z RAM access. Mesa programs `ZB_HIZ_OFFSET` and `ZB_HIZ_PITCH` and clears Hi-Z with the Type-3 `3D_CLEAR_HIZ` packet instead of the index port (**inferred** from Mesa not using the port).
+The Hi-Z RAM is on chip, one per pipe; the host can write it (broadcast) and read it back through a self-incrementing index. Which pipe a read returns when both are enabled and the RAM's size (the address is 14 bits wide, so at most 16384 dwords per pipe) are **unknown**; settled by an AMD document that states them. Whether `SU_REG_DEST` steers reads is answered for the R5xx: the acceleration guide's HiZ example (R5xx rev 1.5 section 9.3, printed page 128) reads back a dword of pipeline 1 by writing `SU_REG_DEST.SELECT` = 1, then `ZB_HIZ_RINDEX` = 0, then reading `ZB_HIZ_DWORD` (**established** as AMD text for the R5xx, **inferred** for the R300 and R350). That example's value 1 for "pipeline 1" does not match the R3xx bit assignment (bit 0 is pipe 0), a mismatch the documents do not explain. Mesa programs `ZB_HIZ_OFFSET` and `ZB_HIZ_PITCH` and clears Hi-Z with the Type-3 `3D_CLEAR_HIZ` packet instead of the index port (**inferred** from Mesa not using the port).
 
 ## What IRIX does
 
@@ -60,7 +60,7 @@ Linux's ring start writes the pipe configuration first: `GB_TILE_CONFIG`, a wait
 
 ## Error behaviour, revision differences and errata
 
-- Behaviour with `SU_REG_DEST` = 0, an out-of-range Hi-Z index or an unaligned `ZB_ZPASS_ADDR` is **unknown**; settled by AMD's register reference text for those fields, which states only the field widths.
+- No register here reports an error. The R3xx register reference (rev 1.0, `SU_REG_DEST`, `ZB_HIZ_RDINDEX`, `ZB_HIZ_WRINDEX` and `ZB_ZPASS_ADDR` entries, text read in full) states two hazards and nothing more: a Hi-Z read or write index "must start on a DWORD boundary", and a broadcast `ZB_ZPASS_ADDR` write makes both pipes write to the same address with "no guarantee which pipe will write last" (**established** as AMD text for the R3xx; **inferred** for the R350). The same text gives no behaviour for `SU_REG_DEST` = 0 (no pipe selected), an index past the 16384-dword RAM or a `ZB_ZPASS_ADDR` that is not a dword address (its field is bits 31:2, so the low two bits do not exist). Those three are **unknown**; settled by a different AMD document that covers them, none held (the M56, RV630, RS690 and M76 register references do not describe these R3xx registers, and the R5xx acceleration guide repeats the same field text).
 - R300 and R350 differ only in clocks and the texture macro-tile switch in public code, none of it in this unit; R420 adds the four-pipe registers ([r350-r420-delta.md](../display/r350-r420-delta.md#r350-over-r300)). RV350 and later support 8x8 Z plane equations (`GB_Z_PEQ_CONFIG`); the R300 stays 4x4.
 - No erratum or driver workaround is recorded for these registers on R300 or R350. Mesa's choice of bit 3 or bit 1 for the second pipe is a family-dependent encoding, not a workaround. Linux's `GA_ENHANCE` and CP errata on R420 are in [r350-r420-delta.md](../display/r350-r420-delta.md#r420-over-r300).
 
@@ -78,7 +78,7 @@ The Hi-Z address formula and byte position above, and the occlusion sum Mesa per
 | interrupts | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) (the unit has no interrupt source of its own; the chip-wide sources are in [cp interrupts](../cp/README.md#interrupts)) |
 | DMA and descriptor formats | [Occlusion counts](#occlusion-counts) |
 | byte order | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
-| error behaviour | Unknown: behaviour with `SU_REG_DEST` = 0, an out-of-range Hi-Z index or an unaligned `ZB_ZPASS_ADDR` is not stated; would be settled by AMD's register reference text for those fields |
+| error behaviour | [Error behaviour, revision differences and errata](#error-behaviour-revision-differences-and-errata): no error reporting; AMD states the Hi-Z index alignment rule and the unordered broadcast `ZB_ZPASS_ADDR` write; the behaviour for `SU_REG_DEST` = 0 and out-of-range values is unknown there, with its route |
 | timing and ordering | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
 | revision differences | [Error behaviour, revision differences and errata](#error-behaviour-revision-differences-and-errata) |
 | software expectations | [What IRIX does](#what-irix-does) |

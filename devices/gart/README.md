@@ -26,7 +26,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Software expectation** m
 
 ## Interrupts and DMA
 
-The GART raises no interrupt of its own: no `GEN_INT_STATUS` source belongs to it (the sources are listed in [interrupts-and-waits.md](../display/interrupts-and-waits.md#a-interrupt-sources-and-acknowledge)).
+The GART raises no interrupt of its own: no `GEN_INT_STATUS` source belongs to it. The bit table in [r300-interrupts.md](../../software/linux-sn2/r300-interrupts.md#1-the-registers) names every bit of both registers that the public headers define (vertical sync, vline, snapshot, scratch and software, GUI idle, I2C, video-port and GUI DMA, panel and DVI detect and the rest) and none of them is a translation or table event; bits 16, 18 and 20 to 23 have no public name, so a GART event on one of those is **unknown** (no shipped path enables them). IRIX's enable and acknowledge paths are in [interrupts-and-waits.md](../display/interrupts-and-waits.md#a-interrupt-sources-and-acknowledge) (**software expectation**, Linux headers plus the shipped driver).
 
 The table is read by the chip as a bus master. The R300 and R350 translate card addresses toward host memory through this table; the card's own memory is not translated (**software expectation**, Linux `r100_pci_gart_*` and its memory-controller set-up; no AMD text for these registers). The R420 PCI Express parts (R423, RV410) use a different PCI Express GART through an indirect register port and are not covered here (**software expectation**; [r350-r420-delta.md](../display/r350-r420-delta.md#r420-over-r300)). Descriptor formats beyond the table entry above do not exist.
 
@@ -50,9 +50,9 @@ The table is read by the chip as a bus master. The R300 and R350 translate card 
 | Section | Answer |
 |---|---|
 | register map | [registers.md](registers.md) (bit meanings in [Enabling the PCI GART](#enabling-the-pci-gart)) |
-| reset values | Unknown: no held AMD document lists these registers and no source states a reset value ([Reset values](#reset-values)); would be settled by an AMD reference for the R300 with a default column, or a driver that writes them unconditionally on a freshly reset chip |
+| reset values | Unknown: none of the six held AMD references lists these registers and no source states a reset value; would be settled by an AMD reference for the R300 with a default column, or a driver that writes them unconditionally on a freshly reset chip. See [Reset values](#reset-values) |
 | bring-up sequence | [Enabling the PCI GART](#enabling-the-pci-gart) |
-| interrupts | Not applicable: no interrupt source of `GEN_INT_STATUS` belongs to the GART ([Interrupts and DMA](#interrupts-and-dma)) |
+| interrupts | [Interrupts and DMA](#interrupts-and-dma): no `GEN_INT_STATUS` bit belongs to the GART (checked against the table of named bits; bits 16, 18 and 20 to 23 are unnamed) |
 | DMA and descriptor formats | [Table format and address translation](#table-format-and-address-translation) |
 | byte order | [Byte order](#byte-order) |
 | error behaviour | [Error behaviour and timing](#error-behaviour-and-timing) |

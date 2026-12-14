@@ -77,7 +77,7 @@ Not applicable: the unit is inside the chip and has no pins.
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | Unknown: AMD's R3xx default column is "none" for every texture field; would be settled by an AMD document with defaults or a published register dump of a freshly reset chip ([Reset values](#reset-values)) |
+| reset values | Unknown: AMD's R3xx default column is "none" for every texture field; would be settled by an AMD document with defaults or a published register dump of a freshly reset chip. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
 | interrupts | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) (the unit has no interrupt source of its own; the chip-wide sources are in [cp interrupts](../cp/README.md#interrupts)) |
 | DMA and descriptor formats | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |

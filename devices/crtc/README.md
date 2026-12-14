@@ -69,7 +69,7 @@ Two DVI-I connectors per card, one per head, with DDC lines and DAC assignments 
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | Unknown: no AMD document held lists these registers and IRIX relies on no default ([Reset values](#reset-values)); would be settled by an AMD reference for the R300 display block with default columns, or a published register dump of a freshly reset chip |
+| reset values | Unknown: none of the six held AMD references (R3xx 3D, R5xx acceleration, M56, RV630, RS690, M76) lists these legacy display registers (no `CRTC2_*`, `CUR_*`, `PALETTE_*`, `FP_*` or `DISP_*` entry; the RV630 and later guides use the later display-controller block) and IRIX relies on no default; would be settled by an AMD reference for the R300 display block with default columns, or a published register dump of a freshly reset chip. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and byte order](#dma-and-byte-order) |

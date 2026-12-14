@@ -27,7 +27,7 @@ The register map is [registers.toml](registers.toml), graded inferred because na
 
 ## Byte order, DMA and interrupts
 
-Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). By its name `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here (**software expectation**). IRIX makes no constant-offset write to the register, so its value is whatever reset or firmware left, **unknown** (see above). The unit has no DMA or descriptors. The one interrupt tied to engine idleness is `GUI_IDLE` (bit 19 of `GEN_INT_CNTL` and `GEN_INT_STATUS`) in the public headers (**software expectation**: Linux defines it and never enables it); IRIX never enables it and polls `RBBM_STATUS` instead ([polled waits](../display/interrupts-and-waits.md#polled-waits)). Which block raises it is **unknown**; would be settled by AMD's R3xx register reference text for that bit.
+Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). By its name `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here (**software expectation**). IRIX makes no constant-offset write to the register, so its value is whatever reset or firmware left, **unknown** (see above). The unit has no DMA or descriptors: its two registers set how host register requests are queued and synchronised, and carry no address, length or list. The R5xx acceleration guide (rev 1.5, section 10.1.14) says `ISYNC_CNTL` and `RBBM_GUICNTL` apply only to queued host requests and that from the R5xx on host PIO requests are not queued, so the registers cannot be programmed that way there (**established** as AMD text for the R5xx; **inferred** for the R300 and R350, where the same section says requests in 0x1400-0x1EFF and 0x2000-0xFFFF were queued). The one interrupt tied to engine idleness is `GUI_IDLE` (bit 19 of `GEN_INT_CNTL` and `GEN_INT_STATUS`) in the public headers (**software expectation**: Linux defines it and never enables it); IRIX never enables it and polls `RBBM_STATUS` instead ([polled waits](../display/interrupts-and-waits.md#polled-waits)). Which block raises it is **unknown**; would be settled by AMD's R3xx register reference text for that bit.
 
 ## Error behaviour
 
@@ -42,10 +42,10 @@ R300 and R350 carry the same registers in the public code. The R5xx headers keep
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | Unknown: no held AMD document states a default for `RBBM_GUICNTL` or `ISYNC_CNTL` and IRIX writes the latter blind ([Reset values](#reset-values)); would be settled by an AMD register reference with a default column for the R3xx RBBM block, or a published register dump of an idle R3xx chip |
+| reset values | Unknown: no held AMD document states a default for `RBBM_GUICNTL` or `ISYNC_CNTL` (the R3xx, R5xx, M56, RV630, RS690 and M76 references name them only in prose or not at all) and IRIX writes the latter blind; would be settled by an AMD register reference with a default column for the R3xx RBBM block, or a published register dump of an idle R3xx chip. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
 | interrupts | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts) (the `GUI_IDLE` bit and why IRIX does not use it) |
-| DMA and descriptor formats | Not applicable: no bus mastering and no descriptors ([Byte order, DMA and interrupts](#byte-order-dma-and-interrupts)) |
+| DMA and descriptor formats | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts): no DMA; the registers only control how host register requests are queued, as AMD's R5xx guide section 10.1.14 describes |
 | byte order | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts) |
 | error behaviour | [Error behaviour](#error-behaviour) |
 | timing and ordering | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
