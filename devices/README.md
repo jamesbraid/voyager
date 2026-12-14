@@ -4,19 +4,19 @@
 
 | Page | Title | Summary |
 |---|---|---|
-| [cp/](cp/registers.md) | command processor registers of the R3xx-class FireGL boards | Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common... |
-| [crtc/](crtc/registers.md) | second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards | Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the... |
+| [cp/](cp/README.md) | cp: command processor and the facts every 3D unit shares | The command processor (CP) is the front end of the 3D engine in the R3xx-class FireGL chips (R300 in the FireGL X1... |
+| [crtc/](crtc/README.md) | crtc: second display head, cursors, palette, DAC and panel link | The registers of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) that run the two display heads... |
 | [display/](display/README.md) | display: display, interrupt and engine registers | This unit holds the registers of the R3xx-class FireGL boards (the R300 on the FireGL X1, the R350 on the X2) that... |
-| [ga/](ga/registers.md) | geometry assembly registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [gart/](gart/registers.md) | AGP and PCI GART registers of the R3xx-class FireGL boards | The chip-side translation of bus addresses: the AGP control word and the PCI GART table registers of the public... |
-| [pipes/](pipes/README.md) | pipes: per-pipe select and Z-buffer registers | This unit holds the registers of the R3xx-class FireGL boards that decide which of the chip's two pixel pipes a... |
-| [rb3d/](rb3d/registers.md) | colour buffer registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [rbbm/](rbbm/registers.md) | register backbone manager registers of the R3xx-class FireGL boards | Host-visible backbone registers beyond the status, reset and wait registers the display unit already holds. |
-| [rom/](rom/README.md) | rom: FireGL option ROM images | The two video option ROM images that IRIX 6.5.22 ships for the Onyx4 FireGL X1 (`sg2.bin`, PCI 1002:4e47) and X2... |
-| [rs/](rs/registers.md) | rasteriser interpolator registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [sc/](sc/registers.md) | scan converter registers (clip rectangles, scissors, Hi-Z enable) of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [su/](su/registers.md) | setup unit registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [tx/](tx/registers.md) | texture unit registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [us/](us/registers.md) | fragment shader (unified shader) registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [vap/](vap/registers.md) | vertex array processor and programmable vertex shader registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
-| [zb/](zb/registers.md) | Z buffer and hierarchical Z registers of the R300 and R350 3D engine | Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes... |
+| [ga/](ga/README.md) | ga: geometry assembly (primitive set-up) registers | The geometry assembly unit (GA) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) turns the... |
+| [gart/](gart/README.md) | gart: AGP aperture and PCI GART registers | The chip-side translation of bus addresses on the R3xx-class FireGL boards (R300 in the FireGL X1, R350 in the X2)... |
+| [pipes/](pipes/README.md) | pipes: per-pipe select and Z-buffer registers | This unit holds the registers of the R3xx-class FireGL boards (R300 in the FireGL X1, R350 in the X2) that decide... |
+| [rb3d/](rb3d/README.md) | rb3d: 3D colour buffer registers | The 3D colour buffer unit (RB3D, called "CB" in AMD's register reference) of the R3xx-class FireGL chips (R300 in... |
+| [rbbm/](rbbm/README.md) | rbbm: register backbone manager registers | The register backbone manager (RBBM) is the block of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the... |
+| [rom/](rom/README.md) | rom: FireGL option ROM images | Other names: the video BIOS, VBIOS, "BIOS" or "ROM" of the Onyx4 FireGL boards, the card's expansion ROM (PCI ROM... |
+| [rs/](rs/README.md) | rs: rasterizer (interpolator) registers | The rasterizer (RS) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) is the interpolation... |
+| [sc/](sc/README.md) | sc: scan converter registers | The scan converter (SC) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) turns set-up... |
+| [su/](su/README.md) | su: setup unit registers | The setup unit (SU) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) computes per-primitive... |
+| [tx/](tx/README.md) | tx: texture unit registers | The texture unit (TX) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) fetches and filters... |
+| [us/](us/README.md) | us: fragment shader (unified shader) registers | The fragment shader (US) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) runs the per-pixel... |
+| [vap/](vap/README.md) | vap: vertex assembler and processor registers | The vertex assembler and processor (VAP) is the front end of the R3xx-class FireGL chips' 3D pipeline (R300 in the... |
+| [zb/](zb/README.md) | zb: Z buffer registers | The Z buffer unit (ZB) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) does the depth and... |
