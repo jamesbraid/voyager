@@ -55,7 +55,7 @@ The share of understood rows that an independent audit found real when it re-der
 | functions | 100.0% | 1 | 2026-11-02 |
 | mmio | 86.7% | 15 | 2026-11-02 |
 
-Cross-workspace role check: compared 241 entries with the entries of kona and odsy for the same function and capped 0 at Partial (the role text is the sibling's, at least 90% alike, and states no offset, immediate value or callee address of its own build).
+Cross-workspace role check: compared 242 entries with the entries of kona and odsy for the same function and capped 0 at Partial (the role text is the sibling's, at least 90% alike, and states no offset, immediate value or callee address of its own build).
 
 Family entries: 3. 36 candidate function rows match their entry's byte pattern and are understood by it; 0 do not and keep the status the documents give them ([families.jsonl](generated/inventory/families.jsonl)).
 

@@ -25481,7 +25481,7 @@
 {"doc":"software/xsgi/x-helper-modules.md#libint10so","grade":"understood","row":46800,"section":"libint10.so","state":"Done"}
 {"doc":"software/xsgi/x-helper-modules.md#libint10so","grade":"understood","row":46801,"section":"libint10.so","state":"Done"}
 {"doc":"software/kernel/kernel-attach.md#the-emulators-glue-to-the-kernel-vgaahelper_execo","grade":"named-only","row":46802,"section":"The emulator's glue to the kernel (`vga.a(helper_exec.o)`)","state":"To do"}
-{"doc":"software/kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom","grade":"named-only","row":46803,"section":"Does anything run without the card's option ROM?","state":"To do"}
+{"doc":"devices/rom/host-contract.md#error-behaviour","grade":"named-only","row":46803,"section":"Error behaviour","state":"To do"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-libint10.so.md#readings-usrx11r6libmoduleslibint10so","grade":"located","row":46804,"section":"Readings: `usr/X11R6/lib/modules/libint10.so`","state":"Partial"}
 {"doc":"software/xsgi/readings/usr-X11R6-lib-modules-libint10.so.md#readings-usrx11r6libmoduleslibint10so","grade":"located","row":46805,"section":"Readings: `usr/X11R6/lib/modules/libint10.so`","state":"Partial"}
 {"doc":"software/kernel/kernel-attach.md#the-emulated-bios-interrupt-handlers-vgaaxf86int10o","grade":"named-only","row":46806,"section":"The emulated BIOS interrupt handlers (`vga.a(xf86int10.o)`)","state":"To do"}
