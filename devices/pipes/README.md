@@ -1,6 +1,6 @@
 # pipes: per-pipe select and Z-buffer registers
 
-This unit holds the registers of the R3xx-class FireGL boards that decide which of the chip's two pixel pipes a write reaches, and the hierarchical Z RAM and occlusion counters that each pipe keeps. The rest of the register file is the [display](../display/README.md) unit.
+This unit holds the registers of the R3xx-class FireGL boards (R300 in the FireGL X1, R350 in the X2) that decide which of the chip's two pixel pipes a write reaches, and the hierarchical Z RAM and occlusion counters that each pipe keeps. Other names: per-pipe registers, pipe select, quad pipes, "raster pipes" (`GB_*`), register broadcast, Hi-Z (hierarchical Z, `HIZ`), Z-pass or occlusion counter, `ZPASS`; in the IRIX driver the routines `__R300FastZStencilClear`, `__R300LoadContext` and `__R300ResolveMultisampledColorBuffer` write them. The R420 four-pipe registers (`GB_PIPE_SELECT`, `GB_Z_PEQ_CONFIG`, `DST_PIPE_CONFIG`) sit here too. The rest of the register file is the [display](../display/README.md) unit.
 
 The register map is [registers.toml](registers.toml), with every item graded and sourced from AMD's R3xx 3D register reference. [registers.md](registers.md) is the generated reference table; the C, Rust, Python, JSON and genxml forms are under [generated/](../../generated/).
 
@@ -10,6 +10,84 @@ The register map is [registers.toml](registers.toml), with every item graded and
 - `zb_bw_cntl` switches hierarchical Z on and off.
 - The hierarchical Z RAM is reached through an index and a data port. Each pipe has its own copy, so each write to the data port advances the index by two dwords, one for each pipe. `zb_hiz_offset` and `zb_hiz_pitch` locate a block in it; the byte for a block sits in the data dword by its X and Y block position (see the register descriptions in [registers.md](registers.md)).
 - `zb_zpass_data` counts samples that passed the Z test since it was last written, separately in each pipe. Writing a dword address to `zb_zpass_addr` makes each selected pipe store its count at that address.
+
+## Behaviour
+
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** here means AMD's R3xx 3D Register Reference rev 1.0 states it (page numbers given) or a whole IRIX routine was read; the R3xx reference describes the R3xx family, so for these two boards a fact from it is established as AMD text and the registers' reset grade in [registers.toml](registers.toml) stays inferred (the document is not a measurement of these boards). **Software expectation** is public Linux or Mesa code (Mesa at commit cb0e78684ac5, Linux at db2ddb871435).
+
+### Pipes and register broadcast
+
+- **Two pixel pipes, broadcast writes.** The R300 has two pixel pipes. Register writes go to both unless `SU_REG_DEST` (0x42c8) restricts them. `SU_REG_DEST` bits 3:0 select the destination pipes: bit 0 enables pipe 0 and bit 3 enables pipe 1. Established (R3xx reference p. 45 and p. 97).
+- **Which bit is the second pipe.** Mesa's r300 driver selects pipe 1 with bit 3 on RV380 and older and bit 1 on later two-pipe parts, and restores 0xf afterwards (software expectation, `r300_emit.c`).
+- **Pipe count.** Linux configures R300 and R350 as two raster ("GB") pipes except the one-pipe variants `1002:4144` and `1002:4148`, and writes the same `GB_TILE_CONFIG` value IRIX writes at attach (0x17; [board-attachment.md](../display/board-attachment.md#first-register-writes-at-attach)). Linux's R300 setup sets one Z pipe (`num_z_pipes = 1`), while AMD's text on the ZPASS and Hi-Z registers speaks of two; what Linux's Z pipe count means for these registers is **unknown**, settled by an AMD document defining `RADEON_INFO_NUM_Z_PIPES` for the R3xx. SGI's porting guide's "eight pixel pipelines" for the R350 counts pixels per clock, not these two register pipes (**inferred**).
+- **R420.** Four pipes read from `GB_PIPE_SELECT` (bits 13:12 plus one), `SU_REG_DEST` written `(1 << pipes) - 1`, and the per-pipe state below becomes four-way ([r350-r420-delta.md](../display/r350-r420-delta.md#r420-over-r300)).
+
+### Occlusion counts
+
+| Register | Offset | Behaviour | Grade |
+|---|---|---|---|
+| `ZB_ZPASS_DATA` | 0x4f58 | count of Z-passed samples since it was last written, kept per pipe; a write sets the count to the value written | established (R3xx p. 97 to 98) |
+| `ZB_ZPASS_ADDR` | 0x4f5c | writing a dword address (bits 31:2) makes each selected pipe store its `ZB_ZPASS_DATA` to memory at that address; a broadcast write makes both pipes store to the same address in no guaranteed order | established (R3xx p. 97) |
+
+Software selects pipe 0 with `SU_REG_DEST`, writes one address, selects pipe 1, writes a different address, then re-enables both. Mesa zeroes `ZB_ZPASS_DATA` at query start, then at query end issues one `SU_REG_DEST` and `ZB_ZPASS_ADDR` pair per pipe at consecutive dwords and sums the per-pipe words on the host (software expectation). How samples divide between the pipes depends on the tile assignment in `GB_TILE_CONFIG`, whose pipe mapping AMD does not describe: **unknown**, and no public source gives it; software that sums, as Mesa does, cannot tell. The shipped IRIX software was not found writing `ZB_ZPASS_*` (no driver site in the inventory; the GL libraries that would use a query were not read for it: **unknown** whether IRIX uses them, settled by reading the direct-rendering driver's query emission). The count goes to host memory by bus-master write; its byte order on this host is **unknown** ([byte order](../display/board-attachment.md#byte-order)).
+
+### Hi-Z RAM
+
+| Register | Offset | Behaviour | Grade |
+|---|---|---|---|
+| `ZB_BW_CNTL` | 0x4f1c | bit 0 `HIZ_ENABLE`, bit 1 `HIZ_MIN` | established (R3xx p. 92) |
+| `ZB_HIZ_OFFSET` | 0x4f44 | bits 16:2; per pipe, the Hi-Z RAM dword address for pixel (x, y) is `HIZ_OFFSET[16:3] + Y[11:3] * HIZ_PITCH[13:5] + X[11:5]`, 14 bits; one dword holds an 8-bit value for each of four 4x4 blocks | established (p. 95 to 96) |
+| `ZB_HIZ_WRINDEX` | 0x4f48 | bits 16:2, dword-aligned start; each write to `ZB_HIZ_DWORD` advances it by two dwords because the data is broadcast to both pipes; offset and pitch are not used on this path | established (p. 96) |
+| `ZB_HIZ_DWORD` | 0x4f4c | the data port: four 8-bit values for a 2x2 group of 4x4 blocks; the byte for (X, Y) is at bit `16 * X[2] + 8 * Y[2]` | established (p. 95) |
+| `ZB_HIZ_RDINDEX` | 0x4f50 | bits 16:2; each read of `ZB_HIZ_DWORD` advances it by two | established (p. 96) |
+| `ZB_HIZ_PITCH` | 0x4f54 | bits 13:4 | established (p. 96) |
+
+The Hi-Z RAM is on chip, one per pipe; the host can write it (broadcast) and read it back through a self-incrementing index. Which pipe a read returns when both are enabled, the RAM's size (the address is 14 bits wide, so at most 16384 dwords per pipe) and whether `SU_REG_DEST` steers reads are **unknown**; settled by AMD's M56 reference or another public document describing Hi-Z RAM access. Mesa programs `ZB_HIZ_OFFSET` and `ZB_HIZ_PITCH` and clears Hi-Z with the Type-3 `3D_CLEAR_HIZ` packet instead of the index port (**inferred** from Mesa not using the port).
+
+## What IRIX does
+
+- The 3D driver loads these registers as command-stream packets, not register writes: `__R300LoadContext` writes `ZB_HIZ_OFFSET` and `ZB_HIZ_PITCH` and (with the other state loaders) `ZB_BW_CNTL`; `__R300FastZStencilClear` clears bit 0 of `ZB_BW_CNTL` around a clear (written with the shadow ANDed with 0xfffffffe, then restored) and emits `3D_CLEAR_ZMASK` and an optional `3D_CLEAR_HIZ`; `__R300ResolveMultisampledColorBuffer` writes `SU_REG_DEST` ([the clears](../../software/model-contract/r300-stream-3d-state.md#7-clears), [state loaders](../../software/model-contract/r300-stream-state-loaders.md)). **Established** for the routines read in part; the values `SU_REG_DEST` takes there were not decoded (**unknown**, settled by reading that routine's packet words). `ZB_HIZ_WRINDEX`, `_DWORD`, `_RDINDEX`, `ZB_ZPASS_*`, `GB_PIPE_SELECT`, `GB_Z_PEQ_CONFIG` and `DST_PIPE_CONFIG` have no driver site in the inventory ([mmio.jsonl](../../generated/inventory/mmio.jsonl)).
+- The kernel splits the card's local memory into Z mask, Hi-Z, colour mask and visible and invisible frame-buffer regions ([r300-engine-facts.md](../../software/model-contract/r300-engine-facts.md#4-compression-hyper-z-z-mask-and-colour-mask)); that is a split of memory, not a use of the index registers.
+- A guest that clears or saves Hi-Z through `ZB_HIZ_WRINDEX` and `ZB_HIZ_DWORD` and reads it back needs a host-visible RAM; Mesa and IRIX use the clear packet, so neither tests that ([inferred](../../software/model-contract/r300-engine-facts.md#4-compression-hyper-z-z-mask-and-colour-mask)).
+
+## Reset values
+
+AMD's default columns (R3xx reference): `SU_REG_DEST` 0xf (p. 45), `ZB_BW_CNTL`, `ZB_HIZ_OFFSET`, `ZB_HIZ_WRINDEX`, `ZB_HIZ_DWORD`, `ZB_HIZ_RDINDEX`, `ZB_HIZ_PITCH`, `ZB_ZPASS_DATA` and `ZB_ZPASS_ADDR` 0 (p. 92 to 98). Established as AMD text; the TOML records them with grade inferred. `GB_PIPE_SELECT` has no known reset value (its fields are fuse-driven and the guide's default and description for `BAD_PIPES` contradict), and `GB_Z_PEQ_CONFIG` is 0 (R5xx guide). `DST_PIPE_CONFIG` has no stated default. Linux sets its auto-configure bit with a read-modify-write after `GB_TILE_CONFIG`.
+
+## Bring-up, ordering and interrupts
+
+Linux's ring start writes the pipe configuration first: `GB_TILE_CONFIG`, a wait for idle and `DST_PIPE_CONFIG`, then `SU_REG_DEST` on R420 only (software expectation). IRIX writes `GB_TILE_CONFIG` = 0x17 twice around `GA_SOFT_RESET` at attach and makes no constant-offset write to `SU_REG_DEST` at attach or CP start-up ([attach writes](../display/board-attachment.md#first-register-writes-at-attach)). Register writes to the per-pipe blocks are ordered with the rest of the command stream; selecting one pipe is a state that stays until `SU_REG_DEST` is written back to 0xf, so a failure to restore it silently drops later writes on the other pipe (inferred from the broadcast rule). The unit has no interrupt source and no bus-master transfer except the occlusion-count store above. Registers are little-endian 32-bit words.
+
+## Error behaviour, revision differences and errata
+
+- Behaviour with `SU_REG_DEST` = 0, an out-of-range Hi-Z index or an unaligned `ZB_ZPASS_ADDR` is **unknown**; settled by AMD's register reference text for those fields, which states only the field widths.
+- R300 and R350 differ only in clocks and the texture macro-tile switch in public code, none of it in this unit; R420 adds the four-pipe registers ([r350-r420-delta.md](../display/r350-r420-delta.md#r350-over-r300)). RV350 and later support 8x8 Z plane equations (`GB_Z_PEQ_CONFIG`); the R300 stays 4x4.
+- No erratum or driver workaround is recorded for these registers on R300 or R350. Mesa's choice of bit 3 or bit 1 for the second pipe is a family-dependent encoding, not a workaround. Linux's `GA_ENHANCE` and CP errata on R420 are in [r350-r420-delta.md](../display/r350-r420-delta.md#r420-over-r300).
+
+## Algorithms
+
+The Hi-Z address formula and byte position above, and the occlusion sum Mesa performs. The assignment of screen tiles to pipes is not known (above).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [registers.md](registers.md) |
+| reset values | [Reset values](#reset-values) |
+| bring-up sequence | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
+| interrupts | Not applicable: the unit has no interrupt source ([Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts)) |
+| DMA and descriptor formats | [Occlusion counts](#occlusion-counts) |
+| byte order | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
+| error behaviour | Unknown: behaviour with `SU_REG_DEST` = 0, an out-of-range Hi-Z index or an unaligned `ZB_ZPASS_ADDR` is not stated; would be settled by AMD's register reference text for those fields |
+| timing and ordering | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
+| revision differences | [Error behaviour, revision differences and errata](#error-behaviour-revision-differences-and-errata) |
+| software expectations | [What IRIX does](#what-irix-does) |
+| pixel formats and arithmetic | [Hi-Z RAM](#hi-z-ram) |
+| algorithms | [Algorithms](#algorithms) |
+| errata and driver workarounds | [Error behaviour, revision differences and errata](#error-behaviour-revision-differences-and-errata) |
+| board wiring | Not applicable: the registers are inside the chip and have no pins |
+
+Checklist: complete
 
 ## Used by
 
