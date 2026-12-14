@@ -4,6 +4,8 @@ One entry per file in the install set, in the order of [the binaries table](../g
 
 Image hashes (SHA-256, first 16 digits): `biosemu` 589569f016c63086, `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `is1.o` 0a1a158cda310067, `libfglrxdrm.so` 0ba17b47a0ec2581, `olsg` 21d56f822203d9ae, `olsgsys` 2e766e00fe126c9f, `sg2flash` e5b75230221c1d7e, `sgcombine` 77d0273d5f4e91ec, `vga.a(vga_init.o)` 97e6d38797999733, `vga.a(vga_tport.o)` 12e6ed1f380f5e3d, `vpm` ba0a41031ce56458. An address with no build named is in the 6.5.30 image of that file.
 
+Full SHA-256 of the archive member `vga.a(vga_init.o)`, which the whole-file hash list in `tools/config/inventory-root.sha256` cannot hold: `97e6d38797999733e70a538117a8a9b73b94aa13d22cdc558328a53ddbfd9e26`. Recomputed from the member extracted with `ar x` from the 6.5.30 IP35boot archive (31,492 bytes).
+
 ## X server and its modules
 
 - `etc/X11/gen-XF86Config` (Perl script, 889 lines, 28551 bytes): **inferred** from the lines read.
