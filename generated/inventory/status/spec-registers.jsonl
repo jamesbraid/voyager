@@ -96,7 +96,7 @@
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":95,"section":"Geometry assembly (GA)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":96,"section":"Geometry assembly (GA)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":97,"section":"Geometry assembly (GA)","state":"Done"}
-{"doc":"software/linux-sn2/r420-delta.md#12-what-mesas-stream-changes","grade":"understood","row":98,"section":"1.2 What Mesa's stream changes","state":"Done"}
+{"doc":"software/linux-sn2/r300-points.md#21-registers","grade":"understood","row":98,"section":"2.1 Registers","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":99,"section":"Geometry assembly (GA)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":100,"section":"Geometry assembly (GA)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#geometry-assembly-ga","grade":"understood","row":101,"section":"Geometry assembly (GA)","state":"Done"}
@@ -149,7 +149,7 @@
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":148,"section":"Texture units (TX)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#texture-units-tx","grade":"understood","row":149,"section":"Texture units (TX)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":150,"section":"Fragment shader (US)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":151,"section":"Fragment shader (US)","state":"Done"}
+{"doc":"software/linux-sn2/r420-delta.md#32-fragment-code-and-the-512-instruction-banks","grade":"understood","row":151,"section":"3.2 Fragment code and the 512-instruction banks","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":152,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":153,"section":"Fragment shader (US)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#fragment-shader-us","grade":"understood","row":154,"section":"Fragment shader (US)","state":"Done"}
@@ -183,7 +183,7 @@
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":182,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":183,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":184,"section":"Colour buffer (CB)","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":185,"section":"Colour buffer (CB)","state":"Done"}
+{"doc":"software/linux-sn2/r300-formats.md#62-dither-truncate-round","grade":"understood","row":185,"section":"6.2 Dither, truncate, round","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":186,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":187,"section":"Colour buffer (CB)","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#colour-buffer-cb","grade":"understood","row":188,"section":"Colour buffer (CB)","state":"Done"}
