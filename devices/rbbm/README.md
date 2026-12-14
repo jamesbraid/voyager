@@ -1,0 +1,59 @@
+# rbbm: register backbone manager registers
+
+The register backbone manager (RBBM) is the block of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) that carries engine status, the engine soft reset and a few engine-wide controls. Other names: the "register backbone", "RB2D/RB3D idle", the engine status and reset block, `RBBM_*` in the public headers, and in the IRIX driver the idle and reset helpers `R200EngineReset`, `_r6x_resetPM4` and `__fglQSQuietDown`. This unit holds the two registers beyond the status, reset and wait registers the [display](../display/README.md) unit already carries: `RBBM_GUICNTL` (0x172c) and the idle-synchronisation word at 0x1724 (`ISYNC_CNTL` in the R5xx and Linux headers; this repository's access tables list it as `CACHE_CNTL`).
+
+The register map is [registers.toml](registers.toml), graded inferred because names and offsets come from the public Linux radeon headers; [registers.md](registers.md) is the generated table. Grades follow [AGENTS.md](../../AGENTS.md) section 5; **software expectation** means public Linux code at pinned commit db2ddb871435 (`r100.c`, `r300.c`, `radeon_reg.h`, `r500_reg.h`), a cross-check and not proof of what the silicon or IRIX does.
+
+## What IRIX does
+
+- **`ISYNC_CNTL` (0x1724).** **Established** as a store (a constant-offset write in the inventory, [mmio.jsonl](../../generated/inventory/mmio.jsonl)): the X module's command-processor initialisation (`FGLInitCP`, 0x42c4c0) writes the value 3 (`li` at 0x42c660, store at 0x42c664) with a register write, not a ring packet ([bit-layouts.md](../display/bit-layouts.md#registers-read-in-full), the 0x1724 entry). Nothing reads it back or changes it. The two bits set are, by the public names, `ANY2D_IDLE3D` (bit 0) and `ANY3D_IDLE2D` (bit 1) (**software expectation**); that they make 3D work wait for 2D idle and the reverse is **inferred** from the names only.
+- **`RBBM_GUICNTL` (0x172c).** No routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches it by a constant offset (**established** for the constant-offset scan; computed offsets were not traced). Linux defines the register and does not use it.
+- **Status and reset registers the unit leaves to the display unit.** `RBBM_STATUS` (0xe40) and `RBBM_SOFT_RESET` (0xf0): [layouts](../display/bit-layouts.md#voyagerrbbm_status-at-0xe40) and [reset sequence](../display/board-attachment.md#display-control).
+
+## Register map
+
+- `RBBM_GUICNTL` bits 1:0 `HOST_DATA_SWAP`: 0 none, 1 16-bit, 2 32-bit, 3 half-dword swap (**software expectation**, `radeon_reg.h`). What data the swap applies to (the host-data path of the 2D engine) is by the name only and **inferred**.
+- `ISYNC_CNTL` bits (**software expectation**, `r500_reg.h`): 0 `ANY2D_IDLE3D`, 1 `ANY3D_IDLE2D`, 2 `TRIG2D_IDLE3D`, 3 `TRIG3D_IDLE2D`, 4 `WAIT_IDLEGUI`, 5 `CPSCRATCH_IDLEGUI`. The meaning of each is by the names only.
+
+## Reset values
+
+**Unknown** for both registers: no AMD document or code read states a default, and IRIX writes `ISYNC_CNTL` without reading it first. Would be settled by an AMD register reference with a default column for the R3xx RBBM block (the AMD R3xx 3D Register Reference covers the 3D block only; the R5xx Acceleration guide lists `ISYNC_CNTL` for a later chip), or by a published register dump of an idle R3xx chip.
+
+## Bring-up sequence and ordering
+
+- Linux writes `ISYNC_CNTL` first thing when it starts the ring, inside the ring (`PACKET0(RADEON_ISYNC_CNTL)`), with `ANY2D_IDLE3D | ANY3D_IDLE2D | WAIT_IDLEGUI | CPSCRATCH_IDLEGUI` (0x33), then writes `GB_TILE_CONFIG`, a wait-until for 2D and 3D idle-clean and `DST_PIPE_CONFIG` (**software expectation**, `r300_ring_start`; `r100_ring_start` writes the same word). IRIX writes 3 by register write during its own CP initialisation, after the kernel's attach writes ([board-attachment.md](../display/board-attachment.md#attach-sequence)); the order relative to the other `FGLInitCP` writes is in [x-driver-functions.md](../../software/xsgi/x-driver-functions.md#command-processor-initialisation).
+- Engine reset (`RBBM_SOFT_RESET`) is a pulse of the reset bits, read back after each write, then a poll of `RBBM_STATUS` bit 31 (GUI_ACTIVE) with no limit and a wait for the memory controller idle bit ([display control](../display/board-attachment.md#display-control); sequence, values and bits established there).
+- Timing of the status bits and the length of a reset are **unknown**: the drivers poll with no timeout on the reset path and read no other state; a published timing from an AMD document would settle it.
+
+## Byte order, DMA and interrupts
+
+Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here; IRIX leaves it at its reset value, which is **unknown** (see above). The unit has no DMA, descriptors or interrupt source.
+
+## Error behaviour
+
+No register here signals an error. The only failure shape is a wait that never ends: the X module's idle and FIFO waits give up after 2,000,000 reads, then reset the engine and loop again, and the kernel waits on `RBBM_STATUS` bit 31 have no bound ([polled waits](../display/interrupts-and-waits.md#polled-waits)).
+
+## Revision differences and errata
+
+R300 and R350 carry the same registers in the public code. The R5xx headers keep `ISYNC_CNTL` at the same offset (Linux `rv515d.h`). **Software expectation.** No erratum or driver workaround is recorded for either register.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [Register map](#register-map) |
+| reset values | Unknown: no default is stated for `RBBM_GUICNTL` or `ISYNC_CNTL` and IRIX writes the latter blind ([Reset values](#reset-values)); would be settled by an AMD register reference with a default column for the R3xx RBBM block, or a published register dump of an idle R3xx chip |
+| bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
+| interrupts | Not applicable: the registers raise no interrupt and have no source in `GEN_INT_STATUS` ([Byte order, DMA and interrupts](#byte-order-dma-and-interrupts)) |
+| DMA and descriptor formats | Not applicable: no bus mastering and no descriptors ([Byte order, DMA and interrupts](#byte-order-dma-and-interrupts)) |
+| byte order | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts) |
+| error behaviour | [Error behaviour](#error-behaviour) |
+| timing and ordering | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
+| revision differences | [Revision differences and errata](#revision-differences-and-errata) |
+| software expectations | [What IRIX does](#what-irix-does) |
+| errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata) |
+| board wiring | Not applicable: the registers are inside the chip and have no pins |
+
+Not applicable (algorithms, pixel formats and arithmetic): the registers synchronise and swap data and compute nothing.
+
+Checklist: complete
