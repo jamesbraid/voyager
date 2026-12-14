@@ -1,6 +1,6 @@
 # display: display, interrupt and engine registers
 
-This unit holds the registers of the R3xx-class FireGL boards (the R300 on the FireGL X1, the R350 on the X2) that sit outside the 3D pipeline. The 3D pipe-select and hierarchical Z registers are the separate [pipes](../pipes/README.md) unit.
+This unit holds the registers of the R3xx-class FireGL boards (the R300 on the FireGL X1, the R350 on the X2) that sit outside the 3D pipeline. Other names for it: the Onyx4 UltimateVision graphics board (`VOYAGER`, PCI 1002:4e47 and 1002:4e4b), its display, interrupt and engine-control block, the "Radeon" register file the public Linux driver calls `radeon_reg.h`, and, in the IRIX driver, `fglrx` (kernel object `fglrx.o`, X module `fglrx_drv.so`, whose routines carry the prefixes `R200`, `FGL`, `firegl` and `_r6x`). The 3D pipe-select and hierarchical Z registers are the separate [pipes](../pipes/README.md) unit.
 
 Image hashes (SHA-256, first 16 digits): `fglrx_drv.so` 4f9aef0ff9030121. An address with no build named is in the 6.5.30 image of that file.
 
@@ -25,6 +25,7 @@ Offsets are in the register aperture. Several registers are known only by their 
 - [tiled-scanout.md](tiled-scanout.md): the macro-tiled and micro-tiled front buffer layout (address of a pixel at a given pitch and size) and how the first display controller scans it out, with the 0x228 and 0x350 values the X server writes.
 - [interrupts-and-waits.md](interrupts-and-waits.md): which interrupt sources the drivers enable and acknowledge, how the card's interrupt reaches IRIX, and every wait the X server and DRM library make after the mode set (ring read-pointer write-back, status polls), with the likely hang points.
 - [r350-r420-delta.md](r350-r420-delta.md): how R350 and R420 differ from the R300 in public Linux and Mesa code (pipe count, shader banks, memory-controller port, microcode), and what an R300-based model adds.
+- [board-attachment.md](board-attachment.md): board identity and PCI IDs, bus attachment, BARs and byte order, reset values, the attach sequence and first register writes, interrupts and the error handler, engine reset and display control, DMA, wiring, the image-sync board and compositor probe.
 - [amd-register-match.md](amd-register-match.md) and [amd-register-match.tsv](amd-register-match.tsv) compare the offsets the shipped drivers reach against AMD's published references.
 
 ## Colour output chain and the default gamma
@@ -35,6 +36,27 @@ Release IRIX 6.5.30m, `fglrx_drv.so` (X module). Ratings: **established** (routi
 - **established.** `FGLSetGammaData` (0x42fe00, read in full, [x-driver-functions.md](../../software/xsgi/x-driver-functions.md)) builds the 10-bit palette from gamma values held as hundredths: entry i is the truncation of pow(i / 256, 1/g) x 1023 + 0.5, with x = i / 256 and not i / 255. At g = 1.0 the last entry is therefore 1019, not 1023: a "unity" ramp does not reach full DAC scale on this path. `Rage6SetGamma16Correction` (0x42e340) loads a caller's 16-bit table as value >> 6 into the same palette, so white there is 0x3ff. Both write 256 entries of 3 x 10 bits through `PALETTE_30_DATA` (`dac_cntl` bit 8, 8-bit DAC enable, is set; 16 bits per pixel without the overlay flag uses a 64-entry form).
 - **inferred.** The framebuffer is 8 bits a channel at every depth the module serves. `xf86SetDepthBpp` is called with a default depth of 8 and the 32-bits-per-pixel flag but not the 24-bit one (the module prints "R200 does NOT support 24bpp"), and the GLX visual builder at 0x425480 branches on depths 8, 15, 16, 24 and 32 and builds the 32-bit masks 0xff0000, 0xff00, 0xff and 0xff000000; no 10-bit mask appears in it. Whether the OpenGL path offers any visual wider than 8 bits a channel is **unknown** (the GLX visual builder was read at the depth branches only).
 - **inferred.** Order of stages: framebuffer (8 bits) to the 256-entry 10-bit palette (gamma) to the DAC; the overlay and cursor merge points relative to the palette are **unknown** (the `FIREGL_Overlay*` routines were not traced to a palette stage). Test: scan out a ramp with the overlay and the hardware cursor over it and read the DAC or capture the digital output.
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [What it covers](#what-it-covers) |
+| reset values | [Reset values](board-attachment.md#reset-values) |
+| bring-up sequence | [Attach sequence](board-attachment.md#attach-sequence) |
+| interrupts | [Interrupts](board-attachment.md#interrupts) |
+| DMA and descriptor formats | [DMA](board-attachment.md#dma) |
+| byte order | [Byte order](board-attachment.md#byte-order) |
+| error behaviour | [Error behaviour](board-attachment.md#error-behaviour) |
+| timing and ordering | [Polled waits](interrupts-and-waits.md#polled-waits) |
+| revision differences | [R350 over R300](r350-r420-delta.md#r350-over-r300) |
+| software expectations | [Software expectations](board-attachment.md#software-expectations) |
+| pixel formats and arithmetic | [Address formula](tiled-scanout.md#address-formula) |
+| algorithms | [Colour output chain and the default gamma](#colour-output-chain-and-the-default-gamma) |
+| errata and driver workarounds | [Errata and driver workarounds](board-attachment.md#errata-and-driver-workarounds) |
+| board wiring | [Board wiring](board-attachment.md#board-wiring) |
+
+Checklist: complete
 
 ## Used by
 
