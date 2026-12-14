@@ -62,6 +62,6 @@ The table is read by the chip as a bus master. The R300 and R350 translate card 
 | pixel formats and arithmetic | Not applicable: the registers translate addresses and move no pixels |
 | algorithms | [Table format and address translation](#table-format-and-address-translation) |
 | errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata) |
-| board wiring | Not applicable: the registers are inside the chip and have no pins; the bus the chip faces is in [board-attachment.md](../display/board-attachment.md#bus-attachment) |
+| board wiring | [Board wiring](../cp/README.md#board-wiring) (the registers are inside the chip and have no pins of their own; the bus the chip faces is in [board-attachment.md](../display/board-attachment.md#bus-attachment)) |
 
 Checklist: complete

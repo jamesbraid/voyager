@@ -87,7 +87,7 @@ Not applicable: the unit is inside the chip and has no pins.
 | register map | [Register map](#register-map) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
-| interrupts | Not applicable: the unit raises no interrupt ([Interrupts, DMA and byte order](#interrupts-dma-and-byte-order)) |
+| interrupts | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) (the unit has no interrupt source of its own; the chip-wide sources are in [cp interrupts](../cp/README.md#interrupts)) |
 | DMA and descriptor formats | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |
 | byte order | [Interrupts, DMA and byte order](#interrupts-dma-and-byte-order) |
 | error behaviour | [Error behaviour](#error-behaviour) |
@@ -97,6 +97,6 @@ Not applicable: the unit is inside the chip and has no pins.
 | pixel formats and arithmetic | [Pixel formats and arithmetic](#pixel-formats-and-arithmetic) |
 | algorithms | [Algorithms](#algorithms) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
-| board wiring | Not applicable: the unit is inside the chip and has no pins |
+| board wiring | [Board wiring](../cp/README.md#board-wiring) (the unit is inside the chip and has no pins of its own) |
 
 Checklist: complete

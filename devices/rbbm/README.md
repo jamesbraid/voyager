@@ -27,7 +27,7 @@ The register map is [registers.toml](registers.toml), graded inferred because na
 
 ## Byte order, DMA and interrupts
 
-Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here; IRIX leaves it at its reset value, which is **unknown** (see above). The unit has no DMA, descriptors or interrupt source.
+Both registers are 32-bit and little-endian; IRIX stores them as plain words ([byte order](../display/board-attachment.md#byte-order)). `HOST_DATA_SWAP` is the chip's own swap of host data written to the engine and so the only byte-order control here; IRIX leaves it at its reset value, which is **unknown** (see above). The unit has no DMA or descriptors. The one interrupt tied to engine idleness is `GUI_IDLE` (bit 19 of `GEN_INT_CNTL` and `GEN_INT_STATUS`) in the public headers (**software expectation**: Linux defines it and never enables it); IRIX never enables it and polls `RBBM_STATUS` instead ([polled waits](../display/interrupts-and-waits.md#polled-waits)). Which block raises it is **unknown**; would be settled by AMD's R3xx register reference text for that bit.
 
 ## Error behaviour
 
@@ -44,7 +44,7 @@ R300 and R350 carry the same registers in the public code. The R5xx headers keep
 | register map | [Register map](#register-map) |
 | reset values | Unknown: no default is stated for `RBBM_GUICNTL` or `ISYNC_CNTL` and IRIX writes the latter blind ([Reset values](#reset-values)); would be settled by an AMD register reference with a default column for the R3xx RBBM block, or a published register dump of an idle R3xx chip |
 | bring-up sequence | [Bring-up sequence and ordering](#bring-up-sequence-and-ordering) |
-| interrupts | Not applicable: the registers raise no interrupt and have no source in `GEN_INT_STATUS` ([Byte order, DMA and interrupts](#byte-order-dma-and-interrupts)) |
+| interrupts | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts) (the `GUI_IDLE` bit and why IRIX does not use it) |
 | DMA and descriptor formats | Not applicable: no bus mastering and no descriptors ([Byte order, DMA and interrupts](#byte-order-dma-and-interrupts)) |
 | byte order | [Byte order, DMA and interrupts](#byte-order-dma-and-interrupts) |
 | error behaviour | [Error behaviour](#error-behaviour) |
@@ -52,7 +52,7 @@ R300 and R350 carry the same registers in the public code. The R5xx headers keep
 | revision differences | [Revision differences and errata](#revision-differences-and-errata) |
 | software expectations | [What IRIX does](#what-irix-does) |
 | errata and driver workarounds | [Revision differences and errata](#revision-differences-and-errata) |
-| board wiring | Not applicable: the registers are inside the chip and have no pins |
+| board wiring | [Board wiring](../cp/README.md#board-wiring) (the registers are inside the chip and have no pins of their own; the bus the chip faces is in [board-attachment.md](../display/board-attachment.md#bus-attachment)) |
 
 Not applicable (algorithms, pixel formats and arithmetic): the registers synchronise and swap data and compute nothing.
 

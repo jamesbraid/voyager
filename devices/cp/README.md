@@ -176,8 +176,8 @@ Not covered by this page's units beyond the chip: the card sits behind a bridge 
 | timing and ordering | [Timing and ordering of 3D register writes](#timing-and-ordering-of-3d-register-writes) |
 | revision differences | [Revision differences](#revision-differences) |
 | software expectations | [Software expectations](#software-expectations) |
-| pixel formats and arithmetic | Not applicable: the command processor moves packets and register values and computes no pixels; formats are on the unit pages |
-| algorithms | Not applicable: the command processor runs fixed microcode and no published algorithm governs the registers |
+| pixel formats and arithmetic | [Packets](#packets) (the processor moves packets and register values and computes no pixels; formats are in [rb3d](../rb3d/README.md), [tx](../tx/README.md) and [zb](../zb/README.md)) |
+| algorithms | [Microcode](#microcode) (the packet decoder is the microcode; no hash, CRC or filter is programmed through these registers) |
 | errata and driver workarounds | [Errata and driver workarounds](#errata-and-driver-workarounds) |
 | board wiring | [Board wiring](#board-wiring) |
 

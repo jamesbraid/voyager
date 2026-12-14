@@ -75,7 +75,7 @@ The Hi-Z address formula and byte position above, and the occlusion sum Mesa per
 | register map | [registers.md](registers.md) |
 | reset values | [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
-| interrupts | Not applicable: the unit has no interrupt source ([Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts)) |
+| interrupts | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) (the unit has no interrupt source of its own; the chip-wide sources are in [cp interrupts](../cp/README.md#interrupts)) |
 | DMA and descriptor formats | [Occlusion counts](#occlusion-counts) |
 | byte order | [Bring-up, ordering and interrupts](#bring-up-ordering-and-interrupts) |
 | error behaviour | Unknown: behaviour with `SU_REG_DEST` = 0, an out-of-range Hi-Z index or an unaligned `ZB_ZPASS_ADDR` is not stated; would be settled by AMD's register reference text for those fields |
