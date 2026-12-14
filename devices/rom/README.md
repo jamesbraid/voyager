@@ -1,5 +1,7 @@
 # rom: FireGL option ROM images
 
+Other names: the video BIOS, VBIOS, "BIOS" or "ROM" of the Onyx4 FireGL boards, the card's expansion ROM (PCI ROM BAR, `rom.le`), the ATI legacy table BIOS (the format Linux reads as COMBIOS, not AtomBIOS), the files `sg2.bin`, `sg3.bin` and `sg3a.bin` under `usr/gfx/ucode/VOYAGER/`, and the flash tool `sg2flash`.
+
 The two video option ROM images that IRIX 6.5.22 ships for the Onyx4 FireGL X1 (`sg2.bin`, PCI 1002:4e47) and X2 (`sg3.bin`, PCI 1002:4e4b), read as data and as 16-bit x86 code: header and tables, the init the kernel's x86 emulation runs, the video interrupt and VESA services, and the differences between the two boards and from the 6.5.30 images. The 6.5.30 images (`sg2.bin`, `sg3.bin`, `sg3a.bin`) are described in [option-roms.md](../../software/ucode/option-roms.md); these pages add the 6.5.22 pair and the comparison, and go further than that page on the init's register sequence and the services.
 
 The images themselves are not in this repository, and no byte dump of them is: offsets, field values and register sequences only. The 6.5.22 pair is in the IRIX 6.5.22 patch `SG0005448` (`usr/gfx/ucode/VOYAGER/`, 45056 bytes each; hashes in [onyx4-bus-attach.md](../../software/kernel/onyx4-bus-attach.md)); the 6.5.30 images are in the 6.5.30 install at the same path (40960 bytes each).
@@ -13,6 +15,7 @@ The images themselves are not in this repository, and no byte dump of them is: o
 | [init-sequence.md](init-sequence.md) | The init entry in execution order: ports, registers, values, the monitor detection and the sg3 transmitter set-up |
 | [int10-vesa-services.md](int10-vesa-services.md) | The `int 0x10` function table, the VBE functions, the vendor functions, the modes, and what mode 0x107 programs |
 | [differences.md](differences.md) | sg2 against sg3, and 6.5.22 against 6.5.30 |
+| [host-contract.md](host-contract.md) | What the 6.5.30 ROM expects of the code that runs it (I/O window, writable image, waits, chipset bridge fix), the state it leaves, errors, and the flash tool's image selection |
 
 ## Summary of what the images do
 
@@ -31,6 +34,27 @@ Every fact on these pages carries one of these grades.
 - **unknown**: nothing read supports a value or meaning; the routes tried are named, and the entry is in [questions/open-questions.md](../../questions/open-questions.md#option-rom).
 
 Register names in the "Linux name" columns are the public Linux names; names marked as this repository's display unit are the names of [devices/display](../display/README.md). `P` is the base of the card's I/O BAR (configuration offset 0x14), and "indexed" and "direct" are the two ways the init reaches registers through it, described in [init-sequence.md](init-sequence.md#how-the-chip-is-reached).
+
+## Behaviour checklist
+
+| Section | Answer |
+|---|---|
+| register map | [ATI legacy table header](images-and-tables.md#ati-legacy-table-header) |
+| reset values | [Reset and state after init](host-contract.md#reset-and-state-after-init) |
+| bring-up sequence | [What the ROM expects of its host](host-contract.md#what-the-rom-expects-of-its-host) |
+| interrupts | [Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing) |
+| DMA and descriptor formats | Not applicable: the ROM starts no bus-master transfer and has no descriptors ([Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing)) |
+| byte order | [Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing) |
+| error behaviour | [Error behaviour](host-contract.md#error-behaviour) |
+| timing and ordering | [Interrupts, DMA, byte order and timing](host-contract.md#interrupts-dma-byte-order-and-timing) |
+| revision differences | [sg2 against sg3](differences.md#sg2-against-sg3) |
+| software expectations | [What the ROM expects of its host](host-contract.md#what-the-rom-expects-of-its-host) |
+| pixel formats and arithmetic | [Mode information for mode 0x107 and neighbours](int10-vesa-services.md#mode-information-for-mode-0x107-and-neighbours) |
+| algorithms | [How the tables are read](init-scripts.md#how-the-tables-are-read) |
+| errata and driver workarounds | [Revision differences and errata](host-contract.md#revision-differences-and-errata) |
+| board wiring | [Connector info and hardware config](images-and-tables.md#connector-info-slot-0x50-and-hardware-config-slot-0x36) |
+
+Checklist: complete
 
 ## Method and limits
 
