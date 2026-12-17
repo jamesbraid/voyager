@@ -1,7 +1,7 @@
 <!-- generated from devices/rs/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 edb28dd4e62253a48534c96dbcd487bceba38c394a9adcbf775935987876084e -->
+<!-- input sha256 89e12479de2754a0dd616ad69a14629ed0ffc979be465c6ec5c218d38550f849 -->
 
 # rasteriser interpolator registers of the R300 and R350 3D engine
 
@@ -16,10 +16,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `count` | 0x4300 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32 |
-| `inst_count` | 0x4304 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33 |
-| `ip` | 0x4310 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33 |
-| `inst` | 0x4330 | rw | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32 |
+| `count` | 0x4300 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32 |
+| `inst_count` | 0x4304 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33 |
+| `ip` | 0x4310 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33 |
+| `inst` | 0x4330 | rw | 32 | 16 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32 |
 
 ### Register `count`
 

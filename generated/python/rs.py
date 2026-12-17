@@ -1,11 +1,11 @@
 """generated from devices/rs/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 edb28dd4e62253a48534c96dbcd487bceba38c394a9adcbf775935987876084e
+input sha256 89e12479de2754a0dd616ad69a14629ed0ffc979be465c6ec5c218d38550f849
 rasteriser interpolator registers of the R300 and R350 3D engine"""
 
 UNIT = 'rs'
-REGISTERS = {'count': {'offset': 17152, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'inst_count': {'offset': 17156, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'ip': {'offset': 17168, 'access': 'rw', 'width': 32, 'count': 8, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'established'}, 'inst': {'offset': 17200, 'access': 'rw', 'width': 32, 'count': 16, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'established'}}
+REGISTERS = {'count': {'offset': 17152, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 0, 'grade': 'established'}, 'inst_count': {'offset': 17156, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 0, 'grade': 'established'}, 'ip': {'offset': 17168, 'access': 'rw', 'width': 32, 'count': 8, 'stride': 4, 'space': None, 'reset': 0, 'grade': 'established'}, 'inst': {'offset': 17200, 'access': 'rw', 'width': 32, 'count': 16, 'stride': 4, 'space': None, 'reset': 0, 'grade': 'established'}}
 WORDS = {}
 FIELDS = {'count': {'hires_en': (18, 18), 'w_addr': (17, 12), 'w_count': (11, 11), 'ic_count': (10, 7), 'it_count': (6, 0)}, 'inst_count': {'tx_offset': (7, 5), 'w_en': (4, 4), 'inst_count': (3, 0)}, 'ip': {'sel_q': (24, 22), 'sel_r': (21, 19), 'sel_t': (18, 16), 'sel_s': (15, 13), 'col_fmt': (12, 9), 'col_ptr': (8, 6), 'tex_ptr': (5, 0)}, 'inst': {'col_bias': (24, 23), 'tex_adj': (22, 22), 'col_addr': (21, 17), 'col_cn': (16, 14), 'col_id': (13, 11), 'tex_addr': (10, 6), 'tex_cn': (5, 3), 'tex_id': (2, 0)}}
 ENUMS = {}

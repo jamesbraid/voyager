@@ -9,7 +9,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD'
 ## What the unit does
 
 - **`RS_COUNT`** describes the rasterizer input packet: `IT_COUNT` (6:0) texture address components (0 to 32), `IC_COUNT` (10:7) colours (0 to 4), `W_COUNT` (11) whether a w value is present, `W_ADDR` (17:12) its position in the packet, `HIRES_EN` (18) high-resolution texture coordinate output when q is 1. Established.
-- **`RS_INST_COUNT`**: `INST_COUNT` (3:0) rasterizer instructions (1 to 16), `W_EN` (4) generate w, `TX_OFFSET` (7:5) a texture coordinate offset of range/8K up to range/512K (0 means 0.0) that reduces periodic errors on texels sampled exactly on their edges. Established.
+- **`RS_INST_COUNT`**: `INST_COUNT` (3:0) the number of rasterizer instructions, which AMD gives as the range 1 to 16; a 4-bit field cannot hold 16, so the field is the count minus one (value 0 is one instruction), **inferred** from the field width and from the IRIX validator writing the count minus one (below), `W_EN` (4) generate w, `TX_OFFSET` (7:5) a texture coordinate offset of range/8K up to range/512K (0 means 0.0) that reduces periodic errors on texels sampled exactly on their edges. Established.
 - **`RS_IP_0` to `RS_IP_7`** say where each of up to eight texture addresses and four colours comes from in the packet: `TEX_PTR` (5:0), `COL_PTR` (8:6), `COL_FMT` (12:9: 0 RGBA, 1 RGB0, 2 RGB1, 4 only alpha with 0s, 5 all 0, 6 all 0 with alpha 1, 8 alpha with 1s, 9 and 10 constant), and `SEL_S`, `SEL_T`, `SEL_R`, `SEL_Q` (3 bits each: component 0 to 3, 4 = 0.0, 5 = 1.0). Established.
 - **`RS_INST_0` to `RS_INST_15`** say what each rasterizer instruction outputs: `TEX_ID`, `TEX_CN` (write enable), `TEX_ADDR` (destination in the pixel stack frame), `COL_ID`, `COL_CN`, `COL_ADDR`, `TEX_ADJ` (sample at real or adjusted pixel centres), `COL_BIAS` (bits 24:23, marked unused). Established.
 - **A baseline.** The unit always rasterises at least one 2D texture and one colour per primitive; for none, set the vertex formats to none and `RS_COUNT` to 0, and the rasterised values are wrong, so the shader must ignore them (R5xx 10.2.2). Established as AMD text: that section states the rule of the R300 by name, so it needs no inference for these boards.
@@ -38,7 +38,7 @@ The RS raises no interrupt and masters no bus. Registers are 32-bit little-endia
 
 ## Error behaviour
 
-No register reports an error. `COL_FMT` values 3, 7 and 11 to 15, `SEL_*` values 6 and 7, and `INST_COUNT` of 0 are not in the value tables; the result is **unknown**, settled by an AMD document defining them. An `IT_COUNT` or `IC_COUNT` that disagrees with the vertex format gives wrong interpolants (AMD notes the rasterised extras are "wrong").
+No register reports an error. `COL_FMT` values 3, 7 and 11 to 15 and `SEL_*` values 6 and 7 are not in the value tables; the result is **unknown**, settled by an AMD document defining them. An `IT_COUNT` or `IC_COUNT` that disagrees with the vertex format gives wrong interpolants (AMD notes the rasterised extras are "wrong").
 
 ## Timing and ordering
 

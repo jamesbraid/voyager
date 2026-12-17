@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "edb28dd4e62253a48534c96dbcd487bceba38c394a9adcbf775935987876084e",
+ "input_sha256": "89e12479de2754a0dd616ad69a14629ed0ffc979be465c6ec5c218d38550f849",
  "schema": "defs-flat/1",
  "source": "devices/rs/registers.toml",
  "profile": "public",
@@ -16,7 +16,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32"
   },
@@ -75,7 +75,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33"
   },
@@ -116,7 +116,7 @@
    "count": 8,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 33"
   },
@@ -193,7 +193,7 @@
    "count": 16,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 32"
   },

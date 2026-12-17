@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 edb28dd4e62253a48534c96dbcd487bceba38c394a9adcbf775935987876084e */
+/* input sha256 89e12479de2754a0dd616ad69a14629ed0ffc979be465c6ec5c218d38550f849 */
 /* rasteriser interpolator registers of the R300 and R350 3D engine */
 #ifndef R300_RS_GEN_H
 #define R300_RS_GEN_H
@@ -10,8 +10,8 @@
 #include <stdint.h>
 
 
-/* count: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 32 */
+/* count: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 32 */
 #define R300_RS_COUNT_OFFSET                         0x4300u /* established */
 #define R300_RS_COUNT_HIRES_EN_SHIFT                 18 /* established */
 #define R300_RS_COUNT_HIRES_EN_MASK                  0x1u
@@ -29,8 +29,8 @@
 #define R300_RS_COUNT_IT_COUNT_MASK                  0x7fu
 #define R300_RS_COUNT_IT_COUNT_INPLACE (R300_RS_COUNT_IT_COUNT_MASK << R300_RS_COUNT_IT_COUNT_SHIFT)
 
-/* inst_count: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 33 */
+/* inst_count: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 33 */
 #define R300_RS_INST_COUNT_OFFSET                    0x4304u /* established */
 #define R300_RS_INST_COUNT_TX_OFFSET_SHIFT           5 /* established */
 #define R300_RS_INST_COUNT_TX_OFFSET_MASK            0x7u
@@ -42,8 +42,8 @@
 #define R300_RS_INST_COUNT_INST_COUNT_MASK           0xfu
 #define R300_RS_INST_COUNT_INST_COUNT_INPLACE (R300_RS_INST_COUNT_INST_COUNT_MASK << R300_RS_INST_COUNT_INST_COUNT_SHIFT)
 
-/* ip: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision 1.0,
- * p. 33 */
+/* ip: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0, p.
+ * 33 */
 #define R300_RS_IP_OFFSET                            0x4310u /* established */
 #define R300_RS_IP_COUNT                             8
 #define R300_RS_IP_STRIDE                            4
@@ -69,8 +69,8 @@
 #define R300_RS_IP_TEX_PTR_MASK                      0x3fu
 #define R300_RS_IP_TEX_PTR_INPLACE (R300_RS_IP_TEX_PTR_MASK << R300_RS_IP_TEX_PTR_SHIFT)
 
-/* inst: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 32 */
+/* inst: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 32 */
 #define R300_RS_INST_OFFSET                          0x4330u /* established */
 #define R300_RS_INST_COUNT                           16
 #define R300_RS_INST_STRIDE                          4
