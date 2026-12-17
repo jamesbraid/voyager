@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118",
+ "input_sha256": "b5cdba773054e9362c60e9b0141eb7ba26e2f0e5129d22c4892fd4b020bd8590",
  "schema": "defs-flat/1",
  "source": "devices/rb3d/registers.toml",
  "profile": "public",
@@ -68,7 +68,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
   },
   {
    "unit": "rb3d",
@@ -77,7 +77,7 @@
    "hi": 29,
    "lo": 24,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
   },
   {
    "unit": "rb3d",
@@ -86,7 +86,7 @@
    "hi": 21,
    "lo": 16,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
   },
   {
    "unit": "rb3d",
@@ -95,7 +95,71 @@
    "hi": 14,
    "lo": 12,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.add_clamp",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.add",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.sub_dst_from_src_clamp",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.sub_dst_from_src",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.min",
+   "value": 4,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.max",
+   "value": 5,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.sub_src_from_dst_clamp",
+   "value": 6,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.comb_fcn.sub_src_from_dst",
+   "value": 7,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
    "unit": "rb3d",
@@ -104,7 +168,71 @@
    "hi": 5,
    "lo": 3,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.off",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.alpha_zero",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.color_zero",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.alpha_color_zero",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.alpha_one",
+   "value": 4,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.color_one",
+   "value": 5,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.alpha_color_one",
+   "value": 6,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "blendcntl.discard_src_pixels.reserved",
+   "value": 7,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
    "unit": "rb3d",
@@ -113,7 +241,7 @@
    "hi": 2,
    "lo": 2,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
   },
   {
    "unit": "rb3d",
@@ -122,7 +250,7 @@
    "hi": 1,
    "lo": 1,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
   },
   {
    "unit": "rb3d",
@@ -131,7 +259,7 @@
    "hi": 0,
    "lo": 0,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
   },
   {
    "unit": "rb3d",
@@ -173,6 +301,70 @@
    "lo": 12,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.add_clamp",
+   "value": 0,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.add",
+   "value": 1,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.sub_dst_from_src_clamp",
+   "value": 2,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.sub_dst_from_src",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.min",
+   "value": 4,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.max",
+   "value": 5,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.sub_src_from_dst_clamp",
+   "value": 6,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "ablendcntl.comb_fcn.sub_src_from_dst",
+   "value": 7,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
    "unit": "rb3d",
@@ -424,7 +616,7 @@
    "space": null,
    "reset": "unknown",
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
   },
   {
    "unit": "rb3d",
@@ -433,14 +625,14 @@
    "hi": 24,
    "lo": 21,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
   },
   {
    "unit": "rb3d",
    "kind": "enum_value",
    "name": "colorpitch.colorformat.argb10101010",
    "value": 0,
-   "grade": "established",
+   "grade": "inferred",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
@@ -448,7 +640,7 @@
    "kind": "enum_value",
    "name": "colorpitch.colorformat.uv1010",
    "value": 1,
-   "grade": "established",
+   "grade": "inferred",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
@@ -456,7 +648,7 @@
    "kind": "enum_value",
    "name": "colorpitch.colorformat.ci8",
    "value": 2,
-   "grade": "established",
+   "grade": "inferred",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
@@ -480,7 +672,7 @@
    "kind": "enum_value",
    "name": "colorpitch.colorformat.argb2101010",
    "value": 5,
-   "grade": "established",
+   "grade": "inferred",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
@@ -544,7 +736,7 @@
    "kind": "enum_value",
    "name": "colorpitch.colorformat.i10",
    "value": 14,
-   "grade": "established",
+   "grade": "inferred",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
   },
   {
@@ -562,7 +754,7 @@
    "hi": 20,
    "lo": 19,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
   },
   {
    "unit": "rb3d",
@@ -603,7 +795,7 @@
    "hi": 18,
    "lo": 17,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
   },
   {
    "unit": "rb3d",
@@ -631,12 +823,20 @@
   },
   {
    "unit": "rb3d",
+   "kind": "enum_value",
+   "name": "colorpitch.colormicrotile.reserved",
+   "value": 3,
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0"
+  },
+  {
+   "unit": "rb3d",
    "kind": "field",
    "name": "colorpitch.colortile",
    "hi": 16,
    "lo": 16,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
   },
   {
    "unit": "rb3d",
@@ -661,7 +861,7 @@
    "hi": 13,
    "lo": 1,
    "grade": "established",
-   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
   },
   {
    "unit": "rb3d",

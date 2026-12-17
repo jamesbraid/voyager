@@ -46,7 +46,7 @@ grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5"
 
 [registers.ablendcntl.fields]
-comb_fcn = { bits = [14, 12], grade = "established" }
+comb_fcn = { bits = [14, 12], grade = "established", doc = "Min and max force both blend factors to one (R3xx, RB3D_BLENDCNTL description).", enums = { add_clamp = { value = 0, grade = "established" }, add = { value = 1, grade = "established" }, sub_dst_from_src_clamp = { value = 2, grade = "established" }, sub_dst_from_src = { value = 3, grade = "established" }, min = { value = 4, grade = "established" }, max = { value = 5, grade = "established" }, sub_src_from_dst_clamp = { value = 6, grade = "established" }, sub_src_from_dst = { value = 7, grade = "established" } } }
 srcblend = { bits = [21, 16], grade = "established" }
 destblend = { bits = [29, 24], grade = "established" }
 
@@ -55,15 +55,15 @@ offset = 0x4e04
 access = "rw"
 width = 32
 grade = "established"
-from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11"
 doc = "AMD gives defaults per field: read_enable 1, alpha_blend_enable, separate_alpha_enable and discard_src_pixels 0, and none for comb_fcn, srcblend and destblend. With three fields undefined there is no whole-register reset value."
 
 [registers.blendcntl.fields]
 alpha_blend_enable = { bits = [0, 0], grade = "established" }
 separate_alpha_enable = { bits = [1, 1], grade = "established" }
 read_enable = { bits = [2, 2], grade = "established" }
-discard_src_pixels = { bits = [5, 3], grade = "established" }
-comb_fcn = { bits = [14, 12], grade = "established" }
+discard_src_pixels = { bits = [5, 3], grade = "established", doc = "The tests are equalities with 0 and with 1 (full scale) on the source value (R3xx p. 9). Value 7 is reserved; what the chip does with it is unknown.", enums = { off = { value = 0, grade = "established" }, alpha_zero = { value = 1, grade = "established" }, color_zero = { value = 2, grade = "established" }, alpha_color_zero = { value = 3, grade = "established" }, alpha_one = { value = 4, grade = "established" }, color_one = { value = 5, grade = "established" }, alpha_color_one = { value = 6, grade = "established" }, reserved = { value = 7, grade = "established" } } }
+comb_fcn = { bits = [14, 12], grade = "established", doc = "Min and max force both blend factors to one (R3xx, RB3D_BLENDCNTL description).", enums = { add_clamp = { value = 0, grade = "established" }, add = { value = 1, grade = "established" }, sub_dst_from_src_clamp = { value = 2, grade = "established" }, sub_dst_from_src = { value = 3, grade = "established" }, min = { value = 4, grade = "established" }, max = { value = 5, grade = "established" }, sub_src_from_dst_clamp = { value = 6, grade = "established" }, sub_src_from_dst = { value = 7, grade = "established" } } }
 srcblend = { bits = [21, 16], grade = "established" }
 destblend = { bits = [29, 24], grade = "established" }
 
@@ -129,8 +129,8 @@ width = 32
 count = 4
 stride = 0x4
 grade = "established"
-from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
-doc = "AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format."
+from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14"
+doc = "AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5, 8 and 14 are reserved in the R3xx guide (p. 14); the R5xx guide defines 0, 1, 2, 5 and 14 (pp. 166 to 167) and leaves 8 reserved. Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them, and those five entries are graded inferred. software/linux-sn2/r300-formats.md has the stored lane order of every format."
 
 [registers.colorpitch.fields]
 colorpitch = { bits = [13, 1], grade = "established" }
@@ -139,11 +139,13 @@ colortile = { bits = [16, 16], grade = "established", enums = { linear = { value
 [registers.colorpitch.fields.colormicrotile]
 bits = [18, 17]
 grade = "established"
+doc = "Value 2 (square micro tiling) is available only with 16-bit pixels (R3xx p. 13; R5xx p. 166). Value 3 is reserved; what the chip does with it is unknown."
 
 [registers.colorpitch.fields.colormicrotile.enums]
 linear = { value = 0, grade = "established" }
 tiled = { value = 1, grade = "established" }
 tiled_square = { value = 2, grade = "established" }
+reserved = { value = 3, grade = "established" }
 
 [registers.colorpitch.fields.colorendian]
 bits = [20, 19]
@@ -158,14 +160,15 @@ half_dword_swap = { value = 3, grade = "established" }
 [registers.colorpitch.fields.colorformat]
 bits = [24, 21]
 grade = "established"
+doc = "Values 0, 1, 2, 5 and 14 are named by the R5xx guide only (pp. 166 to 167: ARGB10101010, UV1010, CI8 for 2D only, ARGB2101010, I10) and are reserved in the R3xx guide (p. 14), so they do not apply to the R300 and R350. Value 8 is reserved in both. What the chip does with a reserved value is unknown."
 
 [registers.colorpitch.fields.colorformat.enums]
-argb10101010 = { value = 0, grade = "established" }
-uv1010 = { value = 1, grade = "established" }
-ci8 = { value = 2, grade = "established" }
+argb10101010 = { value = 0, grade = "inferred" }
+uv1010 = { value = 1, grade = "inferred" }
+ci8 = { value = 2, grade = "inferred" }
 argb1555 = { value = 3, grade = "established" }
 rgb565 = { value = 4, grade = "established" }
-argb2101010 = { value = 5, grade = "established" }
+argb2101010 = { value = 5, grade = "inferred" }
 argb8888 = { value = 6, grade = "established" }
 argb32323232 = { value = 7, grade = "established" }
 i8 = { value = 9, grade = "established" }
@@ -173,7 +176,7 @@ argb16161616 = { value = 10, grade = "established" }
 yuv422_vyuy = { value = 11, grade = "established" }
 yuv422_yvyu = { value = 12, grade = "established" }
 uv88 = { value = 13, grade = "established" }
-i10 = { value = 14, grade = "established" }
+i10 = { value = 14, grade = "inferred" }
 argb4444 = { value = 15, grade = "established" }
 
 # Mesa r300, default tiling, 64 by 64 ARGB8888 render target.

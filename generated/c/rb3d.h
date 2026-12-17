@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118 */
+/* input sha256 b5cdba773054e9362c60e9b0141eb7ba26e2f0e5129d22c4892fd4b020bd8590 */
 /* colour buffer registers of the R300 and R350 3D engine */
 #ifndef R300_RB3D_GEN_H
 #define R300_RB3D_GEN_H
@@ -33,7 +33,7 @@
  * whole-register reset value.
  */
 /* blendcntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 8 */
+ * revision 1.0, pp. 8 to 11 */
 #define R300_RB3D_BLENDCNTL_OFFSET                   0x4e04u /* established */
 #define R300_RB3D_BLENDCNTL_DESTBLEND_SHIFT          24 /* established */
 #define R300_RB3D_BLENDCNTL_DESTBLEND_MASK           0x3fu
@@ -44,9 +44,27 @@
 #define R300_RB3D_BLENDCNTL_COMB_FCN_SHIFT           12 /* established */
 #define R300_RB3D_BLENDCNTL_COMB_FCN_MASK            0x7u
 #define R300_RB3D_BLENDCNTL_COMB_FCN_INPLACE (R300_RB3D_BLENDCNTL_COMB_FCN_MASK << R300_RB3D_BLENDCNTL_COMB_FCN_SHIFT)
+#define R300_RB3D_BLENDCNTL_COMB_FCN_ADD_CLAMP       0 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_ADD             1 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_SUB_DST_FROM_SRC_CLAMP 2 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_SUB_DST_FROM_SRC 3 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_MIN             4 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_MAX             5 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_SUB_SRC_FROM_DST_CLAMP 6 /* established */
+#define R300_RB3D_BLENDCNTL_COMB_FCN_SUB_SRC_FROM_DST 7 /* established */
 #define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_SHIFT 3 /* established */
 #define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_MASK  0x7u
 #define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_INPLACE (R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_MASK << R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_SHIFT)
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_OFF   0 /* established */
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_ALPHA_ZERO 1 /* established */
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_COLOR_ZERO 2 /* established */
+/* established */
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_ALPHA_COLOR_ZERO 3
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_ALPHA_ONE 4 /* established */
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_COLOR_ONE 5 /* established */
+/* established */
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_ALPHA_COLOR_ONE 6
+#define R300_RB3D_BLENDCNTL_DISCARD_SRC_PIXELS_RESERVED 7 /* established */
 #define R300_RB3D_BLENDCNTL_READ_ENABLE_SHIFT        2 /* established */
 #define R300_RB3D_BLENDCNTL_READ_ENABLE_MASK         0x1u
 #define R300_RB3D_BLENDCNTL_READ_ENABLE_INPLACE (R300_RB3D_BLENDCNTL_READ_ENABLE_MASK << R300_RB3D_BLENDCNTL_READ_ENABLE_SHIFT)
@@ -69,6 +87,14 @@
 #define R300_RB3D_ABLENDCNTL_COMB_FCN_SHIFT          12 /* established */
 #define R300_RB3D_ABLENDCNTL_COMB_FCN_MASK           0x7u
 #define R300_RB3D_ABLENDCNTL_COMB_FCN_INPLACE (R300_RB3D_ABLENDCNTL_COMB_FCN_MASK << R300_RB3D_ABLENDCNTL_COMB_FCN_SHIFT)
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_ADD_CLAMP      0 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_ADD            1 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_SUB_DST_FROM_SRC_CLAMP 2 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_SUB_DST_FROM_SRC 3 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_MIN            4 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_MAX            5 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_SUB_SRC_FROM_DST_CLAMP 6 /* established */
+#define R300_RB3D_ABLENDCNTL_COMB_FCN_SUB_SRC_FROM_DST 7 /* established */
 
 /*
  * The guide names the bits blue, green, red and alpha. Mesa's own comment says
@@ -158,25 +184,27 @@
  * The pitch field counts 2-pixel units, so the register value with the other
  * fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields
  * apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for
- * the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx
- * guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa
- * renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them.
- * software/linux-sn2/r300-formats.md has the stored lane order of every format.
+ * the layouts. The format values 0, 1, 2, 5, 8 and 14 are reserved in the R3xx
+ * guide (p. 14); the R5xx guide defines 0, 1, 2, 5 and 14 (pp. 166 to 167) and
+ * leaves 8 reserved. Linux refuses 5 below the RV515 and Mesa renders 2101010
+ * only on R5xx, so the R300, R350 and R420 define none of them, and those five
+ * entries are graded inferred. software/linux-sn2/r300-formats.md has the
+ * stored lane order of every format.
  */
 /* colorpitch: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 13 */
+ * revision 1.0, pp. 13 to 14 */
 #define R300_RB3D_COLORPITCH_OFFSET                  0x4e38u /* established */
 #define R300_RB3D_COLORPITCH_COUNT                   4
 #define R300_RB3D_COLORPITCH_STRIDE                  4
 #define R300_RB3D_COLORPITCH_COLORFORMAT_SHIFT       21 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_MASK        0xfu
 #define R300_RB3D_COLORPITCH_COLORFORMAT_INPLACE (R300_RB3D_COLORPITCH_COLORFORMAT_MASK << R300_RB3D_COLORPITCH_COLORFORMAT_SHIFT)
-#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB10101010 0 /* established */
-#define R300_RB3D_COLORPITCH_COLORFORMAT_UV1010      1 /* established */
-#define R300_RB3D_COLORPITCH_COLORFORMAT_CI8         2 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB10101010 0 /* inferred */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_UV1010      1 /* inferred */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_CI8         2 /* inferred */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB1555    3 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_RGB565      4 /* established */
-#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB2101010 5 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB2101010 5 /* inferred */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB8888    6 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB32323232 7 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_I8          9 /* established */
@@ -184,7 +212,7 @@
 #define R300_RB3D_COLORPITCH_COLORFORMAT_YUV422_VYUY 11 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_YUV422_YVYU 12 /* established */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_UV88        13 /* established */
-#define R300_RB3D_COLORPITCH_COLORFORMAT_I10         14 /* established */
+#define R300_RB3D_COLORPITCH_COLORFORMAT_I10         14 /* inferred */
 #define R300_RB3D_COLORPITCH_COLORFORMAT_ARGB4444    15 /* established */
 #define R300_RB3D_COLORPITCH_COLORENDIAN_SHIFT       19 /* established */
 #define R300_RB3D_COLORPITCH_COLORENDIAN_MASK        0x3u
@@ -199,6 +227,7 @@
 #define R300_RB3D_COLORPITCH_COLORMICROTILE_LINEAR   0 /* established */
 #define R300_RB3D_COLORPITCH_COLORMICROTILE_TILED    1 /* established */
 #define R300_RB3D_COLORPITCH_COLORMICROTILE_TILED_SQUARE 2 /* established */
+#define R300_RB3D_COLORPITCH_COLORMICROTILE_RESERVED 3 /* established */
 #define R300_RB3D_COLORPITCH_COLORTILE_SHIFT         16 /* established */
 #define R300_RB3D_COLORPITCH_COLORTILE_MASK          0x1u
 #define R300_RB3D_COLORPITCH_COLORTILE_INPLACE (R300_RB3D_COLORPITCH_COLORTILE_MASK << R300_RB3D_COLORPITCH_COLORTILE_SHIFT)

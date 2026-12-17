@@ -1,7 +1,7 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118 -->
+<!-- input sha256 b5cdba773054e9362c60e9b0141eb7ba26e2f0e5129d22c4892fd4b020bd8590 -->
 
 # colour buffer registers of the R300 and R350 3D engine
 
@@ -17,7 +17,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
 | `cctl` | 0x4e00 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 12 |
-| `blendcntl` | 0x4e04 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |
+| `blendcntl` | 0x4e04 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 |
 | `ablendcntl` | 0x4e08 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
 | `color_channel_mask` | 0x4e0c | rw | 32 |  |  | 0xf (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 |
 | `constant_color` | 0x4e10 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
@@ -27,7 +27,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `clrcmp_clr` | 0x4e20 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 12 |
 | `clrcmp_msk` | 0x4e24 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |
 | `coloroffset` | 0x4e28 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |
-| `colorpitch` | 0x4e38 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |
+| `colorpitch` | 0x4e38 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14 |
 | `dstcache_ctlstat` | 0x4e4c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
 | `dither_ctl` | 0x4e50 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
 | `cmask_offset` | 0x4e54 | rw | 32 | 4 |  | unknown | inferred | Mesa 20.3.5 r300 driver, r300_reg.h, R300_RB3D_CMASK_OFFSET0 to 3 |
@@ -56,13 +56,13 @@ AMD gives defaults per field: read_enable 1, alpha_blend_enable, separate_alpha_
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:24 | `destblend` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
-| 21:16 | `srcblend` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
-| 14:12 | `comb_fcn` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
-| 5:3 | `discard_src_pixels` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
-| 2 | `read_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
-| 1 | `separate_alpha_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
-| 0 | `alpha_blend_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |  |
+| 29:24 | `destblend` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 |  |
+| 21:16 | `srcblend` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 |  |
+| 14:12 | `comb_fcn` | established | add_clamp=0, add=1, sub_dst_from_src_clamp=2, sub_dst_from_src=3, min=4, max=5, sub_src_from_dst_clamp=6, sub_src_from_dst=7 | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 | Min and max force both blend factors to one (R3xx, RB3D_BLENDCNTL description). |
+| 5:3 | `discard_src_pixels` | established | off=0, alpha_zero=1, color_zero=2, alpha_color_zero=3, alpha_one=4, color_one=5, alpha_color_one=6, reserved=7 | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 | The tests are equalities with 0 and with 1 (full scale) on the source value (R3xx p. 9). Value 7 is reserved; what the chip does with it is unknown. |
+| 2 | `read_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 |  |
+| 1 | `separate_alpha_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 |  |
+| 0 | `alpha_blend_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 8 to 11 |  |
 
 ### Register `ablendcntl`
 
@@ -70,7 +70,7 @@ AMD gives defaults per field: read_enable 1, alpha_blend_enable, separate_alpha_
 |---|---|---|---|---|---|
 | 29:24 | `destblend` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
 | 21:16 | `srcblend` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
-| 14:12 | `comb_fcn` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |  |
+| 14:12 | `comb_fcn` | established | add_clamp=0, add=1, sub_dst_from_src_clamp=2, sub_dst_from_src=3, min=4, max=5, sub_src_from_dst_clamp=6, sub_src_from_dst=7 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 | Min and max force both blend factors to one (R3xx, RB3D_BLENDCNTL description). |
 
 ### Register `color_channel_mask`
 
@@ -129,17 +129,17 @@ Array of 4 registers, stride 4.
 
 ### Register `colorpitch`
 
-AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format.
+AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5, 8 and 14 are reserved in the R3xx guide (p. 14); the R5xx guide defines 0, 1, 2, 5 and 14 (pp. 166 to 167) and leaves 8 reserved. Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them, and those five entries are graded inferred. software/linux-sn2/r300-formats.md has the stored lane order of every format.
 
 Array of 4 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 24:21 | `colorformat` | established | argb10101010=0, uv1010=1, ci8=2, argb1555=3, rgb565=4, argb2101010=5, argb8888=6, argb32323232=7, i8=9, argb16161616=10, yuv422_vyuy=11, yuv422_yvyu=12, uv88=13, i10=14, argb4444=15 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 20:19 | `colorendian` | established | no_swap=0, word_swap=1, dword_swap=2, half_dword_swap=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 18:17 | `colormicrotile` | established | linear=0, tiled=1, tiled_square=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 16 | `colortile` | established | linear=0, macrotiled=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
-| 13:1 | `colorpitch` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |  |
+| 24:21 | `colorformat` | established | argb10101010=0, uv1010=1, ci8=2, argb1555=3, rgb565=4, argb2101010=5, argb8888=6, argb32323232=7, i8=9, argb16161616=10, yuv422_vyuy=11, yuv422_yvyu=12, uv88=13, i10=14, argb4444=15 | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14 | Values 0, 1, 2, 5 and 14 are named by the R5xx guide only (pp. 166 to 167: ARGB10101010, UV1010, CI8 for 2D only, ARGB2101010, I10) and are reserved in the R3xx guide (p. 14), so they do not apply to the R300 and R350. Value 8 is reserved in both. What the chip does with a reserved value is unknown. |
+| 20:19 | `colorendian` | established | no_swap=0, word_swap=1, dword_swap=2, half_dword_swap=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14 |  |
+| 18:17 | `colormicrotile` | established | linear=0, tiled=1, tiled_square=2, reserved=3 | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14 | Value 2 (square micro tiling) is available only with 16-bit pixels (R3xx p. 13; R5xx p. 166). Value 3 is reserved; what the chip does with it is unknown. |
+| 16 | `colortile` | established | linear=0, macrotiled=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14 |  |
+| 13:1 | `colorpitch` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, pp. 13 to 14 |  |
 
 ### Register `dstcache_ctlstat`
 

@@ -1,7 +1,7 @@
 # generated from devices/ and formats/ by defs-gen - do not edit, change the source
 # SPDX-License-Identifier: BSD-3-Clause
 # defs-gen 5
-# input sha256 189525687a541501573747583f44ecccf2a3100f58f299f3faad50d4d9838024
+# input sha256 65789537256f2a53fa171de1d8a2f2be9f83aa615275c2ef7b0040096d2b7f1c
 [package]
 name = "voyager-defs"
 version = "0.1.0"

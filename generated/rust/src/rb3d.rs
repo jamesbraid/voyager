@@ -1,7 +1,7 @@
 // @generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118
+// input sha256 b5cdba773054e9362c60e9b0141eb7ba26e2f0e5129d22c4892fd4b020bd8590
 // colour buffer registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -85,6 +85,54 @@ pub mod blendcntl {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
+        pub const ADD_CLAMP: u32 = 0; // established
+        pub const ADD: u32 = 1; // established
+        pub const SUB_DST_FROM_SRC_CLAMP: u32 = 2; // established
+        pub const SUB_DST_FROM_SRC: u32 = 3; // established
+        pub const MIN: u32 = 4; // established
+        pub const MAX: u32 = 5; // established
+        pub const SUB_SRC_FROM_DST_CLAMP: u32 = 6; // established
+        pub const SUB_SRC_FROM_DST: u32 = 7; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            AddClamp,
+            Add,
+            SubDstFromSrcClamp,
+            SubDstFromSrc,
+            Min,
+            Max,
+            SubSrcFromDstClamp,
+            SubSrcFromDst,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::AddClamp,
+                    1 => Self::Add,
+                    2 => Self::SubDstFromSrcClamp,
+                    3 => Self::SubDstFromSrc,
+                    4 => Self::Min,
+                    5 => Self::Max,
+                    6 => Self::SubSrcFromDstClamp,
+                    7 => Self::SubSrcFromDst,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::AddClamp => 0,
+                    Self::Add => 1,
+                    Self::SubDstFromSrcClamp => 2,
+                    Self::SubDstFromSrc => 3,
+                    Self::Min => 4,
+                    Self::Max => 5,
+                    Self::SubSrcFromDstClamp => 6,
+                    Self::SubSrcFromDst => 7,
+                    Self::Other(v) => v,
+                }
+            }
+        }
     }
     pub mod discard_src_pixels { // bits 5:3, established
         pub const SHIFT: u32 = 3;
@@ -94,6 +142,54 @@ pub mod blendcntl {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const OFF: u32 = 0; // established
+        pub const ALPHA_ZERO: u32 = 1; // established
+        pub const COLOR_ZERO: u32 = 2; // established
+        pub const ALPHA_COLOR_ZERO: u32 = 3; // established
+        pub const ALPHA_ONE: u32 = 4; // established
+        pub const COLOR_ONE: u32 = 5; // established
+        pub const ALPHA_COLOR_ONE: u32 = 6; // established
+        pub const RESERVED: u32 = 7; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            Off,
+            AlphaZero,
+            ColorZero,
+            AlphaColorZero,
+            AlphaOne,
+            ColorOne,
+            AlphaColorOne,
+            Reserved,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::Off,
+                    1 => Self::AlphaZero,
+                    2 => Self::ColorZero,
+                    3 => Self::AlphaColorZero,
+                    4 => Self::AlphaOne,
+                    5 => Self::ColorOne,
+                    6 => Self::AlphaColorOne,
+                    7 => Self::Reserved,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::Off => 0,
+                    Self::AlphaZero => 1,
+                    Self::ColorZero => 2,
+                    Self::AlphaColorZero => 3,
+                    Self::AlphaOne => 4,
+                    Self::ColorOne => 5,
+                    Self::AlphaColorOne => 6,
+                    Self::Reserved => 7,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
     pub mod read_enable { // bits 2:2, established
@@ -159,6 +255,54 @@ pub mod ablendcntl {
         }
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+        pub const ADD_CLAMP: u32 = 0; // established
+        pub const ADD: u32 = 1; // established
+        pub const SUB_DST_FROM_SRC_CLAMP: u32 = 2; // established
+        pub const SUB_DST_FROM_SRC: u32 = 3; // established
+        pub const MIN: u32 = 4; // established
+        pub const MAX: u32 = 5; // established
+        pub const SUB_SRC_FROM_DST_CLAMP: u32 = 6; // established
+        pub const SUB_SRC_FROM_DST: u32 = 7; // established
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum Value {
+            AddClamp,
+            Add,
+            SubDstFromSrcClamp,
+            SubDstFromSrc,
+            Min,
+            Max,
+            SubSrcFromDstClamp,
+            SubSrcFromDst,
+            Other(u32),
+        }
+        impl Value {
+            pub const fn from_raw(v: u32) -> Self {
+                match v {
+                    0 => Self::AddClamp,
+                    1 => Self::Add,
+                    2 => Self::SubDstFromSrcClamp,
+                    3 => Self::SubDstFromSrc,
+                    4 => Self::Min,
+                    5 => Self::Max,
+                    6 => Self::SubSrcFromDstClamp,
+                    7 => Self::SubSrcFromDst,
+                    _ => Self::Other(v),
+                }
+            }
+            pub const fn raw(self) -> u32 {
+                match self {
+                    Self::AddClamp => 0,
+                    Self::Add => 1,
+                    Self::SubDstFromSrcClamp => 2,
+                    Self::SubDstFromSrc => 3,
+                    Self::Min => 4,
+                    Self::Max => 5,
+                    Self::SubSrcFromDstClamp => 6,
+                    Self::SubSrcFromDst => 7,
+                    Self::Other(v) => v,
+                }
+            }
         }
     }
 }
@@ -364,12 +508,12 @@ pub mod colorpitch {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const ARGB10101010: u32 = 0; // established
-        pub const UV1010: u32 = 1; // established
-        pub const CI8: u32 = 2; // established
+        pub const ARGB10101010: u32 = 0; // inferred
+        pub const UV1010: u32 = 1; // inferred
+        pub const CI8: u32 = 2; // inferred
         pub const ARGB1555: u32 = 3; // established
         pub const RGB565: u32 = 4; // established
-        pub const ARGB2101010: u32 = 5; // established
+        pub const ARGB2101010: u32 = 5; // inferred
         pub const ARGB8888: u32 = 6; // established
         pub const ARGB32323232: u32 = 7; // established
         pub const I8: u32 = 9; // established
@@ -377,7 +521,7 @@ pub mod colorpitch {
         pub const YUV422_VYUY: u32 = 11; // established
         pub const YUV422_YVYU: u32 = 12; // established
         pub const UV88: u32 = 13; // established
-        pub const I10: u32 = 14; // established
+        pub const I10: u32 = 14; // inferred
         pub const ARGB4444: u32 = 15; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
@@ -495,11 +639,13 @@ pub mod colorpitch {
         pub const LINEAR: u32 = 0; // established
         pub const TILED: u32 = 1; // established
         pub const TILED_SQUARE: u32 = 2; // established
+        pub const RESERVED: u32 = 3; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
             Linear,
             Tiled,
             TiledSquare,
+            Reserved,
             Other(u32),
         }
         impl Value {
@@ -508,6 +654,7 @@ pub mod colorpitch {
                     0 => Self::Linear,
                     1 => Self::Tiled,
                     2 => Self::TiledSquare,
+                    3 => Self::Reserved,
                     _ => Self::Other(v),
                 }
             }
@@ -516,6 +663,7 @@ pub mod colorpitch {
                     Self::Linear => 0,
                     Self::Tiled => 1,
                     Self::TiledSquare => 2,
+                    Self::Reserved => 3,
                     Self::Other(v) => v,
                 }
             }
