@@ -11,6 +11,9 @@ name_cite = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 offset = 0x43b0
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -22,6 +25,9 @@ ys0 = { bits = [25, 13], grade = "established" }
 offset = 0x43b4
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -33,6 +39,9 @@ ys1 = { bits = [25, 13], grade = "established" }
 offset = 0x43b8
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -40,6 +49,9 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 offset = 0x43bc
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -47,6 +59,9 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 offset = 0x43c0
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -54,6 +69,9 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 offset = 0x43c4
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -61,6 +79,9 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 offset = 0x43c8
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 
@@ -68,6 +89,9 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 35"
 offset = 0x43cc
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36"
 
@@ -75,6 +99,9 @@ from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36"
 offset = 0x43d0
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36"
 
@@ -85,6 +112,9 @@ clip_rule = { bits = [15, 0], grade = "established" }
 offset = 0x43a8
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 36"
 
@@ -100,6 +130,9 @@ er_line_bt = { bits = [29, 25], grade = "established" }
 offset = 0x43a4
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 41 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 41"
 
@@ -114,6 +147,9 @@ hz_z0max = { bits = [6, 6], grade = "established" }
 offset = 0x43e0
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 42 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 42"
 
@@ -125,6 +161,9 @@ ys0 = { bits = [25, 13], grade = "established" }
 offset = 0x43e4
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 42 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 42"
 
@@ -136,6 +175,9 @@ ys1 = { bits = [25, 13], grade = "established" }
 offset = 0x43e8
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 42 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 42"
 

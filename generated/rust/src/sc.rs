@@ -1,7 +1,7 @@
 // @generated from devices/sc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 89ce7846f26fd566b7c475d2dcfe95762d0b08c56fc2d0da243a116e94ab78e4
+// input sha256 3d0bfb0bc6ae619369fbfd8a6b16471c5c847d20eae235af59341987023c67a8
 // scan converter registers (clip rectangles, scissors, Hi-Z enable) of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
