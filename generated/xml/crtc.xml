@@ -2,14 +2,14 @@
 <!-- generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688 -->
+<!-- input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f -->
 <genxml unit="crtc" prefix="R300_CRTC" title="second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards" from="Linux drivers/gpu/drm/radeon/radeon_reg.h">
   <doc>Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; bit layouts are not carried. Whether IRIX programs each one is read in the display notes where it does.</doc>
   <struct name="PALETTE_INDEX" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_INDEX" register="yes" offset="0xb0" access="rw" reset="unknown">
   </struct>
   <struct name="PALETTE_DATA" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_DATA" register="yes" offset="0xb4" access="rw" reset="unknown">
   </struct>
-  <struct name="PALETTE_30_DATA" size="4" grade="inferred" register="yes" offset="0xb8" access="rw" reset="unknown">
+  <struct name="PALETTE_30_DATA" size="4" grade="inferred" from="xf86-video-ati XORG-6_8_2 src/radeon_reg.h, RADEON_PALETTE_30_DATA" register="yes" offset="0xb8" access="rw" reset="unknown">
   </struct>
   <struct name="CRTC_VLINE_CRNT_VLINE" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_VLINE_CRNT_VLINE" register="yes" offset="0x210" access="rw" reset="unknown">
   </struct>
@@ -24,6 +24,9 @@
   <struct name="CRTC_PITCH" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_PITCH" register="yes" offset="0x22c" access="rw" reset="unknown">
   </struct>
   <struct name="CUR_OFFSET" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET" register="yes" offset="0x260" access="rw" reset="unknown">
+    <doc>Cursor image address: bits 26:0 are the offset from the display base address and bit 31 is a lock bit (Linux r100d.h; Linux sets it in this register while it stops the display and in the cursor position and hot-spot registers). No source states the alignment of the offset or what bits 30:27 do.</doc>
+    <field name="cur_lock" start="31" size="1" type="uint" grade="inferred"/>
+    <field name="cur_offset" start="0" size="27" type="uint" grade="inferred"/>
   </struct>
   <struct name="CUR_HORZ_VERT_POSN" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_HORZ_VERT_POSN" register="yes" offset="0x264" access="rw" reset="unknown">
   </struct>
@@ -65,6 +68,9 @@
   <struct name="CRTC2_PITCH" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC2_PITCH" register="yes" offset="0x32c" access="rw" reset="unknown">
   </struct>
   <struct name="CUR2_OFFSET" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET" register="yes" offset="0x360" access="rw" reset="unknown">
+    <doc>The second head's counterpart of CUR_OFFSET, with the same layout.</doc>
+    <field name="cur2_lock" start="31" size="1" type="uint" grade="inferred"/>
+    <field name="cur2_offset" start="0" size="27" type="uint" grade="inferred"/>
   </struct>
   <struct name="CUR2_HORZ_VERT_POSN" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_HORZ_VERT_POSN" register="yes" offset="0x364" access="rw" reset="unknown">
   </struct>

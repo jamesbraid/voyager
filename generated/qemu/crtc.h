@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688 */
+/* input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 /* Names are R300_CRTC_*; name source: public (Linux
@@ -31,6 +31,8 @@ REG32(R300_CRTC_CRTC_OFFSET, 0x224) /* inferred */
 REG32(R300_CRTC_CRTC_PITCH, 0x22c) /* inferred */
 
 REG32(R300_CRTC_CUR_OFFSET, 0x260) /* inferred */
+FIELD(R300_CRTC_CUR_OFFSET, CUR_LOCK, 31, 1) /* inferred */
+FIELD(R300_CRTC_CUR_OFFSET, CUR_OFFSET, 0, 27) /* inferred */
 
 REG32(R300_CRTC_CUR_HORZ_VERT_POSN, 0x264) /* inferred */
 
@@ -71,6 +73,8 @@ REG32(R300_CRTC_CRTC2_OFFSET_CNTL, 0x328) /* inferred */
 REG32(R300_CRTC_CRTC2_PITCH, 0x32c) /* inferred */
 
 REG32(R300_CRTC_CUR2_OFFSET, 0x360) /* inferred */
+FIELD(R300_CRTC_CUR2_OFFSET, CUR2_LOCK, 31, 1) /* inferred */
+FIELD(R300_CRTC_CUR2_OFFSET, CUR2_OFFSET, 0, 27) /* inferred */
 
 REG32(R300_CRTC_CUR2_HORZ_VERT_POSN, 0x364) /* inferred */
 

@@ -1,7 +1,7 @@
 // @generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688
+// input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f
 // second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -52,10 +52,31 @@ pub mod crtc_pitch {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x22c;
 }
-/// (inferred)
+/// Cursor image address: bits 26:0 are the offset from the display base address and bit 31 is a lock bit (Linux r100d.h; Linux sets it in this register w (inferred)
+#[allow(clippy::module_inception)]
 pub mod cur_offset {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x260;
+    pub mod cur_lock { // bits 31:31, inferred
+        pub const SHIFT: u32 = 31;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod cur_offset { // bits 26:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x7ffffff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (inferred)
 pub mod cur_horz_vert_posn {
@@ -152,10 +173,31 @@ pub mod crtc2_pitch {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x32c;
 }
-/// (inferred)
+/// The second head's counterpart of CUR_OFFSET, with the same layout. (inferred)
+#[allow(clippy::module_inception)]
 pub mod cur2_offset {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x360;
+    pub mod cur2_lock { // bits 31:31, inferred
+        pub const SHIFT: u32 = 31;
+        pub const MASK: u32 = 0x1;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod cur2_offset { // bits 26:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x7ffffff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (inferred)
 pub mod cur2_horz_vert_posn {

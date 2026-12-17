@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688 */
+/* input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 #ifndef R300_CRTC_GEN_H
@@ -19,7 +19,8 @@
  * RADEON_PALETTE_DATA */
 #define R300_CRTC_PALETTE_DATA_OFFSET                0xb4u /* inferred */
 
-/* palette_30_data: rw32, reset unknown */
+/* palette_30_data: rw32, reset unknown; xf86-video-ati XORG-6_8_2
+ * src/radeon_reg.h, RADEON_PALETTE_30_DATA */
 #define R300_CRTC_PALETTE_30_DATA_OFFSET             0xb8u /* inferred */
 
 /* crtc_vline_crnt_vline: rw32, reset unknown; Linux
@@ -46,9 +47,21 @@
  * RADEON_CRTC_PITCH */
 #define R300_CRTC_CRTC_PITCH_OFFSET                  0x22cu /* inferred */
 
+/*
+ * Cursor image address: bits 26:0 are the offset from the display base address
+ * and bit 31 is a lock bit (Linux r100d.h; Linux sets it in this register while
+ * it stops the display and in the cursor position and hot-spot registers). No
+ * source states the alignment of the offset or what bits 30:27 do.
+ */
 /* cur_offset: rw32, reset unknown; Linux drivers/gpu/drm/radeon/radeon_reg.h,
  * RADEON_CUR_OFFSET */
 #define R300_CRTC_CUR_OFFSET_OFFSET                  0x260u /* inferred */
+#define R300_CRTC_CUR_OFFSET_CUR_LOCK_SHIFT          31 /* inferred */
+#define R300_CRTC_CUR_OFFSET_CUR_LOCK_MASK           0x1u
+#define R300_CRTC_CUR_OFFSET_CUR_LOCK_INPLACE (R300_CRTC_CUR_OFFSET_CUR_LOCK_MASK << R300_CRTC_CUR_OFFSET_CUR_LOCK_SHIFT)
+#define R300_CRTC_CUR_OFFSET_CUR_OFFSET_SHIFT        0 /* inferred */
+#define R300_CRTC_CUR_OFFSET_CUR_OFFSET_MASK         0x7ffffffu
+#define R300_CRTC_CUR_OFFSET_CUR_OFFSET_INPLACE (R300_CRTC_CUR_OFFSET_CUR_OFFSET_MASK << R300_CRTC_CUR_OFFSET_CUR_OFFSET_SHIFT)
 
 /* cur_horz_vert_posn: rw32, reset unknown; Linux
  * drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_HORZ_VERT_POSN */
@@ -131,9 +144,18 @@
  * RADEON_CRTC2_PITCH */
 #define R300_CRTC_CRTC2_PITCH_OFFSET                 0x32cu /* inferred */
 
+/*
+ * The second head's counterpart of CUR_OFFSET, with the same layout.
+ */
 /* cur2_offset: rw32, reset unknown; Linux drivers/gpu/drm/radeon/radeon_reg.h,
  * RADEON_CUR2_OFFSET */
 #define R300_CRTC_CUR2_OFFSET_OFFSET                 0x360u /* inferred */
+#define R300_CRTC_CUR2_OFFSET_CUR2_LOCK_SHIFT        31 /* inferred */
+#define R300_CRTC_CUR2_OFFSET_CUR2_LOCK_MASK         0x1u
+#define R300_CRTC_CUR2_OFFSET_CUR2_LOCK_INPLACE (R300_CRTC_CUR2_OFFSET_CUR2_LOCK_MASK << R300_CRTC_CUR2_OFFSET_CUR2_LOCK_SHIFT)
+#define R300_CRTC_CUR2_OFFSET_CUR2_OFFSET_SHIFT      0 /* inferred */
+#define R300_CRTC_CUR2_OFFSET_CUR2_OFFSET_MASK       0x7ffffffu
+#define R300_CRTC_CUR2_OFFSET_CUR2_OFFSET_INPLACE (R300_CRTC_CUR2_OFFSET_CUR2_OFFSET_MASK << R300_CRTC_CUR2_OFFSET_CUR2_OFFSET_SHIFT)
 
 /* cur2_horz_vert_posn: rw32, reset unknown; Linux
  * drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_HORZ_VERT_POSN */

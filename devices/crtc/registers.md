@@ -1,7 +1,7 @@
 <!-- generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688 -->
+<!-- input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f -->
 
 # second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 
@@ -18,7 +18,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|---|---|---|
 | `palette_index` | 0xb0 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_INDEX |
 | `palette_data` | 0xb4 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_DATA |
-| `palette_30_data` | 0xb8 | rw | 32 |  |  | unknown | inferred |  |
+| `palette_30_data` | 0xb8 | rw | 32 |  |  | unknown | inferred | xf86-video-ati XORG-6_8_2 src/radeon_reg.h, RADEON_PALETTE_30_DATA |
 | `crtc_vline_crnt_vline` | 0x210 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_VLINE_CRNT_VLINE |
 | `crtc_crnt_frame` | 0x214 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_CRNT_FRAME |
 | `crtc_gui_trig_vline` | 0x218 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_GUI_TRIG_VLINE |
@@ -76,6 +76,13 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `cur_offset`
 
+Cursor image address: bits 26:0 are the offset from the display base address and bit 31 is a lock bit (Linux r100d.h; Linux sets it in this register while it stops the display and in the cursor position and hot-spot registers). No source states the alignment of the offset or what bits 30:27 do.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `cur_lock` | inferred |  | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET |  |
+| 26:0 | `cur_offset` | inferred |  | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET |  |
+
 ### Register `cur_horz_vert_posn`
 
 ### Register `cur_horz_vert_off`
@@ -117,6 +124,13 @@ Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt
 ### Register `crtc2_pitch`
 
 ### Register `cur2_offset`
+
+The second head's counterpart of CUR_OFFSET, with the same layout.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 31 | `cur2_lock` | inferred |  | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET |  |
+| 26:0 | `cur2_offset` | inferred |  | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET |  |
 
 ### Register `cur2_horz_vert_posn`
 

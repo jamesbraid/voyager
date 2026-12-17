@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688",
+ "input_sha256": "219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f",
  "schema": "defs-flat/1",
  "source": "devices/crtc/registers.toml",
  "profile": "public",
@@ -45,7 +45,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "xf86-video-ati XORG-6_8_2 src/radeon_reg.h, RADEON_PALETTE_30_DATA"
   },
   {
    "unit": "crtc",
@@ -142,6 +143,24 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET"
+  },
+  {
+   "unit": "crtc",
+   "kind": "field",
+   "name": "cur_offset.cur_lock",
+   "hi": 31,
+   "lo": 31,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET"
+  },
+  {
+   "unit": "crtc",
+   "kind": "field",
+   "name": "cur_offset.cur_offset",
+   "hi": 26,
+   "lo": 0,
    "grade": "inferred",
    "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET"
   },
@@ -422,6 +441,24 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET"
+  },
+  {
+   "unit": "crtc",
+   "kind": "field",
+   "name": "cur2_offset.cur2_lock",
+   "hi": 31,
+   "lo": 31,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET"
+  },
+  {
+   "unit": "crtc",
+   "kind": "field",
+   "name": "cur2_offset.cur2_offset",
+   "hi": 26,
+   "lo": 0,
    "grade": "inferred",
    "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET"
   },

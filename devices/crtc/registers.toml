@@ -3,7 +3,7 @@ prefix = "R300_CRTC"
 title = "second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards"
 doc = "Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; bit layouts are not carried. Whether IRIX programs each one is read in the display notes where it does."
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h"
-public_from = ["Linux drivers/gpu/drm/radeon"]
+public_from = ["Linux drivers/gpu/drm/radeon", "xf86-video-ati"]
 name_source = "public"
 name_cite = "Linux drivers/gpu/drm/radeon/radeon_reg.h"
 
@@ -132,6 +132,11 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_OFFSET"
+doc = "Cursor image address: bits 26:0 are the offset from the display base address and bit 31 is a lock bit (Linux r100d.h; Linux sets it in this register while it stops the display and in the cursor position and hot-spot registers). No source states the alignment of the offset or what bits 30:27 do."
+
+[registers.cur_offset.fields]
+cur_offset = { bits = [26, 0], grade = "inferred" }
+cur_lock = { bits = [31, 31], grade = "inferred" }
 
 [registers.cur_horz_vert_posn]
 offset = 0x264
@@ -167,6 +172,11 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET"
+doc = "The second head's counterpart of CUR_OFFSET, with the same layout."
+
+[registers.cur2_offset.fields]
+cur2_offset = { bits = [26, 0], grade = "inferred" }
+cur2_lock = { bits = [31, 31], grade = "inferred" }
 
 [registers.cur2_horz_vert_posn]
 offset = 0x364
