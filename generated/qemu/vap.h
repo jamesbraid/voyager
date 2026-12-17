@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3b8ae7410ab910f79ca79ae8117cfa7efcb514eb7342b7158f00fc0bf00e96e0 */
+/* input sha256 96011e6af63ea76e47eb46f9a49a6837a9c7a515a00276fc4a48674a628e1616 */
 /* vertex array processor and programmable vertex shader registers of the R300
  * and R350 3D engine */
 /* Names are R300_VAP_*; name source: public (AMD Radeon R3xx 3D Register
@@ -13,21 +13,27 @@
 #include "hw/core/registerfields.h"
 
 REG32(R300_VAP_VPORT_XSCALE_ALIAS, 0x1d98) /* established */
+#define R300_VAP_VPORT_XSCALE_ALIAS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_XSCALE_ALIAS, VPORT_XSCALE, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_XOFFSET_ALIAS, 0x1d9c) /* established */
+#define R300_VAP_VPORT_XOFFSET_ALIAS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_XOFFSET_ALIAS, VPORT_XOFFSET, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_YSCALE_ALIAS, 0x1da0) /* established */
+#define R300_VAP_VPORT_YSCALE_ALIAS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_YSCALE_ALIAS, VPORT_YSCALE, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_YOFFSET_ALIAS, 0x1da4) /* established */
+#define R300_VAP_VPORT_YOFFSET_ALIAS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_YOFFSET_ALIAS, VPORT_YOFFSET, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_ZSCALE_ALIAS, 0x1da8) /* established */
+#define R300_VAP_VPORT_ZSCALE_ALIAS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_ZSCALE_ALIAS, VPORT_ZSCALE, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_ZOFFSET_ALIAS, 0x1dac) /* established */
+#define R300_VAP_VPORT_ZOFFSET_ALIAS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_ZOFFSET_ALIAS, VPORT_ZOFFSET, 0, 32) /* established */
 
 REG32(R300_VAP_PORT_DATA, 0x2000) /* established */
@@ -41,6 +47,7 @@ REG32(R300_VAP_PORT_IDX, 0x2040) /* established */
 FIELD(R300_VAP_PORT_IDX, IDXPORT0, 0, 32) /* established */
 
 REG32(R300_VAP_CNTL, 0x2080) /* established */
+#define R300_VAP_CNTL_RESET 0x240000u /* inferred */
 FIELD(R300_VAP_CNTL, DX_CLIP_SPACE_DEF, 22, 1) /* established */
 FIELD(R300_VAP_CNTL, VF_MAX_VTX_NUM, 18, 4) /* established */
 FIELD(R300_VAP_CNTL, PVS_NUM_FPUS, 8, 4) /* established */
@@ -48,6 +55,7 @@ FIELD(R300_VAP_CNTL, PVS_NUM_CNTLRS, 4, 4) /* established */
 FIELD(R300_VAP_CNTL, PVS_NUM_SLOTS, 0, 4) /* established */
 
 REG32(R300_VAP_VF_CNTL, 0x2084) /* established */
+#define R300_VAP_VF_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VF_CNTL, NUM_VERTICES, 16, 16) /* established */
 FIELD(R300_VAP_VF_CNTL, DUAL_INDEX_MODE, 13, 1) /* established */
 FIELD(R300_VAP_VF_CNTL, VTX_REUSE_DIS, 12, 1) /* established */
@@ -56,6 +64,7 @@ FIELD(R300_VAP_VF_CNTL, PRIM_WALK, 4, 2) /* established */
 FIELD(R300_VAP_VF_CNTL, PRIM_TYPE, 0, 4) /* established */
 
 REG32(R300_VAP_OUT_VTX_FMT_0, 0x2090) /* established */
+#define R300_VAP_OUT_VTX_FMT_0_RESET 0x0u /* inferred */
 FIELD(R300_VAP_OUT_VTX_FMT_0, VTX_PT_SIZE_PRESENT, 16, 1) /* established */
 FIELD(R300_VAP_OUT_VTX_FMT_0, VTX_COLOR_3_PRESENT, 4, 1) /* established */
 FIELD(R300_VAP_OUT_VTX_FMT_0, VTX_COLOR_2_PRESENT, 3, 1) /* established */
@@ -64,6 +73,7 @@ FIELD(R300_VAP_OUT_VTX_FMT_0, VTX_COLOR_0_PRESENT, 1, 1) /* established */
 FIELD(R300_VAP_OUT_VTX_FMT_0, VTX_POS_PRESENT, 0, 1) /* established */
 
 REG32(R300_VAP_OUT_VTX_FMT_1, 0x2094) /* established */
+#define R300_VAP_OUT_VTX_FMT_1_RESET 0x0u /* inferred */
 FIELD(R300_VAP_OUT_VTX_FMT_1, TEX_7_COMP_CNT, 21, 3) /* established */
 FIELD(R300_VAP_OUT_VTX_FMT_1, TEX_6_COMP_CNT, 18, 3) /* established */
 FIELD(R300_VAP_OUT_VTX_FMT_1, TEX_5_COMP_CNT, 15, 3) /* established */
@@ -74,24 +84,31 @@ FIELD(R300_VAP_OUT_VTX_FMT_1, TEX_1_COMP_CNT, 3, 3) /* established */
 FIELD(R300_VAP_OUT_VTX_FMT_1, TEX_0_COMP_CNT, 0, 3) /* established */
 
 REG32(R300_VAP_VPORT_XSCALE, 0x2098) /* established */
+#define R300_VAP_VPORT_XSCALE_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_XSCALE, VPORT_XSCALE, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_XOFFSET, 0x209c) /* established */
+#define R300_VAP_VPORT_XOFFSET_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_XOFFSET, VPORT_XOFFSET, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_YSCALE, 0x20a0) /* established */
+#define R300_VAP_VPORT_YSCALE_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_YSCALE, VPORT_YSCALE, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_YOFFSET, 0x20a4) /* established */
+#define R300_VAP_VPORT_YOFFSET_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_YOFFSET, VPORT_YOFFSET, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_ZSCALE, 0x20a8) /* established */
+#define R300_VAP_VPORT_ZSCALE_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_ZSCALE, VPORT_ZSCALE, 0, 32) /* established */
 
 REG32(R300_VAP_VPORT_ZOFFSET, 0x20ac) /* established */
+#define R300_VAP_VPORT_ZOFFSET_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VPORT_ZOFFSET, VPORT_ZOFFSET, 0, 32) /* established */
 
 REG32(R300_VAP_VTE_CNTL, 0x20b0) /* established */
+#define R300_VAP_VTE_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTE_CNTL, SERIAL_PROC_ENA, 11, 1) /* established */
 FIELD(R300_VAP_VTE_CNTL, VTX_W0_FMT, 10, 1) /* established */
 FIELD(R300_VAP_VTE_CNTL, VTX_Z_FMT, 9, 1) /* established */
@@ -104,12 +121,14 @@ FIELD(R300_VAP_VTE_CNTL, VPORT_X_OFFSET_ENA, 1, 1) /* established */
 FIELD(R300_VAP_VTE_CNTL, VPORT_X_SCALE_ENA, 0, 1) /* established */
 
 REG32(R300_VAP_VTX_SIZE, 0x20b4) /* established */
+#define R300_VAP_VTX_SIZE_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTX_SIZE, DWORDS_PER_VTX, 0, 7) /* established */
 
 REG32(R300_VAP_PORT_DATA_IDX_128, 0x20b8) /* established */
 FIELD(R300_VAP_PORT_DATA_IDX_128, DATA_IDX_PORT_128, 0, 32) /* established */
 
 REG32(R300_VAP_VTX_NUM_ARRAYS, 0x20c0) /* established */
+#define R300_VAP_VTX_NUM_ARRAYS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTX_NUM_ARRAYS, AOS_15_FETCH_SIZE, 31, 1) /* established */
 FIELD(R300_VAP_VTX_NUM_ARRAYS, AOS_14_FETCH_SIZE, 30, 1) /* established */
 FIELD(R300_VAP_VTX_NUM_ARRAYS, AOS_13_FETCH_SIZE, 29, 1) /* established */
@@ -132,6 +151,7 @@ FIELD(R300_VAP_VTX_NUM_ARRAYS, VTX_NUM_ARRAYS, 0, 5) /* established */
 REG32(R300_VAP_VTX_AOS_ATTR, 0x20c4) /* established */
 #define R300_VAP_VTX_AOS_ATTR_COUNT 8
 #define R300_VAP_VTX_AOS_ATTR_STRIDE 0xc
+#define R300_VAP_VTX_AOS_ATTR_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTX_AOS_ATTR, VTX_AOS_STRIDE1, 24, 7) /* established */
 FIELD(R300_VAP_VTX_AOS_ATTR, VTX_AOS_COUNT1, 16, 7) /* established */
 FIELD(R300_VAP_VTX_AOS_ATTR, VTX_AOS_STRIDE0, 8, 7) /* established */
@@ -140,21 +160,26 @@ FIELD(R300_VAP_VTX_AOS_ATTR, VTX_AOS_COUNT0, 0, 7) /* established */
 REG32(R300_VAP_VTX_AOS_ADDR_EVEN, 0x20c8) /* established; name source: ours */
 #define R300_VAP_VTX_AOS_ADDR_EVEN_COUNT 8
 #define R300_VAP_VTX_AOS_ADDR_EVEN_STRIDE 0xc
+#define R300_VAP_VTX_AOS_ADDR_EVEN_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTX_AOS_ADDR_EVEN, VTX_AOS_ADDR0, 2, 30) /* established */
 
 REG32(R300_VAP_VTX_AOS_ADDR_ODD, 0x20cc) /* established; name source: ours */
 #define R300_VAP_VTX_AOS_ADDR_ODD_COUNT 8
 #define R300_VAP_VTX_AOS_ADDR_ODD_STRIDE 0xc
+#define R300_VAP_VTX_AOS_ADDR_ODD_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTX_AOS_ADDR_ODD, VTX_AOS_ADDR1, 2, 30) /* established */
 
 REG32(R300_VAP_VF_MAX_VTX_INDX, 0x2134) /* established */
+#define R300_VAP_VF_MAX_VTX_INDX_RESET 0xffffffu /* inferred */
 
 REG32(R300_VAP_VF_MIN_VTX_INDX, 0x2138) /* established */
+#define R300_VAP_VF_MIN_VTX_INDX_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VF_MIN_VTX_INDX, MIN_INDX, 0, 24) /* established */
 
 REG32(R300_VAP_PROG_STREAM_CNTL, 0x2150) /* established */
 #define R300_VAP_PROG_STREAM_CNTL_COUNT 8
 #define R300_VAP_PROG_STREAM_CNTL_STRIDE 0x4
+#define R300_VAP_PROG_STREAM_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PROG_STREAM_CNTL, NORMALIZE_1, 31, 1) /* established */
 FIELD(R300_VAP_PROG_STREAM_CNTL, SIGNED_1, 30, 1) /* established */
 FIELD(R300_VAP_PROG_STREAM_CNTL, LAST_VEC_1, 29, 1) /* established */
@@ -168,6 +193,7 @@ FIELD(R300_VAP_PROG_STREAM_CNTL, SKIP_DWORDS_0, 4, 4) /* established */
 FIELD(R300_VAP_PROG_STREAM_CNTL, DATA_TYPE_0, 0, 4) /* established */
 
 REG32(R300_VAP_VTX_STATE_CNTL, 0x2180) /* established */
+#define R300_VAP_VTX_STATE_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_VTX_STATE_CNTL, USE_ADDR_IND_TBL, 18, 1) /* established */
 FIELD(R300_VAP_VTX_STATE_CNTL, UPDATE_USER_COLOR_0_ENA, 16, 1) /* established */
 FIELD(R300_VAP_VTX_STATE_CNTL, COLOR_7_ASSEMBLY_CNTL, 14, 2) /* established */
@@ -180,6 +206,7 @@ FIELD(R300_VAP_VTX_STATE_CNTL, COLOR_1_ASSEMBLY_CNTL, 2, 2) /* established */
 FIELD(R300_VAP_VTX_STATE_CNTL, COLOR_0_ASSEMBLY_CNTL, 0, 2) /* established */
 
 REG32(R300_VAP_PSC_SGN_NORM_CNTL, 0x21dc) /* established */
+#define R300_VAP_PSC_SGN_NORM_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PSC_SGN_NORM_CNTL, SGN_NORM_METHOD_15, 30, 2) /* established */
 FIELD(R300_VAP_PSC_SGN_NORM_CNTL, SGN_NORM_METHOD_14, 28, 2) /* established */
 FIELD(R300_VAP_PSC_SGN_NORM_CNTL, SGN_NORM_METHOD_13, 26, 2) /* established */
@@ -200,6 +227,7 @@ FIELD(R300_VAP_PSC_SGN_NORM_CNTL, SGN_NORM_METHOD_0, 0, 2) /* established */
 REG32(R300_VAP_PROG_STREAM_CNTL_EXT, 0x21e0) /* established */
 #define R300_VAP_PROG_STREAM_CNTL_EXT_COUNT 8
 #define R300_VAP_PROG_STREAM_CNTL_EXT_STRIDE 0x4
+#define R300_VAP_PROG_STREAM_CNTL_EXT_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PROG_STREAM_CNTL_EXT, WRITE_ENA_1, 28, 4) /* established */
 FIELD(R300_VAP_PROG_STREAM_CNTL_EXT, SWIZZLE_SELECT_W_1, 25, 3) /* established */
 FIELD(R300_VAP_PROG_STREAM_CNTL_EXT, SWIZZLE_SELECT_Z_1, 22, 3) /* established */
@@ -212,15 +240,18 @@ FIELD(R300_VAP_PROG_STREAM_CNTL_EXT, SWIZZLE_SELECT_Y_0, 3, 3) /* established */
 FIELD(R300_VAP_PROG_STREAM_CNTL_EXT, SWIZZLE_SELECT_X_0, 0, 3) /* established */
 
 REG32(R300_VAP_PVS_VECTOR_INDX_REG, 0x2200) /* established */
+#define R300_VAP_PVS_VECTOR_INDX_REG_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_VECTOR_INDX_REG, OCTWORD_OFFSET, 0, 11) /* established */
 
 REG32(R300_VAP_PVS_VECTOR_DATA_REG, 0x2204) /* established */
+#define R300_VAP_PVS_VECTOR_DATA_REG_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_VECTOR_DATA_REG, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_PVS_VECTOR_DATA_REG_128, 0x2208) /* established */
 FIELD(R300_VAP_PVS_VECTOR_DATA_REG_128, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_CLIP_CNTL, 0x221c) /* established */
+#define R300_VAP_CLIP_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_CLIP_CNTL, BOUNDARY_EDGE_FLAG_ENA, 18, 1) /* established */
 FIELD(R300_VAP_CLIP_CNTL, UCP_CULL_ONLY_ENA, 17, 1) /* established */
 FIELD(R300_VAP_CLIP_CNTL, CLIP_DISABLE, 16, 1) /* established */
@@ -233,20 +264,25 @@ FIELD(R300_VAP_CLIP_CNTL, UCP_ENA_1, 1, 1) /* established */
 FIELD(R300_VAP_CLIP_CNTL, UCP_ENA_0, 0, 1) /* established */
 
 REG32(R300_VAP_GB_VERT_CLIP_ADJ, 0x2220) /* established */
+#define R300_VAP_GB_VERT_CLIP_ADJ_RESET 0x0u /* inferred */
 FIELD(R300_VAP_GB_VERT_CLIP_ADJ, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_GB_VERT_DISC_ADJ, 0x2224) /* established */
+#define R300_VAP_GB_VERT_DISC_ADJ_RESET 0x0u /* inferred */
 FIELD(R300_VAP_GB_VERT_DISC_ADJ, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_GB_HORZ_CLIP_ADJ, 0x2228) /* established */
+#define R300_VAP_GB_HORZ_CLIP_ADJ_RESET 0x0u /* inferred */
 FIELD(R300_VAP_GB_HORZ_CLIP_ADJ, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_GB_HORZ_DISC_ADJ, 0x222c) /* established */
+#define R300_VAP_GB_HORZ_DISC_ADJ_RESET 0x0u /* inferred */
 FIELD(R300_VAP_GB_HORZ_DISC_ADJ, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_PVS_FLOW_CNTL_ADDRS, 0x2230) /* established */
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_COUNT 16
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_STRIDE 0x4
+#define R300_VAP_PVS_FLOW_CNTL_ADDRS_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_FLOW_CNTL_ADDRS, PVS_FC_RTN_INST_0, 24, 8) /* established */
 FIELD(R300_VAP_PVS_FLOW_CNTL_ADDRS, PVS_FC_LAST_INST_0, 16, 8) /* established */
 /* established */
@@ -254,31 +290,38 @@ FIELD(R300_VAP_PVS_FLOW_CNTL_ADDRS, PVS_FC_LOOP_CNT_JMP_INST_0, 8, 8)
 FIELD(R300_VAP_PVS_FLOW_CNTL_ADDRS, PVS_FC_ACT_ADRS_0, 0, 8) /* established */
 
 REG32(R300_VAP_PVS_STATE_FLUSH_REG, 0x2284) /* established */
+#define R300_VAP_PVS_STATE_FLUSH_REG_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_STATE_FLUSH_REG, DATA_REGISTER, 0, 32) /* established */
 
 REG32(R300_VAP_PVS_VTX_TIMEOUT_REG, 0x2288) /* established */
+#define R300_VAP_PVS_VTX_TIMEOUT_REG_RESET 0xffffffffu /* inferred */
 
 REG32(R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX, 0x2290) /* established */
 #define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_COUNT 16
 #define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_STRIDE 0x4
+#define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_RESET 0x0u /* inferred */
 /* established */
 FIELD(R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX, PVS_FC_LOOP_STEP_VAL_0, 8, 8)
 /* established */
 FIELD(R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX, PVS_FC_LOOP_INIT_VAL_0, 0, 8)
 
 REG32(R300_VAP_PVS_CODE_CNTL_0, 0x22d0) /* established */
+#define R300_VAP_PVS_CODE_CNTL_0_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_CODE_CNTL_0, PVS_LAST_INST, 20, 10) /* established */
 FIELD(R300_VAP_PVS_CODE_CNTL_0, PVS_XYZW_VALID_INST, 10, 10) /* established */
 FIELD(R300_VAP_PVS_CODE_CNTL_0, PVS_FIRST_INST, 0, 10) /* established */
 
 REG32(R300_VAP_PVS_CONST_CNTL, 0x22d4) /* established */
+#define R300_VAP_PVS_CONST_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_CONST_CNTL, PVS_MAX_CONST_ADDR, 16, 8) /* established */
 FIELD(R300_VAP_PVS_CONST_CNTL, PVS_CONST_BASE_OFFSET, 0, 8) /* established */
 
 REG32(R300_VAP_PVS_CODE_CNTL_1, 0x22d8) /* established */
+#define R300_VAP_PVS_CODE_CNTL_1_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_CODE_CNTL_1, PVS_LAST_VTX_SRC_INST, 0, 10) /* established */
 
 REG32(R300_VAP_PVS_FLOW_CNTL_OPC, 0x22dc) /* established */
+#define R300_VAP_PVS_FLOW_CNTL_OPC_RESET 0x0u /* inferred */
 FIELD(R300_VAP_PVS_FLOW_CNTL_OPC, PVS_FC_OPC_15, 30, 2) /* established */
 FIELD(R300_VAP_PVS_FLOW_CNTL_OPC, PVS_FC_OPC_14, 28, 2) /* established */
 FIELD(R300_VAP_PVS_FLOW_CNTL_OPC, PVS_FC_OPC_13, 26, 2) /* established */
@@ -297,88 +340,121 @@ FIELD(R300_VAP_PVS_FLOW_CNTL_OPC, PVS_FC_OPC_1, 2, 2) /* established */
 FIELD(R300_VAP_PVS_FLOW_CNTL_OPC, PVS_FC_OPC_0, 0, 2) /* established */
 
 REG32(R300_VAP_VTX_ST_POS_0_X_4, 0x2300) /* established */
+#define R300_VAP_VTX_ST_POS_0_X_4_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_0_Y_4, 0x2304) /* established */
+#define R300_VAP_VTX_ST_POS_0_Y_4_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_0_Z_4, 0x2308) /* established */
+#define R300_VAP_VTX_ST_POS_0_Z_4_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_0_W_4, 0x230c) /* established */
+#define R300_VAP_VTX_ST_POS_0_W_4_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_NORM_0_X, 0x2310) /* established */
+#define R300_VAP_VTX_ST_NORM_0_X_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_NORM_0_Y, 0x2314) /* established */
+#define R300_VAP_VTX_ST_NORM_0_Y_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_NORM_0_Z, 0x2318) /* established */
+#define R300_VAP_VTX_ST_NORM_0_Z_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_PVMS, 0x231c) /* established */
+#define R300_VAP_VTX_ST_PVMS_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_CLR_R, 0x2320) /* established */
 #define R300_VAP_VTX_ST_CLR_R_COUNT 8
 #define R300_VAP_VTX_ST_CLR_R_STRIDE 0x10
+#define R300_VAP_VTX_ST_CLR_R_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_CLR_G, 0x2324) /* established */
 #define R300_VAP_VTX_ST_CLR_G_COUNT 8
 #define R300_VAP_VTX_ST_CLR_G_STRIDE 0x10
+#define R300_VAP_VTX_ST_CLR_G_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_CLR_B, 0x2328) /* established */
 #define R300_VAP_VTX_ST_CLR_B_COUNT 8
 #define R300_VAP_VTX_ST_CLR_B_STRIDE 0x10
+#define R300_VAP_VTX_ST_CLR_B_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_CLR_A, 0x232c) /* established */
 #define R300_VAP_VTX_ST_CLR_A_COUNT 8
 #define R300_VAP_VTX_ST_CLR_A_STRIDE 0x10
+#define R300_VAP_VTX_ST_CLR_A_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_TEX_S, 0x23a0) /* established */
 #define R300_VAP_VTX_ST_TEX_S_COUNT 8
 #define R300_VAP_VTX_ST_TEX_S_STRIDE 0x10
+#define R300_VAP_VTX_ST_TEX_S_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_TEX_T, 0x23a4) /* established */
 #define R300_VAP_VTX_ST_TEX_T_COUNT 8
 #define R300_VAP_VTX_ST_TEX_T_STRIDE 0x10
+#define R300_VAP_VTX_ST_TEX_T_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_TEX_R, 0x23a8) /* established */
 #define R300_VAP_VTX_ST_TEX_R_COUNT 8
 #define R300_VAP_VTX_ST_TEX_R_STRIDE 0x10
+#define R300_VAP_VTX_ST_TEX_R_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_TEX_Q, 0x23ac) /* established */
 #define R300_VAP_VTX_ST_TEX_Q_COUNT 8
 #define R300_VAP_VTX_ST_TEX_Q_STRIDE 0x10
+#define R300_VAP_VTX_ST_TEX_Q_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_PNT_SPRT_SZ, 0x2420) /* established */
+#define R300_VAP_VTX_ST_PNT_SPRT_SZ_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_DISC_FOG, 0x2424) /* established */
+#define R300_VAP_VTX_ST_DISC_FOG_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_SHININESS_0, 0x2428) /* established */
+#define R300_VAP_VTX_ST_SHININESS_0_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_SHININESS_1, 0x242c) /* established */
+#define R300_VAP_VTX_ST_SHININESS_1_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_BLND_WT, 0x2430) /* established */
 #define R300_VAP_VTX_ST_BLND_WT_COUNT 4
 #define R300_VAP_VTX_ST_BLND_WT_STRIDE 0x4
+#define R300_VAP_VTX_ST_BLND_WT_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_1_X, 0x2440) /* established */
+#define R300_VAP_VTX_ST_POS_1_X_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_1_Y, 0x2444) /* established */
+#define R300_VAP_VTX_ST_POS_1_Y_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_1_Z, 0x2448) /* established */
+#define R300_VAP_VTX_ST_POS_1_Z_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_POS_1_W, 0x244c) /* established */
+#define R300_VAP_VTX_ST_POS_1_W_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_NORM_1_X, 0x2450) /* established */
+#define R300_VAP_VTX_ST_NORM_1_X_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_NORM_1_Y, 0x2454) /* established */
+#define R300_VAP_VTX_ST_NORM_1_Y_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_NORM_1_Z, 0x2458) /* established */
+#define R300_VAP_VTX_ST_NORM_1_Z_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_EDGE_FLAGS, 0x245c) /* established */
+#define R300_VAP_VTX_ST_EDGE_FLAGS_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_USR_CLR_R, 0x2460) /* established */
+#define R300_VAP_VTX_ST_USR_CLR_R_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_USR_CLR_G, 0x2464) /* established */
+#define R300_VAP_VTX_ST_USR_CLR_G_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_USR_CLR_B, 0x2468) /* established */
+#define R300_VAP_VTX_ST_USR_CLR_B_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_USR_CLR_A, 0x246c) /* established */
+#define R300_VAP_VTX_ST_USR_CLR_A_RESET 0x0u /* inferred */
 
 REG32(R300_VAP_VTX_ST_CLR_PKD, 0x2470) /* established */
 #define R300_VAP_VTX_ST_CLR_PKD_COUNT 8

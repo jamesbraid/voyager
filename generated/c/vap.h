@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 3b8ae7410ab910f79ca79ae8117cfa7efcb514eb7342b7158f00fc0bf00e96e0 */
+/* input sha256 96011e6af63ea76e47eb46f9a49a6837a9c7a515a00276fc4a48674a628e1616 */
 /* vertex array processor and programmable vertex shader registers of the R300
  * and R350 3D engine */
 #ifndef R300_VAP_GEN_H
@@ -11,43 +11,67 @@
 #include <stdint.h>
 
 
-/* vport_xscale_alias: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 82 */
+/*
+ * The second address AMD lists for the same register as vport_xscale: one
+ * register, two addresses. The first is in the viewport scale and offset group.
+ */
+/* vport_xscale_alias: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_XSCALE_ALIAS_OFFSET           0x1d98u /* established */
 #define R300_VAP_VPORT_XSCALE_ALIAS_VPORT_XSCALE_SHIFT 0 /* established */
 #define R300_VAP_VPORT_XSCALE_ALIAS_VPORT_XSCALE_MASK 0xffffffffu
 #define R300_VAP_VPORT_XSCALE_ALIAS_VPORT_XSCALE_INPLACE (R300_VAP_VPORT_XSCALE_ALIAS_VPORT_XSCALE_MASK << R300_VAP_VPORT_XSCALE_ALIAS_VPORT_XSCALE_SHIFT)
 
-/* vport_xoffset_alias: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 82 */
+/*
+ * The second address AMD lists for the same register as vport_xoffset: one
+ * register, two addresses. The first is in the viewport scale and offset group.
+ */
+/* vport_xoffset_alias: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_XOFFSET_ALIAS_OFFSET          0x1d9cu /* established */
 #define R300_VAP_VPORT_XOFFSET_ALIAS_VPORT_XOFFSET_SHIFT 0 /* established */
 #define R300_VAP_VPORT_XOFFSET_ALIAS_VPORT_XOFFSET_MASK 0xffffffffu
 #define R300_VAP_VPORT_XOFFSET_ALIAS_VPORT_XOFFSET_INPLACE (R300_VAP_VPORT_XOFFSET_ALIAS_VPORT_XOFFSET_MASK << R300_VAP_VPORT_XOFFSET_ALIAS_VPORT_XOFFSET_SHIFT)
 
-/* vport_yscale_alias: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 82 */
+/*
+ * The second address AMD lists for the same register as vport_yscale: one
+ * register, two addresses. The first is in the viewport scale and offset group.
+ */
+/* vport_yscale_alias: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_YSCALE_ALIAS_OFFSET           0x1da0u /* established */
 #define R300_VAP_VPORT_YSCALE_ALIAS_VPORT_YSCALE_SHIFT 0 /* established */
 #define R300_VAP_VPORT_YSCALE_ALIAS_VPORT_YSCALE_MASK 0xffffffffu
 #define R300_VAP_VPORT_YSCALE_ALIAS_VPORT_YSCALE_INPLACE (R300_VAP_VPORT_YSCALE_ALIAS_VPORT_YSCALE_MASK << R300_VAP_VPORT_YSCALE_ALIAS_VPORT_YSCALE_SHIFT)
 
-/* vport_yoffset_alias: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 82 */
+/*
+ * The second address AMD lists for the same register as vport_yoffset: one
+ * register, two addresses. The first is in the viewport scale and offset group.
+ */
+/* vport_yoffset_alias: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_YOFFSET_ALIAS_OFFSET          0x1da4u /* established */
 #define R300_VAP_VPORT_YOFFSET_ALIAS_VPORT_YOFFSET_SHIFT 0 /* established */
 #define R300_VAP_VPORT_YOFFSET_ALIAS_VPORT_YOFFSET_MASK 0xffffffffu
 #define R300_VAP_VPORT_YOFFSET_ALIAS_VPORT_YOFFSET_INPLACE (R300_VAP_VPORT_YOFFSET_ALIAS_VPORT_YOFFSET_MASK << R300_VAP_VPORT_YOFFSET_ALIAS_VPORT_YOFFSET_SHIFT)
 
-/* vport_zscale_alias: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 83 */
+/*
+ * The second address AMD lists for the same register as vport_zscale: one
+ * register, two addresses. The first is in the viewport scale and offset group.
+ */
+/* vport_zscale_alias: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 83 */
 #define R300_VAP_VPORT_ZSCALE_ALIAS_OFFSET           0x1da8u /* established */
 #define R300_VAP_VPORT_ZSCALE_ALIAS_VPORT_ZSCALE_SHIFT 0 /* established */
 #define R300_VAP_VPORT_ZSCALE_ALIAS_VPORT_ZSCALE_MASK 0xffffffffu
 #define R300_VAP_VPORT_ZSCALE_ALIAS_VPORT_ZSCALE_INPLACE (R300_VAP_VPORT_ZSCALE_ALIAS_VPORT_ZSCALE_MASK << R300_VAP_VPORT_ZSCALE_ALIAS_VPORT_ZSCALE_SHIFT)
 
-/* vport_zoffset_alias: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 83 */
+/*
+ * The second address AMD lists for the same register as vport_zoffset: one
+ * register, two addresses. The first is in the viewport scale and offset group.
+ */
+/* vport_zoffset_alias: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 83 */
 #define R300_VAP_VPORT_ZOFFSET_ALIAS_OFFSET          0x1dacu /* established */
 #define R300_VAP_VPORT_ZOFFSET_ALIAS_VPORT_ZOFFSET_SHIFT 0 /* established */
 #define R300_VAP_VPORT_ZOFFSET_ALIAS_VPORT_ZOFFSET_MASK 0xffffffffu
@@ -71,7 +95,7 @@
 #define R300_VAP_PORT_IDX_IDXPORT0_MASK              0xffffffffu
 #define R300_VAP_PORT_IDX_IDXPORT0_INPLACE (R300_VAP_PORT_IDX_IDXPORT0_MASK << R300_VAP_PORT_IDX_IDXPORT0_SHIFT)
 
-/* cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
+/* cntl: rw32, reset 0x240000; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 71 */
 #define R300_VAP_CNTL_OFFSET                         0x2080u /* established */
 #define R300_VAP_CNTL_DX_CLIP_SPACE_DEF_SHIFT        22 /* established */
@@ -90,7 +114,7 @@
 #define R300_VAP_CNTL_PVS_NUM_SLOTS_MASK             0xfu
 #define R300_VAP_CNTL_PVS_NUM_SLOTS_INPLACE (R300_VAP_CNTL_PVS_NUM_SLOTS_MASK << R300_VAP_CNTL_PVS_NUM_SLOTS_SHIFT)
 
-/* vf_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
+/* vf_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 81 */
 #define R300_VAP_VF_CNTL_OFFSET                      0x2084u /* established */
 #define R300_VAP_VF_CNTL_NUM_VERTICES_SHIFT          16 /* established */
@@ -112,7 +136,7 @@
 #define R300_VAP_VF_CNTL_PRIM_TYPE_MASK              0xfu
 #define R300_VAP_VF_CNTL_PRIM_TYPE_INPLACE (R300_VAP_VF_CNTL_PRIM_TYPE_MASK << R300_VAP_VF_CNTL_PRIM_TYPE_SHIFT)
 
-/* out_vtx_fmt_0: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* out_vtx_fmt_0: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 73 */
 #define R300_VAP_OUT_VTX_FMT_0_OFFSET                0x2090u /* established */
 #define R300_VAP_OUT_VTX_FMT_0_VTX_PT_SIZE_PRESENT_SHIFT 16 /* established */
@@ -134,7 +158,7 @@
 #define R300_VAP_OUT_VTX_FMT_0_VTX_POS_PRESENT_MASK  0x1u
 #define R300_VAP_OUT_VTX_FMT_0_VTX_POS_PRESENT_INPLACE (R300_VAP_OUT_VTX_FMT_0_VTX_POS_PRESENT_MASK << R300_VAP_OUT_VTX_FMT_0_VTX_POS_PRESENT_SHIFT)
 
-/* out_vtx_fmt_1: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* out_vtx_fmt_1: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 73 */
 #define R300_VAP_OUT_VTX_FMT_1_OFFSET                0x2094u /* established */
 #define R300_VAP_OUT_VTX_FMT_1_TEX_7_COMP_CNT_SHIFT  21 /* established */
@@ -162,50 +186,50 @@
 #define R300_VAP_OUT_VTX_FMT_1_TEX_0_COMP_CNT_MASK   0x7u
 #define R300_VAP_OUT_VTX_FMT_1_TEX_0_COMP_CNT_INPLACE (R300_VAP_OUT_VTX_FMT_1_TEX_0_COMP_CNT_MASK << R300_VAP_OUT_VTX_FMT_1_TEX_0_COMP_CNT_SHIFT)
 
-/* vport_xscale: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vport_xscale: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_XSCALE_OFFSET                 0x2098u /* established */
 #define R300_VAP_VPORT_XSCALE_VPORT_XSCALE_SHIFT     0 /* established */
 #define R300_VAP_VPORT_XSCALE_VPORT_XSCALE_MASK      0xffffffffu
 #define R300_VAP_VPORT_XSCALE_VPORT_XSCALE_INPLACE (R300_VAP_VPORT_XSCALE_VPORT_XSCALE_MASK << R300_VAP_VPORT_XSCALE_VPORT_XSCALE_SHIFT)
 
-/* vport_xoffset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vport_xoffset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_XOFFSET_OFFSET                0x209cu /* established */
 #define R300_VAP_VPORT_XOFFSET_VPORT_XOFFSET_SHIFT   0 /* established */
 #define R300_VAP_VPORT_XOFFSET_VPORT_XOFFSET_MASK    0xffffffffu
 #define R300_VAP_VPORT_XOFFSET_VPORT_XOFFSET_INPLACE (R300_VAP_VPORT_XOFFSET_VPORT_XOFFSET_MASK << R300_VAP_VPORT_XOFFSET_VPORT_XOFFSET_SHIFT)
 
-/* vport_yscale: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vport_yscale: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_YSCALE_OFFSET                 0x20a0u /* established */
 #define R300_VAP_VPORT_YSCALE_VPORT_YSCALE_SHIFT     0 /* established */
 #define R300_VAP_VPORT_YSCALE_VPORT_YSCALE_MASK      0xffffffffu
 #define R300_VAP_VPORT_YSCALE_VPORT_YSCALE_INPLACE (R300_VAP_VPORT_YSCALE_VPORT_YSCALE_MASK << R300_VAP_VPORT_YSCALE_VPORT_YSCALE_SHIFT)
 
-/* vport_yoffset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vport_yoffset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 82 */
 #define R300_VAP_VPORT_YOFFSET_OFFSET                0x20a4u /* established */
 #define R300_VAP_VPORT_YOFFSET_VPORT_YOFFSET_SHIFT   0 /* established */
 #define R300_VAP_VPORT_YOFFSET_VPORT_YOFFSET_MASK    0xffffffffu
 #define R300_VAP_VPORT_YOFFSET_VPORT_YOFFSET_INPLACE (R300_VAP_VPORT_YOFFSET_VPORT_YOFFSET_MASK << R300_VAP_VPORT_YOFFSET_VPORT_YOFFSET_SHIFT)
 
-/* vport_zscale: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vport_zscale: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 83 */
 #define R300_VAP_VPORT_ZSCALE_OFFSET                 0x20a8u /* established */
 #define R300_VAP_VPORT_ZSCALE_VPORT_ZSCALE_SHIFT     0 /* established */
 #define R300_VAP_VPORT_ZSCALE_VPORT_ZSCALE_MASK      0xffffffffu
 #define R300_VAP_VPORT_ZSCALE_VPORT_ZSCALE_INPLACE (R300_VAP_VPORT_ZSCALE_VPORT_ZSCALE_MASK << R300_VAP_VPORT_ZSCALE_VPORT_ZSCALE_SHIFT)
 
-/* vport_zoffset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vport_zoffset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 83 */
 #define R300_VAP_VPORT_ZOFFSET_OFFSET                0x20acu /* established */
 #define R300_VAP_VPORT_ZOFFSET_VPORT_ZOFFSET_SHIFT   0 /* established */
 #define R300_VAP_VPORT_ZOFFSET_VPORT_ZOFFSET_MASK    0xffffffffu
 #define R300_VAP_VPORT_ZOFFSET_VPORT_ZOFFSET_INPLACE (R300_VAP_VPORT_ZOFFSET_VPORT_ZOFFSET_MASK << R300_VAP_VPORT_ZOFFSET_VPORT_ZOFFSET_SHIFT)
 
-/* vte_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 83 */
+/* vte_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 83 */
 #define R300_VAP_VTE_CNTL_OFFSET                     0x20b0u /* established */
 #define R300_VAP_VTE_CNTL_SERIAL_PROC_ENA_SHIFT      11 /* established */
 #define R300_VAP_VTE_CNTL_SERIAL_PROC_ENA_MASK       0x1u
@@ -238,8 +262,8 @@
 #define R300_VAP_VTE_CNTL_VPORT_X_SCALE_ENA_MASK     0x1u
 #define R300_VAP_VTE_CNTL_VPORT_X_SCALE_ENA_INPLACE (R300_VAP_VTE_CNTL_VPORT_X_SCALE_ENA_MASK << R300_VAP_VTE_CNTL_VPORT_X_SCALE_ENA_SHIFT)
 
-/* vtx_size: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 85 */
+/* vtx_size: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 85 */
 #define R300_VAP_VTX_SIZE_OFFSET                     0x20b4u /* established */
 #define R300_VAP_VTX_SIZE_DWORDS_PER_VTX_SHIFT       0 /* established */
 #define R300_VAP_VTX_SIZE_DWORDS_PER_VTX_MASK        0x7fu
@@ -252,7 +276,7 @@
 #define R300_VAP_PORT_DATA_IDX_128_DATA_IDX_PORT_128_MASK 0xffffffffu
 #define R300_VAP_PORT_DATA_IDX_128_DATA_IDX_PORT_128_INPLACE (R300_VAP_PORT_DATA_IDX_128_DATA_IDX_PORT_128_MASK << R300_VAP_PORT_DATA_IDX_128_DATA_IDX_PORT_128_SHIFT)
 
-/* vtx_num_arrays: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_num_arrays: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 84 */
 #define R300_VAP_VTX_NUM_ARRAYS_OFFSET               0x20c0u /* established */
 #define R300_VAP_VTX_NUM_ARRAYS_AOS_15_FETCH_SIZE_SHIFT 31 /* established */
@@ -310,7 +334,7 @@
 #define R300_VAP_VTX_NUM_ARRAYS_VTX_NUM_ARRAYS_MASK  0x1fu
 #define R300_VAP_VTX_NUM_ARRAYS_VTX_NUM_ARRAYS_INPLACE (R300_VAP_VTX_NUM_ARRAYS_VTX_NUM_ARRAYS_MASK << R300_VAP_VTX_NUM_ARRAYS_VTX_NUM_ARRAYS_SHIFT)
 
-/* vtx_aos_attr: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_aos_attr: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 84 */
 #define R300_VAP_VTX_AOS_ATTR_OFFSET                 0x20c4u /* established */
 #define R300_VAP_VTX_AOS_ATTR_COUNT                  8
@@ -328,8 +352,8 @@
 #define R300_VAP_VTX_AOS_ATTR_VTX_AOS_COUNT0_MASK    0x7fu
 #define R300_VAP_VTX_AOS_ATTR_VTX_AOS_COUNT0_INPLACE (R300_VAP_VTX_AOS_ATTR_VTX_AOS_COUNT0_MASK << R300_VAP_VTX_AOS_ATTR_VTX_AOS_COUNT0_SHIFT)
 
-/* vtx_aos_addr_even: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 83 */
+/* vtx_aos_addr_even: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 83 */
 #define R300_VAP_VTX_AOS_ADDR_EVEN_OFFSET            0x20c8u /* established */
 #define R300_VAP_VTX_AOS_ADDR_EVEN_COUNT             8
 #define R300_VAP_VTX_AOS_ADDR_EVEN_STRIDE            12
@@ -337,7 +361,7 @@
 #define R300_VAP_VTX_AOS_ADDR_EVEN_VTX_AOS_ADDR0_MASK 0x3fffffffu
 #define R300_VAP_VTX_AOS_ADDR_EVEN_VTX_AOS_ADDR0_INPLACE (R300_VAP_VTX_AOS_ADDR_EVEN_VTX_AOS_ADDR0_MASK << R300_VAP_VTX_AOS_ADDR_EVEN_VTX_AOS_ADDR0_SHIFT)
 
-/* vtx_aos_addr_odd: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_aos_addr_odd: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 83 */
 #define R300_VAP_VTX_AOS_ADDR_ODD_OFFSET             0x20ccu /* established */
 #define R300_VAP_VTX_AOS_ADDR_ODD_COUNT              8
@@ -346,18 +370,18 @@
 #define R300_VAP_VTX_AOS_ADDR_ODD_VTX_AOS_ADDR1_MASK 0x3fffffffu
 #define R300_VAP_VTX_AOS_ADDR_ODD_VTX_AOS_ADDR1_INPLACE (R300_VAP_VTX_AOS_ADDR_ODD_VTX_AOS_ADDR1_MASK << R300_VAP_VTX_AOS_ADDR_ODD_VTX_AOS_ADDR1_SHIFT)
 
-/* vf_max_vtx_indx: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vf_max_vtx_indx: rw32, reset 0xffffff; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 82 */
 #define R300_VAP_VF_MAX_VTX_INDX_OFFSET              0x2134u /* established */
 
-/* vf_min_vtx_indx: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vf_min_vtx_indx: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 82 */
 #define R300_VAP_VF_MIN_VTX_INDX_OFFSET              0x2138u /* established */
 #define R300_VAP_VF_MIN_VTX_INDX_MIN_INDX_SHIFT      0 /* established */
 #define R300_VAP_VF_MIN_VTX_INDX_MIN_INDX_MASK       0xffffffu
 #define R300_VAP_VF_MIN_VTX_INDX_MIN_INDX_INPLACE (R300_VAP_VF_MIN_VTX_INDX_MIN_INDX_MASK << R300_VAP_VF_MIN_VTX_INDX_MIN_INDX_SHIFT)
 
-/* prog_stream_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* prog_stream_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 75 */
 #define R300_VAP_PROG_STREAM_CNTL_OFFSET             0x2150u /* established */
 #define R300_VAP_PROG_STREAM_CNTL_COUNT              8
@@ -396,7 +420,7 @@
 #define R300_VAP_PROG_STREAM_CNTL_DATA_TYPE_0_MASK   0xfu
 #define R300_VAP_PROG_STREAM_CNTL_DATA_TYPE_0_INPLACE (R300_VAP_PROG_STREAM_CNTL_DATA_TYPE_0_MASK << R300_VAP_PROG_STREAM_CNTL_DATA_TYPE_0_SHIFT)
 
-/* vtx_state_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_state_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 85 */
 #define R300_VAP_VTX_STATE_CNTL_OFFSET               0x2180u /* established */
 #define R300_VAP_VTX_STATE_CNTL_USE_ADDR_IND_TBL_SHIFT 18 /* established */
@@ -431,8 +455,8 @@
 #define R300_VAP_VTX_STATE_CNTL_COLOR_0_ASSEMBLY_CNTL_MASK 0x3u
 #define R300_VAP_VTX_STATE_CNTL_COLOR_0_ASSEMBLY_CNTL_INPLACE (R300_VAP_VTX_STATE_CNTL_COLOR_0_ASSEMBLY_CNTL_MASK << R300_VAP_VTX_STATE_CNTL_COLOR_0_ASSEMBLY_CNTL_SHIFT)
 
-/* psc_sgn_norm_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 77 */
+/* psc_sgn_norm_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 77 */
 #define R300_VAP_PSC_SGN_NORM_CNTL_OFFSET            0x21dcu /* established */
 #define R300_VAP_PSC_SGN_NORM_CNTL_SGN_NORM_METHOD_15_SHIFT 30 /* established */
 #define R300_VAP_PSC_SGN_NORM_CNTL_SGN_NORM_METHOD_15_MASK 0x3u
@@ -483,8 +507,8 @@
 #define R300_VAP_PSC_SGN_NORM_CNTL_SGN_NORM_METHOD_0_MASK 0x3u
 #define R300_VAP_PSC_SGN_NORM_CNTL_SGN_NORM_METHOD_0_INPLACE (R300_VAP_PSC_SGN_NORM_CNTL_SGN_NORM_METHOD_0_MASK << R300_VAP_PSC_SGN_NORM_CNTL_SGN_NORM_METHOD_0_SHIFT)
 
-/* prog_stream_cntl_ext: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 76 */
+/* prog_stream_cntl_ext: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 76 */
 #define R300_VAP_PROG_STREAM_CNTL_EXT_OFFSET         0x21e0u /* established */
 #define R300_VAP_PROG_STREAM_CNTL_EXT_COUNT          8
 #define R300_VAP_PROG_STREAM_CNTL_EXT_STRIDE         4
@@ -527,15 +551,15 @@
 #define R300_VAP_PROG_STREAM_CNTL_EXT_SWIZZLE_SELECT_X_0_MASK 0x7u
 #define R300_VAP_PROG_STREAM_CNTL_EXT_SWIZZLE_SELECT_X_0_INPLACE (R300_VAP_PROG_STREAM_CNTL_EXT_SWIZZLE_SELECT_X_0_MASK << R300_VAP_PROG_STREAM_CNTL_EXT_SWIZZLE_SELECT_X_0_SHIFT)
 
-/* pvs_vector_indx_reg: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 80 */
+/* pvs_vector_indx_reg: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 80 */
 #define R300_VAP_PVS_VECTOR_INDX_REG_OFFSET          0x2200u /* established */
 #define R300_VAP_PVS_VECTOR_INDX_REG_OCTWORD_OFFSET_SHIFT 0 /* established */
 #define R300_VAP_PVS_VECTOR_INDX_REG_OCTWORD_OFFSET_MASK 0x7ffu
 #define R300_VAP_PVS_VECTOR_INDX_REG_OCTWORD_OFFSET_INPLACE (R300_VAP_PVS_VECTOR_INDX_REG_OCTWORD_OFFSET_MASK << R300_VAP_PVS_VECTOR_INDX_REG_OCTWORD_OFFSET_SHIFT)
 
-/* pvs_vector_data_reg: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 80 */
+/* pvs_vector_data_reg: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 80 */
 #define R300_VAP_PVS_VECTOR_DATA_REG_OFFSET          0x2204u /* established */
 #define R300_VAP_PVS_VECTOR_DATA_REG_DATA_REGISTER_SHIFT 0 /* established */
 #define R300_VAP_PVS_VECTOR_DATA_REG_DATA_REGISTER_MASK 0xffffffffu
@@ -548,8 +572,8 @@
 #define R300_VAP_PVS_VECTOR_DATA_REG_128_DATA_REGISTER_MASK 0xffffffffu
 #define R300_VAP_PVS_VECTOR_DATA_REG_128_DATA_REGISTER_INPLACE (R300_VAP_PVS_VECTOR_DATA_REG_128_DATA_REGISTER_MASK << R300_VAP_PVS_VECTOR_DATA_REG_128_DATA_REGISTER_SHIFT)
 
-/* clip_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 71 */
+/* clip_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 71 */
 #define R300_VAP_CLIP_CNTL_OFFSET                    0x221cu /* established */
 #define R300_VAP_CLIP_CNTL_BOUNDARY_EDGE_FLAG_ENA_SHIFT 18 /* established */
 #define R300_VAP_CLIP_CNTL_BOUNDARY_EDGE_FLAG_ENA_MASK 0x1u
@@ -582,36 +606,36 @@
 #define R300_VAP_CLIP_CNTL_UCP_ENA_0_MASK            0x1u
 #define R300_VAP_CLIP_CNTL_UCP_ENA_0_INPLACE (R300_VAP_CLIP_CNTL_UCP_ENA_0_MASK << R300_VAP_CLIP_CNTL_UCP_ENA_0_SHIFT)
 
-/* gb_vert_clip_adj: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* gb_vert_clip_adj: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 73 */
 #define R300_VAP_GB_VERT_CLIP_ADJ_OFFSET             0x2220u /* established */
 #define R300_VAP_GB_VERT_CLIP_ADJ_DATA_REGISTER_SHIFT 0 /* established */
 #define R300_VAP_GB_VERT_CLIP_ADJ_DATA_REGISTER_MASK 0xffffffffu
 #define R300_VAP_GB_VERT_CLIP_ADJ_DATA_REGISTER_INPLACE (R300_VAP_GB_VERT_CLIP_ADJ_DATA_REGISTER_MASK << R300_VAP_GB_VERT_CLIP_ADJ_DATA_REGISTER_SHIFT)
 
-/* gb_vert_disc_adj: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* gb_vert_disc_adj: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 73 */
 #define R300_VAP_GB_VERT_DISC_ADJ_OFFSET             0x2224u /* established */
 #define R300_VAP_GB_VERT_DISC_ADJ_DATA_REGISTER_SHIFT 0 /* established */
 #define R300_VAP_GB_VERT_DISC_ADJ_DATA_REGISTER_MASK 0xffffffffu
 #define R300_VAP_GB_VERT_DISC_ADJ_DATA_REGISTER_INPLACE (R300_VAP_GB_VERT_DISC_ADJ_DATA_REGISTER_MASK << R300_VAP_GB_VERT_DISC_ADJ_DATA_REGISTER_SHIFT)
 
-/* gb_horz_clip_adj: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* gb_horz_clip_adj: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 72 */
 #define R300_VAP_GB_HORZ_CLIP_ADJ_OFFSET             0x2228u /* established */
 #define R300_VAP_GB_HORZ_CLIP_ADJ_DATA_REGISTER_SHIFT 0 /* established */
 #define R300_VAP_GB_HORZ_CLIP_ADJ_DATA_REGISTER_MASK 0xffffffffu
 #define R300_VAP_GB_HORZ_CLIP_ADJ_DATA_REGISTER_INPLACE (R300_VAP_GB_HORZ_CLIP_ADJ_DATA_REGISTER_MASK << R300_VAP_GB_HORZ_CLIP_ADJ_DATA_REGISTER_SHIFT)
 
-/* gb_horz_disc_adj: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* gb_horz_disc_adj: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 73 */
 #define R300_VAP_GB_HORZ_DISC_ADJ_OFFSET             0x222cu /* established */
 #define R300_VAP_GB_HORZ_DISC_ADJ_DATA_REGISTER_SHIFT 0 /* established */
 #define R300_VAP_GB_HORZ_DISC_ADJ_DATA_REGISTER_MASK 0xffffffffu
 #define R300_VAP_GB_HORZ_DISC_ADJ_DATA_REGISTER_INPLACE (R300_VAP_GB_HORZ_DISC_ADJ_DATA_REGISTER_MASK << R300_VAP_GB_HORZ_DISC_ADJ_DATA_REGISTER_SHIFT)
 
-/* pvs_flow_cntl_addrs: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 78 */
+/* pvs_flow_cntl_addrs: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 78 */
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_OFFSET          0x2230u /* established */
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_COUNT           16
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_STRIDE          4
@@ -631,18 +655,18 @@
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_PVS_FC_ACT_ADRS_0_MASK 0xffu
 #define R300_VAP_PVS_FLOW_CNTL_ADDRS_PVS_FC_ACT_ADRS_0_INPLACE (R300_VAP_PVS_FLOW_CNTL_ADDRS_PVS_FC_ACT_ADRS_0_MASK << R300_VAP_PVS_FLOW_CNTL_ADDRS_PVS_FC_ACT_ADRS_0_SHIFT)
 
-/* pvs_state_flush_reg: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 80 */
+/* pvs_state_flush_reg: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 80 */
 #define R300_VAP_PVS_STATE_FLUSH_REG_OFFSET          0x2284u /* established */
 #define R300_VAP_PVS_STATE_FLUSH_REG_DATA_REGISTER_SHIFT 0 /* established */
 #define R300_VAP_PVS_STATE_FLUSH_REG_DATA_REGISTER_MASK 0xffffffffu
 #define R300_VAP_PVS_STATE_FLUSH_REG_DATA_REGISTER_INPLACE (R300_VAP_PVS_STATE_FLUSH_REG_DATA_REGISTER_MASK << R300_VAP_PVS_STATE_FLUSH_REG_DATA_REGISTER_SHIFT)
 
-/* pvs_vtx_timeout_reg: rw32, reset unknown; AMD Radeon R3xx 3D Register
+/* pvs_vtx_timeout_reg: rw32, reset 0xffffffff; AMD Radeon R3xx 3D Register
  * Reference, revision 1.0, p. 80 */
 #define R300_VAP_PVS_VTX_TIMEOUT_REG_OFFSET          0x2288u /* established */
 
-/* pvs_flow_cntl_loop_index: rw32, reset unknown; AMD Radeon R3xx 3D Register
+/* pvs_flow_cntl_loop_index: rw32, reset 0x0; AMD Radeon R3xx 3D Register
  * Reference, revision 1.0, p. 79 */
 #define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_OFFSET     0x2290u /* established */
 #define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_COUNT      16
@@ -656,7 +680,7 @@
 #define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_PVS_FC_LOOP_INIT_VAL_0_MASK 0xffu
 #define R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_PVS_FC_LOOP_INIT_VAL_0_INPLACE (R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_PVS_FC_LOOP_INIT_VAL_0_MASK << R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_PVS_FC_LOOP_INIT_VAL_0_SHIFT)
 
-/* pvs_code_cntl_0: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* pvs_code_cntl_0: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 77 */
 #define R300_VAP_PVS_CODE_CNTL_0_OFFSET              0x22d0u /* established */
 #define R300_VAP_PVS_CODE_CNTL_0_PVS_LAST_INST_SHIFT 20 /* established */
@@ -669,7 +693,7 @@
 #define R300_VAP_PVS_CODE_CNTL_0_PVS_FIRST_INST_MASK 0x3ffu
 #define R300_VAP_PVS_CODE_CNTL_0_PVS_FIRST_INST_INPLACE (R300_VAP_PVS_CODE_CNTL_0_PVS_FIRST_INST_MASK << R300_VAP_PVS_CODE_CNTL_0_PVS_FIRST_INST_SHIFT)
 
-/* pvs_const_cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* pvs_const_cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 78 */
 #define R300_VAP_PVS_CONST_CNTL_OFFSET               0x22d4u /* established */
 #define R300_VAP_PVS_CONST_CNTL_PVS_MAX_CONST_ADDR_SHIFT 16 /* established */
@@ -679,15 +703,15 @@
 #define R300_VAP_PVS_CONST_CNTL_PVS_CONST_BASE_OFFSET_MASK 0xffu
 #define R300_VAP_PVS_CONST_CNTL_PVS_CONST_BASE_OFFSET_INPLACE (R300_VAP_PVS_CONST_CNTL_PVS_CONST_BASE_OFFSET_MASK << R300_VAP_PVS_CONST_CNTL_PVS_CONST_BASE_OFFSET_SHIFT)
 
-/* pvs_code_cntl_1: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* pvs_code_cntl_1: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 78 */
 #define R300_VAP_PVS_CODE_CNTL_1_OFFSET              0x22d8u /* established */
 #define R300_VAP_PVS_CODE_CNTL_1_PVS_LAST_VTX_SRC_INST_SHIFT 0 /* established */
 #define R300_VAP_PVS_CODE_CNTL_1_PVS_LAST_VTX_SRC_INST_MASK 0x3ffu
 #define R300_VAP_PVS_CODE_CNTL_1_PVS_LAST_VTX_SRC_INST_INPLACE (R300_VAP_PVS_CODE_CNTL_1_PVS_LAST_VTX_SRC_INST_MASK << R300_VAP_PVS_CODE_CNTL_1_PVS_LAST_VTX_SRC_INST_SHIFT)
 
-/* pvs_flow_cntl_opc: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 79 */
+/* pvs_flow_cntl_opc: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 79 */
 #define R300_VAP_PVS_FLOW_CNTL_OPC_OFFSET            0x22dcu /* established */
 #define R300_VAP_PVS_FLOW_CNTL_OPC_PVS_FC_OPC_15_SHIFT 30 /* established */
 #define R300_VAP_PVS_FLOW_CNTL_OPC_PVS_FC_OPC_15_MASK 0x3u
@@ -738,153 +762,153 @@
 #define R300_VAP_PVS_FLOW_CNTL_OPC_PVS_FC_OPC_0_MASK 0x3u
 #define R300_VAP_PVS_FLOW_CNTL_OPC_PVS_FC_OPC_0_INPLACE (R300_VAP_PVS_FLOW_CNTL_OPC_PVS_FC_OPC_0_MASK << R300_VAP_PVS_FLOW_CNTL_OPC_PVS_FC_OPC_0_SHIFT)
 
-/* vtx_st_pos_0_x_4: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_0_x_4: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 88 */
 #define R300_VAP_VTX_ST_POS_0_X_4_OFFSET             0x2300u /* established */
 
-/* vtx_st_pos_0_y_4: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_0_y_4: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_POS_0_Y_4_OFFSET             0x2304u /* established */
 
-/* vtx_st_pos_0_z_4: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_0_z_4: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_POS_0_Z_4_OFFSET             0x2308u /* established */
 
-/* vtx_st_pos_0_w_4: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_0_w_4: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 88 */
 #define R300_VAP_VTX_ST_POS_0_W_4_OFFSET             0x230cu /* established */
 
-/* vtx_st_norm_0_x: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_norm_0_x: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_NORM_0_X_OFFSET              0x2310u /* established */
 
-/* vtx_st_norm_0_y: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_norm_0_y: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_NORM_0_Y_OFFSET              0x2314u /* established */
 
-/* vtx_st_norm_0_z: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_norm_0_z: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_NORM_0_Z_OFFSET              0x2318u /* established */
 
-/* vtx_st_pvms: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 89 */
+/* vtx_st_pvms: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 89 */
 #define R300_VAP_VTX_ST_PVMS_OFFSET                  0x231cu /* established */
 
-/* vtx_st_clr_r: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_clr_r: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 86 */
 #define R300_VAP_VTX_ST_CLR_R_OFFSET                 0x2320u /* established */
 #define R300_VAP_VTX_ST_CLR_R_COUNT                  8
 #define R300_VAP_VTX_ST_CLR_R_STRIDE                 16
 
-/* vtx_st_clr_g: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_clr_g: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 86 */
 #define R300_VAP_VTX_ST_CLR_G_OFFSET                 0x2324u /* established */
 #define R300_VAP_VTX_ST_CLR_G_COUNT                  8
 #define R300_VAP_VTX_ST_CLR_G_STRIDE                 16
 
-/* vtx_st_clr_b: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_clr_b: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 86 */
 #define R300_VAP_VTX_ST_CLR_B_OFFSET                 0x2328u /* established */
 #define R300_VAP_VTX_ST_CLR_B_COUNT                  8
 #define R300_VAP_VTX_ST_CLR_B_STRIDE                 16
 
-/* vtx_st_clr_a: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_clr_a: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 86 */
 #define R300_VAP_VTX_ST_CLR_A_OFFSET                 0x232cu /* established */
 #define R300_VAP_VTX_ST_CLR_A_COUNT                  8
 #define R300_VAP_VTX_ST_CLR_A_STRIDE                 16
 
-/* vtx_st_tex_s: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_tex_s: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_TEX_S_OFFSET                 0x23a0u /* established */
 #define R300_VAP_VTX_ST_TEX_S_COUNT                  8
 #define R300_VAP_VTX_ST_TEX_S_STRIDE                 16
 
-/* vtx_st_tex_t: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_tex_t: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_TEX_T_OFFSET                 0x23a4u /* established */
 #define R300_VAP_VTX_ST_TEX_T_COUNT                  8
 #define R300_VAP_VTX_ST_TEX_T_STRIDE                 16
 
-/* vtx_st_tex_r: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_tex_r: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_TEX_R_OFFSET                 0x23a8u /* established */
 #define R300_VAP_VTX_ST_TEX_R_COUNT                  8
 #define R300_VAP_VTX_ST_TEX_R_STRIDE                 16
 
-/* vtx_st_tex_q: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_tex_q: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_TEX_Q_OFFSET                 0x23acu /* established */
 #define R300_VAP_VTX_ST_TEX_Q_COUNT                  8
 #define R300_VAP_VTX_ST_TEX_Q_STRIDE                 16
 
-/* vtx_st_pnt_sprt_sz: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 88 */
+/* vtx_st_pnt_sprt_sz: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 88 */
 #define R300_VAP_VTX_ST_PNT_SPRT_SZ_OFFSET           0x2420u /* established */
 
-/* vtx_st_disc_fog: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_disc_fog: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_DISC_FOG_OFFSET              0x2424u /* established */
 
-/* vtx_st_shininess_0: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 89 */
+/* vtx_st_shininess_0: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_SHININESS_0_OFFSET           0x2428u /* established */
 
-/* vtx_st_shininess_1: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 90 */
+/* vtx_st_shininess_1: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_SHININESS_1_OFFSET           0x242cu /* established */
 
-/* vtx_st_blnd_wt: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_blnd_wt: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 86 */
 #define R300_VAP_VTX_ST_BLND_WT_OFFSET               0x2430u /* established */
 #define R300_VAP_VTX_ST_BLND_WT_COUNT                4
 #define R300_VAP_VTX_ST_BLND_WT_STRIDE               4
 
-/* vtx_st_pos_1_x: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_1_x: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_POS_1_X_OFFSET               0x2440u /* established */
 
-/* vtx_st_pos_1_y: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_1_y: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_POS_1_Y_OFFSET               0x2444u /* established */
 
-/* vtx_st_pos_1_z: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_1_z: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_POS_1_Z_OFFSET               0x2448u /* established */
 
-/* vtx_st_pos_1_w: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_pos_1_w: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 89 */
 #define R300_VAP_VTX_ST_POS_1_W_OFFSET               0x244cu /* established */
 
-/* vtx_st_norm_1_x: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_norm_1_x: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_NORM_1_X_OFFSET              0x2450u /* established */
 
-/* vtx_st_norm_1_y: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_norm_1_y: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_NORM_1_Y_OFFSET              0x2454u /* established */
 
-/* vtx_st_norm_1_z: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_norm_1_z: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 88 */
 #define R300_VAP_VTX_ST_NORM_1_Z_OFFSET              0x2458u /* established */
 
-/* vtx_st_edge_flags: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 87 */
+/* vtx_st_edge_flags: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 87 */
 #define R300_VAP_VTX_ST_EDGE_FLAGS_OFFSET            0x245cu /* established */
 
-/* vtx_st_usr_clr_r: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_usr_clr_r: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 91 */
 #define R300_VAP_VTX_ST_USR_CLR_R_OFFSET             0x2460u /* established */
 
-/* vtx_st_usr_clr_g: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_usr_clr_g: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_USR_CLR_G_OFFSET             0x2464u /* established */
 
-/* vtx_st_usr_clr_b: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_usr_clr_b: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_USR_CLR_B_OFFSET             0x2468u /* established */
 
-/* vtx_st_usr_clr_a: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* vtx_st_usr_clr_a: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 90 */
 #define R300_VAP_VTX_ST_USR_CLR_A_OFFSET             0x246cu /* established */
 

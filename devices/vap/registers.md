@@ -1,7 +1,7 @@
 <!-- generated from devices/vap/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 3b8ae7410ab910f79ca79ae8117cfa7efcb514eb7342b7158f00fc0bf00e96e0 -->
+<!-- input sha256 96011e6af63ea76e47eb46f9a49a6837a9c7a515a00276fc4a48674a628e1616 -->
 
 # vertex array processor and programmable vertex shader registers of the R300 and R350 3D engine
 
@@ -16,86 +16,86 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `vport_xscale_alias` | 0x1d98 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_xoffset_alias` | 0x1d9c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_yscale_alias` | 0x1da0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_yoffset_alias` | 0x1da4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_zscale_alias` | 0x1da8 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
-| `vport_zoffset_alias` | 0x1dac | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vport_xscale_alias` | 0x1d98 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_xoffset_alias` | 0x1d9c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_yscale_alias` | 0x1da0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_yoffset_alias` | 0x1da4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_zscale_alias` | 0x1da8 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vport_zoffset_alias` | 0x1dac | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
 | `port_data` | 0x2000 | w | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 74 |
 | `port_idx` | 0x2040 | w | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 75 |
-| `cntl` | 0x2080 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 71 |
-| `vf_cntl` | 0x2084 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 81 |
-| `out_vtx_fmt_0` | 0x2090 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
-| `out_vtx_fmt_1` | 0x2094 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
-| `vport_xscale` | 0x2098 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_xoffset` | 0x209c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_yscale` | 0x20a0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_yoffset` | 0x20a4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vport_zscale` | 0x20a8 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
-| `vport_zoffset` | 0x20ac | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
-| `vte_cntl` | 0x20b0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
-| `vtx_size` | 0x20b4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 85 |
+| `cntl` | 0x2080 | rw | 32 |  |  | 0x240000 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 71 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 71 |
+| `vf_cntl` | 0x2084 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 81 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 81 |
+| `out_vtx_fmt_0` | 0x2090 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
+| `out_vtx_fmt_1` | 0x2094 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
+| `vport_xscale` | 0x2098 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_xoffset` | 0x209c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_yscale` | 0x20a0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_yoffset` | 0x20a4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vport_zscale` | 0x20a8 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vport_zoffset` | 0x20ac | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vte_cntl` | 0x20b0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vtx_size` | 0x20b4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 85 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 85 |
 | `port_data_idx_128` | 0x20b8 | w | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 75 |
-| `vtx_num_arrays` | 0x20c0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 84 |
-| `vtx_aos_attr` | 0x20c4 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 84 |
-| `vtx_aos_addr_even` | 0x20c8 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
-| `vtx_aos_addr_odd` | 0x20cc | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
-| `vf_max_vtx_indx` | 0x2134 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `vf_min_vtx_indx` | 0x2138 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
-| `prog_stream_cntl` | 0x2150 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 75 |
-| `vtx_state_cntl` | 0x2180 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 85 |
-| `psc_sgn_norm_cntl` | 0x21dc | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 77 |
-| `prog_stream_cntl_ext` | 0x21e0 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 76 |
-| `pvs_vector_indx_reg` | 0x2200 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
-| `pvs_vector_data_reg` | 0x2204 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
+| `vtx_num_arrays` | 0x20c0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 84 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 84 |
+| `vtx_aos_attr` | 0x20c4 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 84 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 84 |
+| `vtx_aos_addr_even` | 0x20c8 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vtx_aos_addr_odd` | 0x20cc | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |
+| `vf_max_vtx_indx` | 0x2134 | rw | 32 |  |  | 0xffffff (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `vf_min_vtx_indx` | 0x2138 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |
+| `prog_stream_cntl` | 0x2150 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 75 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 75 |
+| `vtx_state_cntl` | 0x2180 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 85 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 85 |
+| `psc_sgn_norm_cntl` | 0x21dc | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 77 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 77 |
+| `prog_stream_cntl_ext` | 0x21e0 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 76 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 76 |
+| `pvs_vector_indx_reg` | 0x2200 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
+| `pvs_vector_data_reg` | 0x2204 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
 | `pvs_vector_data_reg_128` | 0x2208 | w | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
-| `clip_cntl` | 0x221c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 71 |
-| `gb_vert_clip_adj` | 0x2220 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
-| `gb_vert_disc_adj` | 0x2224 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
-| `gb_horz_clip_adj` | 0x2228 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 72 |
-| `gb_horz_disc_adj` | 0x222c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
-| `pvs_flow_cntl_addrs` | 0x2230 | rw | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 |
-| `pvs_state_flush_reg` | 0x2284 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
-| `pvs_vtx_timeout_reg` | 0x2288 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
-| `pvs_flow_cntl_loop_index` | 0x2290 | rw | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 79 |
-| `pvs_code_cntl_0` | 0x22d0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 77 |
-| `pvs_const_cntl` | 0x22d4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 |
-| `pvs_code_cntl_1` | 0x22d8 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 |
-| `pvs_flow_cntl_opc` | 0x22dc | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 79 |
-| `vtx_st_pos_0_x_4` | 0x2300 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
-| `vtx_st_pos_0_y_4` | 0x2304 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_pos_0_z_4` | 0x2308 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_pos_0_w_4` | 0x230c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
-| `vtx_st_norm_0_x` | 0x2310 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_norm_0_y` | 0x2314 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_norm_0_z` | 0x2318 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_pvms` | 0x231c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_clr_r` | 0x2320 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
-| `vtx_st_clr_g` | 0x2324 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
-| `vtx_st_clr_b` | 0x2328 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
-| `vtx_st_clr_a` | 0x232c | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
-| `vtx_st_tex_s` | 0x23a0 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_tex_t` | 0x23a4 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_tex_r` | 0x23a8 | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_tex_q` | 0x23ac | rw | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_pnt_sprt_sz` | 0x2420 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
-| `vtx_st_disc_fog` | 0x2424 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_shininess_0` | 0x2428 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_shininess_1` | 0x242c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_blnd_wt` | 0x2430 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
-| `vtx_st_pos_1_x` | 0x2440 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_pos_1_y` | 0x2444 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_pos_1_z` | 0x2448 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_pos_1_w` | 0x244c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
-| `vtx_st_norm_1_x` | 0x2450 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_norm_1_y` | 0x2454 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_norm_1_z` | 0x2458 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
-| `vtx_st_edge_flags` | 0x245c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
-| `vtx_st_usr_clr_r` | 0x2460 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 91 |
-| `vtx_st_usr_clr_g` | 0x2464 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_usr_clr_b` | 0x2468 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
-| `vtx_st_usr_clr_a` | 0x246c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `clip_cntl` | 0x221c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 71 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 71 |
+| `gb_vert_clip_adj` | 0x2220 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
+| `gb_vert_disc_adj` | 0x2224 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
+| `gb_horz_clip_adj` | 0x2228 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 72 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 72 |
+| `gb_horz_disc_adj` | 0x222c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 73 |
+| `pvs_flow_cntl_addrs` | 0x2230 | rw | 32 | 16 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 |
+| `pvs_state_flush_reg` | 0x2284 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
+| `pvs_vtx_timeout_reg` | 0x2288 | rw | 32 |  |  | 0xffffffff (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 80 |
+| `pvs_flow_cntl_loop_index` | 0x2290 | rw | 32 | 16 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 79 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 79 |
+| `pvs_code_cntl_0` | 0x22d0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 77 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 77 |
+| `pvs_const_cntl` | 0x22d4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 |
+| `pvs_code_cntl_1` | 0x22d8 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 78 |
+| `pvs_flow_cntl_opc` | 0x22dc | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 79 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 79 |
+| `vtx_st_pos_0_x_4` | 0x2300 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
+| `vtx_st_pos_0_y_4` | 0x2304 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_pos_0_z_4` | 0x2308 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_pos_0_w_4` | 0x230c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
+| `vtx_st_norm_0_x` | 0x2310 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_norm_0_y` | 0x2314 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_norm_0_z` | 0x2318 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_pvms` | 0x231c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_clr_r` | 0x2320 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
+| `vtx_st_clr_g` | 0x2324 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
+| `vtx_st_clr_b` | 0x2328 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
+| `vtx_st_clr_a` | 0x232c | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
+| `vtx_st_tex_s` | 0x23a0 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_tex_t` | 0x23a4 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_tex_r` | 0x23a8 | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_tex_q` | 0x23ac | rw | 32 | 8 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_pnt_sprt_sz` | 0x2420 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
+| `vtx_st_disc_fog` | 0x2424 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_shininess_0` | 0x2428 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_shininess_1` | 0x242c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_blnd_wt` | 0x2430 | rw | 32 | 4 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
+| `vtx_st_pos_1_x` | 0x2440 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_pos_1_y` | 0x2444 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_pos_1_z` | 0x2448 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_pos_1_w` | 0x244c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 89 |
+| `vtx_st_norm_1_x` | 0x2450 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_norm_1_y` | 0x2454 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_norm_1_z` | 0x2458 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
+| `vtx_st_edge_flags` | 0x245c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 87 |
+| `vtx_st_usr_clr_r` | 0x2460 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 91 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 91 |
+| `vtx_st_usr_clr_g` | 0x2464 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_usr_clr_b` | 0x2468 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
+| `vtx_st_usr_clr_a` | 0x246c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 90 |
 | `vtx_st_clr_pkd` | 0x2470 | w | 32 | 8 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 86 |
 | `vtx_st_pos_0_x_2` | 0x2490 | w | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
 | `vtx_st_pos_0_y_2` | 0x2494 | w | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 88 |
@@ -108,11 +108,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `vport_xscale_alias`
 
+The second address AMD lists for the same register as vport_xscale: one register, two addresses. The first is in the viewport scale and offset group.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:0 | `vport_xscale` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |  |
 
 ### Register `vport_xoffset_alias`
+
+The second address AMD lists for the same register as vport_xoffset: one register, two addresses. The first is in the viewport scale and offset group.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -120,11 +124,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `vport_yscale_alias`
 
+The second address AMD lists for the same register as vport_yscale: one register, two addresses. The first is in the viewport scale and offset group.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:0 | `vport_yscale` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 82 |  |
 
 ### Register `vport_yoffset_alias`
+
+The second address AMD lists for the same register as vport_yoffset: one register, two addresses. The first is in the viewport scale and offset group.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -132,11 +140,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `vport_zscale_alias`
 
+The second address AMD lists for the same register as vport_zscale: one register, two addresses. The first is in the viewport scale and offset group.
+
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
 | 31:0 | `vport_zscale` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 83 |  |
 
 ### Register `vport_zoffset_alias`
+
+The second address AMD lists for the same register as vport_zoffset: one register, two addresses. The first is in the viewport scale and offset group.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

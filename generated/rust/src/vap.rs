@@ -1,13 +1,13 @@
 // @generated from devices/vap/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 3b8ae7410ab910f79ca79ae8117cfa7efcb514eb7342b7158f00fc0bf00e96e0
+// input sha256 96011e6af63ea76e47eb46f9a49a6837a9c7a515a00276fc4a48674a628e1616
 // vertex array processor and programmable vertex shader registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
 #![cfg_attr(rustfmt, rustfmt_skip)]
 
-/// (established)
+/// The second address AMD lists for the same register as vport_xscale: one register, two addresses. The first is in the viewport scale and offset group. (established)
 pub mod vport_xscale_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1d98;
@@ -22,7 +22,7 @@ pub mod vport_xscale_alias {
         }
     }
 }
-/// (established)
+/// The second address AMD lists for the same register as vport_xoffset: one register, two addresses. The first is in the viewport scale and offset group. (established)
 pub mod vport_xoffset_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1d9c;
@@ -37,7 +37,7 @@ pub mod vport_xoffset_alias {
         }
     }
 }
-/// (established)
+/// The second address AMD lists for the same register as vport_yscale: one register, two addresses. The first is in the viewport scale and offset group. (established)
 pub mod vport_yscale_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1da0;
@@ -52,7 +52,7 @@ pub mod vport_yscale_alias {
         }
     }
 }
-/// (established)
+/// The second address AMD lists for the same register as vport_yoffset: one register, two addresses. The first is in the viewport scale and offset group. (established)
 pub mod vport_yoffset_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1da4;
@@ -67,7 +67,7 @@ pub mod vport_yoffset_alias {
         }
     }
 }
-/// (established)
+/// The second address AMD lists for the same register as vport_zscale: one register, two addresses. The first is in the viewport scale and offset group. (established)
 pub mod vport_zscale_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1da8;
@@ -82,7 +82,7 @@ pub mod vport_zscale_alias {
         }
     }
 }
-/// (established)
+/// The second address AMD lists for the same register as vport_zoffset: one register, two addresses. The first is in the viewport scale and offset group. (established)
 pub mod vport_zoffset_alias {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x1dac;
