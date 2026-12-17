@@ -1,13 +1,13 @@
 """generated from devices/rbbm/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 121d3d64a25ddc59b53ac488a3c0da210fe1d0d5744d583b956791ca012d1ad2
+input sha256 a1e2563bfb034c545ffa70b6d489f9e3204678738ba5039f3311c41d26eac798
 register backbone manager registers of the R3xx-class FireGL boards"""
 
 UNIT = 'rbbm'
 REGISTERS = {'isync_cntl': {'offset': 5924, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'guicntl': {'offset': 5932, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}}
 WORDS = {}
-FIELDS = {'isync_cntl': {}, 'guicntl': {'host_data_swap': (1, 0)}}
+FIELDS = {'isync_cntl': {'cpscratch_idlegui': (5, 5), 'wait_idlegui': (4, 4), 'trig3d_idle2d': (3, 3), 'trig2d_idle3d': (2, 2), 'any3d_idle2d': (1, 1), 'any2d_idle3d': (0, 0)}, 'guicntl': {'host_data_swap': (1, 0)}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {}

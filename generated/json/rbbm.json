@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "121d3d64a25ddc59b53ac488a3c0da210fe1d0d5744d583b956791ca012d1ad2",
+ "input_sha256": "a1e2563bfb034c545ffa70b6d489f9e3204678738ba5039f3311c41d26eac798",
  "schema": "defs-flat/1",
  "source": "devices/rbbm/registers.toml",
  "profile": "public",
@@ -17,6 +17,60 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+  },
+  {
+   "unit": "rbbm",
+   "kind": "field",
+   "name": "isync_cntl.cpscratch_idlegui",
+   "hi": 5,
+   "lo": 5,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+  },
+  {
+   "unit": "rbbm",
+   "kind": "field",
+   "name": "isync_cntl.wait_idlegui",
+   "hi": 4,
+   "lo": 4,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+  },
+  {
+   "unit": "rbbm",
+   "kind": "field",
+   "name": "isync_cntl.trig3d_idle2d",
+   "hi": 3,
+   "lo": 3,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+  },
+  {
+   "unit": "rbbm",
+   "kind": "field",
+   "name": "isync_cntl.trig2d_idle3d",
+   "hi": 2,
+   "lo": 2,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+  },
+  {
+   "unit": "rbbm",
+   "kind": "field",
+   "name": "isync_cntl.any3d_idle2d",
+   "hi": 1,
+   "lo": 1,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+  },
+  {
+   "unit": "rbbm",
+   "kind": "field",
+   "name": "isync_cntl.any2d_idle3d",
+   "hi": 0,
+   "lo": 0,
    "grade": "inferred",
    "from": "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
   },

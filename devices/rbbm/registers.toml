@@ -23,3 +23,12 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL"
+doc = "Idle synchronisation between the 2D and 3D engines. Bits 0 to 5 are named by Linux (r500_reg.h); the meaning of each is by name only."
+
+[registers.isync_cntl.fields]
+any2d_idle3d = { bits = [0, 0], grade = "inferred" }
+any3d_idle2d = { bits = [1, 1], grade = "inferred" }
+trig2d_idle3d = { bits = [2, 2], grade = "inferred" }
+trig3d_idle2d = { bits = [3, 3], grade = "inferred" }
+wait_idlegui = { bits = [4, 4], grade = "inferred" }
+cpscratch_idlegui = { bits = [5, 5], grade = "inferred" }

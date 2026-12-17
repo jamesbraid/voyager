@@ -1,7 +1,7 @@
 <!-- generated from devices/rbbm/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 121d3d64a25ddc59b53ac488a3c0da210fe1d0d5744d583b956791ca012d1ad2 -->
+<!-- input sha256 a1e2563bfb034c545ffa70b6d489f9e3204678738ba5039f3311c41d26eac798 -->
 
 # register backbone manager registers of the R3xx-class FireGL boards
 
@@ -20,6 +20,17 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `guicntl` | 0x172c | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_RBBM_GUICNTL |
 
 ### Register `isync_cntl`
+
+Idle synchronisation between the 2D and 3D engines. Bits 0 to 5 are named by Linux (r500_reg.h); the meaning of each is by name only.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 5 | `cpscratch_idlegui` | inferred |  | Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL |  |
+| 4 | `wait_idlegui` | inferred |  | Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL |  |
+| 3 | `trig3d_idle2d` | inferred |  | Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL |  |
+| 2 | `trig2d_idle3d` | inferred |  | Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL |  |
+| 1 | `any3d_idle2d` | inferred |  | Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL |  |
+| 0 | `any2d_idle3d` | inferred |  | Linux drivers/gpu/drm/radeon/r500_reg.h, RADEON_ISYNC_CNTL |  |
 
 ### Register `guicntl`
 
