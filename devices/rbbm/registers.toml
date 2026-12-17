@@ -1,7 +1,7 @@
 unit = "rbbm"
 prefix = "R300_RBBM"
 title = "register backbone manager registers of the R3xx-class FireGL boards"
-doc = "Host-visible backbone registers beyond the status, reset and wait registers the display unit already holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; no shipped IRIX binary read here uses them."
+doc = "Host-visible backbone registers beyond the status, reset and wait registers the display unit already holds. Names and offsets come from the public Linux radeon header, so the grade is inferred. The IRIX X module writes the idle synchronisation register once (the value 3); no shipped IRIX binary read here touches the other."
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h"
 public_from = ["Linux drivers/gpu/drm/radeon"]
 name_source = "public"

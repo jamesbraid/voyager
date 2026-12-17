@@ -1,7 +1,7 @@
 // @generated from devices/rbbm/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a1e2563bfb034c545ffa70b6d489f9e3204678738ba5039f3311c41d26eac798
+// input sha256 41662cd74c6a3ea37eea9fd599b8021d7fae093d621f20a1078c056c926d8e5e
 // register backbone manager registers of the R3xx-class FireGL boards
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

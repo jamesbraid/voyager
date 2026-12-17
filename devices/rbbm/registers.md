@@ -1,11 +1,11 @@
 <!-- generated from devices/rbbm/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a1e2563bfb034c545ffa70b6d489f9e3204678738ba5039f3311c41d26eac798 -->
+<!-- input sha256 41662cd74c6a3ea37eea9fd599b8021d7fae093d621f20a1078c056c926d8e5e -->
 
 # register backbone manager registers of the R3xx-class FireGL boards
 
-Host-visible backbone registers beyond the status, reset and wait registers the display unit already holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; no shipped IRIX binary read here uses them.
+Host-visible backbone registers beyond the status, reset and wait registers the display unit already holds. Names and offsets come from the public Linux radeon header, so the grade is inferred. The IRIX X module writes the idle synchronisation register once (the value 3); no shipped IRIX binary read here touches the other.
 
 Unit `rbbm`, macro prefix `R300_RBBM`.
 Default source: Linux drivers/gpu/drm/radeon/radeon_reg.h.
