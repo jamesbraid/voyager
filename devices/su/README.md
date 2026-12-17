@@ -38,7 +38,7 @@ How this broadcast steers the per-pipe Z-pass counters and the Hi-Z RAM is on th
 - **Loaders.** `__R300UpdateHWState` writes `SU_POLY_OFFSET_ENABLE` and `SU_CULL_MODE` from shadow words and, when the enable shadow has bit 0 or 1 set, the four polygon-offset registers; `__R300LoadContext` writes `SU_DEPTH_OFFSET` and the rest ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Software expectation** for the routines read.
 - **Pipe select.** `__R300ResolveMultisampledColorBuffer` writes `SU_REG_DEST`; the values it writes were not decoded (**unknown**, settled by reading that routine's packet words). No constant-offset write to `SU_REG_DEST` exists at attach or in the CP start-up ([bring-up](../cp/README.md#bring-up-through-the-command-processor)).
 - **Polygon offset values** in the IRIX stream come from GL's `glPolygonOffset`; the per-draw conversion and any units in the shadow words are in the state loader reading.
-- **Not used:** `SU_TEX_WRAP` has no driver site in the kernel object or X module; whether the GL module writes it is **unknown**, settled by scanning that module for stores to 0x42a0.
+- **`SU_TEX_WRAP`.** The kernel object and X module never write it. The GL module's context loader (`__R300LoadContext`) emits it with header 0x10a8 from a shadow word, and the only store to that shadow is a zero in the state initialiser (`__R300InitRegs`), so IRIX writes 0 (no cylindrical wrapping). **Software expectation**: only the stores with a constant offset were scanned, and the other two GL modules were not checked.
 
 ## Bring-up sequence and ordering
 
