@@ -1,7 +1,7 @@
 // @generated from devices/us/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696
+// input sha256 41dd6eedf8e038f881f77a65c05d640211ea96c0423a85214bde3e32b5987af2
 // fragment shader (unified shader) registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

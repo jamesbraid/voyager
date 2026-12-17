@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696 */
+/* input sha256 41dd6eedf8e038f881f77a65c05d640211ea96c0423a85214bde3e32b5987af2 */
 /* fragment shader (unified shader) registers of the R300 and R350 3D engine */
 #ifndef R300_US_GEN_H
 #define R300_US_GEN_H
@@ -10,8 +10,8 @@
 #include <stdint.h>
 
 
-/* config: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 66 */
+/* config: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 66 */
 #define R300_US_CONFIG_OFFSET                        0x4600u /* established */
 #define R300_US_CONFIG_FIRST_TEX_SHIFT               3 /* established */
 #define R300_US_CONFIG_FIRST_TEX_MASK                0x1u
@@ -20,15 +20,15 @@
 #define R300_US_CONFIG_NLEVEL_MASK                   0x7u
 #define R300_US_CONFIG_NLEVEL_INPLACE (R300_US_CONFIG_NLEVEL_MASK << R300_US_CONFIG_NLEVEL_SHIFT)
 
-/* pixsize: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
+/* pixsize: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 68 */
 #define R300_US_PIXSIZE_OFFSET                       0x4604u /* established */
 #define R300_US_PIXSIZE_PIX_SIZE_SHIFT               0 /* established */
 #define R300_US_PIXSIZE_PIX_SIZE_MASK                0x1fu
 #define R300_US_PIXSIZE_PIX_SIZE_INPLACE (R300_US_PIXSIZE_PIX_SIZE_MASK << R300_US_PIXSIZE_PIX_SIZE_SHIFT)
 
-/* code_offset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 66 */
+/* code_offset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 66 */
 #define R300_US_CODE_OFFSET_OFFSET                   0x4608u /* established */
 #define R300_US_CODE_OFFSET_TEX_END_MSB_SHIFT        28 /* inferred */
 #define R300_US_CODE_OFFSET_TEX_END_MSB_MASK         0xfu
@@ -49,8 +49,8 @@
 #define R300_US_CODE_OFFSET_ALU_OFFSET_MASK          0x3fu
 #define R300_US_CODE_OFFSET_ALU_OFFSET_INPLACE (R300_US_CODE_OFFSET_ALU_OFFSET_MASK << R300_US_CODE_OFFSET_ALU_OFFSET_SHIFT)
 
-/* code_addr: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 66 */
+/* code_addr: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 66 */
 #define R300_US_CODE_ADDR_OFFSET                     0x4610u /* established */
 #define R300_US_CODE_ADDR_COUNT                      4
 #define R300_US_CODE_ADDR_STRIDE                     4
@@ -79,8 +79,8 @@
 #define R300_US_CODE_ADDR_ALU_START_MASK             0x3fu
 #define R300_US_CODE_ADDR_ALU_START_INPLACE (R300_US_CODE_ADDR_ALU_START_MASK << R300_US_CODE_ADDR_ALU_START_SHIFT)
 
-/* tex_inst: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 68 */
+/* tex_inst: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 68 */
 #define R300_US_TEX_INST_OFFSET                      0x4620u /* established */
 #define R300_US_TEX_INST_COUNT                       32
 #define R300_US_TEX_INST_STRIDE                      4
@@ -113,7 +113,7 @@
  * software/linux-sn2/r300-formats.md section 4 has the lane order of every
  * colour format.
  */
-/* out_fmt: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
+/* out_fmt: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 67 */
 #define R300_US_OUT_FMT_OFFSET                       0x46a4u /* established */
 #define R300_US_OUT_FMT_COUNT                        4
@@ -174,8 +174,8 @@
 #define R300_US_OUT_FMT_OUT_FMT_C2_32_FP             20 /* established */
 #define R300_US_OUT_FMT_OUT_FMT_C4_32_FP             21 /* established */
 
-/* w_fmt: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 69 */
+/* w_fmt: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 69 */
 #define R300_US_W_FMT_OFFSET                         0x46b4u /* established */
 #define R300_US_W_FMT_W_SRC_SHIFT                    2 /* established */
 #define R300_US_W_FMT_W_SRC_MASK                     0x1u
@@ -192,7 +192,9 @@
  * writes it with the bank number in bits 3:0 for a program that needs the mode
  * and 0 otherwise.
  */
-/* code_bank: rw32, reset unknown */
+/* code_bank: rw32, reset unknown; Mesa 26.2.4 r300 driver, r300_reg.h
+ * (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420
+ */
 #define R300_US_CODE_BANK_OFFSET                     0x46b8u /* inferred */
 #define R300_US_CODE_BANK_R390_MODE_ENABLE_SHIFT     4 /* inferred */
 #define R300_US_CODE_BANK_R390_MODE_ENABLE_MASK      0x1u
@@ -208,7 +210,8 @@
  * program that does not use the R390 mode, because the register affects shaders
  * even then.
  */
-/* code_ext: rw32, reset unknown */
+/* code_ext: rw32, reset unknown; Mesa 26.2.4 r300 driver, r300_reg.h
+ * (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode */
 #define R300_US_CODE_EXT_OFFSET                      0x46bcu /* inferred */
 #define R300_US_CODE_EXT_ALU_SIZE3_MSB_SHIFT         27 /* inferred */
 #define R300_US_CODE_EXT_ALU_SIZE3_MSB_MASK          0x7u
@@ -241,7 +244,7 @@
 #define R300_US_CODE_EXT_ALU_OFFSET_MSB_MASK         0x7u
 #define R300_US_CODE_EXT_ALU_OFFSET_MSB_INPLACE (R300_US_CODE_EXT_ALU_OFFSET_MSB_MASK << R300_US_CODE_EXT_ALU_OFFSET_MSB_SHIFT)
 
-/* alu_rgb_addr: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* alu_rgb_addr: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 61 */
 #define R300_US_ALU_RGB_ADDR_OFFSET                  0x46c0u /* established */
 #define R300_US_ALU_RGB_ADDR_COUNT                   64
@@ -268,7 +271,7 @@
 #define R300_US_ALU_RGB_ADDR_ADDR0_MASK              0x3fu
 #define R300_US_ALU_RGB_ADDR_ADDR0_INPLACE (R300_US_ALU_RGB_ADDR_ADDR0_MASK << R300_US_ALU_RGB_ADDR_ADDR0_SHIFT)
 
-/* alu_alpha_addr: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* alu_alpha_addr: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 58 */
 #define R300_US_ALU_ALPHA_ADDR_OFFSET                0x47c0u /* established */
 #define R300_US_ALU_ALPHA_ADDR_COUNT                 64
@@ -301,7 +304,7 @@
 #define R300_US_ALU_ALPHA_ADDR_ADDR0_MASK            0x3fu
 #define R300_US_ALU_ALPHA_ADDR_ADDR0_INPLACE (R300_US_ALU_ALPHA_ADDR_ADDR0_MASK << R300_US_ALU_ALPHA_ADDR_ADDR0_SHIFT)
 
-/* alu_rgb_inst: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* alu_rgb_inst: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 62 */
 #define R300_US_ALU_RGB_INST_OFFSET                  0x48c0u /* established */
 #define R300_US_ALU_RGB_INST_COUNT                   64
@@ -340,7 +343,7 @@
 #define R300_US_ALU_RGB_INST_SEL_A_MASK              0x1fu
 #define R300_US_ALU_RGB_INST_SEL_A_INPLACE (R300_US_ALU_RGB_INST_SEL_A_MASK << R300_US_ALU_RGB_INST_SEL_A_SHIFT)
 
-/* alu_alpha_inst: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* alu_alpha_inst: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 59 */
 #define R300_US_ALU_ALPHA_INST_OFFSET                0x49c0u /* established */
 #define R300_US_ALU_ALPHA_INST_COUNT                 64
@@ -382,7 +385,8 @@
  * destination addresses, which lets an instruction name temporaries 32 to 63.
  * Mesa writes it only in the R390 mode.
  */
-/* alu_ext_addr: rw32, reset unknown */
+/* alu_ext_addr: rw32, reset unknown; Mesa 26.2.4 r300 driver, r300_reg.h
+ * (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu */
 #define R300_US_ALU_EXT_ADDR_OFFSET                  0x4ac0u /* inferred */
 #define R300_US_ALU_EXT_ADDR_COUNT                   64
 #define R300_US_ALU_EXT_ADDR_STRIDE                  4
@@ -411,8 +415,8 @@
 #define R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_MASK       0x1u
 #define R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_INPLACE (R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_MASK << R300_US_ALU_EXT_ADDR_RGB_SRC0_MSB_SHIFT)
 
-/* alu_const_r: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 70 */
+/* alu_const_r: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 70 */
 #define R300_US_ALU_CONST_R_OFFSET                   0x4c00u /* established */
 #define R300_US_ALU_CONST_R_COUNT                    32
 #define R300_US_ALU_CONST_R_STRIDE                   16
@@ -420,8 +424,8 @@
 #define R300_US_ALU_CONST_R_KR_MASK                  0xffffffu
 #define R300_US_ALU_CONST_R_KR_INPLACE (R300_US_ALU_CONST_R_KR_MASK << R300_US_ALU_CONST_R_KR_SHIFT)
 
-/* alu_const_g: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 69 */
+/* alu_const_g: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 69 */
 #define R300_US_ALU_CONST_G_OFFSET                   0x4c04u /* established */
 #define R300_US_ALU_CONST_G_COUNT                    32
 #define R300_US_ALU_CONST_G_STRIDE                   16
@@ -429,8 +433,8 @@
 #define R300_US_ALU_CONST_G_KG_MASK                  0xffffffu
 #define R300_US_ALU_CONST_G_KG_INPLACE (R300_US_ALU_CONST_G_KG_MASK << R300_US_ALU_CONST_G_KG_SHIFT)
 
-/* alu_const_b: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 69 */
+/* alu_const_b: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 69 */
 #define R300_US_ALU_CONST_B_OFFSET                   0x4c08u /* established */
 #define R300_US_ALU_CONST_B_COUNT                    32
 #define R300_US_ALU_CONST_B_STRIDE                   16
@@ -438,8 +442,8 @@
 #define R300_US_ALU_CONST_B_KB_MASK                  0xffffffu
 #define R300_US_ALU_CONST_B_KB_INPLACE (R300_US_ALU_CONST_B_KB_MASK << R300_US_ALU_CONST_B_KB_SHIFT)
 
-/* alu_const_a: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 69 */
+/* alu_const_a: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 69 */
 #define R300_US_ALU_CONST_A_OFFSET                   0x4c0cu /* established */
 #define R300_US_ALU_CONST_A_COUNT                    32
 #define R300_US_ALU_CONST_A_STRIDE                   16

@@ -1,7 +1,7 @@
 <!-- generated from devices/us/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696 -->
+<!-- input sha256 41dd6eedf8e038f881f77a65c05d640211ea96c0423a85214bde3e32b5987af2 -->
 
 # fragment shader (unified shader) registers of the R300 and R350 3D engine
 
@@ -16,24 +16,24 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `config` | 0x4600 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |
-| `pixsize` | 0x4604 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |
-| `code_offset` | 0x4608 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |
-| `code_addr` | 0x4610 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |
-| `tex_inst` | 0x4620 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |
-| `out_fmt` | 0x46a4 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |
-| `w_fmt` | 0x46b4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
-| `code_bank` | 0x46b8 | rw | 32 |  |  | unknown | inferred |  |
-| `code_ext` | 0x46bc | rw | 32 |  |  | unknown | inferred |  |
-| `alu_rgb_addr` | 0x46c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 61 |
-| `alu_alpha_addr` | 0x47c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 58 |
-| `alu_rgb_inst` | 0x48c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 62 |
-| `alu_alpha_inst` | 0x49c0 | rw | 32 | 64 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 |
-| `alu_ext_addr` | 0x4ac0 | rw | 32 | 64 |  | unknown | inferred |  |
-| `alu_const_r` | 0x4c00 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70 |
-| `alu_const_g` | 0x4c04 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
-| `alu_const_b` | 0x4c08 | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
-| `alu_const_a` | 0x4c0c | rw | 32 | 32 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
+| `config` | 0x4600 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |
+| `pixsize` | 0x4604 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |
+| `code_offset` | 0x4608 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |
+| `code_addr` | 0x4610 | rw | 32 | 4 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66 |
+| `tex_inst` | 0x4620 | rw | 32 | 32 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68 |
+| `out_fmt` | 0x46a4 | rw | 32 | 4 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67 |
+| `w_fmt` | 0x46b4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
+| `code_bank` | 0x46b8 | rw | 32 |  |  | unknown | inferred | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420 |
+| `code_ext` | 0x46bc | rw | 32 |  |  | unknown | inferred | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |
+| `alu_rgb_addr` | 0x46c0 | rw | 32 | 64 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 61 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 61 |
+| `alu_alpha_addr` | 0x47c0 | rw | 32 | 64 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 58 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 58 |
+| `alu_rgb_inst` | 0x48c0 | rw | 32 | 64 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 62 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 62 |
+| `alu_alpha_inst` | 0x49c0 | rw | 32 | 64 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59 |
+| `alu_ext_addr` | 0x4ac0 | rw | 32 | 64 |  | unknown | inferred | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |
+| `alu_const_r` | 0x4c00 | rw | 32 | 32 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70 |
+| `alu_const_g` | 0x4c04 | rw | 32 | 32 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
+| `alu_const_b` | 0x4c08 | rw | 32 | 32 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
+| `alu_const_a` | 0x4c0c | rw | 32 | 32 |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69 |
 
 ### Register `config`
 
@@ -116,8 +116,8 @@ R420 only. Selects which 64 ALU and 32 texture instruction slots the US_ALU_* an
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 4 | `r390_mode_enable` | inferred |  |  |  |
-| 3:0 | `bank` | inferred |  |  |  |
+| 4 | `r390_mode_enable` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420 |  |
+| 3:0 | `bank` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420 |  |
 
 ### Register `code_ext`
 
@@ -125,16 +125,16 @@ R420 only. The three high bits of each node's ALU start and size, and of the pro
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 29:27 | `alu_size3_msb` | inferred |  |  |  |
-| 26:24 | `alu_start3_msb` | inferred |  |  |  |
-| 23:21 | `alu_size2_msb` | inferred |  |  |  |
-| 20:18 | `alu_start2_msb` | inferred |  |  |  |
-| 17:15 | `alu_size1_msb` | inferred |  |  |  |
-| 14:12 | `alu_start1_msb` | inferred |  |  |  |
-| 11:9 | `alu_size0_msb` | inferred |  |  |  |
-| 8:6 | `alu_start0_msb` | inferred |  |  |  |
-| 5:3 | `alu_size_msb` | inferred |  |  |  |
-| 2:0 | `alu_offset_msb` | inferred |  |  |  |
+| 29:27 | `alu_size3_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 26:24 | `alu_start3_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 23:21 | `alu_size2_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 20:18 | `alu_start2_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 17:15 | `alu_size1_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 14:12 | `alu_start1_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 11:9 | `alu_size0_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 8:6 | `alu_start0_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 5:3 | `alu_size_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
+| 2:0 | `alu_offset_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode |  |
 
 ### Register `alu_rgb_addr`
 
@@ -209,14 +209,14 @@ Array of 64 registers, stride 4.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 7 | `alpha_dst_msb` | inferred |  |  |  |
-| 6 | `alpha_src2_msb` | inferred |  |  |  |
-| 5 | `alpha_src1_msb` | inferred |  |  |  |
-| 4 | `alpha_src0_msb` | inferred |  |  |  |
-| 3 | `rgb_dst_msb` | inferred |  |  |  |
-| 2 | `rgb_src2_msb` | inferred |  |  |  |
-| 1 | `rgb_src1_msb` | inferred |  |  |  |
-| 0 | `rgb_src0_msb` | inferred |  |  |  |
+| 7 | `alpha_dst_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 6 | `alpha_src2_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 5 | `alpha_src1_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 4 | `alpha_src0_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 3 | `rgb_dst_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 2 | `rgb_src2_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 1 | `rgb_src1_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
+| 0 | `rgb_src0_msb` | inferred |  | Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu |  |
 
 ### Register `alu_const_r`
 

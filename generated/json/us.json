@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "a9b0a12ca734e1cac46171add423505629b134d8d9280e19aa8d40898ee49696",
+ "input_sha256": "41dd6eedf8e038f881f77a65c05d640211ea96c0423a85214bde3e32b5987af2",
  "schema": "defs-flat/1",
  "source": "devices/us/registers.toml",
  "profile": "public",
@@ -16,7 +16,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66"
   },
@@ -48,7 +48,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68"
   },
@@ -71,7 +71,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66"
   },
@@ -139,7 +139,7 @@
    "count": 4,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 66"
   },
@@ -225,7 +225,7 @@
    "count": 32,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 68"
   },
@@ -302,7 +302,7 @@
    "count": 4,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 67"
   },
@@ -666,7 +666,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69"
   },
@@ -699,7 +699,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420"
   },
   {
    "unit": "us",
@@ -707,7 +708,8 @@
    "name": "code_bank.r390_mode_enable",
    "hi": 4,
    "lo": 4,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420"
   },
   {
    "unit": "us",
@@ -715,7 +717,8 @@
    "name": "code_bank.bank",
    "hi": 3,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_BANK) and r300_emit_fs; Linux radeon drm driver, reg_srcs/r420"
   },
   {
    "unit": "us",
@@ -728,7 +731,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -736,7 +740,8 @@
    "name": "code_ext.alu_size3_msb",
    "hi": 29,
    "lo": 27,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -744,7 +749,8 @@
    "name": "code_ext.alu_start3_msb",
    "hi": 26,
    "lo": 24,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -752,7 +758,8 @@
    "name": "code_ext.alu_size2_msb",
    "hi": 23,
    "lo": 21,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -760,7 +767,8 @@
    "name": "code_ext.alu_start2_msb",
    "hi": 20,
    "lo": 18,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -768,7 +776,8 @@
    "name": "code_ext.alu_size1_msb",
    "hi": 17,
    "lo": 15,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -776,7 +785,8 @@
    "name": "code_ext.alu_start1_msb",
    "hi": 14,
    "lo": 12,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -784,7 +794,8 @@
    "name": "code_ext.alu_size0_msb",
    "hi": 11,
    "lo": 9,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -792,7 +803,8 @@
    "name": "code_ext.alu_start0_msb",
    "hi": 8,
    "lo": 6,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -800,7 +812,8 @@
    "name": "code_ext.alu_size_msb",
    "hi": 5,
    "lo": 3,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -808,7 +821,8 @@
    "name": "code_ext.alu_offset_msb",
    "hi": 2,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_CODE_EXT) and r300BuildFragmentProgramHwCode"
   },
   {
    "unit": "us",
@@ -820,7 +834,7 @@
    "count": 64,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 61"
   },
@@ -897,7 +911,7 @@
    "count": 64,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 58"
   },
@@ -992,7 +1006,7 @@
    "count": 64,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 62"
   },
@@ -1105,7 +1119,7 @@
    "count": 64,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 59"
   },
@@ -1210,7 +1224,8 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1218,7 +1233,8 @@
    "name": "alu_ext_addr.alpha_dst_msb",
    "hi": 7,
    "lo": 7,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1226,7 +1242,8 @@
    "name": "alu_ext_addr.alpha_src2_msb",
    "hi": 6,
    "lo": 6,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1234,7 +1251,8 @@
    "name": "alu_ext_addr.alpha_src1_msb",
    "hi": 5,
    "lo": 5,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1242,7 +1260,8 @@
    "name": "alu_ext_addr.alpha_src0_msb",
    "hi": 4,
    "lo": 4,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1250,7 +1269,8 @@
    "name": "alu_ext_addr.rgb_dst_msb",
    "hi": 3,
    "lo": 3,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1258,7 +1278,8 @@
    "name": "alu_ext_addr.rgb_src2_msb",
    "hi": 2,
    "lo": 2,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1266,7 +1287,8 @@
    "name": "alu_ext_addr.rgb_src1_msb",
    "hi": 1,
    "lo": 1,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1274,7 +1296,8 @@
    "name": "alu_ext_addr.rgb_src0_msb",
    "hi": 0,
    "lo": 0,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "Mesa 26.2.4 r300 driver, r300_reg.h (R400_US_ALU_EXT_ADDR_0 to 63) and emit_alu"
   },
   {
    "unit": "us",
@@ -1286,7 +1309,7 @@
    "count": 32,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 70"
   },
@@ -1309,7 +1332,7 @@
    "count": 32,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69"
   },
@@ -1332,7 +1355,7 @@
    "count": 32,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69"
   },
@@ -1355,7 +1378,7 @@
    "count": 32,
    "stride": 16,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 69"
   },
