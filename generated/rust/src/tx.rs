@@ -1,7 +1,7 @@
 // @generated from devices/tx/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad
+// input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901
 // texture unit registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -177,7 +177,7 @@ pub mod enable {
         }
     }
 }
-/// (inferred)
+/// The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unk (inferred)
 pub mod tx_perf {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4108;

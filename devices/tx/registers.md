@@ -1,7 +1,7 @@
 <!-- generated from devices/tx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad -->
+<!-- input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901 -->
 
 # texture unit registers of the R300 and R350 3D engine
 
@@ -18,7 +18,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|---|---|---|
 | `invaltags` | 0x4100 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 56 |
 | `enable` | 0x4104 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 48 |
-| `tx_perf` | 0x4108 | rw | 32 |  |  | unknown | inferred |  |
+| `tx_perf` | 0x4108 | rw | 32 |  |  | unknown | inferred | AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule) |
 | `filter0` | 0x4400 | rw | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 50 |
 | `filter1` | 0x4440 | rw | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 51 |
 | `format0` | 0x4480 | rw | 32 | 16 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 52 |
@@ -52,6 +52,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 0 | `tex_0_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 48 |  |
 
 ### Register `tx_perf`
+
+The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unknown.
 
 ### Register `filter0`
 

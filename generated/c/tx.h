@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad */
+/* input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901 */
 /* texture unit registers of the R300 and R350 3D engine */
 #ifndef R300_TX_GEN_H
 #define R300_TX_GEN_H
@@ -66,7 +66,13 @@
 #define R300_TX_ENABLE_TEX_0_ENABLE_MASK             0x1u
 #define R300_TX_ENABLE_TEX_0_ENABLE_INPLACE (R300_TX_ENABLE_TEX_0_ENABLE_MASK << R300_TX_ENABLE_TEX_0_ENABLE_SHIFT)
 
-/* tx_perf: rw32, reset unknown */
+/*
+ * The R3xx guide has no entry. The offset is the one a shipped diagnostic tool
+ * writes for its texture performance counter; what the fields select is
+ * unknown.
+ */
+/* tx_perf: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision 1.5,
+ * 10.3.2.3 (the name and the global-register stall rule) */
 #define R300_TX_TX_PERF_OFFSET                       0x4108u /* inferred */
 
 /* filter0: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision

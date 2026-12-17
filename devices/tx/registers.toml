@@ -3,7 +3,7 @@ prefix = "R300_TX"
 title = "texture unit registers of the R300 and R350 3D engine"
 doc = "Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated."
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
-public_from = ["AMD Radeon R3xx 3D Register Reference", "Mesa 20.3.5 r300 driver"]
+public_from = ["AMD Radeon R3xx 3D Register Reference", "Mesa 20.3.5 r300 driver", "AMD Radeon R5xx Acceleration"]
 name_source = "public"
 name_cite = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 
@@ -200,4 +200,5 @@ offset = 0x4108
 access = "rw"
 width = 32
 grade = "inferred"
-from = "AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule); the offset is the one a shipped diagnostic tool writes for its texture performance-counter routine"
+from = "AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule)"
+doc = "The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unknown."

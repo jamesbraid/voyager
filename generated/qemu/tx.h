@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad */
+/* input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901 */
 /* texture unit registers of the R300 and R350 3D engine */
 /* Names are R300_TX_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
