@@ -1,7 +1,7 @@
 // @generated from devices/ga/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 b9c598629a89c3d0c64208fe69efc00bdd0895372abcbb6456bb054fefeb386b
+// input sha256 8222cbd202d4bc0a61475ea6ffa7568b07220174310f84e7f2da2cd9c6354960
 // geometry assembly registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -237,7 +237,7 @@ pub mod line_s1 {
         }
     }
 }
-/// (established)
+/// Bits 1:0 are in the R3xx guide. Bits 3:2 (REG_READWRITE, REG_NOSTALL) are not: they come from the R5xx guide (register table and section 10.3.1), whic (established)
 pub mod enhance {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4274;
