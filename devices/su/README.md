@@ -26,7 +26,7 @@ From AMD's default column (**established** as AMD text, **inferred** for these b
 
 | Fact | Grade |
 |---|---|
-| The R300 has two pixel pipes; register writes go to both unless `SU_REG_DEST` restricts them. Bit 0 enables pipe 0 and bit 3 pipe 1; reset 0xf. | established (R3xx pages 45 and 97) |
+| The R300 has two pixel pipes; register writes go to both unless `SU_REG_DEST` restricts them. Bit 0 enables pipe 0 and bit 3 pipe 1; reset 0xf. | established (R3xx pages 45 and 96) |
 | Mesa selects pipe 1 with bit 3 on RV380 and older and bit 1 on later two-pipe parts, restoring 0xf afterwards. | software expectation (Mesa `r300_emit.c` at cb0e78684ac5) |
 | Linux configures R300 and R350 as two raster pipes, except the one-pipe variants `1002:4144` and `1002:4148`, and uses one Z pipe in its set-up code; what that count means for the Z registers is not defined by AMD. | software expectation (Linux `r300.c` at db2ddb871435); meaning unknown |
 | SGI's "eight pixel pipelines" for the R350 counts pixels per clock, not these two register pipes. | inferred |
@@ -36,9 +36,9 @@ How this broadcast steers the per-pipe Z-pass counters and the Hi-Z RAM is on th
 ## What IRIX does
 
 - **Loaders.** `__R300UpdateHWState` writes `SU_POLY_OFFSET_ENABLE` and `SU_CULL_MODE` from shadow words and, when the enable shadow has bit 0 or 1 set, the four polygon-offset registers; `__R300LoadContext` writes `SU_DEPTH_OFFSET` and the rest ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Software expectation** for the routines read.
-- **Pipe select.** `__R300ResolveMultisampledColorBuffer` writes `SU_REG_DEST`; the values it writes were not decoded (**unknown**, settled by reading that routine's packet words). No constant-offset write to `SU_REG_DEST` exists at attach or in the CP start-up ([bring-up](../cp/README.md#bring-up-through-the-command-processor)).
+- **Pipe select.** `__R300ResolveMultisampledColorBuffer` writes `SU_REG_DEST`; the values it writes were not decoded (**unknown**, settled by reading that routine's packet words in the 6.5.30 `fglrx_dri64.so`). The Onyx4 diagnostic `olsg` (`run_ram_test`) writes it with 0xf, 0x2, 0xf and 0x1 in four places (read as a call list, [reading](../../software/diagnostics/readings/usr-diags-SG-bin-olsg.md)); the second-pipe value 0x2 is not AMD's bit 3 for the R300, and which chip that path runs on is not decoded (**software expectation**, **unknown** for the chip). No constant-offset write to `SU_REG_DEST` exists at attach or in the CP start-up ([bring-up](../cp/README.md#bring-up-through-the-command-processor)).
 - **Polygon offset values** in the IRIX stream come from GL's `glPolygonOffset`; the per-draw conversion and any units in the shadow words are in the state loader reading.
-- **`SU_TEX_WRAP`.** The kernel object and X module never write it. The GL module's context loader (`__R300LoadContext`) emits it with header 0x10a8 from a shadow word, and the only store to that shadow is a zero in the state initialiser (`__R300InitRegs`), so IRIX writes 0 (no cylindrical wrapping). **Software expectation**: only the stores with a constant offset were scanned, and the other two GL modules were not checked.
+- **`SU_TEX_WRAP`.** The kernel object and X module never write it. The GL module's context loader (`__R300LoadContext`) emits it with header 0x10a8 from a shadow word, and the only store to that shadow is a zero in the state initialiser (`__R300InitRegs`), so IRIX writes 0 (no cylindrical wrapping). **Software expectation**: only the stores with a constant offset were scanned, and the other two GL modules were not checked; scanning `fglrx_dri.so` and the 6.5.22 `fglrx_dri64.so` for stores into that shadow would settle it.
 
 ## Bring-up sequence and ordering
 
