@@ -40,7 +40,7 @@ The SC raises no interrupt and masters no bus. Registers are 32-bit little-endia
 
 ## Error behaviour
 
-No register reports an error. A scissor or clip rectangle whose right edge lies left of its left edge, or a rule that lets no sample through, gives an empty result at most; the hardware's reaction to the inverted rectangle is **unknown** (AMD does not state it), settled by an AMD document with the scan converter's corner cases. Hi-Z combined with a quad that has different sample positions in point-sample mode must be switched off (R5xx 10.4.6; established as AMD text for the R5xx, **inferred** for the R300 and R350).
+No register reports an error. A scissor or clip rectangle whose right edge lies left of its left edge, or a rule that lets no sample through, gives an empty result at most; the hardware's reaction to the inverted rectangle is **unknown** (AMD does not state it), settled by an AMD document with the scan converter's corner cases. The same holds for the reset scissor (both registers 0): whether it is a one-pixel box at the origin, empty or off is unknown; IRIX never leaves it there (it opens the scissor with 0 and 0x3ffffff and its empty-scissor value is 0x2001 in each word). Hi-Z combined with a quad that has different sample positions in point-sample mode must be switched off (R5xx 10.4.6; established as AMD text for the R5xx, **inferred** for the R300 and R350).
 
 ## Timing and ordering
 
