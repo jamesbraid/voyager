@@ -29,9 +29,9 @@ From AMD's default column (**established** as AMD text, **inferred** for these b
 
 - **Per draw.** `__R300UpdateHWState` writes `VAP_OUT_VTX_FMT_0` and `_1`, `VAP_VTX_SIZE`, `VAP_VTX_STATE_CNTL`, `VAP_CLIP_CNTL` and the status word at 0x2140; the state initialiser shadows `VAP_VTE_CNTL` as 0x43f (x, y, z scale and offset enables and the pre-multiplied formats) ([loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0), [initialiser](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). **Software expectation.**
 - **Draws.** The draw packets build `VAP_VF_CNTL` words (a clear is one point: 0x10031 with an immediate vertex packet) and the vertex pointer packet 0x2f loads the array descriptions ([packets](../../software/model-contract/r300-stream-pm4-packets.md#3d_load_vbpntr-0x2f), [VF_CNTL word](../../software/model-contract/r300-stream-pm4-packets.md#3d_draw_vbuf-0x28-and-3d_draw_indx_2-0x36-the-vf_cntl-word)). **Software expectation** for the routines read.
-- **Vertex programmes** reach the PVS through the index and data registers by type-0 packets ([how they reach the PVS](../../software/opengl/r300-command-stream.md#vertex-programs-how-they-reach-the-pvs)); `VAP_PVS_CODE_CNTL_0..2` hold the first, last and constant-base fields. `VAP_PVS_VTX_TIMEOUT_REG` is written in the second state block. **Software expectation** for the registers named; the programme words are on the shader page.
-- **Point sprites** use the vertex state index 0x406 (1030) with four floats on the data port ([points](../../software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule)). **Software expectation** that the writes happen; the radius values were not decoded.
-- **Status word.** The per-draw loader writes `VAP_CNTL_STATUS` (0x2140), which holds `VC_SWAP`; the value was not decoded, so whether IRIX sets the vertex byte swap is **unknown** ([Byte order](#byte-order)).
+- **Vertex programmes** reach the PVS through the index and data registers by type-0 packets ([how they reach the PVS](../../software/opengl/r300-command-stream.md#vertex-programs-how-they-reach-the-pvs)); `VAP_PVS_CODE_CNTL_0` (first instruction, XYZW-valid count, last instruction), `VAP_PVS_CODE_CNTL_1` (last vertex-source instruction) and `VAP_PVS_CONST_CNTL` (constant base offset and maximum constant address) hold the programme limits. `VAP_PVS_VTX_TIMEOUT_REG` is written in the second state block. **Software expectation** for the registers named; the programme words are on the shader page.
+- **Point sprites** use the vertex state index 0x406 (1030) with four floats on the data port ([points](../../software/linux-sn2/r300-points.md#7-what-the-irix-driver-does-where-it-settles-a-rule)). The writer (`__R300TCLWritePointSpriteData`) emits four words: two reciprocal terms `1 / (2 x s)` for the two viewport scale floats `s` of the context (0 when a scale is 0), the GL point size, and the square root of the sum of squares of the two reciprocal terms. That the two scales are the viewport half-width and half-height (the second negated, so its term is negative) is **inferred** from where the context's viewport update stores them. **Software expectation**, constant-offset stores in the 64-bit GL module; the 32-bit modules were not decoded.
+- **Status word.** The per-draw loader writes `VAP_CNTL_STATUS` (0x2140), which holds `VC_SWAP`; the state initialiser stores 0 to its shadow and no other store to it exists, so the context loader writes 0 (no vertex swap, no PVS bypass). The direct-draw paths (pixel draws, the pixel-shader draw, the fast read-back, texture-rectangle drawing and the override-rendering helper) write 0x100 instead, which sets the PVS bypass bit and leaves `VC_SWAP` 0, and the multisample resolve writes 0. IRIX therefore never sets `VC_SWAP` ([Byte order](#byte-order)). **Software expectation**, constant-offset stores in both GL modules.
 
 ## Bring-up sequence and ordering
 
@@ -43,7 +43,7 @@ The VAP raises no interrupt. It fetches vertex and index data from memory by bus
 
 ## Byte order
 
-`VAP_CNTL_STATUS.VC_SWAP` (bits 1:0, register 0x2140) swaps fetched vertex data: 0 none, 1 16-bit (0xAABBCCDD becomes 0xBBAADDCC), 2 32-bit (0xDDCCBBAA), 3 half-dword (0xCCDDAABB). Established as AMD text. Programme and register writes are plain 32-bit words ([byte order](../cp/README.md#byte-order)). Whether IRIX sets `VC_SWAP` for the big-endian host is **unknown**; settled by reading the value the state loader writes to 0x2140.
+`VAP_CNTL_STATUS.VC_SWAP` (bits 1:0, register 0x2140) swaps fetched vertex data: 0 none, 1 16-bit (0xAABBCCDD becomes 0xBBAADDCC), 2 32-bit (0xDDCCBBAA), 3 half-dword (0xCCDDAABB). Established as AMD text. Programme and register writes are plain 32-bit words ([byte order](../cp/README.md#byte-order)). IRIX never sets `VC_SWAP` for the big-endian host (**software expectation**, [what IRIX does](#what-irix-does)); how vertex data reaches the chip in the right byte order is not traced.
 
 ## Error behaviour
 
@@ -71,7 +71,7 @@ R300 and R350: the VAP registers in the table. R350: four vertex engines. R420: 
 ## Errata and driver workarounds
 
 - **`PS3_VTX_FMT` and `PS3_TEX_SOURCE`** (R5xx 10.9.5): two register writes before a draw avoid hangs. R5xx only.
-- **`VAP_PVS_VTX_TIMEOUT_REG`** has a default of 0xFFFFFFFF (R3xx guide); IRIX writes it in the second state block (value not decoded), so what IRIX changes it to is **unknown**.
+- **`VAP_PVS_VTX_TIMEOUT_REG`** has a default of 0xFFFFFFFF (R3xx guide); IRIX writes it from the context loader: the state initialiser stores 0 and then 0xffff to the shadow, so the value written is 0xffff (**software expectation**).
 - **Short vertex programmes.** Mesa pads a programme to at least four instructions with NOPs on the R3xx because a shorter one "can hard-lock r3xx GPUs" (Mesa comment; **software expectation**, `r3xx_vertprog.c`, [R420 delta](../../software/linux-sn2/r420-delta.md#31-vertex-program-pvs)). The R420 needs no padding.
 - No other VAP erratum is recorded for the R300 or R350 in public Linux or Mesa code.
 
