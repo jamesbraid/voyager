@@ -13,9 +13,22 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_AGP_CNTL"
+doc = "Bits 5:0 select the aperture size. Bits 19:17 are set (0xe0000) by Linux as a hardware workaround on chips older than the R200 only, so no R300 or R350 use is known."
 
 [registers.agp_cntl.fields]
 aperture_size = { bits = [5, 0], grade = "inferred" }
+pre_r200_workaround = { bits = [19, 17], grade = "inferred" }
+
+[registers.agp_base_2]
+offset = 0x15c
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_AGP_BASE_2"
+doc = "High address bits of the AGP aperture base, for chips after the RV200 (the header comment says R200 and later). Linux writes bits 39:32 of the base into the low byte and zero when AGP is off. Nothing else is known of the register."
+
+[registers.agp_base_2.fields]
+agp_base_hi = { bits = [7, 0], grade = "inferred" }
 
 [registers.aic_cntl]
 offset = 0x1d0

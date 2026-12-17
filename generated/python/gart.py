@@ -1,13 +1,13 @@
 """generated from devices/gart/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 7a4b4167ec5845ba012d8b67a0e3e5a3042273b13933438c5f1985fdd2536629
+input sha256 81828c6f7d36dc5c35cec11bd9a351f2e40108388b46d8bad7c09bb3ce1bb4f9
 AGP and PCI GART registers of the R3xx-class FireGL boards"""
 
 UNIT = 'gart'
-REGISTERS = {'agp_cntl': {'offset': 372, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_cntl': {'offset': 464, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_pt_base': {'offset': 472, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_lo_addr': {'offset': 476, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_hi_addr': {'offset': 480, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}}
+REGISTERS = {'agp_base_2': {'offset': 348, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'agp_cntl': {'offset': 372, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_cntl': {'offset': 464, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_pt_base': {'offset': 472, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_lo_addr': {'offset': 476, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}, 'aic_hi_addr': {'offset': 480, 'access': 'rw', 'width': 32, 'count': 1, 'stride': 4, 'space': None, 'reset': 'unknown', 'grade': 'inferred'}}
 WORDS = {}
-FIELDS = {'agp_cntl': {'aperture_size': (5, 0)}, 'aic_cntl': {'dis_out_of_pci_gart_access': (1, 1), 'pcigart_translate_en': (0, 0)}, 'aic_pt_base': {}, 'aic_lo_addr': {}, 'aic_hi_addr': {}}
+FIELDS = {'agp_base_2': {'agp_base_hi': (7, 0)}, 'agp_cntl': {'pre_r200_workaround': (19, 17), 'aperture_size': (5, 0)}, 'aic_cntl': {'dis_out_of_pci_gart_access': (1, 1), 'pcigart_translate_en': (0, 0)}, 'aic_pt_base': {}, 'aic_lo_addr': {}, 'aic_hi_addr': {}}
 ENUMS = {}
 FIELD_ENUM = {}
 CONSTANTS = {}

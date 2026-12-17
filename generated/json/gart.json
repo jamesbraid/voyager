@@ -1,11 +1,34 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "7a4b4167ec5845ba012d8b67a0e3e5a3042273b13933438c5f1985fdd2536629",
+ "input_sha256": "81828c6f7d36dc5c35cec11bd9a351f2e40108388b46d8bad7c09bb3ce1bb4f9",
  "schema": "defs-flat/1",
  "source": "devices/gart/registers.toml",
  "profile": "public",
  "rows": [
+  {
+   "unit": "gart",
+   "kind": "register",
+   "name": "agp_base_2",
+   "offset": 348,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_AGP_BASE_2"
+  },
+  {
+   "unit": "gart",
+   "kind": "field",
+   "name": "agp_base_2.agp_base_hi",
+   "hi": 7,
+   "lo": 0,
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_AGP_BASE_2"
+  },
   {
    "unit": "gart",
    "kind": "register",
@@ -17,6 +40,15 @@
    "stride": 4,
    "space": null,
    "reset": "unknown",
+   "grade": "inferred",
+   "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_AGP_CNTL"
+  },
+  {
+   "unit": "gart",
+   "kind": "field",
+   "name": "agp_cntl.pre_r200_workaround",
+   "hi": 19,
+   "lo": 17,
    "grade": "inferred",
    "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_AGP_CNTL"
   },
