@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a */
+/* input sha256 8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118 */
 /* colour buffer registers of the R300 and R350 3D engine */
 #ifndef R300_RB3D_GEN_H
 #define R300_RB3D_GEN_H
@@ -26,6 +26,12 @@
 #define R300_RB3D_CCTL_NUM_MULTIWRITES_MASK          0x3u
 #define R300_RB3D_CCTL_NUM_MULTIWRITES_INPLACE (R300_RB3D_CCTL_NUM_MULTIWRITES_MASK << R300_RB3D_CCTL_NUM_MULTIWRITES_SHIFT)
 
+/*
+ * AMD gives defaults per field: read_enable 1, alpha_blend_enable,
+ * separate_alpha_enable and discard_src_pixels 0, and none for comb_fcn,
+ * srcblend and destblend. With three fields undefined there is no
+ * whole-register reset value.
+ */
 /* blendcntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 8 */
 #define R300_RB3D_BLENDCNTL_OFFSET                   0x4e04u /* established */
@@ -70,8 +76,8 @@
  * of C0 to C3 the bit follows the lane, so bit k gates the lane that US_OUT_FMT
  * C(k)_SEL feeds (inferred; software/linux-sn2/r300-formats.md section 4).
  */
-/* color_channel_mask: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 14 */
+/* color_channel_mask: rw32, reset 0xf; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 14 */
 #define R300_RB3D_COLOR_CHANNEL_MASK_OFFSET          0x4e0cu /* established */
 #define R300_RB3D_COLOR_CHANNEL_MASK_ALPHA_MASK_SHIFT 3 /* established */
 #define R300_RB3D_COLOR_CHANNEL_MASK_ALPHA_MASK_MASK 0x1u
@@ -147,6 +153,8 @@
 #define R300_RB3D_COLOROFFSET_COLOROFFSET_INPLACE (R300_RB3D_COLOROFFSET_COLOROFFSET_MASK << R300_RB3D_COLOROFFSET_COLOROFFSET_SHIFT)
 
 /*
+ * AMD defaults: colorformat 6, and none for colorpitch, colortile,
+ * colormicrotile and colorendian, so there is no whole-register reset value.
  * The pitch field counts 2-pixel units, so the register value with the other
  * fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields
  * apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for
@@ -200,7 +208,7 @@
 #define R300_RB3D_COLORPITCH_COLORPITCH_MASK         0x1fffu
 #define R300_RB3D_COLORPITCH_COLORPITCH_INPLACE (R300_RB3D_COLORPITCH_COLORPITCH_MASK << R300_RB3D_COLORPITCH_COLORPITCH_SHIFT)
 
-/* dstcache_ctlstat: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* dstcache_ctlstat: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 15 */
 #define R300_RB3D_DSTCACHE_CTLSTAT_OFFSET            0x4e4cu /* established */
 #define R300_RB3D_DSTCACHE_CTLSTAT_DC_FINISH_SHIFT   4 /* established */
@@ -218,8 +226,8 @@
  * 0 (truncate) on every draw. FG_ALPHA_FUNC bit 20 is a second, separate dither
  * enable.
  */
-/* dither_ctl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 15 */
+/* dither_ctl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 15 */
 #define R300_RB3D_DITHER_CTL_OFFSET                  0x4e50u /* established */
 #define R300_RB3D_DITHER_CTL_ALPHA_DITHER_MODE_SHIFT 2 /* established */
 #define R300_RB3D_DITHER_CTL_ALPHA_DITHER_MODE_MASK  0x3u
@@ -286,9 +294,10 @@
  * Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode
  * is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every
  * RV350-or-later chip, which includes the R420; the R300 and R350 have no such
- * register in any source read.
+ * register in any source read, so no reset is recorded (the R5xx guide's
+ * default is 0 in every byte, for the R5xx only).
  */
-/* discard_src_pixel_lte_threshold: rw32, reset 0x0; AMD Radeon R5xx
+/* discard_src_pixel_lte_threshold: rw32, reset unknown; AMD Radeon R5xx
  * Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver,
  * r300_context_init */
 #define R300_RB3D_DISCARD_SRC_PIXEL_LTE_THRESHOLD_OFFSET 0x4ea0u /* inferred */
@@ -308,8 +317,10 @@
 /*
  * Threshold for the source-pixel discard when the mode is 'greater than or
  * equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip.
+ * No reset is recorded: the R300 and R350 have no such register in any source
+ * read (the R5xx guide's default is 0xff in every byte, for the R5xx only).
  */
-/* discard_src_pixel_gte_threshold: rw32, reset 0xffffffff; AMD Radeon R5xx
+/* discard_src_pixel_gte_threshold: rw32, reset unknown; AMD Radeon R5xx
  * Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver,
  * r300_context_init */
 #define R300_RB3D_DISCARD_SRC_PIXEL_GTE_THRESHOLD_OFFSET 0x4ea4u /* inferred */

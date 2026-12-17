@@ -1,7 +1,7 @@
 <!-- generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a -->
+<!-- input sha256 8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118 -->
 
 # colour buffer registers of the R300 and R350 3D engine
 
@@ -19,7 +19,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cctl` | 0x4e00 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 12 |
 | `blendcntl` | 0x4e04 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8 |
 | `ablendcntl` | 0x4e08 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
-| `color_channel_mask` | 0x4e0c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 |
+| `color_channel_mask` | 0x4e0c | rw | 32 |  |  | 0xf (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 |
 | `constant_color` | 0x4e10 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
 | `color_clear_value` | 0x4e14 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
 | `ropcntl` | 0x4e18 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 16 |
@@ -28,8 +28,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `clrcmp_msk` | 0x4e24 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |
 | `coloroffset` | 0x4e28 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |
 | `colorpitch` | 0x4e38 | rw | 32 | 4 |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13 |
-| `dstcache_ctlstat` | 0x4e4c | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
-| `dither_ctl` | 0x4e50 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
+| `dstcache_ctlstat` | 0x4e4c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
+| `dither_ctl` | 0x4e50 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 |
 | `cmask_offset` | 0x4e54 | rw | 32 | 4 |  | unknown | inferred | Mesa 20.3.5 r300 driver, r300_reg.h, R300_RB3D_CMASK_OFFSET0 to 3 |
 | `cmask_pitch` | 0x4e64 | rw | 32 | 4 |  | unknown | inferred | Mesa 20.3.5 r300 driver, r300_reg.h, R300_RB3D_CMASK_PITCH0 to 3 |
 | `cmask_wrindex` | 0x4e74 | rw | 32 |  |  | unknown | inferred | Mesa 20.3.5 r300 driver, r300_reg.h, R300_RB3D_CMASK_WRINDEX |
@@ -38,8 +38,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `aaresolve_offset` | 0x4e80 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
 | `aaresolve_pitch` | 0x4e84 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
 | `aaresolve_ctl` | 0x4e88 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 5 |
-| `discard_src_pixel_lte_threshold` | 0x4ea0 | rw | 32 |  |  | 0x0 (inferred) | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |
-| `discard_src_pixel_gte_threshold` | 0x4ea4 | rw | 32 |  |  | 0xffffffff (inferred) | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |
+| `discard_src_pixel_lte_threshold` | 0x4ea0 | rw | 32 |  |  | unknown | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init |
+| `discard_src_pixel_gte_threshold` | 0x4ea4 | rw | 32 |  |  | unknown | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init |
 
 ### Register `cctl`
 
@@ -51,6 +51,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | 6:5 | `num_multiwrites` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 12 |  |
 
 ### Register `blendcntl`
+
+AMD gives defaults per field: read_enable 1, alpha_blend_enable, separate_alpha_enable and discard_src_pixels 0, and none for comb_fcn, srcblend and destblend. With three fields undefined there is no whole-register reset value.
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -127,7 +129,7 @@ Array of 4 registers, stride 4.
 
 ### Register `colorpitch`
 
-The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format.
+AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format.
 
 Array of 4 registers, stride 4.
 
@@ -191,7 +193,7 @@ Array of 4 registers, stride 4.
 
 ### Register `discard_src_pixel_lte_threshold`
 
-Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read.
+Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read, so no reset is recorded (the R5xx guide's default is 0 in every byte, for the R5xx only).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -202,7 +204,7 @@ Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 
 
 ### Register `discard_src_pixel_gte_threshold`
 
-Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip.
+Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip. No reset is recorded: the R300 and R350 have no such register in any source read (the R5xx guide's default is 0xff in every byte, for the R5xx only).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

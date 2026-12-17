@@ -1,7 +1,7 @@
 // @generated from devices/rb3d/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a
+// input sha256 8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118
 // colour buffer registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -52,7 +52,7 @@ pub mod cctl {
         }
     }
 }
-/// (established)
+/// AMD gives defaults per field: read_enable 1, alpha_blend_enable, separate_alpha_enable and discard_src_pixels 0, and none for comb_fcn, srcblend and d (established)
 pub mod blendcntl {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4e04;
@@ -348,7 +348,7 @@ pub mod coloroffset {
         }
     }
 }
-/// The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fiel (established)
+/// AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch  (established)
 #[allow(clippy::module_inception)]
 pub mod colorpitch {
     pub const WIDTH: u32 = 32;
@@ -813,7 +813,7 @@ pub mod discard_src_pixel_lte_threshold {
         }
     }
 }
-/// Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip. (inferred)
+/// Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip.  (inferred)
 pub mod discard_src_pixel_gte_threshold {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4ea4;

@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "a1dd64f3fb02bd1823ca10cf3986c27a9b525833dd005463d14dd5f575c4a45a",
+ "input_sha256": "8e879ae22320e283ff9428ff97b9bf0f780e1e2eb130ccbd1debe295cb2f9118",
  "schema": "defs-flat/1",
  "source": "devices/rb3d/registers.toml",
  "profile": "public",
@@ -184,7 +184,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 15,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14"
   },
@@ -673,7 +673,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15"
   },
@@ -714,7 +714,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15"
   },
@@ -942,7 +942,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": 0,
+   "reset": "unknown",
    "grade": "inferred",
    "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
   },
@@ -992,7 +992,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": 4294967295,
+   "reset": "unknown",
    "grade": "inferred",
    "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
   },

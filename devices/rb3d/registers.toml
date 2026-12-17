@@ -56,6 +56,7 @@ access = "rw"
 width = 32
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 8"
+doc = "AMD gives defaults per field: read_enable 1, alpha_blend_enable, separate_alpha_enable and discard_src_pixels 0, and none for comb_fcn, srcblend and destblend. With three fields undefined there is no whole-register reset value."
 
 [registers.blendcntl.fields]
 alpha_blend_enable = { bits = [0, 0], grade = "established" }
@@ -129,7 +130,7 @@ count = 4
 stride = 0x4
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 13"
-doc = "The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format."
+doc = "AMD defaults: colorformat 6, and none for colorpitch, colortile, colormicrotile and colorendian, so there is no whole-register reset value. The pitch field counts 2-pixel units, so the register value with the other fields clear is the pitch in pixels (bit 0 clear). The tile and endian fields apply to every pixel of the buffer; see software/linux-sn2/r300-tiling.md for the layouts. The format values 0, 1, 2, 5 and 14 are reserved in the R3xx guide and defined by the R5xx guide; Linux refuses 5 below the RV515 and Mesa renders 2101010 only on R5xx, so the R300, R350 and R420 define none of them. software/linux-sn2/r300-formats.md has the stored lane order of every format."
 
 [registers.colorpitch.fields]
 colorpitch = { bits = [13, 1], grade = "established" }
@@ -189,6 +190,9 @@ expect = { colorpitch = 0x20, colortile = 0, colormicrotile = 0, colorendian = 0
 offset = 0x4e0c
 access = "rw"
 width = 32
+reset = 0xf
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 14"
 doc = "The guide names the bits blue, green, red and alpha. Mesa's own comment says the swizzle of the mask was found by trial and error: for a stored lane order of C0 to C3 the bit follows the lane, so bit k gates the lane that US_OUT_FMT C(k)_SEL feeds (inferred; software/linux-sn2/r300-formats.md section 4)."
@@ -223,6 +227,9 @@ alpha = { bits = [31, 24], grade = "established" }
 offset = 0x4e50
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15"
 doc = "The guide names the three modes and gives no arithmetic or table. Mesa writes 0 (truncate) on every draw. FG_ALPHA_FUNC bit 20 is a second, separate dither enable."
@@ -235,6 +242,9 @@ alpha_dither_mode = { bits = [3, 2], grade = "established", enums = { truncate =
 offset = 0x4e4c
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 15"
 
@@ -307,11 +317,9 @@ name_cite = "Mesa 20.3.5 r300 driver, r300_reg.h"
 offset = 0x4ea0
 access = "rw"
 width = 32
-reset = 0x0
-reset_grade = "inferred"
 grade = "inferred"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 164; Mesa 26.2.4 r300 driver, r300_context_init"
-doc = "Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read."
+doc = "Threshold for the source-pixel discard of RB3D_CBLEND bits 5:3 when the mode is 'less than or equal' (values 1 to 3). Mesa writes 0x01010101 on every RV350-or-later chip, which includes the R420; the R300 and R350 have no such register in any source read, so no reset is recorded (the R5xx guide's default is 0 in every byte, for the R5xx only)."
 
 [registers.discard_src_pixel_lte_threshold.fields]
 blue = { bits = [7, 0], grade = "inferred" }
@@ -323,11 +331,9 @@ alpha = { bits = [31, 24], grade = "inferred" }
 offset = 0x4ea4
 access = "rw"
 width = 32
-reset = 0xffffffff
-reset_grade = "inferred"
 grade = "inferred"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 163; Mesa 26.2.4 r300 driver, r300_context_init"
-doc = "Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip."
+doc = "Threshold for the source-pixel discard when the mode is 'greater than or equal' (values 4 to 6). Mesa writes 0xfefefefe on every RV350-or-later chip. No reset is recorded: the R300 and R350 have no such register in any source read (the R5xx guide's default is 0xff in every byte, for the R5xx only)."
 
 [registers.discard_src_pixel_gte_threshold.fields]
 blue = { bits = [7, 0], grade = "inferred" }
