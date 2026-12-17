@@ -2,7 +2,7 @@
 <!-- generated from devices/zb/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78 -->
+<!-- input sha256 fcd98f92d5514f7126f422121a37b54548fe961c7563ce8177a3833d14db71a2 -->
 <genxml unit="zb" prefix="R300_ZB" title="Z buffer and hierarchical Z registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <enum name="format_depthformat">
@@ -25,14 +25,14 @@
     <value name="linear" value="0" grade="established"/>
     <value name="macrotiled" value="1" grade="established"/>
   </enum>
-  <struct name="CNTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93" register="yes" offset="0x4f00" access="rw" reset="unknown">
+  <struct name="CNTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93" register="yes" offset="0x4f00" access="rw" reset="0x0">
     <field name="stencil_front_back" start="4" size="1" type="uint" grade="established"/>
     <field name="zsigned_compare" start="3" size="1" type="uint" grade="established"/>
     <field name="zwriteenable" start="2" size="1" type="uint" grade="established"/>
     <field name="z_enable" start="1" size="1" type="uint" grade="established"/>
     <field name="stencil_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="ZSTENCILCNTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 98" register="yes" offset="0x4f04" access="rw" reset="unknown">
+  <struct name="ZSTENCILCNTL" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 98" register="yes" offset="0x4f04" access="rw" reset="0x0">
     <field name="stencilzfail_bf" start="24" size="3" type="uint" grade="established"/>
     <field name="stencilzpass_bf" start="21" size="3" type="uint" grade="established"/>
     <field name="stencilfail_bf" start="18" size="3" type="uint" grade="established"/>
@@ -43,28 +43,29 @@
     <field name="stencilfunc" start="3" size="3" type="uint" grade="established"/>
     <field name="zfunc" start="0" size="3" type="uint" grade="established"/>
   </struct>
-  <struct name="STENCILREFMASK" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 96" register="yes" offset="0x4f08" access="rw" reset="unknown">
+  <struct name="STENCILREFMASK" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 96" register="yes" offset="0x4f08" access="rw" reset="0x0">
     <field name="stencilwritemask" start="16" size="8" type="uint" grade="established"/>
     <field name="stencilmask" start="8" size="8" type="uint" grade="established"/>
     <field name="stencilref" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="FORMAT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95" register="yes" offset="0x4f10" access="rw" reset="unknown">
+  <struct name="FORMAT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95" register="yes" offset="0x4f10" access="rw" reset="0x0">
     <field name="peq8" start="5" size="1" type="uint" grade="established"/>
     <field name="invert" start="4" size="1" type="uint" grade="established"/>
     <field name="depthformat" start="0" size="4" type="format_depthformat" grade="established"/>
   </struct>
-  <struct name="ZTOP" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 99" register="yes" offset="0x4f14" access="rw" reset="unknown">
+  <struct name="ZTOP" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 99" register="yes" offset="0x4f14" access="rw" reset="0x0">
     <field name="ztop" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="ZCACHE_CTLSTAT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97" register="yes" offset="0x4f18" access="rw" reset="unknown">
+  <struct name="ZCACHE_CTLSTAT" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97" register="yes" offset="0x4f18" access="rw" reset="0x0">
+    <doc>ZC_FLUSH and ZC_FREE are sticky and clear themselves when the operation ends. ZC_BUSY is listed with idle and busy values, but the guide describes the bit as unused.</doc>
     <field name="zc_busy" start="31" size="1" type="uint" grade="established"/>
     <field name="zc_free" start="1" size="1" type="uint" grade="established"/>
     <field name="zc_flush" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="DEPTHOFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94" register="yes" offset="0x4f20" access="rw" reset="unknown">
+  <struct name="DEPTHOFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94" register="yes" offset="0x4f20" access="rw" reset="0x0">
     <field name="depthoffset" start="5" size="27" type="uint" grade="established"/>
   </struct>
-  <struct name="DEPTHPITCH" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94" register="yes" offset="0x4f24" access="rw" reset="unknown">
+  <struct name="DEPTHPITCH" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94" register="yes" offset="0x4f24" access="rw" reset="0x0">
     <doc>The pitch field counts 4-pixel units, so the register value with the other fields clear is the pitch in pixels (bits 1:0 clear). The depth and colour buffers share one tile layout for a given pixel size; see software/linux-sn2/r300-tiling.md.</doc>
     <field name="depthendian" start="19" size="2" type="depthpitch_depthendian" grade="established"/>
     <field name="depthmicrotile" start="17" size="2" type="depthpitch_depthmicrotile" grade="established"/>
@@ -83,7 +84,7 @@
       <expect field="depthendian" value="0"/>
     </test>
   </struct>
-  <struct name="DEPTHCLEARVALUE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93" register="yes" offset="0x4f28" access="rw" reset="unknown">
+  <struct name="DEPTHCLEARVALUE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93" register="yes" offset="0x4f28" access="rw" reset="0x0">
     <field name="depthclearvalue" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="ZMASK_OFFSET" size="4" grade="inferred" from="Mesa 20.3.5 r300 driver, r300_reg.h, R300_ZB_ZMASK_OFFSET" register="yes" offset="0x4f30" access="rw" reset="unknown">
@@ -96,7 +97,7 @@
   </struct>
   <struct name="ZMASK_RDINDEX" size="4" grade="inferred" from="Mesa 20.3.5 r300 driver, r300_reg.h, R300_ZB_ZMASK_RDINDEX" register="yes" offset="0x4f40" access="rw" reset="unknown">
   </struct>
-  <struct name="DEPTHXY_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94" register="yes" offset="0x4f60" access="rw" reset="unknown">
+  <struct name="DEPTHXY_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94" register="yes" offset="0x4f60" access="rw" reset="0x0">
     <field name="depthy_offset" start="17" size="11" type="uint" grade="established"/>
     <field name="depthx_offset" start="1" size="11" type="uint" grade="established"/>
   </struct>

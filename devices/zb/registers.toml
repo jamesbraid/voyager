@@ -11,6 +11,9 @@ name_cite = "AMD Radeon R3xx 3D Register Reference, revision 1.0"
 offset = 0x4f00
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93"
 
@@ -25,6 +28,9 @@ stencil_front_back = { bits = [4, 4], grade = "established" }
 offset = 0x4f28
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 93"
 
@@ -35,6 +41,9 @@ depthclearvalue = { bits = [31, 0], grade = "established" }
 offset = 0x4f20
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94"
 
@@ -45,6 +54,9 @@ depthoffset = { bits = [31, 5], grade = "established" }
 offset = 0x4f24
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94"
 doc = "The pitch field counts 4-pixel units, so the register value with the other fields clear is the pitch in pixels (bits 1:0 clear). The depth and colour buffers share one tile layout for a given pixel size; see software/linux-sn2/r300-tiling.md."
@@ -86,6 +98,9 @@ expect = { depthpitch = 0x10, depthmacrotile = 1, depthmicrotile = 1, depthendia
 offset = 0x4f60
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 94"
 
@@ -97,6 +112,9 @@ depthy_offset = { bits = [27, 17], grade = "established" }
 offset = 0x4f10
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 95"
 
@@ -109,6 +127,9 @@ peq8 = { bits = [5, 5], grade = "established" }
 offset = 0x4f08
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 96 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 96"
 
@@ -121,8 +142,12 @@ stencilwritemask = { bits = [23, 16], grade = "established" }
 offset = 0x4f18
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 97"
+doc = "ZC_FLUSH and ZC_FREE are sticky and clear themselves when the operation ends. ZC_BUSY is listed with idle and busy values, but the guide describes the bit as unused."
 
 [registers.zcache_ctlstat.fields]
 zc_flush = { bits = [0, 0], grade = "established" }
@@ -133,6 +158,9 @@ zc_busy = { bits = [31, 31], grade = "established" }
 offset = 0x4f04
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 98 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 98"
 
@@ -151,6 +179,9 @@ stencilzfail_bf = { bits = [26, 24], grade = "established" }
 offset = 0x4f14
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 99 (default column; stated for the R3xx family, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 99"
 

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78 */
+/* input sha256 fcd98f92d5514f7126f422121a37b54548fe961c7563ce8177a3833d14db71a2 */
 /* Z buffer and hierarchical Z registers of the R300 and R350 3D engine */
 #ifndef R300_ZB_GEN_H
 #define R300_ZB_GEN_H
@@ -10,8 +10,8 @@
 #include <stdint.h>
 
 
-/* cntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 93 */
+/* cntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 93 */
 #define R300_ZB_CNTL_OFFSET                          0x4f00u /* established */
 #define R300_ZB_CNTL_STENCIL_FRONT_BACK_SHIFT        4 /* established */
 #define R300_ZB_CNTL_STENCIL_FRONT_BACK_MASK         0x1u
@@ -29,7 +29,7 @@
 #define R300_ZB_CNTL_STENCIL_ENABLE_MASK             0x1u
 #define R300_ZB_CNTL_STENCIL_ENABLE_INPLACE (R300_ZB_CNTL_STENCIL_ENABLE_MASK << R300_ZB_CNTL_STENCIL_ENABLE_SHIFT)
 
-/* zstencilcntl: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* zstencilcntl: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 98 */
 #define R300_ZB_ZSTENCILCNTL_OFFSET                  0x4f04u /* established */
 #define R300_ZB_ZSTENCILCNTL_STENCILZFAIL_BF_SHIFT   24 /* established */
@@ -60,7 +60,7 @@
 #define R300_ZB_ZSTENCILCNTL_ZFUNC_MASK              0x7u
 #define R300_ZB_ZSTENCILCNTL_ZFUNC_INPLACE (R300_ZB_ZSTENCILCNTL_ZFUNC_MASK << R300_ZB_ZSTENCILCNTL_ZFUNC_SHIFT)
 
-/* stencilrefmask: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* stencilrefmask: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 96 */
 #define R300_ZB_STENCILREFMASK_OFFSET                0x4f08u /* established */
 #define R300_ZB_STENCILREFMASK_STENCILWRITEMASK_SHIFT 16 /* established */
@@ -73,8 +73,8 @@
 #define R300_ZB_STENCILREFMASK_STENCILREF_MASK       0xffu
 #define R300_ZB_STENCILREFMASK_STENCILREF_INPLACE (R300_ZB_STENCILREFMASK_STENCILREF_MASK << R300_ZB_STENCILREFMASK_STENCILREF_SHIFT)
 
-/* format: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 95 */
+/* format: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 95 */
 #define R300_ZB_FORMAT_OFFSET                        0x4f10u /* established */
 #define R300_ZB_FORMAT_PEQ8_SHIFT                    5 /* established */
 #define R300_ZB_FORMAT_PEQ8_MASK                     0x1u
@@ -89,14 +89,19 @@
 #define R300_ZB_FORMAT_DEPTHFORMAT_COMPRESSED16_13E3 1 /* established */
 #define R300_ZB_FORMAT_DEPTHFORMAT_INT24_STENCIL8    2 /* established */
 
-/* ztop: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
- * 1.0, p. 99 */
+/* ztop: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision 1.0,
+ * p. 99 */
 #define R300_ZB_ZTOP_OFFSET                          0x4f14u /* established */
 #define R300_ZB_ZTOP_ZTOP_SHIFT                      0 /* established */
 #define R300_ZB_ZTOP_ZTOP_MASK                       0x1u
 #define R300_ZB_ZTOP_ZTOP_INPLACE (R300_ZB_ZTOP_ZTOP_MASK << R300_ZB_ZTOP_ZTOP_SHIFT)
 
-/* zcache_ctlstat: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/*
+ * ZC_FLUSH and ZC_FREE are sticky and clear themselves when the operation ends.
+ * ZC_BUSY is listed with idle and busy values, but the guide describes the bit
+ * as unused.
+ */
+/* zcache_ctlstat: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 97 */
 #define R300_ZB_ZCACHE_CTLSTAT_OFFSET                0x4f18u /* established */
 #define R300_ZB_ZCACHE_CTLSTAT_ZC_BUSY_SHIFT         31 /* established */
@@ -109,8 +114,8 @@
 #define R300_ZB_ZCACHE_CTLSTAT_ZC_FLUSH_MASK         0x1u
 #define R300_ZB_ZCACHE_CTLSTAT_ZC_FLUSH_INPLACE (R300_ZB_ZCACHE_CTLSTAT_ZC_FLUSH_MASK << R300_ZB_ZCACHE_CTLSTAT_ZC_FLUSH_SHIFT)
 
-/* depthoffset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 94 */
+/* depthoffset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 94 */
 #define R300_ZB_DEPTHOFFSET_OFFSET                   0x4f20u /* established */
 #define R300_ZB_DEPTHOFFSET_DEPTHOFFSET_SHIFT        5 /* established */
 #define R300_ZB_DEPTHOFFSET_DEPTHOFFSET_MASK         0x7ffffffu
@@ -122,8 +127,8 @@
  * buffers share one tile layout for a given pixel size; see
  * software/linux-sn2/r300-tiling.md.
  */
-/* depthpitch: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 94 */
+/* depthpitch: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 94 */
 #define R300_ZB_DEPTHPITCH_OFFSET                    0x4f24u /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHENDIAN_SHIFT         19 /* established */
 #define R300_ZB_DEPTHPITCH_DEPTHENDIAN_MASK          0x3u
@@ -147,7 +152,7 @@
 #define R300_ZB_DEPTHPITCH_DEPTHPITCH_MASK           0xfffu
 #define R300_ZB_DEPTHPITCH_DEPTHPITCH_INPLACE (R300_ZB_DEPTHPITCH_DEPTHPITCH_MASK << R300_ZB_DEPTHPITCH_DEPTHPITCH_SHIFT)
 
-/* depthclearvalue: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* depthclearvalue: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 93 */
 #define R300_ZB_DEPTHCLEARVALUE_OFFSET               0x4f28u /* established */
 #define R300_ZB_DEPTHCLEARVALUE_DEPTHCLEARVALUE_SHIFT 0 /* established */
@@ -174,7 +179,7 @@
  * R300_ZB_ZMASK_RDINDEX */
 #define R300_ZB_ZMASK_RDINDEX_OFFSET                 0x4f40u /* inferred */
 
-/* depthxy_offset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* depthxy_offset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 94 */
 #define R300_ZB_DEPTHXY_OFFSET_OFFSET                0x4f60u /* established */
 #define R300_ZB_DEPTHXY_OFFSET_DEPTHY_OFFSET_SHIFT   17 /* established */

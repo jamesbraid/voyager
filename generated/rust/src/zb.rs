@@ -1,7 +1,7 @@
 // @generated from devices/zb/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 0debe2b0367ea3400e361d1f2f5da19c7e570ea563f03dab587632df069e4e78
+// input sha256 fcd98f92d5514f7126f422121a37b54548fe961c7563ce8177a3833d14db71a2
 // Z buffer and hierarchical Z registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -271,7 +271,7 @@ pub mod ztop {
         }
     }
 }
-/// (established)
+/// ZC_FLUSH and ZC_FREE are sticky and clear themselves when the operation ends. ZC_BUSY is listed with idle and busy values, but the guide describes the (established)
 pub mod zcache_ctlstat {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4f18;
