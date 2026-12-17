@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8 -->
+<!-- input sha256 9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f -->
 
 # display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 
@@ -75,7 +75,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `scratch_umsk` | 0x770 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `scratch_addr` | 0x774 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_stat` | 0x7c0 | r | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `cp_me_cntl` | 0x7d0 | rw | 32 |  |  | 0x40000000 | inferred |  |
+| `cp_me_cntl` | 0x7d0 | rw | 32 |  |  | 0x40000000 | inferred | AMD Radeon R5xx Acceleration, revision 1.5, p. 148-153 (default column); applies to the R300 by inference |
 | `cp_me_ram_addr` | 0x7d4 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_me_ram_datah` | 0x7dc | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_me_ram_datal` | 0x7e0 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
@@ -105,10 +105,10 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `vap_cntl_status` | 0x2140 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `rb2d_dstcache_mode` | 0x3428 | rw | 32 |  |  | unknown | inferred |  |
 | `rb2d_dstcache_ctlstat` | 0x342c | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `gb_enable` | 0x4008 | rw | 32 |  |  | 0x0 | established |  |
-| `gb_mspos0` | 0x4010 | rw | 32 |  |  | 0x0 | established |  |
-| `gb_mspos1` | 0x4014 | rw | 32 |  |  | 0x0 | established |  |
-| `gb_tile_config` | 0x4018 | rw | 32 |  |  | 0x11 | established |  |
+| `gb_enable` | 0x4008 | rw | 32 |  |  | 0x0 (AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 (default column)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |
+| `gb_mspos0` | 0x4010 | rw | 32 |  |  | 0x0 (AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 (default column)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |
+| `gb_mspos1` | 0x4014 | rw | 32 |  |  | 0x0 (AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 (default column)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |
+| `gb_tile_config` | 0x4018 | rw | 32 |  |  | 0x11 (AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column) |
 | `ga_soft_reset` | 0x429c | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 
 ### Register `clock_cntl_index`
@@ -696,18 +696,18 @@ Raster-pipe enables. Bits 0 to 2 say which primitive types have texture coordina
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:30 | `tex7_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 29:28 | `tex6_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 27:26 | `tex5_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 25:24 | `tex4_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 23:22 | `tex3_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 21:20 | `tex2_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 19:18 | `tex1_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 17:16 | `tex0_source` | established | replicate=0, stuff_st=1, stuff_str=2 |  |  |
-| 5:4 | `stencil_auto` | established |  |  |  |
-| 2 | `triangle_stuff_enable` | established |  |  |  |
-| 1 | `line_stuff_enable` | established |  |  |  |
-| 0 | `point_stuff_enable` | established |  |  |  |
+| 31:30 | `tex7_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 29:28 | `tex6_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 27:26 | `tex5_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 25:24 | `tex4_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 23:22 | `tex3_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 21:20 | `tex2_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 19:18 | `tex1_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 17:16 | `tex0_source` | established | replicate=0, stuff_st=1, stuff_str=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 5:4 | `stencil_auto` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 2 | `triangle_stuff_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 1 | `line_stuff_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
+| 0 | `point_stuff_enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |  |
 
 ### Register `gb_mspos0`
 
@@ -715,14 +715,14 @@ Positions of multisamples 0 to 2, each a pair of 4-bit coordinates in subpixels 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 31:28 | `msbd0_x` | established |  |  |  |
-| 27:24 | `msbd0_y` | established |  |  |  |
-| 23:20 | `ms_y2` | established |  |  |  |
-| 19:16 | `ms_x2` | established |  |  |  |
-| 15:12 | `ms_y1` | established |  |  |  |
-| 11:8 | `ms_x1` | established |  |  |  |
-| 7:4 | `ms_y0` | established |  |  |  |
-| 3:0 | `ms_x0` | established |  |  |  |
+| 31:28 | `msbd0_x` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 27:24 | `msbd0_y` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 23:20 | `ms_y2` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 19:16 | `ms_x2` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 15:12 | `ms_y1` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 11:8 | `ms_x1` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 7:4 | `ms_y0` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
+| 3:0 | `ms_x0` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |  |
 
 ### Register `gb_mspos1`
 
@@ -730,22 +730,22 @@ Positions of multisamples 3 to 5, in the same units as GB_MSPOS0, and the quad s
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27:24 | `msbd1` | established |  |  |  |
-| 23:20 | `ms_y5` | established |  |  |  |
-| 19:16 | `ms_x5` | established |  |  |  |
-| 15:12 | `ms_y4` | established |  |  |  |
-| 11:8 | `ms_x4` | established |  |  |  |
-| 7:4 | `ms_y3` | established |  |  |  |
-| 3:0 | `ms_x3` | established |  |  |  |
+| 27:24 | `msbd1` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
+| 23:20 | `ms_y5` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
+| 19:16 | `ms_x5` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
+| 15:12 | `ms_y4` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
+| 11:8 | `ms_x4` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
+| 7:4 | `ms_y3` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
+| 3:0 | `ms_x3` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29 |  |
 
 ### Register `gb_tile_config`
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 16 | `subpixel` | established | one_twelfth=0, one_sixteenth=1 |  |  |
-| 5:4 | `tile_size` | established | size_8=0, size_16=1, size_32=2 |  |  |
-| 3:1 | `pipe_count` | established | rv300=0, r300=3, r420_3p=6, r420=7 |  |  |
-| 0 | `enable` | established |  |  |  |
+| 16 | `subpixel` | established | one_twelfth=0, one_sixteenth=1 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column) |  |
+| 5:4 | `tile_size` | established | size_8=0, size_16=1, size_32=2 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column) |  |
+| 3:1 | `pipe_count` | established | rv350=0, r300=3, r420_3p=6, r420=7 | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column) |  |
+| 0 | `enable` | established |  | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column) |  |
 
 ### Register `ga_soft_reset`
 

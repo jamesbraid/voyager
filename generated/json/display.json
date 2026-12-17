@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8",
+ "input_sha256": "9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f",
  "schema": "defs-flat/1",
  "source": "devices/display/registers.toml",
  "profile": "public",
@@ -2646,7 +2646,8 @@
    "stride": 4,
    "space": null,
    "reset": 1073741824,
-   "grade": "inferred"
+   "grade": "inferred",
+   "from": "AMD Radeon R5xx Acceleration, revision 1.5, p. 148-153 (default column); applies to the R300 by inference"
   },
   {
    "unit": "display",
@@ -3447,7 +3448,8 @@
    "stride": 4,
    "space": null,
    "reset": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3455,7 +3457,8 @@
    "name": "gb_enable.tex7_source",
    "hi": 31,
    "lo": 30,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3487,7 +3490,8 @@
    "name": "gb_enable.tex6_source",
    "hi": 29,
    "lo": 28,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3519,7 +3523,8 @@
    "name": "gb_enable.tex5_source",
    "hi": 27,
    "lo": 26,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3551,7 +3556,8 @@
    "name": "gb_enable.tex4_source",
    "hi": 25,
    "lo": 24,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3583,7 +3589,8 @@
    "name": "gb_enable.tex3_source",
    "hi": 23,
    "lo": 22,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3615,7 +3622,8 @@
    "name": "gb_enable.tex2_source",
    "hi": 21,
    "lo": 20,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3647,7 +3655,8 @@
    "name": "gb_enable.tex1_source",
    "hi": 19,
    "lo": 18,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3679,7 +3688,8 @@
    "name": "gb_enable.tex0_source",
    "hi": 17,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3711,7 +3721,8 @@
    "name": "gb_enable.stencil_auto",
    "hi": 5,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3719,7 +3730,8 @@
    "name": "gb_enable.triangle_stuff_enable",
    "hi": 2,
    "lo": 2,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3727,7 +3739,8 @@
    "name": "gb_enable.line_stuff_enable",
    "hi": 1,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3735,7 +3748,8 @@
    "name": "gb_enable.point_stuff_enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27"
   },
   {
    "unit": "display",
@@ -3748,7 +3762,8 @@
    "stride": 4,
    "space": null,
    "reset": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3756,7 +3771,8 @@
    "name": "gb_mspos0.msbd0_x",
    "hi": 31,
    "lo": 28,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3764,7 +3780,8 @@
    "name": "gb_mspos0.msbd0_y",
    "hi": 27,
    "lo": 24,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3772,7 +3789,8 @@
    "name": "gb_mspos0.ms_y2",
    "hi": 23,
    "lo": 20,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3780,7 +3798,8 @@
    "name": "gb_mspos0.ms_x2",
    "hi": 19,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3788,7 +3807,8 @@
    "name": "gb_mspos0.ms_y1",
    "hi": 15,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3796,7 +3816,8 @@
    "name": "gb_mspos0.ms_x1",
    "hi": 11,
    "lo": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3804,7 +3825,8 @@
    "name": "gb_mspos0.ms_y0",
    "hi": 7,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3812,7 +3834,8 @@
    "name": "gb_mspos0.ms_x0",
    "hi": 3,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29"
   },
   {
    "unit": "display",
@@ -3825,7 +3848,8 @@
    "stride": 4,
    "space": null,
    "reset": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3833,7 +3857,8 @@
    "name": "gb_mspos1.msbd1",
    "hi": 27,
    "lo": 24,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3841,7 +3866,8 @@
    "name": "gb_mspos1.ms_y5",
    "hi": 23,
    "lo": 20,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3849,7 +3875,8 @@
    "name": "gb_mspos1.ms_x5",
    "hi": 19,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3857,7 +3884,8 @@
    "name": "gb_mspos1.ms_y4",
    "hi": 15,
    "lo": 12,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3865,7 +3893,8 @@
    "name": "gb_mspos1.ms_x4",
    "hi": 11,
    "lo": 8,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3873,7 +3902,8 @@
    "name": "gb_mspos1.ms_y3",
    "hi": 7,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3881,7 +3911,8 @@
    "name": "gb_mspos1.ms_x3",
    "hi": 3,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 29"
   },
   {
    "unit": "display",
@@ -3894,7 +3925,8 @@
    "stride": 4,
    "space": null,
    "reset": 17,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column)"
   },
   {
    "unit": "display",
@@ -3902,7 +3934,8 @@
    "name": "gb_tile_config.subpixel",
    "hi": 16,
    "lo": 16,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column)"
   },
   {
    "unit": "display",
@@ -3926,7 +3959,8 @@
    "name": "gb_tile_config.tile_size",
    "hi": 5,
    "lo": 4,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column)"
   },
   {
    "unit": "display",
@@ -3958,12 +3992,13 @@
    "name": "gb_tile_config.pipe_count",
    "hi": 3,
    "lo": 1,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column)"
   },
   {
    "unit": "display",
    "kind": "enum_value",
-   "name": "gb_tile_config.pipe_count.rv300",
+   "name": "gb_tile_config.pipe_count.rv350",
    "value": 0,
    "grade": "established",
    "from": "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
@@ -3998,7 +4033,8 @@
    "name": "gb_tile_config.enable",
    "hi": 0,
    "lo": 0,
-   "grade": "established"
+   "grade": "established",
+   "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 30 (default column)"
   },
   {
    "unit": "display",

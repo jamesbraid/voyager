@@ -1572,7 +1572,7 @@ disputed between the older `BUS_CNTL` and a later part's `PCIE_INDEX`, so it has
 ### Test values
 
 Four values that this page already records are decoded by the header and checked against it: 0x17 written to
-`gb_tile_config` at attach (enable, three pipes in the pipe-count field, 16-pixel tiles), 0x79 written to
+`gb_tile_config` at attach (enable, pipe-count field value 3 meaning two pipes, 16-pixel tiles), 0x79 written to
 `rbbm_soft_reset` by the engine reset (the CP, RE, PP, E2 and RB resets), 0x3000 as the stereo pair of
 `unnamed_0294`, and 0x120000 as the pair of bits the kernel stereo routine ORs into `crtc_offset_cntl` (bit 17 and bit 20).
 
@@ -1594,8 +1594,8 @@ Four values that this page already records are decoded by the header and checked
   would settle it.
 - **`soft_reset_count` width.** Taken from Mesa's comment and AMD's R3xx reference, not from a write the code makes
   beyond the value 1024.
-- **Pipe-count values other than 3** (`rv300`, `r420`) and **tile sizes other than 16** are inferred from the public
-  headers; the code writes only 0x17.
+- **Pipe-count values other than 3** (`rv350`, `r420_3p`, `r420`) and **tile sizes other than 16** are inferred from the public
+  headers (the R3xx guide lists values 0 and 3, the R5xx guide adds 6 and 7); the code writes only 0x17.
 - **Words written by the loop path of the shader builders.** The fixed program's words are literal (the entries from
   0x462c to 0x49d0). The loop path of `__R300DPSetupShaderBasic` computes its address words per instruction from a mask
   word at +0xee4 of the context (the instruction count is the bit length of the mask), the render target (the counter
@@ -2081,7 +2081,7 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   AMD's R3xx reference (page 85) gives a 2-bit assembly select for each colour, from bits 1:0 for colour 0 upward, with 0 for the vertex colour, 1 for user colour 0 and 2 for user colour 1. `r300_reg.h` gives the colour 0 shift and the same select values.
   Observed: a PM4 header is stored by `__R300LoadContext`, `__R300ResolveMultisampledColorBuffer` and `__R300UpdateHWState` (6 sites).
   Established.
-- **0x21dc** `VAP_PSC_SGN_NORM_CNTL` (R3xx p. 77; Mesa `r300_reg.h` `R300_VAP_PSC_SGN_NORM_CNTL`): AMD's R3xx reference (page 77) gives a 2-bit normalisation method for each signed stream element, from bits 1:0 for element 0 upward, with 0 for zero-based normalisation, 1 for zero clamped to minus one and 2 for no-zero. AMD lists twelve elements (0 to 11). `r300_reg.h` has the same three method values and a macro that sets every 2-bit field from bit 0 to bit 30, which is sixteen fields.
+- **0x21dc** `VAP_PSC_SGN_NORM_CNTL` (R3xx p. 77; Mesa `r300_reg.h` `R300_VAP_PSC_SGN_NORM_CNTL`): AMD's R3xx reference (page 77) gives a 2-bit normalisation method for each signed stream element, from bits 1:0 for element 0 upward, with 0 for zero-based normalisation, 1 for zero clamped to minus one and 2 for no-zero. AMD lists elements 0 to 15, which fill bits 31:0. `r300_reg.h` has the same three method values and a macro that sets every 2-bit field from bit 0 to bit 30, which is the same sixteen fields.
   Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established. The element count differs between the two sources and is not settled here.
 - **0x21e0** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` (R3xx p. 76; Mesa `r300_reg.h` `R300_VAP_PROG_STREAM_CNTL_EXT_0`; Linux `R300_VAP_INPUT_ROUTE_1_0`): AMD's R3xx reference (page 76) gives, for each stream element, four 3-bit swizzle selects for x, y, z and w (choose a component, or floating zero or one) and a 4-bit write enable in 15:12, with the same fields for the second element of the pair in 31:16. Mesa's file has the same selects at shifts 0, 3, 6 and 9 and a write enable at shift 12, and the comment that the pattern is set to x, y, z, w in immediate mode. Linux's `r300_reg.h` carries the same comment and layout under the name `R300_VAP_INPUT_ROUTE_1_0` (0x21e4 is `R300_VAP_INPUT_ROUTE_1_1`, on up to 0x21fc).
   Observed: a PM4 header is stored at 0x21e0 by the override-rendering routines (16 sites), and at 0x21e4 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the observed entry 1.

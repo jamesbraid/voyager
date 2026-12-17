@@ -95,7 +95,7 @@ Two IRIX components touch the card before the X server does. All **software expe
 
 | Order | Register (offset) | Action | Public meaning |
 |---|---|---|---|
-| 1 | `GB_TILE_CONFIG` (0x4018) | write 0x17 | tile enable, pipe count 3 (bits 3:1), 16-pixel tiles |
+| 1 | `GB_TILE_CONFIG` (0x4018) | write 0x17 | tiling enabled, `PIPE_COUNT` field value 3 in bits 3:1 (two pipes; [encoding](../pipes/README.md#pipe-count-encoding)), 16-pixel tiles |
 | 2 | `GA_SOFT_RESET` (0x429c) | write 0x400 | reset asserted for 1024 cycles; also asserts the RB3D soft reset (R3xx guide page 24, established as AMD text) |
 | 3 | `GB_TILE_CONFIG` (0x4018) | write 0x17 | as 1 |
 | 4 | `GEN_INT_CNTL` (0x40) | write 0 | all interrupt sources masked |

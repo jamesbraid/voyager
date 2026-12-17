@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8 */
+/* input sha256 9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 #ifndef VOYAGER_GEN_H
@@ -945,7 +945,8 @@
  * Microengine control. The default value 0x40000000 sets ME_MODE to 1,
  * free-running. The status fields have no default.
  */
-/* cp_me_cntl: rw32, reset 0x40000000 */
+/* cp_me_cntl: rw32, reset 0x40000000; AMD Radeon R5xx Acceleration, revision
+ * 1.5, p. 148-153 (default column); applies to the R300 by inference */
 #define VOYAGER_CP_ME_CNTL_OFFSET                    0x7d0u /* inferred */
 
 /* cp_me_ram_addr: rw32, reset unknown; public Linux radeon and Mesa R300
@@ -1239,7 +1240,8 @@
  * GA_POINT_T1. Linux writes 0 at start-up; the register is on the command
  * checker's safe list.
  */
-/* gb_enable: rw32, reset 0x0 */
+/* gb_enable: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 25 to 27 */
 #define VOYAGER_GB_ENABLE_OFFSET                     0x4008u /* established */
 #define VOYAGER_GB_ENABLE_TEX7_SOURCE_SHIFT          30 /* established */
 #define VOYAGER_GB_ENABLE_TEX7_SOURCE_MASK           0x3u
@@ -1308,7 +1310,8 @@
  * is 0). With one sample per pixel Mesa writes 6 for every coordinate, which is
  * the pixel centre.
  */
-/* gb_mspos0: rw32, reset 0x0 */
+/* gb_mspos0: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 28 to 29 */
 #define VOYAGER_GB_MSPOS0_OFFSET                     0x4010u /* established */
 #define VOYAGER_GB_MSPOS0_MSBD0_X_SHIFT              28 /* established */
 #define VOYAGER_GB_MSPOS0_MSBD0_X_MASK               0xfu
@@ -1339,7 +1342,8 @@
  * Positions of multisamples 3 to 5, in the same units as GB_MSPOS0, and the
  * quad scan converter's bounding-box distance.
  */
-/* gb_mspos1: rw32, reset 0x0 */
+/* gb_mspos1: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 29 */
 #define VOYAGER_GB_MSPOS1_OFFSET                     0x4014u /* established */
 #define VOYAGER_GB_MSPOS1_MSBD1_SHIFT                24 /* established */
 #define VOYAGER_GB_MSPOS1_MSBD1_MASK                 0xfu
@@ -1363,7 +1367,8 @@
 #define VOYAGER_GB_MSPOS1_MS_X3_MASK                 0xfu
 #define VOYAGER_GB_MSPOS1_MS_X3_INPLACE (VOYAGER_GB_MSPOS1_MS_X3_MASK << VOYAGER_GB_MSPOS1_MS_X3_SHIFT)
 
-/* gb_tile_config: rw32, reset 0x11 */
+/* gb_tile_config: rw32, reset 0x11; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 30 (default column) */
 #define VOYAGER_GB_TILE_CONFIG_OFFSET                0x4018u /* established */
 #define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_SHIFT        16 /* established */
 #define VOYAGER_GB_TILE_CONFIG_SUBPIXEL_MASK         0x1u
@@ -1379,7 +1384,7 @@
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_SHIFT      1 /* established */
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_MASK       0x7u
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_INPLACE (VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_MASK << VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_SHIFT)
-#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_RV300      0 /* established */
+#define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_RV350      0 /* established */
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R300       3 /* established */
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R420_3P    6 /* established */
 #define VOYAGER_GB_TILE_CONFIG_PIPE_COUNT_R420       7 /* established */

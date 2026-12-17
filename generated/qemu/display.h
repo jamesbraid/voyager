@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8 */
+/* input sha256 9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 /* Names are R300_DISPLAY_*; name source: public (public Linux radeon and Mesa
@@ -519,7 +519,7 @@ FIELD(R300_DISPLAY_GB_TILE_CONFIG, TILE_SIZE, 4, 2) /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_16 1 /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_TILE_SIZE_SIZE_32 2 /* inferred */
 FIELD(R300_DISPLAY_GB_TILE_CONFIG, PIPE_COUNT, 1, 3) /* established */
-#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_RV300 0 /* established */
+#define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_RV350 0 /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R300 3 /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R420_3P 6 /* established */
 #define R300_DISPLAY_GB_TILE_CONFIG_PIPE_COUNT_R420 7 /* established */

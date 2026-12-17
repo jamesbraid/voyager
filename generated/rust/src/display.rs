@@ -1,7 +1,7 @@
 // @generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 930df586f098abde0b5c596fc1095a1957e20cabdfcd6c53c00558a6e4c883a8
+// input sha256 9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f
 // display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -3474,13 +3474,13 @@ pub mod gb_tile_config {
         pub const fn set(v: u32, x: u32) -> u32 {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
-        pub const RV300: u32 = 0; // established
+        pub const RV350: u32 = 0; // established
         pub const R300: u32 = 3; // established
         pub const R420_3P: u32 = 6; // established
         pub const R420: u32 = 7; // established
         #[derive(Debug, Clone, Copy, PartialEq, Eq)]
         pub enum Value {
-            Rv300,
+            Rv350,
             R300,
             R4203p,
             R420,
@@ -3489,7 +3489,7 @@ pub mod gb_tile_config {
         impl Value {
             pub const fn from_raw(v: u32) -> Self {
                 match v {
-                    0 => Self::Rv300,
+                    0 => Self::Rv350,
                     3 => Self::R300,
                     6 => Self::R4203p,
                     7 => Self::R420,
@@ -3498,7 +3498,7 @@ pub mod gb_tile_config {
             }
             pub const fn raw(self) -> u32 {
                 match self {
-                    Self::Rv300 => 0,
+                    Self::Rv350 => 0,
                     Self::R300 => 3,
                     Self::R4203p => 6,
                     Self::R420 => 7,

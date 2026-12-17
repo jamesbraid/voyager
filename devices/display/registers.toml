@@ -4,7 +4,7 @@ prefix = "VOYAGER"
 title = "display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)"
 doc = "Display, interrupt and engine registers of the R3xx-class FireGL boards."
 from = "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver"
-public_from = ["public Linux radeon", "public Radeon packet"]
+public_from = ["public Linux radeon", "public Radeon packet", "AMD Radeon R3xx 3D Register Reference", "AMD Radeon R5xx Acceleration"]
 name_source = "public"
 name_cite = "public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide"
 
@@ -888,7 +888,7 @@ bits = [3, 1]
 grade = "established"
 
 [registers.gb_tile_config.fields.pipe_count.enums]
-rv300 = { value = 0, grade = "established" }
+rv350 = { value = 0, grade = "established" }
 r300 = { value = 3, grade = "established" }
 r420_3p = { value = 6, grade = "established" }
 r420 = { value = 7, grade = "established" }
