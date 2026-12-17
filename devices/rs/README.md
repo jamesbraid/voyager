@@ -12,7 +12,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD'
 - **`RS_INST_COUNT`**: `INST_COUNT` (3:0) rasterizer instructions (1 to 16), `W_EN` (4) generate w, `TX_OFFSET` (7:5) a texture coordinate offset of range/8K up to range/512K (0 means 0.0) that reduces periodic errors on texels sampled exactly on their edges. Established.
 - **`RS_IP_0` to `RS_IP_7`** say where each of up to eight texture addresses and four colours comes from in the packet: `TEX_PTR` (5:0), `COL_PTR` (8:6), `COL_FMT` (12:9: 0 RGBA, 1 RGB0, 2 RGB1, 4 only alpha with 0s, 5 all 0, 6 all 0 with alpha 1, 8 alpha with 1s, 9 and 10 constant), and `SEL_S`, `SEL_T`, `SEL_R`, `SEL_Q` (3 bits each: component 0 to 3, 4 = 0.0, 5 = 1.0). Established.
 - **`RS_INST_0` to `RS_INST_15`** say what each rasterizer instruction outputs: `TEX_ID`, `TEX_CN` (write enable), `TEX_ADDR` (destination in the pixel stack frame), `COL_ID`, `COL_CN`, `COL_ADDR`, `TEX_ADJ` (sample at real or adjusted pixel centres), `COL_BIAS` (bits 24:23, marked unused). Established.
-- **A baseline.** The unit always rasterises at least one 2D texture and one colour per primitive; for none, set the vertex formats to none and `RS_COUNT` to 0, and the rasterised values are wrong, so the shader must ignore them (R5xx 10.2.2). Established as AMD text.
+- **A baseline.** The unit always rasterises at least one 2D texture and one colour per primitive; for none, set the vertex formats to none and `RS_COUNT` to 0, and the rasterised values are wrong, so the shader must ignore them (R5xx 10.2.2). Established as AMD text: that section states the rule of the R300 by name, so it needs no inference for these boards.
 
 ## Register map
 
@@ -25,7 +25,7 @@ AMD's default column (**established** as AMD text, **inferred** for these boards
 ## What IRIX does
 
 - **`RS_COUNT` and `RS_IP_0..7`** are written in the vertex-format block of `__R300UpdateHWState` (when its flag bit 0x100000 is clear); the same block writes the vertex size and output format ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Software expectation** for the routines read.
-- **`RS_INST_COUNT` and `RS_INST_*`** are written together with the fragment program: type-0 packets reach 0x4304 and 0x4330 (the route words of the public Linux and Mesa names `R300_RS_ROUTE_0`); the state initialiser does not zero-fill the table. **Inferred** (a constant scan of the packet writers and the command stream reading, [3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)); the values written were not decoded (**unknown**, settled by reading the routine that builds the fragment program's packets).
+- **`RS_INST_COUNT` and `RS_INST_*`** are written together with the fragment program: type-0 packets reach 0x4304 and 0x4330 (the route words of the public Linux and Mesa names `R300_RS_ROUTE_0`); the state initialiser does not zero-fill the table. **Inferred** (a constant scan of the packet writers and the command stream reading, [3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)); the values come from the shader validator (`__R300ValidateShaderProgram`) and are program dependent: `RS_COUNT` `IT_COUNT` (6:0) is the sum of the eight 3-bit texture-coordinate component counts in the vertex output format shadow and `IC_COUNT` (10:7) the colour count from the other format word, with `HIRES_EN` (18) set; `RS_INST_COUNT.INST_COUNT` is the number of rasterizer instructions minus 1 with `TX_OFFSET` and `W_EN` clear; each `RS_IP` entry has `TEX_PTR` equal to the running count of texture-coordinate components before it and default swizzles S, T, R, Q (0, 1, 2, 3) with the last two changed per texture target; `RS_INST_n` has `TEX_ID` the unit index, `TEX_CN` set, `TEX_ADDR` a destination register counting up from 2 and `TEX_ADJ` clear, and entry 0 also routes colour 0 to register 0. **Software expectation**, a formula-level reading of the shadow builders (the exact bit values of one real program were not run).
 - **Shader coupling.** The destination addresses in `RS_INST` and the fragment program's texture inputs must agree ([us](../us/README.md#what-irix-does), [shader formats](../../software/opengl/r300-shader-formats.md#fragment-shader-us-words)).
 
 ## Bring-up sequence and ordering
@@ -51,15 +51,15 @@ R300 and R350 carry the same RS registers in public code. R5xx adds shader model
 ## Pixel formats and arithmetic
 
 - **Colour formats** are the `COL_FMT` expansions above: fewer than four components are filled with 0 or 1 constants.
-- **Interpolation precision.** Texture coordinates are interpolated in a form the R3xx guide does not specify beyond `HIRES_EN` ("high resolution texture coordinate output when q is equal to 1") and `TX_OFFSET` (range-relative offset); the number of bits is **unknown**, settled by a published AMD document on the interpolator; no shipped software depends on the bit count.
+- **Interpolation precision.** Texture coordinates are interpolated in a form the R3xx guide does not specify beyond `HIRES_EN` ("high resolution texture coordinate output when q is equal to 1") and `TX_OFFSET` (range-relative offset); the number of bits is **unknown**, settled by a published AMD document on the interpolator or a measurement; no shipped software depends on the bit count.
 
 ## Algorithms
 
-One `RS_INST` per output; texture addresses can be sampled at adjusted pixel centres (`TEX_ADJ`, R3xx table). That the interpolation is perspective-correct is **inferred** from the rasterizer's role (the tables name `W_EN` and `HIRES_EN` but state no equation); the exact interpolation equations are not published for the R3xx; **unknown**.
+One `RS_INST` per output; texture addresses can be sampled at adjusted pixel centres (`TEX_ADJ`, R3xx table). That the interpolation is perspective-correct is **inferred** from the rasterizer's role (the tables name `W_EN` and `HIRES_EN` but state no equation); the exact interpolation equations are not published for the R3xx; **unknown**, settled by an AMD document on the interpolator or a measurement.
 
 ## Errata and driver workarounds
 
-- **Non-textured, non-coloured primitives:** set `RS_COUNT` to 0 and the vertex formats to none, and make the shader ignore the extras (R5xx 10.2.2). **Inferred** for the R300 (the baseline wording says "R300 always does at least one").
+- **Non-textured, non-coloured primitives:** set `RS_COUNT` to 0 and the vertex formats to none, and make the shader ignore the extras (R5xx 10.2.2). Established as AMD text for the R300 (the section's wording is "The R300 always does at least one"), the same grade as in [What the unit does](#what-the-unit-does).
 - **`PS3_VTX_FMT` and `PS3_TEX_SOURCE`** (R5xx 10.9.5) can give bad textures or hangs if followed directly by a `VF_CNTL` write; two intervening register writes avoid it. R5xx only.
 - No RS erratum is recorded for the R300 or R350 in public drivers.
 
