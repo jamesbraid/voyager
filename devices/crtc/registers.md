@@ -1,7 +1,7 @@
 <!-- generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 623284649430e2572365944ef14a69a416f4ea37aae2dcc87bd8d10810a8cf06 -->
+<!-- input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688 -->
 
 # second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 
@@ -18,6 +18,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 |---|---|---|---|---|---|---|---|---|
 | `palette_index` | 0xb0 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_INDEX |
 | `palette_data` | 0xb4 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_DATA |
+| `palette_30_data` | 0xb8 | rw | 32 |  |  | unknown | inferred |  |
 | `crtc_vline_crnt_vline` | 0x210 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_VLINE_CRNT_VLINE |
 | `crtc_crnt_frame` | 0x214 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_CRNT_FRAME |
 | `crtc_gui_trig_vline` | 0x218 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_GUI_TRIG_VLINE |
@@ -58,6 +59,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 ### Register `palette_index`
 
 ### Register `palette_data`
+
+### Register `palette_30_data`
 
 ### Register `crtc_vline_crnt_vline`
 

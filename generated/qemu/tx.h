@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678 */
+/* input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad */
 /* texture unit registers of the R300 and R350 3D engine */
 /* Names are R300_TX_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -30,6 +30,8 @@ FIELD(R300_TX_ENABLE, TEX_3_ENABLE, 3, 1) /* established */
 FIELD(R300_TX_ENABLE, TEX_2_ENABLE, 2, 1) /* established */
 FIELD(R300_TX_ENABLE, TEX_1_ENABLE, 1, 1) /* established */
 FIELD(R300_TX_ENABLE, TEX_0_ENABLE, 0, 1) /* established */
+
+REG32(R300_TX_TX_PERF, 0x4108) /* inferred */
 
 REG32(R300_TX_FILTER0, 0x4400) /* established */
 #define R300_TX_FILTER0_COUNT 16

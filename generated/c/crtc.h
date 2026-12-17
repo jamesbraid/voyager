@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 623284649430e2572365944ef14a69a416f4ea37aae2dcc87bd8d10810a8cf06 */
+/* input sha256 e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688 */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 #ifndef R300_CRTC_GEN_H
@@ -18,6 +18,9 @@
 /* palette_data: rw32, reset unknown; Linux drivers/gpu/drm/radeon/radeon_reg.h,
  * RADEON_PALETTE_DATA */
 #define R300_CRTC_PALETTE_DATA_OFFSET                0xb4u /* inferred */
+
+/* palette_30_data: rw32, reset unknown */
+#define R300_CRTC_PALETTE_30_DATA_OFFSET             0xb8u /* inferred */
 
 /* crtc_vline_crnt_vline: rw32, reset unknown; Linux
  * drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC_VLINE_CRNT_VLINE */

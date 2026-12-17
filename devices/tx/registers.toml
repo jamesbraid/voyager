@@ -194,3 +194,10 @@ tiled_square = { value = 2, grade = "established" }
 [[registers.offset.tests]]
 value = 0x0000000c
 expect = { txoffset = 0, macro_tile = 1, micro_tile = 1, endian_swap = 0 }
+
+[registers.tx_perf]
+offset = 0x4108
+access = "rw"
+width = 32
+grade = "inferred"
+from = "AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule); the offset is the one a shipped diagnostic tool writes for its texture performance-counter routine"

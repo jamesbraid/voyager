@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678 */
+/* input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad */
 /* texture unit registers of the R300 and R350 3D engine */
 #ifndef R300_TX_GEN_H
 #define R300_TX_GEN_H
@@ -65,6 +65,9 @@
 #define R300_TX_ENABLE_TEX_0_ENABLE_SHIFT            0 /* established */
 #define R300_TX_ENABLE_TEX_0_ENABLE_MASK             0x1u
 #define R300_TX_ENABLE_TEX_0_ENABLE_INPLACE (R300_TX_ENABLE_TEX_0_ENABLE_MASK << R300_TX_ENABLE_TEX_0_ENABLE_SHIFT)
+
+/* tx_perf: rw32, reset unknown */
+#define R300_TX_TX_PERF_OFFSET                       0x4108u /* inferred */
 
 /* filter0: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 50 */

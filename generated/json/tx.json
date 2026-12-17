@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678",
+ "input_sha256": "93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad",
  "schema": "defs-flat/1",
  "source": "devices/tx/registers.toml",
  "profile": "public",
@@ -177,6 +177,19 @@
    "lo": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 48"
+  },
+  {
+   "unit": "tx",
+   "kind": "register",
+   "name": "tx_perf",
+   "offset": 16648,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
   },
   {
    "unit": "tx",

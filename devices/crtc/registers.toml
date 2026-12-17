@@ -210,6 +210,13 @@ width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_DATA"
 
+[registers.palette_30_data]
+offset = 0xb8
+access = "rw"
+width = 32
+grade = "inferred"
+from = "xf86-video-ati XORG-6_8_2 src/radeon_reg.h, RADEON_PALETTE_30_DATA"
+
 [registers.dac_macro_cntl]
 offset = 0xd04
 access = "rw"

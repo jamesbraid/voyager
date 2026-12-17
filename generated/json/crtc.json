@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "623284649430e2572365944ef14a69a416f4ea37aae2dcc87bd8d10810a8cf06",
+ "input_sha256": "e383ae0c48448863db3afbc80fbf0870ca716a806130e34dbd2972ab3318f688",
  "schema": "defs-flat/1",
  "source": "devices/crtc/registers.toml",
  "profile": "public",
@@ -33,6 +33,19 @@
    "reset": "unknown",
    "grade": "inferred",
    "from": "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_DATA"
+  },
+  {
+   "unit": "crtc",
+   "kind": "register",
+   "name": "palette_30_data",
+   "offset": 184,
+   "access": "rw",
+   "width": 32,
+   "count": 1,
+   "stride": 4,
+   "space": null,
+   "reset": "unknown",
+   "grade": "inferred"
   },
   {
    "unit": "crtc",

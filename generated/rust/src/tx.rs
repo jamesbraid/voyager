@@ -1,7 +1,7 @@
 // @generated from devices/tx/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 80ea5eb80e3dc4737fa2ac641dec9db7f1a7f92d8e4f8dc6ec10e9bb97a74678
+// input sha256 93eee4999b6e81dac2011e99ccd935bab8ffbe08a3e207fd8a93a2f3ee8db7ad
 // texture unit registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -176,6 +176,11 @@ pub mod enable {
             (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
         }
     }
+}
+/// (inferred)
+pub mod tx_perf {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x4108;
 }
 /// (established)
 pub mod filter0 {
