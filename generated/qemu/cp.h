@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 292f6629f6377b5166461499fbd6206ddb0589ceeaf9ddb855fae73fe3716ed5 */
+/* input sha256 d2da52387e711cff6e18f4a5b74afa5c8a869559239f835a790a2dce20eb4950 */
 /* command processor registers of the R3xx-class FireGL boards */
 /* Names are R300_CP_*; name source: public (AMD Radeon R5xx Acceleration,
  * revision 1.5). */
@@ -12,6 +12,7 @@
 #include "hw/core/registerfields.h"
 
 REG32(R300_CP_RB_RPTR_WR, 0x71c) /* established */
+#define R300_CP_RB_RPTR_WR_RESET 0x0u /* inferred */
 FIELD(R300_CP_RB_RPTR_WR, RB_RPTR_WR, 0, 23) /* established */
 
 REG32(R300_CP_GUI_SRC_ADDR, 0x720) /* established */
@@ -27,12 +28,14 @@ REG32(R300_CP_IB2_BASE, 0x730) /* established */
 FIELD(R300_CP_IB2_BASE, IB2_BASE, 2, 30) /* established */
 
 REG32(R300_CP_IB2_BUFSZ, 0x734) /* established */
+#define R300_CP_IB2_BUFSZ_RESET 0x0u /* inferred */
 FIELD(R300_CP_IB2_BUFSZ, IB2_BUFSZ, 0, 23) /* established */
 
 REG32(R300_CP_IB_BASE, 0x738) /* established */
 FIELD(R300_CP_IB_BASE, IB_BASE, 2, 30) /* established */
 
 REG32(R300_CP_IB_BUFSZ, 0x73c) /* established */
+#define R300_CP_IB_BUFSZ_RESET 0x0u /* inferred */
 FIELD(R300_CP_IB_BUFSZ, IB_BUFSZ, 0, 23) /* established */
 
 REG32(R300_CP_CSQ_MODE, 0x744) /* established */
@@ -46,6 +49,7 @@ FIELD(R300_CP_CSQ_MODE, INDIRECT1_START, 8, 7) /* established */
 FIELD(R300_CP_CSQ_MODE, INDIRECT2_START, 0, 7) /* established */
 
 REG32(R300_CP_RESYNC_ADDR, 0x778) /* established */
+#define R300_CP_RESYNC_ADDR_RESET 0x0u /* inferred */
 FIELD(R300_CP_RESYNC_ADDR, RESYNC_ADDR, 0, 3) /* established */
 
 REG32(R300_CP_RESYNC_DATA, 0x77c) /* established */
@@ -69,6 +73,7 @@ REG32(R300_CP_ME_RAM_RADDR, 0x7d8) /* established */
 FIELD(R300_CP_ME_RAM_RADDR, ME_RAM_RADDR, 0, 8) /* established */
 
 REG32(R300_CP_VP_ADDR_CNTL, 0x7e8) /* established */
+#define R300_CP_VP_ADDR_CNTL_RESET 0x0u /* inferred */
 FIELD(R300_CP_VP_ADDR_CNTL, RING_VP_FETCH, 9, 1) /* established */
 FIELD(R300_CP_VP_ADDR_CNTL, INDR1_VP_FETCH, 8, 1) /* established */
 FIELD(R300_CP_VP_ADDR_CNTL, INDR2_VP_FETCH, 7, 1) /* established */

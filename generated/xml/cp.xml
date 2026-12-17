@@ -2,10 +2,10 @@
 <!-- generated from devices/cp/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 292f6629f6377b5166461499fbd6206ddb0589ceeaf9ddb855fae73fe3716ed5 -->
+<!-- input sha256 d2da52387e711cff6e18f4a5b74afa5c8a869559239f835a790a2dce20eb4950 -->
 <genxml unit="cp" prefix="R300_CP" title="command processor registers of the R3xx-class FireGL boards" from="AMD Radeon R5xx Acceleration, revision 1.5">
-  <doc>Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common R3xx to R5xx design. Registers already defined in the display unit (ring, mode, microcode, status) are not repeated.</doc>
-  <struct name="RB_RPTR_WR" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 153" register="yes" offset="0x71c" access="rw" reset="unknown">
+  <doc>Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common R3xx to R5xx design. Registers already defined in the display unit (ring, mode, microcode, status) are not repeated. A grade here records what the AMD R5xx text states; for the R300 and R350 every item taken from it is only inferred (see the unit README). The descriptor-table address port and the DMA status registers that the guide names in prose have no offset in its register listing and so no row here.</doc>
+  <struct name="RB_RPTR_WR" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 153" register="yes" offset="0x71c" access="rw" reset="0x0">
     <field name="rb_rptr_wr" start="0" size="23" type="uint" grade="established"/>
   </struct>
   <struct name="GUI_SRC_ADDR" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x720" access="rw" reset="unknown">
@@ -20,13 +20,13 @@
   <struct name="IB2_BASE" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x730" access="rw" reset="unknown">
     <field name="ib2_base" start="2" size="30" type="uint" grade="established"/>
   </struct>
-  <struct name="IB2_BUFSZ" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x734" access="rw" reset="unknown">
+  <struct name="IB2_BUFSZ" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x734" access="rw" reset="0x0">
     <field name="ib2_bufsz" start="0" size="23" type="uint" grade="established"/>
   </struct>
   <struct name="IB_BASE" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x738" access="rw" reset="unknown">
     <field name="ib_base" start="2" size="30" type="uint" grade="established"/>
   </struct>
-  <struct name="IB_BUFSZ" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x73c" access="rw" reset="unknown">
+  <struct name="IB_BUFSZ" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 150" register="yes" offset="0x73c" access="rw" reset="0x0">
     <field name="ib_bufsz" start="0" size="23" type="uint" grade="established"/>
   </struct>
   <struct name="CSQ_MODE" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 148" register="yes" offset="0x744" access="rw" reset="unknown">
@@ -39,7 +39,7 @@
     <field name="indirect1_start" start="8" size="7" type="uint" grade="established"/>
     <field name="indirect2_start" start="0" size="7" type="uint" grade="established"/>
   </struct>
-  <struct name="RESYNC_ADDR" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 154" register="yes" offset="0x778" access="rw" reset="unknown">
+  <struct name="RESYNC_ADDR" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 154" register="yes" offset="0x778" access="rw" reset="0x0">
     <field name="resync_addr" start="0" size="3" type="uint" grade="established"/>
   </struct>
   <struct name="RESYNC_DATA" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 154" register="yes" offset="0x77c" access="rw" reset="unknown">
@@ -62,7 +62,7 @@
   <struct name="ME_RAM_RADDR" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 151" register="yes" offset="0x7d8" access="rw" reset="unknown">
     <field name="me_ram_raddr" start="0" size="8" type="uint" grade="established"/>
   </struct>
-  <struct name="VP_ADDR_CNTL" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 155" register="yes" offset="0x7e8" access="rw" reset="unknown">
+  <struct name="VP_ADDR_CNTL" size="4" grade="established" from="AMD Radeon R5xx Acceleration, revision 1.5, p. 155" register="yes" offset="0x7e8" access="rw" reset="0x0">
     <field name="ring_vp_fetch" start="9" size="1" type="uint" grade="established"/>
     <field name="indr1_vp_fetch" start="8" size="1" type="uint" grade="established"/>
     <field name="indr2_vp_fetch" start="7" size="1" type="uint" grade="established"/>

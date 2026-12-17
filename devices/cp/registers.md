@@ -1,11 +1,11 @@
 <!-- generated from devices/cp/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 292f6629f6377b5166461499fbd6206ddb0589ceeaf9ddb855fae73fe3716ed5 -->
+<!-- input sha256 d2da52387e711cff6e18f4a5b74afa5c8a869559239f835a790a2dce20eb4950 -->
 
 # command processor registers of the R3xx-class FireGL boards
 
-Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common R3xx to R5xx design. Registers already defined in the display unit (ring, mode, microcode, status) are not repeated.
+Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common R3xx to R5xx design. Registers already defined in the display unit (ring, mode, microcode, status) are not repeated. A grade here records what the AMD R5xx text states; for the R300 and R350 every item taken from it is only inferred (see the unit README). The descriptor-table address port and the DMA status registers that the guide names in prose have no offset in its register listing and so no row here.
 
 Unit `cp`, macro prefix `R300_CP`.
 Default source: AMD Radeon R5xx Acceleration, revision 1.5.
@@ -16,23 +16,23 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `rb_rptr_wr` | 0x71c | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 153 |
+| `rb_rptr_wr` | 0x71c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R5xx Acceleration, revision 1.5, p. 153 (default column; stated for the R5xx, applied to the R300 and R350)) | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 153 |
 | `gui_src_addr` | 0x720 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
 | `gui_dst_addr` | 0x724 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 149 |
 | `gui_command` | 0x728 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 149 |
 | `ib2_base` | 0x730 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
-| `ib2_bufsz` | 0x734 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
+| `ib2_bufsz` | 0x734 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R5xx Acceleration, revision 1.5, p. 150 (default column; stated for the R5xx, applied to the R300 and R350)) | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
 | `ib_base` | 0x738 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
-| `ib_bufsz` | 0x73c | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
+| `ib_bufsz` | 0x73c | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R5xx Acceleration, revision 1.5, p. 150 (default column; stated for the R5xx, applied to the R300 and R350)) | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 150 |
 | `csq_mode` | 0x744 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 148 |
-| `resync_addr` | 0x778 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 154 |
+| `resync_addr` | 0x778 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R5xx Acceleration, revision 1.5, p. 154 (default column; stated for the R5xx, applied to the R300 and R350)) | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 154 |
 | `resync_data` | 0x77c | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 154 |
 | `csq_avail` | 0x7b8 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 148 |
 | `vid_src_addr` | 0x7c4 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 155 |
 | `vid_dst_addr` | 0x7c8 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 155 |
 | `vid_command` | 0x7cc | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 154 |
 | `me_ram_raddr` | 0x7d8 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 151 |
-| `vp_addr_cntl` | 0x7e8 | rw | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 155 |
+| `vp_addr_cntl` | 0x7e8 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R5xx Acceleration, revision 1.5, p. 155 (default column; stated for the R5xx, applied to the R300 and R350)) | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 155 |
 | `csq_addr` | 0x7f0 | w | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 147 |
 | `csq_data` | 0x7f4 | r | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 148 |
 | `csq_stat` | 0x7f8 | r | 32 |  |  | unknown | established | AMD Radeon R5xx Acceleration, revision 1.5, p. 149 |

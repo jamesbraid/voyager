@@ -1,7 +1,7 @@
 // @generated from devices/cp/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 292f6629f6377b5166461499fbd6206ddb0589ceeaf9ddb855fae73fe3716ed5
+// input sha256 d2da52387e711cff6e18f4a5b74afa5c8a869559239f835a790a2dce20eb4950
 // command processor registers of the R3xx-class FireGL boards
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]

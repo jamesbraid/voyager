@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 292f6629f6377b5166461499fbd6206ddb0589ceeaf9ddb855fae73fe3716ed5 */
+/* input sha256 d2da52387e711cff6e18f4a5b74afa5c8a869559239f835a790a2dce20eb4950 */
 /* command processor registers of the R3xx-class FireGL boards */
 #ifndef R300_CP_GEN_H
 #define R300_CP_GEN_H
@@ -10,8 +10,8 @@
 #include <stdint.h>
 
 
-/* rb_rptr_wr: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision 1.5,
- * p. 153 */
+/* rb_rptr_wr: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5, p.
+ * 153 */
 #define R300_CP_RB_RPTR_WR_OFFSET                    0x71cu /* established */
 #define R300_CP_RB_RPTR_WR_RB_RPTR_WR_SHIFT          0 /* established */
 #define R300_CP_RB_RPTR_WR_RB_RPTR_WR_MASK           0x7fffffu
@@ -45,8 +45,8 @@
 #define R300_CP_IB2_BASE_IB2_BASE_MASK               0x3fffffffu
 #define R300_CP_IB2_BASE_IB2_BASE_INPLACE (R300_CP_IB2_BASE_IB2_BASE_MASK << R300_CP_IB2_BASE_IB2_BASE_SHIFT)
 
-/* ib2_bufsz: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision 1.5,
- * p. 150 */
+/* ib2_bufsz: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5, p.
+ * 150 */
 #define R300_CP_IB2_BUFSZ_OFFSET                     0x734u /* established */
 #define R300_CP_IB2_BUFSZ_IB2_BUFSZ_SHIFT            0 /* established */
 #define R300_CP_IB2_BUFSZ_IB2_BUFSZ_MASK             0x7fffffu
@@ -59,8 +59,8 @@
 #define R300_CP_IB_BASE_IB_BASE_MASK                 0x3fffffffu
 #define R300_CP_IB_BASE_IB_BASE_INPLACE (R300_CP_IB_BASE_IB_BASE_MASK << R300_CP_IB_BASE_IB_BASE_SHIFT)
 
-/* ib_bufsz: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision 1.5, p.
- * 150 */
+/* ib_bufsz: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5, p. 150
+ */
 #define R300_CP_IB_BUFSZ_OFFSET                      0x73cu /* established */
 #define R300_CP_IB_BUFSZ_IB_BUFSZ_SHIFT              0 /* established */
 #define R300_CP_IB_BUFSZ_IB_BUFSZ_MASK               0x7fffffu
@@ -94,8 +94,8 @@
 #define R300_CP_CSQ_MODE_INDIRECT2_START_MASK        0x7fu
 #define R300_CP_CSQ_MODE_INDIRECT2_START_INPLACE (R300_CP_CSQ_MODE_INDIRECT2_START_MASK << R300_CP_CSQ_MODE_INDIRECT2_START_SHIFT)
 
-/* resync_addr: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision 1.5,
- * p. 154 */
+/* resync_addr: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5, p.
+ * 154 */
 #define R300_CP_RESYNC_ADDR_OFFSET                   0x778u /* established */
 #define R300_CP_RESYNC_ADDR_RESYNC_ADDR_SHIFT        0 /* established */
 #define R300_CP_RESYNC_ADDR_RESYNC_ADDR_MASK         0x7u
@@ -149,8 +149,8 @@
 #define R300_CP_ME_RAM_RADDR_ME_RAM_RADDR_MASK       0xffu
 #define R300_CP_ME_RAM_RADDR_ME_RAM_RADDR_INPLACE (R300_CP_ME_RAM_RADDR_ME_RAM_RADDR_MASK << R300_CP_ME_RAM_RADDR_ME_RAM_RADDR_SHIFT)
 
-/* vp_addr_cntl: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision
- * 1.5, p. 155 */
+/* vp_addr_cntl: rw32, reset 0x0; AMD Radeon R5xx Acceleration, revision 1.5, p.
+ * 155 */
 #define R300_CP_VP_ADDR_CNTL_OFFSET                  0x7e8u /* established */
 #define R300_CP_VP_ADDR_CNTL_RING_VP_FETCH_SHIFT     9 /* established */
 #define R300_CP_VP_ADDR_CNTL_RING_VP_FETCH_MASK      0x1u

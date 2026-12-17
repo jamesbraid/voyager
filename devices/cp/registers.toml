@@ -1,7 +1,7 @@
 unit = "cp"
 prefix = "R300_CP"
 title = "command processor registers of the R3xx-class FireGL boards"
-doc = "Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common R3xx to R5xx design. Registers already defined in the display unit (ring, mode, microcode, status) are not repeated."
+doc = "Command processor registers from AMD's public R5xx acceleration guide, whose command processor chapter is the common R3xx to R5xx design. Registers already defined in the display unit (ring, mode, microcode, status) are not repeated. A grade here records what the AMD R5xx text states; for the R300 and R350 every item taken from it is only inferred (see the unit README). The descriptor-table address port and the DMA status registers that the guide names in prose have no offset in its register listing and so no row here."
 from = "AMD Radeon R5xx Acceleration, revision 1.5"
 public_from = ["AMD Radeon R5xx Acceleration", "Mesa 20.3.5 r300 driver"]
 name_source = "public"
@@ -160,6 +160,9 @@ ib2_base = { bits = [31, 2], grade = "established" }
 offset = 0x734
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 150 (default column; stated for the R5xx, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 150"
 
@@ -180,6 +183,9 @@ ib_base = { bits = [31, 2], grade = "established" }
 offset = 0x73c
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 150 (default column; stated for the R5xx, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 150"
 
@@ -200,6 +206,9 @@ me_ram_raddr = { bits = [7, 0], grade = "established" }
 offset = 0x71c
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 153 (default column; stated for the R5xx, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 153"
 
@@ -210,6 +219,9 @@ rb_rptr_wr = { bits = [22, 0], grade = "established" }
 offset = 0x778
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 154 (default column; stated for the R5xx, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 154"
 
@@ -260,6 +272,9 @@ cp_vid_src_addr = { bits = [31, 0], grade = "established" }
 offset = 0x7e8
 access = "rw"
 width = 32
+reset = 0x0
+reset_grade = "inferred"
+reset_from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 155 (default column; stated for the R5xx, applied to the R300 and R350)"
 grade = "established"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, p. 155"
 
