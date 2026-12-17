@@ -12,7 +12,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD'
 - **Clip rule.** `SC_CLIP_RULE` (16 bits) is a boolean function of the four "inside" flags: the flags form a 4-bit number and bit n of the rule says whether a pixel with that number is visible. So 0xfffe means inside at least one rectangle and 0xffff means everything visible. Established (R3xx; R5xx page 203).
 - **Scissor.** `SC_SCISSOR0` and `SC_SCISSOR1` hold the left, upper, right and lower edges in the same 13-bit fields. Established.
 - **Screen door.** `SC_SCREENDOOR` (23:0) is a 24-bit mask per sample: 1 means the sample may be covered. Established.
-- **Edge rules.** `SC_EDGERULE` has six 5-bit fields that say what happens when an edge falls exactly on a sample: `ER_TRI` (4:0), `ER_POINT` (9:5), `ER_LINE_LR` (14:10), `ER_LINE_RL` (19:15), `ER_LINE_TB` (24:20), `ER_LINE_BT` (29:25). For values 0 to 15, bit 0 says whether a sample on a horizontal-bottom edge is in, bit 1 horizontal-top, bit 2 right, bit 3 left; for 16 to 31, bit 0 vertical-right, bit 1 vertical-left, bit 2 bottom, bit 3 top. Established as AMD text; AMD's prose and its value table disagree on polarity (the prose reads a set bit as "in", the table lists value 0 as "all in"), so the table is followed: [inferred rules](../../software/linux-sn2/r300-inferred-rules.md#5-rule-4-which-edge-is-the-top-of-a-point).
+- **Edge rules.** `SC_EDGERULE` has six 5-bit fields that say what happens when an edge falls exactly on a sample: `ER_TRI` (4:0), `ER_POINT` (9:5), `ER_LINE_LR` (14:10), `ER_LINE_RL` (19:15), `ER_LINE_TB` (24:20), `ER_LINE_BT` (29:25). For values 0 to 15, bit 0 says whether a sample on a horizontal-bottom edge is in, bit 1 horizontal-top, bit 2 right, bit 3 left; for 16 to 31, bit 0 vertical-right, bit 1 vertical-left, bit 2 bottom, bit 3 top. The field layout is established as AMD text (R3xx pages 36 and 37). The polarity is **inferred**, not AMD text: AMD's prose and its value table disagree (the prose reads a set bit as "in", the table lists value 0 as "all in"), this page follows the table, and which of the two is right stays unsettled: [inferred rules](../../software/linux-sn2/r300-inferred-rules.md#5-rule-4-which-edge-is-the-top-of-a-point).
 - **Hyper-Z enable.** `SC_HYPERZ_EN`: `HZ_EN` (0) enables hierarchical Z, `HZ_MAX` (1) computes max instead of min, `HZ_ADJ` (4:2) selects the adjustment added or subtracted from the computed z (1/256, 1/128, 1/64, 1/32, 1/16, 1/8, 1/4 or 1/2, shifted by the depth exponent), `HZ_Z0MIN` (5) and `HZ_Z0MAX` (6) say vertex 0 holds the minimum or maximum z. Hi-Z also needs `ZB_BW_CNTL.HIZ_ENABLE` ([zb](../zb/README.md#hi-z-ram)). Established.
 
 ## Register map
@@ -40,11 +40,11 @@ The SC raises no interrupt and masters no bus. Registers are 32-bit little-endia
 
 ## Error behaviour
 
-No register reports an error. A scissor or clip rectangle whose right edge lies left of its left edge, or a rule that lets no sample through, gives an empty result at most; the hardware's reaction to the inverted rectangle is **unknown** (AMD does not state it), settled by an AMD document with the scan converter's corner cases. Hi-Z combined with a quad that has different sample positions in point-sample mode must be switched off (R5xx 10.4.6).
+No register reports an error. A scissor or clip rectangle whose right edge lies left of its left edge, or a rule that lets no sample through, gives an empty result at most; the hardware's reaction to the inverted rectangle is **unknown** (AMD does not state it), settled by an AMD document with the scan converter's corner cases. Hi-Z combined with a quad that has different sample positions in point-sample mode must be switched off (R5xx 10.4.6; established as AMD text for the R5xx, **inferred** for the R300 and R350).
 
 ## Timing and ordering
 
-`SC_HYPERZ_EN` and the clip registers are not on AMD's stall lists. The Z-top switch stalls the scan converter ([zb](../zb/README.md#timing-and-ordering)). The sub-sample positions set in `GB_MSPOS0/1` are written once per mode; `msbd0_x` of 8 is written as 7 (R5xx 10.4.6, quirk).
+`SC_HYPERZ_EN` and the clip registers are not on AMD's stall lists. The Z-top switch stalls the scan converter ([zb](../zb/README.md#timing-and-ordering)). The sub-sample positions set in `GB_MSPOS0/1` are written once per mode; `msbd0_x` of 8 is written as 7 (R3xx page 29, R5xx 10.4.6, quirk).
 
 ## Revision differences
 
@@ -56,13 +56,13 @@ Coordinates are 13-bit integers in the clip, scissor and screen-door registers (
 
 ## Algorithms
 
-- **Coverage:** a sample is covered if it is inside the primitive under the edge rules for its edge type; the combination for points, lines (four directions) and triangles is in `SC_EDGERULE` ([points](../../software/linux-sn2/r300-points.md#3-which-pixels-a-point-covers)). The silicon's tie behaviour for a point's top edge is **unknown** and rests on Mesa's value ([inferred rule 4](../../software/linux-sn2/r300-inferred-rules.md#5-rule-4-which-edge-is-the-top-of-a-point)).
+- **Coverage:** a sample is covered if it is inside the primitive under the edge rules for its edge type; the combination for points, lines (four directions) and triangles is in `SC_EDGERULE` ([points](../../software/linux-sn2/r300-points.md#3-which-pixels-a-point-covers)). The silicon's tie behaviour for a point's top edge is **unknown** and rests on Mesa's value; a measurement with the one-point test on the linked page would settle it ([inferred rule 4](../../software/linux-sn2/r300-inferred-rules.md#5-rule-4-which-edge-is-the-top-of-a-point)).
 - **Clip:** compute the four inside flags, index the 16-bit rule.
-- **Multisample positions** in point-sample mode: `POS0` to `POS3` are the quad's pixels; in multisample mode all pixels share the pattern; unused samples must repeat a valid position (R5xx 10.4.6).
+- **Multisample positions** in point-sample mode: `POS0` to `POS3` are the quad's pixels; in multisample mode all pixels share the pattern; unused samples must repeat a valid position (R5xx 10.4.6; established as AMD text for the R5xx, **inferred** for the R300 and R350, whose guide has no such text).
 
 ## Errata and driver workarounds
 
-- **`msbd0_x` quirk (R5xx 10.4.6):** the register value for a distance of 8 subpixels is 7; values below 8 are literal. Established as AMD text for the R5xx guide; **inferred** for the R300. IRIX shadows `GB_MSPOS0` and `GB_MSPOS1` as 0x66666666 and 0x06666666 at 1/12 and 0x78888888 and 0x08888888 at 1/16 ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)); whether the 7-for-8 quirk shapes those words was not decoded (**unknown**, settled by decoding the field layout against them).
+- **`msbd0_x` quirk:** the register value for a distance of 8 subpixels is 7, and bit 3 of the field (bit 31) must stay 0; values below 8 are literal. **Established** as AMD text in the R3xx guide (page 29, `MSBD0_X`) and in R5xx 10.4.6. IRIX shadows `GB_MSPOS0` and `GB_MSPOS1` as 0x66666666 and 0x06666666 at 1/12 and 0x78888888 and 0x08888888 at 1/16 ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300initregs-0x7d81b0)). Decoded against the fields (`MS_X0` to `MS_Y2` in bits 23:0, `MSBD0_Y` 27:24, `MSBD0_X` 31:28 in the first word; `MS_X3` to `MS_Y5` in 23:0 and `MSBD1` 27:24 in the second): at 1/12 every sample position and every distance is 6, the pixel centre, with no 8 involved; at 1/16 every sample position is 8 and `MSBD0_Y` and `MSBD1` are 8, but `MSBD0_X` is 7 where the distance is also 8, so IRIX applies the quirk to `MSBD0_X` and to no other field. **Software expectation** (shadow values from `__R300InitRegs`).
 - **Hi-Z with differing sample positions:** switch Hi-Z off (R5xx 10.4.6).
 - No SC erratum or workaround is recorded for the R300 or R350 in public Linux or Mesa code.
 
