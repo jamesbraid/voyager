@@ -1,7 +1,7 @@
 <!-- generated from devices/su/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 27e3a56aa0329a5f09ed7dc6f590fcc82a75e49b2b88a9c924ec399bc0eb3377 -->
+<!-- input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770 -->
 
 # setup unit registers of the R300 and R350 3D engine
 
@@ -16,15 +16,15 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 | Register | Offset | Access | Width | Count | Space | Reset | Grade | Source |
 |---|---|---|---|---|---|---|---|---|
-| `tex_wrap` | 0x42a0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |
-| `poly_offset_front_scale` | 0x42a4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
-| `poly_offset_front_offset` | 0x42a8 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
-| `poly_offset_back_scale` | 0x42ac | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
-| `poly_offset_back_offset` | 0x42b0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
-| `poly_offset_enable` | 0x42b4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
-| `cull_mode` | 0x42b8 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
-| `depth_scale` | 0x42c0 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
-| `depth_offset` | 0x42c4 | rw | 32 |  |  | unknown | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
+| `tex_wrap` | 0x42a0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45 |
+| `poly_offset_front_scale` | 0x42a4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
+| `poly_offset_front_offset` | 0x42a8 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
+| `poly_offset_back_scale` | 0x42ac | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
+| `poly_offset_back_offset` | 0x42b0 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
+| `poly_offset_enable` | 0x42b4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44 |
+| `cull_mode` | 0x42b8 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
+| `depth_scale` | 0x42c0 | rw | 32 |  |  | 0x3f800000 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
+| `depth_offset` | 0x42c4 | rw | 32 |  |  | 0x0 (inferred; AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 (default column; stated for the R3xx family, applied to the R300 and R350)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 |
 
 ### Register `tex_wrap`
 

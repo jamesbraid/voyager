@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 27e3a56aa0329a5f09ed7dc6f590fcc82a75e49b2b88a9c924ec399bc0eb3377 */
+/* input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770 */
 /* setup unit registers of the R300 and R350 3D engine */
 /* Names are R300_SU_*; name source: public (AMD Radeon R3xx 3D Register
  * Reference, revision 1.0). */
@@ -12,6 +12,7 @@
 #include "hw/core/registerfields.h"
 
 REG32(R300_SU_TEX_WRAP, 0x42a0) /* established */
+#define R300_SU_TEX_WRAP_RESET 0x0u /* inferred */
 FIELD(R300_SU_TEX_WRAP, T7C3, 31, 1) /* established */
 FIELD(R300_SU_TEX_WRAP, T7C2, 30, 1) /* established */
 FIELD(R300_SU_TEX_WRAP, T7C1, 29, 1) /* established */
@@ -46,30 +47,38 @@ FIELD(R300_SU_TEX_WRAP, T0C1, 1, 1) /* established */
 FIELD(R300_SU_TEX_WRAP, T0C0, 0, 1) /* established */
 
 REG32(R300_SU_POLY_OFFSET_FRONT_SCALE, 0x42a4) /* established */
+#define R300_SU_POLY_OFFSET_FRONT_SCALE_RESET 0x0u /* inferred */
 FIELD(R300_SU_POLY_OFFSET_FRONT_SCALE, SCALE, 0, 32) /* established */
 
 REG32(R300_SU_POLY_OFFSET_FRONT_OFFSET, 0x42a8) /* established */
+#define R300_SU_POLY_OFFSET_FRONT_OFFSET_RESET 0x0u /* inferred */
 FIELD(R300_SU_POLY_OFFSET_FRONT_OFFSET, OFFSET, 0, 32) /* established */
 
 REG32(R300_SU_POLY_OFFSET_BACK_SCALE, 0x42ac) /* established */
+#define R300_SU_POLY_OFFSET_BACK_SCALE_RESET 0x0u /* inferred */
 FIELD(R300_SU_POLY_OFFSET_BACK_SCALE, SCALE, 0, 32) /* established */
 
 REG32(R300_SU_POLY_OFFSET_BACK_OFFSET, 0x42b0) /* established */
+#define R300_SU_POLY_OFFSET_BACK_OFFSET_RESET 0x0u /* inferred */
 FIELD(R300_SU_POLY_OFFSET_BACK_OFFSET, OFFSET, 0, 32) /* established */
 
 REG32(R300_SU_POLY_OFFSET_ENABLE, 0x42b4) /* established */
+#define R300_SU_POLY_OFFSET_ENABLE_RESET 0x0u /* inferred */
 FIELD(R300_SU_POLY_OFFSET_ENABLE, PARA_ENABLE, 2, 1) /* established */
 FIELD(R300_SU_POLY_OFFSET_ENABLE, BACK_ENABLE, 1, 1) /* established */
 FIELD(R300_SU_POLY_OFFSET_ENABLE, FRONT_ENABLE, 0, 1) /* established */
 
 REG32(R300_SU_CULL_MODE, 0x42b8) /* established */
+#define R300_SU_CULL_MODE_RESET 0x0u /* inferred */
 FIELD(R300_SU_CULL_MODE, FACE, 2, 1) /* established */
 FIELD(R300_SU_CULL_MODE, CULL_BACK, 1, 1) /* established */
 FIELD(R300_SU_CULL_MODE, CULL_FRONT, 0, 1) /* established */
 
 REG32(R300_SU_DEPTH_SCALE, 0x42c0) /* established */
+#define R300_SU_DEPTH_SCALE_RESET 0x3f800000u /* inferred */
 
 REG32(R300_SU_DEPTH_OFFSET, 0x42c4) /* established */
+#define R300_SU_DEPTH_OFFSET_RESET 0x0u /* inferred */
 FIELD(R300_SU_DEPTH_OFFSET, OFFSET, 0, 32) /* established */
 
 #endif /* HW_R300_SU_REGS_H */

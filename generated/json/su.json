@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "27e3a56aa0329a5f09ed7dc6f590fcc82a75e49b2b88a9c924ec399bc0eb3377",
+ "input_sha256": "a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770",
  "schema": "defs-flat/1",
  "source": "devices/su/registers.toml",
  "profile": "public",
@@ -16,7 +16,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45"
   },
@@ -318,7 +318,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44"
   },
@@ -341,7 +341,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44"
   },
@@ -364,7 +364,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44"
   },
@@ -387,7 +387,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43"
   },
@@ -410,7 +410,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44"
   },
@@ -451,7 +451,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43"
   },
@@ -492,7 +492,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 1065353216,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43"
   },
@@ -506,7 +506,7 @@
    "count": 1,
    "stride": 4,
    "space": null,
-   "reset": "unknown",
+   "reset": 0,
    "grade": "established",
    "from": "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43"
   },

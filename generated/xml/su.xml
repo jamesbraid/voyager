@@ -2,10 +2,10 @@
 <!-- generated from devices/su/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 27e3a56aa0329a5f09ed7dc6f590fcc82a75e49b2b88a9c924ec399bc0eb3377 -->
+<!-- input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770 -->
 <genxml unit="su" prefix="R300_SU" title="setup unit registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
-  <struct name="TEX_WRAP" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45" register="yes" offset="0x42a0" access="rw" reset="unknown">
+  <struct name="TEX_WRAP" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45" register="yes" offset="0x42a0" access="rw" reset="0x0">
     <field name="t7c3" start="31" size="1" type="uint" grade="established"/>
     <field name="t7c2" start="30" size="1" type="uint" grade="established"/>
     <field name="t7c1" start="29" size="1" type="uint" grade="established"/>
@@ -39,31 +39,31 @@
     <field name="t0c1" start="1" size="1" type="uint" grade="established"/>
     <field name="t0c0" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="POLY_OFFSET_FRONT_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42a4" access="rw" reset="unknown">
+  <struct name="POLY_OFFSET_FRONT_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42a4" access="rw" reset="0x0">
     <field name="scale" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="POLY_OFFSET_FRONT_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42a8" access="rw" reset="unknown">
+  <struct name="POLY_OFFSET_FRONT_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42a8" access="rw" reset="0x0">
     <field name="offset" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="POLY_OFFSET_BACK_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42ac" access="rw" reset="unknown">
+  <struct name="POLY_OFFSET_BACK_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42ac" access="rw" reset="0x0">
     <field name="scale" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="POLY_OFFSET_BACK_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42b0" access="rw" reset="unknown">
+  <struct name="POLY_OFFSET_BACK_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42b0" access="rw" reset="0x0">
     <field name="offset" start="0" size="32" type="uint" grade="established"/>
   </struct>
-  <struct name="POLY_OFFSET_ENABLE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42b4" access="rw" reset="unknown">
+  <struct name="POLY_OFFSET_ENABLE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 44" register="yes" offset="0x42b4" access="rw" reset="0x0">
     <field name="para_enable" start="2" size="1" type="uint" grade="established"/>
     <field name="back_enable" start="1" size="1" type="uint" grade="established"/>
     <field name="front_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="CULL_MODE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42b8" access="rw" reset="unknown">
+  <struct name="CULL_MODE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42b8" access="rw" reset="0x0">
     <field name="face" start="2" size="1" type="uint" grade="established"/>
     <field name="cull_back" start="1" size="1" type="uint" grade="established"/>
     <field name="cull_front" start="0" size="1" type="uint" grade="established"/>
   </struct>
-  <struct name="DEPTH_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42c0" access="rw" reset="unknown">
+  <struct name="DEPTH_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42c0" access="rw" reset="0x3f800000">
   </struct>
-  <struct name="DEPTH_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42c4" access="rw" reset="unknown">
+  <struct name="DEPTH_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42c4" access="rw" reset="0x0">
     <field name="offset" start="0" size="32" type="uint" grade="established"/>
   </struct>
 </genxml>

@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 27e3a56aa0329a5f09ed7dc6f590fcc82a75e49b2b88a9c924ec399bc0eb3377 */
+/* input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770 */
 /* setup unit registers of the R300 and R350 3D engine */
 #ifndef R300_SU_GEN_H
 #define R300_SU_GEN_H
@@ -10,8 +10,8 @@
 #include <stdint.h>
 
 
-/* tex_wrap: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 45 */
+/* tex_wrap: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 45 */
 #define R300_SU_TEX_WRAP_OFFSET                      0x42a0u /* established */
 #define R300_SU_TEX_WRAP_T7C3_SHIFT                  31 /* established */
 #define R300_SU_TEX_WRAP_T7C3_MASK                   0x1u
@@ -110,36 +110,36 @@
 #define R300_SU_TEX_WRAP_T0C0_MASK                   0x1u
 #define R300_SU_TEX_WRAP_T0C0_INPLACE (R300_SU_TEX_WRAP_T0C0_MASK << R300_SU_TEX_WRAP_T0C0_SHIFT)
 
-/* poly_offset_front_scale: rw32, reset unknown; AMD Radeon R3xx 3D Register
+/* poly_offset_front_scale: rw32, reset 0x0; AMD Radeon R3xx 3D Register
  * Reference, revision 1.0, p. 44 */
 #define R300_SU_POLY_OFFSET_FRONT_SCALE_OFFSET       0x42a4u /* established */
 #define R300_SU_POLY_OFFSET_FRONT_SCALE_SCALE_SHIFT  0 /* established */
 #define R300_SU_POLY_OFFSET_FRONT_SCALE_SCALE_MASK   0xffffffffu
 #define R300_SU_POLY_OFFSET_FRONT_SCALE_SCALE_INPLACE (R300_SU_POLY_OFFSET_FRONT_SCALE_SCALE_MASK << R300_SU_POLY_OFFSET_FRONT_SCALE_SCALE_SHIFT)
 
-/* poly_offset_front_offset: rw32, reset unknown; AMD Radeon R3xx 3D Register
+/* poly_offset_front_offset: rw32, reset 0x0; AMD Radeon R3xx 3D Register
  * Reference, revision 1.0, p. 44 */
 #define R300_SU_POLY_OFFSET_FRONT_OFFSET_OFFSET      0x42a8u /* established */
 #define R300_SU_POLY_OFFSET_FRONT_OFFSET_OFFSET_SHIFT 0 /* established */
 #define R300_SU_POLY_OFFSET_FRONT_OFFSET_OFFSET_MASK 0xffffffffu
 #define R300_SU_POLY_OFFSET_FRONT_OFFSET_OFFSET_INPLACE (R300_SU_POLY_OFFSET_FRONT_OFFSET_OFFSET_MASK << R300_SU_POLY_OFFSET_FRONT_OFFSET_OFFSET_SHIFT)
 
-/* poly_offset_back_scale: rw32, reset unknown; AMD Radeon R3xx 3D Register
+/* poly_offset_back_scale: rw32, reset 0x0; AMD Radeon R3xx 3D Register
  * Reference, revision 1.0, p. 44 */
 #define R300_SU_POLY_OFFSET_BACK_SCALE_OFFSET        0x42acu /* established */
 #define R300_SU_POLY_OFFSET_BACK_SCALE_SCALE_SHIFT   0 /* established */
 #define R300_SU_POLY_OFFSET_BACK_SCALE_SCALE_MASK    0xffffffffu
 #define R300_SU_POLY_OFFSET_BACK_SCALE_SCALE_INPLACE (R300_SU_POLY_OFFSET_BACK_SCALE_SCALE_MASK << R300_SU_POLY_OFFSET_BACK_SCALE_SCALE_SHIFT)
 
-/* poly_offset_back_offset: rw32, reset unknown; AMD Radeon R3xx 3D Register
+/* poly_offset_back_offset: rw32, reset 0x0; AMD Radeon R3xx 3D Register
  * Reference, revision 1.0, p. 43 */
 #define R300_SU_POLY_OFFSET_BACK_OFFSET_OFFSET       0x42b0u /* established */
 #define R300_SU_POLY_OFFSET_BACK_OFFSET_OFFSET_SHIFT 0 /* established */
 #define R300_SU_POLY_OFFSET_BACK_OFFSET_OFFSET_MASK  0xffffffffu
 #define R300_SU_POLY_OFFSET_BACK_OFFSET_OFFSET_INPLACE (R300_SU_POLY_OFFSET_BACK_OFFSET_OFFSET_MASK << R300_SU_POLY_OFFSET_BACK_OFFSET_OFFSET_SHIFT)
 
-/* poly_offset_enable: rw32, reset unknown; AMD Radeon R3xx 3D Register
- * Reference, revision 1.0, p. 44 */
+/* poly_offset_enable: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
+ * revision 1.0, p. 44 */
 #define R300_SU_POLY_OFFSET_ENABLE_OFFSET            0x42b4u /* established */
 #define R300_SU_POLY_OFFSET_ENABLE_PARA_ENABLE_SHIFT 2 /* established */
 #define R300_SU_POLY_OFFSET_ENABLE_PARA_ENABLE_MASK  0x1u
@@ -151,8 +151,8 @@
 #define R300_SU_POLY_OFFSET_ENABLE_FRONT_ENABLE_MASK 0x1u
 #define R300_SU_POLY_OFFSET_ENABLE_FRONT_ENABLE_INPLACE (R300_SU_POLY_OFFSET_ENABLE_FRONT_ENABLE_MASK << R300_SU_POLY_OFFSET_ENABLE_FRONT_ENABLE_SHIFT)
 
-/* cull_mode: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
- * revision 1.0, p. 43 */
+/* cull_mode: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference, revision
+ * 1.0, p. 43 */
 #define R300_SU_CULL_MODE_OFFSET                     0x42b8u /* established */
 #define R300_SU_CULL_MODE_FACE_SHIFT                 2 /* established */
 #define R300_SU_CULL_MODE_FACE_MASK                  0x1u
@@ -164,11 +164,11 @@
 #define R300_SU_CULL_MODE_CULL_FRONT_MASK            0x1u
 #define R300_SU_CULL_MODE_CULL_FRONT_INPLACE (R300_SU_CULL_MODE_CULL_FRONT_MASK << R300_SU_CULL_MODE_CULL_FRONT_SHIFT)
 
-/* depth_scale: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* depth_scale: rw32, reset 0x3f800000; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 43 */
 #define R300_SU_DEPTH_SCALE_OFFSET                   0x42c0u /* established */
 
-/* depth_offset: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference,
+/* depth_offset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 43 */
 #define R300_SU_DEPTH_OFFSET_OFFSET                  0x42c4u /* established */
 #define R300_SU_DEPTH_OFFSET_OFFSET_SHIFT            0 /* established */
