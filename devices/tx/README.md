@@ -24,7 +24,7 @@ The R3xx default column for every TX field is "none": no reset value is stated. 
 
 ## What IRIX does
 
-- **Per-unit state.** `__R300UpdateHWTexState` writes, for each of the 16 units as separate single-register packets, `TX_FILTER0`, `TX_FILTER1`, `TX_FORMAT0`, `TX_FORMAT1`, `TX_OFFSET`, `TX_CHROMA_KEY` and `TX_BORDER_COLOR`; `TX_FORMAT2` (pitch) is not on that list. `TX_INVALTAGS` is written after a texture is replaced and `TX_ENABLE` when the set of active units changes ([3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)). **Inferred**: the header arithmetic was read for the first six units and the routine's tail was not.
+- **Per-unit state.** `__R300UpdateHWTexState` writes, for each of the 16 units as separate single-register packets, `TX_FILTER0`, `TX_FILTER1`, `TX_FORMAT0`, `TX_FORMAT1`, `TX_OFFSET`, `TX_CHROMA_KEY` and `TX_BORDER_COLOR`; `TX_FORMAT2` (pitch) is not on that list: its only writer is the blit helper `SetupTextureUnitForBlt` (0x7b75d0), which writes the pitch in texels minus 1 (masked to 14 bits) and sets `TXPITCH_EN` in `TX_FORMAT0`. `TX_INVALTAGS` is written after a texture is replaced and `TX_ENABLE` when the set of active units changes ([3D state](../../software/model-contract/r300-stream-3d-state.md#4-per-draw-__r300updatehwstate-and-the-unit-states)); every `TX_INVALTAGS` write found (the initialiser, the texel-cache flush, the blit, pixel-draw, read-back and pitch routines, about ten sites per build) writes the value 0, so the register is a trigger and the value is not interpreted. **Inferred** for the per-unit list (the header arithmetic was read for the first six units and the routine's tail was not); **software expectation** for the `TX_FORMAT2` and `TX_INVALTAGS` writers.
 - **Offsets** are the card addresses of the surface the texture manager placed ([upload](../../software/model-contract/r300-stream-3d-state.md#8-texture-upload)). Which formats the IRIX stack uses is on the [formats page](../../software/linux-sn2/r300-formats.md#41-tx_format1_ntxformat-0x44c0-to-0x44fc-bits-40).
 
 ## Bring-up sequence and ordering
@@ -33,7 +33,7 @@ Programmed through the ring after the CP starts ([bring-up](../cp/README.md#brin
 
 ## Interrupts, DMA and byte order
 
-The TX raises no interrupt. It reads texels from memory by bus-master reads through its cache; no descriptors exist beyond the offset and pitch registers. Registers are 32-bit little-endian words. `TX_OFFSET.ENDIAN_SWAP` swaps texel data: 0 none, 1 16-bit, 2 32-bit, 3 half-dword. Established as AMD text; the value IRIX uses is **unknown**, settled by reading the swap bits in the texture state words. See [byte order](../cp/README.md#byte-order). The bus address space of texture reads is the same question as the vertex fetcher's ([vap](../vap/README.md#interrupts-and-dma)).
+The TX raises no interrupt. It reads texels from memory by bus-master reads through its cache; no descriptors exist beyond the offset and pitch registers. Registers are 32-bit little-endian words. `TX_OFFSET.ENDIAN_SWAP` swaps texel data: 0 none, 1 16-bit, 2 32-bit, 3 half-dword. Established as AMD text; IRIX writes 0 for ordinary textures: the offset word is built from the surface address plus tiling bits seeded as 0, 4 or 8 and 0x10, and the blit paths explicitly clear bits 1:0 (**software expectation**, constant-offset stores in the 64-bit GL module; computed paths were not all traced). See [byte order](../cp/README.md#byte-order). The bus address space of texture reads is the same question as the vertex fetcher's ([vap](../vap/README.md#interrupts-and-dma)).
 
 ## Error behaviour
 
@@ -41,7 +41,7 @@ No register reports an error. Documented rules: a `TXFORMAT` of 15 to 17 is rese
 
 ## Timing and ordering
 
-- **Global registers** (`TX_INVALTAGS`, `TX_PERF`) make the shader wait until the texture unit has flushed completely, on the order of a couple of hundred clocks in the worst case; minimise them.
+- **Global registers** (`TX_INVALTAGS` at 0x4100 and `TX_PERF`) make the shader wait until the texture unit has flushed completely, on the order of a couple of hundred clocks in the worst case; minimise them. `TX_PERF` is not in the R3xx guide. Its offset, 0x4108, is the one the shipped diagnostic tool's texture performance-counter routine writes (`wTXpc` in `olsg`, 0x100cc65c; **software expectation**), and the same routine builds the value from four 5-bit fields at bits 0, 5, 10 and 15 and a 2-bit field at bits 31:30 (**inferred**: the field boundaries are the shift and width arguments of its field-set calls; what the fields select is **unknown**, settled by an AMD document naming `TX_PERF` or a measurement). The GL modules never write it (a packet-header scan of the 64-bit and both 32-bit GL modules found none) and the register-site inventory has no 0x4108 site in the kernel or X module.
 - **Stage registers** (everything per map) wait until that map is idle in the texture pipe before the write passes through, so rotating through the 16 sets avoids stalls.
 - Established as AMD text for the R5xx (10.3.2.3); **inferred** for the R300 and R350.
 
