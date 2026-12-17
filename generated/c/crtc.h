@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f */
+/* input sha256 4dc77da664482437dfc5e3e1e30f6accd6cec3081227a83d4a42dc8f3b07c18e */
 /* second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL
  * boards */
 #ifndef R300_CRTC_GEN_H
@@ -80,6 +80,15 @@
 #define R300_CRTC_CUR_CLR1_OFFSET                    0x270u /* inferred */
 
 /*
+ * Linux writes it at every mode set of the first head, 0 unless it centres a
+ * smaller mode in the panel. No shipped IRIX code reaches it by a constant
+ * offset.
+ */
+/* fp_horz_vert_active: rw32, reset unknown; Linux
+ * drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_HORZ_VERT_ACTIVE */
+#define R300_CRTC_FP_HORZ_VERT_ACTIVE_OFFSET         0x278u /* inferred */
+
+/*
  * Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets
  * interrupt polarity with bit 9. On an R350 the level does not decide
  * connection.
@@ -143,6 +152,16 @@
 /* crtc2_pitch: rw32, reset unknown; Linux drivers/gpu/drm/radeon/radeon_reg.h,
  * RADEON_CRTC2_PITCH */
 #define R300_CRTC_CRTC2_PITCH_OFFSET                 0x32cu /* inferred */
+
+/*
+ * The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the
+ * start of video memory to both while it restarts the memory controller. IRIX
+ * stores a driver word to it in its engine start-up. What the register bases is
+ * by the name only.
+ */
+/* crtc2_display_base_addr: rw32, reset unknown; Linux
+ * drivers/gpu/drm/radeon/r100d.h, R_00033C_CRTC2_DISPLAY_BASE_ADDR */
+#define R300_CRTC_CRTC2_DISPLAY_BASE_ADDR_OFFSET     0x33cu /* inferred */
 
 /*
  * The second head's counterpart of CUR_OFFSET, with the same layout.

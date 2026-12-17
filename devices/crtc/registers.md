@@ -1,11 +1,11 @@
 <!-- generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f -->
+<!-- input sha256 4dc77da664482437dfc5e3e1e30f6accd6cec3081227a83d4a42dc8f3b07c18e -->
 
 # second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 
-Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; bit layouts are not carried. Whether IRIX programs each one is read in the display notes where it does.
+Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; the only bit layouts carried are the two cursor offset words. Whether IRIX programs each one is read in the display notes where it does.
 
 Unit `crtc`, macro prefix `R300_CRTC`.
 Default source: Linux drivers/gpu/drm/radeon/radeon_reg.h.
@@ -30,6 +30,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cur_horz_vert_off` | 0x268 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_HORZ_VERT_OFF |
 | `cur_clr0` | 0x26c | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_CLR0 |
 | `cur_clr1` | 0x270 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR_CLR1 |
+| `fp_horz_vert_active` | 0x278 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_HORZ_VERT_ACTIVE |
 | `fp_gen_cntl` | 0x284 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_GEN_CNTL |
 | `fp_horz_stretch` | 0x28c | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_HORZ_STRETCH |
 | `fp_vert_stretch` | 0x290 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_VERT_STRETCH |
@@ -45,6 +46,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `crtc2_offset` | 0x324 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC2_OFFSET |
 | `crtc2_offset_cntl` | 0x328 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC2_OFFSET_CNTL |
 | `crtc2_pitch` | 0x32c | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC2_PITCH |
+| `crtc2_display_base_addr` | 0x33c | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/r100d.h, R_00033C_CRTC2_DISPLAY_BASE_ADDR |
 | `cur2_offset` | 0x360 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET |
 | `cur2_horz_vert_posn` | 0x364 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_HORZ_VERT_POSN |
 | `cur2_horz_vert_off` | 0x368 | rw | 32 |  |  | unknown | inferred | Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_HORZ_VERT_OFF |
@@ -91,6 +93,10 @@ Cursor image address: bits 26:0 are the offset from the display base address and
 
 ### Register `cur_clr1`
 
+### Register `fp_horz_vert_active`
+
+Linux writes it at every mode set of the first head, 0 unless it centres a smaller mode in the panel. No shipped IRIX code reaches it by a constant offset.
+
 ### Register `fp_gen_cntl`
 
 Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt polarity with bit 9. On an R350 the level does not decide connection.
@@ -122,6 +128,10 @@ Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt
 ### Register `crtc2_offset_cntl`
 
 ### Register `crtc2_pitch`
+
+### Register `crtc2_display_base_addr`
+
+The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. IRIX stores a driver word to it in its engine start-up. What the register bases is by the name only.
 
 ### Register `cur2_offset`
 

@@ -1,7 +1,7 @@
 unit = "crtc"
 prefix = "R300_CRTC"
 title = "second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards"
-doc = "Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; bit layouts are not carried. Whether IRIX programs each one is read in the display notes where it does."
+doc = "Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; the only bit layouts carried are the two cursor offset words. Whether IRIX programs each one is read in the display notes where it does."
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h"
 public_from = ["Linux drivers/gpu/drm/radeon", "xf86-video-ati"]
 name_source = "public"
@@ -118,6 +118,14 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC2_PITCH"
+
+[registers.crtc2_display_base_addr]
+offset = 0x33c
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux drivers/gpu/drm/radeon/r100d.h, R_00033C_CRTC2_DISPLAY_BASE_ADDR"
+doc = "The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. IRIX stores a driver word to it in its engine start-up. What the register bases is by the name only."
 
 [registers.crtc2_status]
 offset = 0x3fc
@@ -262,6 +270,14 @@ width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_GEN_CNTL"
 doc = "Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt polarity with bit 9. On an R350 the level does not decide connection."
+
+[registers.fp_horz_vert_active]
+offset = 0x278
+access = "rw"
+width = 32
+grade = "inferred"
+from = "Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_FP_HORZ_VERT_ACTIVE"
+doc = "Linux writes it at every mode set of the first head, 0 unless it centres a smaller mode in the panel. No shipped IRIX code reaches it by a constant offset."
 
 [registers.fp_h_sync_strt_wid]
 offset = 0x2c4

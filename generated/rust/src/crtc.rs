@@ -1,7 +1,7 @@
 // @generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 219342ca977812be6cbbd5b44996266242bcaa0fbe8026d818587a0ad869b51f
+// input sha256 4dc77da664482437dfc5e3e1e30f6accd6cec3081227a83d4a42dc8f3b07c18e
 // second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -98,6 +98,11 @@ pub mod cur_clr1 {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x270;
 }
+/// Linux writes it at every mode set of the first head, 0 unless it centres a smaller mode in the panel. No shipped IRIX code reaches it by a constant of (inferred)
+pub mod fp_horz_vert_active {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x278;
+}
 /// Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt polarity with bit 9. On an R350 the level does not decide connection. (inferred)
 pub mod fp_gen_cntl {
     pub const WIDTH: u32 = 32;
@@ -172,6 +177,11 @@ pub mod crtc2_offset_cntl {
 pub mod crtc2_pitch {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x32c;
+}
+/// The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. IR (inferred)
+pub mod crtc2_display_base_addr {
+    pub const WIDTH: u32 = 32;
+    pub const OFFSET: u64 = 0x33c;
 }
 /// The second head's counterpart of CUR_OFFSET, with the same layout. (inferred)
 #[allow(clippy::module_inception)]
