@@ -11,7 +11,7 @@ Status: partial. See [what is missing](#what-is-missing).
 - `label`: the file, as the install names it (`fglrx_drv.so`, `libfglrxdrm.so`, `olsgsys`, `vpm`, `sg2flash`, `biosemu`).
 - `routine`, `address`: the routine containing the call and the address of the call instruction.
 - `callee`: the printer the call reaches. For a call through the GOT, the name is the dynamic symbol the GOT slot holds. For a direct call to a routine of the file, the name is `sub_<address>` when the file does not name it.
-- `level`: for the X message calls, the MessageType argument as a number (`type 6` is the sixth value of the X server enumeration). The X names are not used here: the enumeration was not checked against a source in this pass. For `__assert`, the file and line. For `syslog` the priority, for `fprintf` the stream.
+- `level`: for the X message calls, the MessageType argument as a number (`type 6` is the sixth value of the X server enumeration). The X names are not used here: the enumeration was not checked against a source here. For `__assert`, the file and line. For `syslog` the priority, for `fprintf` the stream.
 - `format`: the format string the call passes, read from the file's read-only data up to its NUL. `(not recovered ...)` means the format register was not traced to a string.
 - `other_strings`: for each conversion after the format, the string the register points to or the value the register holds, in order. `?` means not known. A value shown as `ret(...)` or `[...]` is a value the reader could not reduce further; it is what the fact sheet printed.
 - `category`: a keyword sort of the message and routine names: `rom`, `interrupt`, `hang-recovery`, `attach`, `assert`, `trace` or `other`. `assert` is a `__assert` call; `trace` is a debug call or an x86 emulator opcode trace. The keyword rule is a sort, not a reading.
@@ -52,7 +52,7 @@ Of the 354 sites, 14 have a written condition. Those are the priority rows: the 
 
 - Only direct calls to the printers are followed. A routine that forwards its own format argument to a printer (a wrapper) is not listed as a site. The `printk` routine in `biosemu`, which forwards to `vfprintf`, shows `(not recovered (a0))`.
 - Rows with `(not recovered ...)` (14 of them) have no format string; their call is kept, not dropped.
-- The `level` column holds the MessageType number. The X server names for those numbers were not confirmed against a source in this pass; a fetch of the server's header was blocked. Do not read a name into a level until the enumeration is checked against a published X server header.
+- The `level` column holds the MessageType number. The X server names for those numbers were not confirmed against a source; a fetch of the server's header was blocked. Do not read a name into a level until the enumeration is checked against a published X server header.
 - Routines the fact sheet names only from the symbols the file carries are named; a call into an unnamed routine is shown as `sub_<address>`.
 - The x86 emulator opcode traces in `biosemu` (`x86emuOp_*`, `decode_rm*`) are classed `trace`. Their enabling flag is not traced here.
 - A block reached from two paths is listed once, with the guard of its nearest entry. A second entry is not reported.
@@ -61,7 +61,7 @@ Of the 354 sites, 14 have a written condition. Those are the priority rows: the 
 
 - `fglrx_dri.so`, `fglrx_dri64.so` and `fglrx_glx.so`: about 12,800 function symbols each, almost all OpenGL. Their error paths (the `xf86` and `fprintf` calls to stderr) have not been catalogued.
 - The option ROM emulator's library members `vga.a` (the x86 emulator core and the INT 10 set-up): the core is the public emulator code, and its prints are the trace rows already in `biosemu`.
-- `olsg`, the diagnostic with 2,217 routines: not run in this pass.
+- `olsg`, the diagnostic with 2,217 routines: not run.
 - `gfxtopology`: a Perl script, not a binary. Its prints are not in the table.
 - `libfglrxdrm.so` routine `_stub`: the fact sheet fails on it (`'Routine' object has no attribute 'in_states'`).
 - The `fglrx.o` kernel object: catalogued in the kernel-driver table, not here.
