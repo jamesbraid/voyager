@@ -94,7 +94,7 @@ This closes the open question about `__R300TCLInsertIndirectBuffer`.
 ## 4. Compression: Hyper-Z, Z mask and colour mask
 
 SGI's porting guide lists "Hyper-Z III" (8x8 depth blocks, lossless compression, fast Z clear; 007-4297-001, printed page
-9, earlier reading not repeated: **inferred** for the page number).
+9, not re-read: **inferred** for the page number).
 
 - **Hierarchical Z (Hi-Z).** **Established** (R5xx chapter 9, printed pages 125 to 128; R3xx `ZB_HIZ_*` and `SC_HYPERZ_EN`):
   an 8-bit coarse Z per tile of a pixel region in a separate Hi-Z RAM, read by the scan converter to prune quads before
@@ -137,7 +137,7 @@ there. In short:
   `CRTC2_GEN_CNTL`; the option ROM then sets a VESA mode and the X module writes modes, PLL, palette, tiling and overlay
   ([kernel-attach.md](../kernel/kernel-attach.md), [x-driver-functions.md](../xsgi/x-driver-functions.md)).
 - **Per brick:** two pipes, each driving two channels (SGI user's guide 007-4634-002; the SG2 board has two outputs that
-  take analog or digital and two analog-only, the SG2.1 four that take either, per an earlier reading of its printed
+  take analog or digital and two analog-only, the SG2.1 four that take either, per a reading of its printed
   pages 64 to 67: **inferred** for the page numbers). Which channel is CRTC 1 and which CRTC 2, and which connector is
   DAC 1, DAC 2 or the panel link: **unknown**; routes in [questions/open-questions.md](../../questions/open-questions.md#memory-and-display).
 

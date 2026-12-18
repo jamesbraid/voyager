@@ -106,8 +106,7 @@ and the CP microcode table the driver loads settle what they are.
   (x in bits 31:16, y in bits 15:0) and the width and height (width in 29:16, height in 13:0). `__R300BltData` (`fglrx_dri64.so`, 0x901660) builds exactly three
   dwords after a register-programmed set-up. Which half holds what, from the routine: the in-row position `pos & 0x3ff` is shifted left by 16, so x is
   the high half and y the low half (y is 0 in the short form); the width `n` is `n << 16` with the height 1 in the low bits, and the
-  long form is `0x4000000 | rows`, a width of 1024 in the high half and the row count in the low half. An earlier version of this page had the
-  halves the other way round (y high, height and width swapped); the routine and the guide agree on x and width high.
+  long form is `0x4000000 | rows`, a width of 1024 in the high half and the row count in the low half. The routine and the guide agree on x and width high.
   The set-up before the packet is the 2D register state the omitted settings word would have carried: `DP_GUI_MASTER_CNTL` (0x146c) = 0x52cc32fb,
   `SRC_OFFSET` and `SRC_PITCH` (0x15ac, 0x15b0), `DST_OFFSET` and `DST_PITCH` (0x1404, 0x1408), `SC_LEFT`, `SC_RIGHT`, `SC_TOP` and `SC_BOTTOM`
   (0x1640 to 0x164c; 0, 0x1fff, 0, 0x1fff) and zero to 0x1704 (`FLUSH_1`) and 0x1700; names from the public Linux `radeon_reg.h`.

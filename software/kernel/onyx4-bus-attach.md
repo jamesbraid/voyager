@@ -149,7 +149,7 @@ read earlier; the 6.5.22 PROM was not read here.
      here: **unknown**; a zero pointer takes the other branch). The shipped images have it non-zero.
 5. **DRI module `fglrx_dri64.so`: no dependence found.** **Established** as a string scan: none of ROM, BIOS, ATOM, PCIR or
    VBIOS occurs in it. It does not touch configuration space (it is user code), so it takes the board data from the X module.
-6. **Nothing embeds a replacement for the ROM's init.** **Inferred** from the above and the earlier readings: the kernel and X
+6. **Nothing embeds a replacement for the ROM's init.** **Inferred** from the above and the readings: the kernel and X
    module write only a handful of registers at start-up, none of the memory-controller timing, memory-type, DAC or clock
    scripts that the ROM carries ([option-roms.md](../ucode/option-roms.md#asic-init-memory-controller-and-clock-scripts)); the
    only embedded default is the five PLL constants above. The chip's starting state is whatever the ROM's emulated init left.

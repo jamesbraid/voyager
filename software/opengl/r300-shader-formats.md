@@ -124,7 +124,7 @@ only in SGI Prism ([the inventory](../products/sgi-ati-inventory.md)).
    R5xx fragment unit a "new FP32 US" that is "still TRUNC rounding mode" (R5xx 1.4, printed pages 7 to 8), so the
    earlier unit was not FP32; the constant width above is consistent with a 24-bit internal path. Outputs can be
    written at 16 and 32-bit float (`US_OUT_FMT`), and SGI's porting guide states a 24-bit float per colour channel
-   frame buffer (007-4297-001, printed page 8; an earlier reading, not re-read for this page: **inferred**).
+   frame buffer (007-4297-001, printed page 8; not re-read for this page: **inferred**).
 4. **Rounding and exactness.** AMD's R5xx guide says the R5xx fragment unit's rounding "could best be said [to be]
    random ... it is infeasible to specify a uniform rounding mode", that most ALU operations are "accurate to within
    one bit on each input", that transcendentals have larger tolerances, and that denormals flush to zero (R5xx 8.7.1,
