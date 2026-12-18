@@ -2,7 +2,7 @@
 
 Every register offset that `fglrx.o` and `fglrx_drv.so` reach through the register aperture
 ([registers.md](bit-layouts.md), [inventory/mmio.jsonl](../../generated/inventory/mmio.jsonl)), looked up in two AMD documents. The
-full result, one row per offset, is [amd-register-match.tsv](amd-register-match.tsv): the earlier name, the AMD
+full result, one row per offset, is [amd-register-match.tsv](amd-register-match.tsv): the name used here (column `earlier_name`), the AMD
 register, its offset and aperture, width, access, field layout, page, and a verdict.
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121. An address with no build named is in the 6.5.30 image of that file.
@@ -24,12 +24,12 @@ Both are listed in [sources/INDEX.md](../../references/documents/INDEX.md).
 
 The offset of each of the 201 rows of `mmio.jsonl` was looked up in the R3xx document (an offset inside one of its
 register ranges) and in the M56 document (a register at the same offset in `HIDEC`, `VIPDEC`, `DISPDEC`,
-`MCDEC` or `CGDEC`), and the earlier name was looked up by name in both. The access sites were then read against
+`MCDEC` or `CGDEC`), and the name used here was looked up by name in both. The access sites were then read against
 the field layout in the disassembly of `fglrx_drv.so`, with the routines named in [registers.md](bit-layouts.md).
 
 M56 is not the R300 or R350. The same offset can hold a different register in it, and a register the R3xx kept at
 one offset can live elsewhere. So an M56 entry counts for a row only when its name and offset both agree with the
-earlier name, and a disagreement is recorded as a difference between generations, not as a contradiction.
+name used here, and a disagreement is recorded as a difference between generations, not as a contradiction.
 
 ## Result
 
@@ -39,9 +39,9 @@ earlier name, and a disagreement is recorded as a difference between generations
 | Same name and offset in a document | 16 |
 | Promoted: name, layout and the IRIX access agree | 11 |
 | Matched but not promoted: the access or the generation does not fit | 5 |
-| Offset listed under a name the earlier lane did not have, access not confirmed (0x194) | 1 |
+| Offset listed under a name this page did not have, access not confirmed (0x194) | 1 |
 | Another register at the offset in the later part (0x300 to 0x32c in part, 0x350 to 0x358) | 10 |
-| Earlier name found at a different offset in the later part | 9 |
+| Name used here found at a different offset in the later part | 9 |
 | Not listed in either document | 165 |
 
 Promoted:
@@ -65,12 +65,12 @@ them. It does not show the R300 or R350 has identical reset values or reserved b
   the document lists as R300 (0 is RV350), and TILE_SIZE (5:4) = 1, 16 pixels. The document lists only R300 (3) and RV350 (0) for the
   pipe count, so it does not say what an R350 takes.
 - **0x429c `GA_SOFT_RESET`** (R3xx page 24): SOFT_RESET_COUNT (15:0), the cycles reset is asserted, default 256, and it also
-  resets the colour-buffer block. The store of 1024 asks for 1024 cycles. The earlier entry rested on Mesa's comment;
-  the AMD document now says the same.
+  resets the colour-buffer block. The store of 1024 asks for 1024 cycles. Mesa's comment says the same; the AMD document
+  makes it established.
 - **0x2140 `VAP_CNTL_STATUS`** (R3xx page 72): this settles the two-name conflict. The Linux R300 table says
   `VAP_CNTL_STATUS`, `radeon_reg.h` says `SE_CNTL_STATUS` (the R200 name). The R3xx document has only `VAP_CNTL_STATUS`:
   VC_SWAP (1:0, the endian swap), PVS_BYPASS (8) and read-only busy bits (11, 24 to 31). `FGLInitCP`'s store of zero clears
-  the swap and the bypass and leaves the busy bits alone. This is the one earlier name corrected. Name and layout:
+  the swap and the bypass and leaves the busy bits alone. The R200 name is dropped for this chip. Name and layout:
   established from the R3xx document, which is for this chip. The reading of the store as "no swap, vertex engine in use"
   is inferred. The decode header now carries the register and these fields as `vap_cntl_status`.
 - **0x198, 0x19c, 0x1a0, 0x1a4 `GPIOPAD_*`** (M56 page 2-147): the 18 GPIO pads (bits 17:0, plus GENERICD at bit 18) as
@@ -95,12 +95,14 @@ them. It does not show the R300 or R350 has identical reset values or reserved b
   is established only as a code fact. Routes tried: the R3xx and M56 references and the Linux and X.Org register tables.
   The register has no REG line, since no field can be grounded.
 - **0xe4 `CONFIG_XSTRAP`**: `fglrx.o` tests bit 27. M56 defines only bits 9:1.
-- **0x30**: M56 calls it `PCIE_INDEX` (a PCI Express indirect index, 10:0). The earlier names are `BUS_CNTL` (the AGP-era
-  register) or `PCIE_INDEX`. M56 is a PCI Express part, so it cannot choose for an R300 or R350. Unknown: the offset is established, the name is not. Next route: the layout of the
-  word the shipped code writes (an index in bits 10:0 or an AGP-era control word) against how the X module uses the value.
-  No REG line until the name is settled.
+- **0x30**: M56 calls it `PCIE_INDEX` (a PCI Express indirect index, 10:0). The X.Org `radeon_reg.h` gives the same offset
+  both `RADEON_BUS_CNTL` (the AGP-era register) and `RADEON_PCIE_INDEX`. M56 is a PCI Express part, so it cannot choose for an
+  R300 or R350. The entry in [registers.md](bit-layouts.md) reads it as `BUS_CNTL` (inferred), and the DMA notes in
+  [board-attachment.md](board-attachment.md) follow it. Unknown: whether the word the shipped code writes is an index in bits 10:0
+  or an AGP-era control word. Next route: the layout of the word against how the X module uses the value. No REG line until
+  the name is settled.
 - **0x3c4, 0x3c8**: M56 lists `SEQ8_IDX` and `DAC_W_INDEX`, 8-bit VGA ports. IRIX moves them as 32-bit words in the same
-  save and restore group as `FP2_GEN_CNTL` (0x288) and `CRTC2_GEN_CNTL` (0x3f8). The earlier conflict between
+  save and restore group as `FP2_GEN_CNTL` (0x288) and `CRTC2_GEN_CNTL` (0x3f8). The conflict between
   these and `FP_H2_SYNC_STRT_WID`, `FP_V2_SYNC_STRT_WID` stays open. The 8-bit and 3-bit fields fit poorly with whole-word
   moves, so M56's names are less likely here; the row stays `located`. Inferred: the X.Org `radeon_reg.h` (pin of
   the `references/code/xf86-video-ati-6.8.2` submodule) defines `FP_H2_SYNC_STRT_WID` at 0x3c4 and `FP_V2_SYNC_STRT_WID` at 0x3c8
@@ -124,7 +126,7 @@ at 0x300 and so on), where the R300 family has the second CRTC. Nine more names 
 `GEN_INT_STATUS` in the VIP block at 0x100 and 0x104 instead of 0x40 and 0x44, `CRTC_EXT_CNTL` at 0xe054, the memory
 controller registers behind an index (`MCIND`) instead of 0x148 and 0x150, and `REVISION_ID` in the configuration
 mirror. IRIX uses the R3xx-era offsets (it writes `GEN_INT_STATUS` at 0x44 and the PLL index at 0x8), so these are
-facts about M56's layout and none of them changes an earlier name.
+facts about M56's layout and none of them changes a name used here.
 
 ## Still not located
 
@@ -137,6 +139,6 @@ and 36), and the register offsets of that block come only from the public header
 [registers.md](bit-layouts.md) says so: 0x878 to 0x884 are the unnamed gap of the TV-encoder block, 0x294 sits in the flat-panel and TMDS group, and 0x1700
 sits before `FLUSH_1`.
 
-## Review note
+## Which citations were re-checked
 
-Independent review of the added "not located" paragraph. The R3xx guide, the M56 reference and every revision of the R5xx guide held (1.1 to 1.5) were text-searched for 0x294, 0x878 to 0x884, 0x1700, 0x26ac and the 0x4f78 to 0x4f88 range: no hits. Not re-checked: the Linux, Mesa and X.Org header claims and line numbers (xf86-video-ati 6.14.6 `radeon_reg.h` lines 1127 to 1133 for the memory-controller indirect index mask, write-enable bit and `R300_MC_READ_CNTL_CD_mcind`), because those sources could not be fetched in this pass; they remain the author's.
+The R3xx guide, the M56 reference and every revision of the R5xx guide held (1.1 to 1.5) were text-searched for 0x294, 0x878 to 0x884, 0x1700, 0x26ac and the 0x4f78 to 0x4f88 range: no hits. The xf86-video-ati `radeon_reg.h` lines cited for the memory-controller indirect index (1127 to 1133: index mask, write-enable bit and `R300_MC_READ_CNTL_CD_mcind`) and for `RADEON_BUS_CNTL` and `RADEON_PCIE_INDEX` at 0x30 (lines 244 and 255) were checked against the pinned 008eb209 tree. The other Linux, Mesa and X.Org line numbers in this page were not re-checked.

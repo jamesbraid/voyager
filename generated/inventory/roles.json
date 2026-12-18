@@ -1975,7 +1975,6 @@
 "size":["clear byte swap public name id data prefetch on id do not sleep id in the public linux # # sn id names software expectation"],
 "sleep_on_queue":["established sleeps on a wait queue record with signals allowed it brackets the wait with id at # and id at # adds # to the count word at # # and calls id at # on the synchronisation variable at # with the mutex at # and the value # as its second argument"],
 "slot":["id established reads the doubleword aligned word at offset # of the configuration window id if the base class bits # # is # and the subclass bits # # is # it clears the low two bits of the byte at window offset # and returns the window address"],
-"soft_reset_count":["id width taken from mesa s comment and amd s r xx reference not from a write the code makes beyond the value #"],
 "spinlock_init":["id id return #"],
 "sub_40cbc0":["packs a buffer record into the word id writes to register #"],
 "sub_429180":["the agp init step of the direct rendering start up which sets the two aperture words that id writes"],

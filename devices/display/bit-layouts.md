@@ -956,7 +956,7 @@ r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the 
 
 - **0x194** in `fglrx_drv.so`: **inferred** to be the GPIO pad drive-strength register.
   In `R200ScreenInit` at 0x41a700 in `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) the load at 0x41dc08 and the store at 0x41de58 save and restore it with the registers around it: the saving block loads, from one base pointer that it also uses for the words at 0x16c4, 0xf0, 0x8, 0x1a8 (`MDGPIO_MASK`), 0x288 and 0x88c, and stores each into the driver's saved-state area (the load of 0x194 goes to saved-state +512, and the matching `lw` at 0x41de54 reads it back); the restore block does the same in reverse through a pointer from the stack.
-  A base that serves 0x16c4 and 0x8 is the register aperture, so these two are register accesses, which the earlier trace did not establish.
+  A base that serves 0x16c4 and 0x8 is the register aperture, so these two are register accesses.
   The store at 0x42156c stores the word at +4 of the record in a0 (loaded at 0x421568) to register 0x194 through base register a6, which was not traced further.
   AMD's M56 register reference (a later chip) lists 0x194 as `GPIO_STRENGTH`, with an NMOS drive field in bits 3:0 and a PMOS field in bits 7:4, directly before `GPIOPAD_MASK` (0x198), `GPIOPAD_A` (0x19c), `GPIOPAD_EN` (0x1a0) and `GPIOPAD_Y` (0x1a4), the neighbours this module also accesses.
   That layout is the basis for the name here; it is not proved for the R300 or R350.
@@ -1049,10 +1049,10 @@ r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the 
   and place the data bits at 1:0, the input bits at 9:8 and the output enables at 17:16 (`radeon_reg.h` of xf86-video-ati). The sequence is a bit-banged DDC probe. Inferred.
 - **0x774** in `fglrx_drv.so` (sha256 4f9aef0f): the scratch write-back address, `SCRATCH_ADDR` in AMD's guide. `r200_EnableTimeStampWriteBack`
   at 0x42c200 (32 bytes) stores the low 32 bits of the 8-byte word at +40 of its second argument at 0x42c204 and issues
-  a `sync` at 0x42c208. Established. The word is the bus address of the page the chip copies scratch values to (software expectation, AMD's R5xx guide). Inferred.
+  a `sync` at 0x42c208. Established. That the word is the bus address of the page the chip copies scratch values to comes from AMD's R5xx guide, a later chip: inferred for this one.
 - **0x770** in `fglrx_drv.so` (sha256 4f9aef0f): the scratch update mask, `SCRATCH_UMSK` in AMD's guide. The same routine at 0x42c200
   stores 0x3f at 0x42c210, after the address store, and syncs again at 0x42c214, which enables the write-back of the low six scratch registers. Established.
-  That six bits cover scratch registers 0 to 5 is the guide's layout (software expectation). Inferred.
+  That six bits cover scratch registers 0 to 5 is the layout of AMD's R5xx guide, a later chip: inferred for this one.
 
 ## Bit layouts
 
@@ -1061,8 +1061,8 @@ can be stated. [generated/c/display.h](../../generated/c/display.h) carries the 
 A consistency check in the shared tools checkout compares the header with this section row by row, so
 a change to either side fails the check until the other follows.
 
-Review status: written by the author of the decode header; the independent evidence review this repository's
-datasheet process asks for has not happened, so nothing here is cleared yet.
+Clearance: this section has not had the independent evidence review this repository's datasheet process asks for,
+so nothing here is cleared yet.
 
 How the layouts were derived and graded:
 
@@ -1070,18 +1070,25 @@ How the layouts were derived and graded:
   `r300_reg.h`) and Mesa's `r300_reg.h`, at the pins of the `references/code/linux/` and `references/code/mesa/` submodules. These describe public
   chips. They show what a public R3xx does, not what this board does.
 - The shipped objects were then read at the sites listed in the sections above. Where the code touches a bit and the
-  mask or value it uses agrees with the public layout, the field is **established**. Where only the public layout
-  describes a field, it is **inferred**. Fields that neither source describes are not listed, and are called out as
+  mask or value it uses agrees with the public layout, the field is **established** as what the code does with that
+  bit; what the bit means in this chip is a software expectation unless an AMD document for the chip lists it. Where
+  only the public layout describes a field, it is **inferred**. Fields that neither source describes are not listed, and are called out as
   unknown below.
-- Every register here is a 32-bit word in the 64 KB register aperture. Reset values were not observed: every
-  register is **unknown** at reset. Access directions are those the code uses, widened to read-write for control
-  registers the public headers treat as read-write.
+- Every register here is a 32-bit word in the 64 KB register aperture. Reset values were not observed. The AMD R3xx
+  guide's default column gives `GB_ENABLE`, `GB_MSPOS0`, `GB_MSPOS1` and `GB_TILE_CONFIG` a reset value, which is
+  **established** for this chip. The ring registers and `CP_ME_CNTL` take their defaults from the R5xx acceleration
+  guide, a later chip, so those are **inferred** ([board-attachment.md](board-attachment.md)). Every other register is
+  **unknown** at reset. Access directions are those the code uses, widened to read-write for control registers the
+  public headers treat as read-write.
 - The grade on a register line in the header is the grade of the name bound to the offset, not of the access. The
   access (the shipped code reads or writes the offset) is established in the sections above for every register
-  listed. A register line is **established** only where the AMD R3xx register guide, which is for this chip family,
-  gives the same name, offset and layout: `GB_TILE_CONFIG`, `GA_SOFT_RESET` and `VAP_CNTL_STATUS` (checked against
-  the guide's entries for 0x4018, 0x429c and 0x2140). Every other register line is **inferred**: the name comes from
-  public headers of other chips, or from the offset alone.
+  listed. A register line is **established** where the AMD R3xx register guide, which is for this chip family,
+  gives the same name, offset and layout: `GB_ENABLE`, `GB_MSPOS0`, `GB_MSPOS1`, `GB_TILE_CONFIG`, `GA_SOFT_RESET` and
+  `VAP_CNTL_STATUS`. It is also established, as a statement of what the code does, for the ten registers the shipped
+  code only copies whole between a saved record and the register, with both routines read in full and no bit tested:
+  0x200, 0x204, 0x208, 0x20c, 0x27c, 0x540, 0x950, 0x9c0, 0xc40 and 0xd60. For those ten the name is the public header's
+  and what the register means in this chip is a software expectation. Every other register line is **inferred**: the
+  name comes from public headers of other chips, or from the offset alone.
 - The 0x294 word has no public name. The block name `unnamed_0294` is a label chosen here.
 - Where `r100d.h` and `r300d.h` disagree on a bit name (bit 2 of the soft-reset and bit 20 of the engine status are
   the older chips' setup-engine bits and the R300's vertex-engine bits), the field is named for the position
@@ -1578,7 +1585,7 @@ Four values that this page already records are decoded by the header and checked
 
 ### What is still unknown, and what would settle it
 
-  The write runs only for chip codes 8, 47 and 49, which [x-video-driver.md](../../software/xsgi/x-video-driver.md#chip-code-from-the-pci-device-id) maps to R200, RV250 and RV280: it does not run for the R300 (44) or R350 (52) of the Onyx4, so for the Onyx4 chips this offset is **unknown: no shipped software that runs on them depends on it**. No source names it; the public 2D and rasteriser registers around it are `RE_TOP_LEFT` (0x26c0) and `RE_MISC` (0x26c4).
+- **0x26ac.** The write runs only for chip codes 8, 47 and 49, which [x-video-driver.md](../../software/xsgi/x-video-driver.md#chip-code-from-the-pci-device-id) maps to R200, RV250 and RV280: it does not run for the R300 (44) or R350 (52) of the Onyx4, so for the Onyx4 chips this offset is **unknown: no shipped software that runs on them depends on it**. No source names it; the public 2D and rasteriser registers around it are `RE_TOP_LEFT` (0x26c0) and `RE_MISC` (0x26c4).
 - **Reset values of every register.** No capture of a board at reset was read. A register dump on a powered board
   before the driver attaches, or the vendor reference for the same chip, would settle them.
 - **Meaning of bits `board_probe` (0x28 bit 13) and `board_strap` (0xe4 bit 27).** The kernel object tests them to
@@ -1592,8 +1599,9 @@ Four values that this page already records are decoded by the header and checked
 - **Whether the older-chip and R300 names for the same bit (setup engine, vertex engine) apply to this part.** They
   differ in the public headers. The chip identity in the driver record, once traced, or the part's own reference
   would settle it.
-- **`soft_reset_count` width.** Taken from Mesa's comment and AMD's R3xx reference, not from a write the code makes
-  beyond the value 1024.
+- **What the value 1024 written to `ga_soft_reset` is for.** AMD's R3xx reference defines the field (bits 15:0, default
+  256), so the width is established. Why the driver picks 1024 is inferred: it is above the 0x200 that AMD's R5xx
+  guide gives for resetting the 3D pipe, and the code writes no other value.
 - **Pipe-count values other than 3** (`rv350`, `r420_3p`, `r420`) and **tile sizes other than 16** are inferred from the public
   headers (the R3xx guide lists values 0 and 3, the R5xx guide adds 6 and 7); the code writes only 0x17.
 - **Words written by the loop path of the shader builders.** The fixed program's words are literal (the entries from
@@ -1667,7 +1675,8 @@ this chip or a test on the chip itself; the guide and the Linux header give no m
 
 The roles here are the guide's and the Linux header's. The voyager driver and kernel object are not a source for
 the roles. An entry that cites a packet site uses it only to show that the register is programmed, and its
-grade rests on that too.
+grade rests on that too. "Observed" at the start of a sentence means seen in the shipped driver's code, not measured on
+a board.
 
 ### Colour buffer (CB)
 
@@ -1832,7 +1841,7 @@ grade rests on that too.
 - **0x43cc** `SC_CLIP_3_B` (R3xx p. 36; Linux `r300_reg.h` `R300_RE_CLIPRECT_BR_3`): the bottom-right corner of clip rectangle 3, with the same two fields. Established.
 - **0x43d0** `SC_CLIP_RULE` register (R3xx p. 36; Mesa `r300_reg.h` `R300_SC_CLIP_RULE`):
   AMD's R3xx 3D register reference (page 36) gives CLIP_RULE at bits 15:0, one bit per combination of the four clip rectangles' inside flags.
-  `__R300AccumClear` writes header 0x10f4 at 0x763b18 and then 0xffffffff at 0x763b30, and `__R300FastRPSetOverrideRendering` stores 0xffff in the slot for the same header (0x8269b8, header at 0x8269d8). Both set every combination, so nothing is clipped. Established for bits 15:0; the reference does not define bits 31:16, which the first site also sets. Established.
+  `__R300AccumClear` writes header 0x10f4 at 0x763b18 and then 0xffffffff at 0x763b30, and `__R300FastRPSetOverrideRendering` stores 0xffff in the slot for the same header (0x8269b8, header at 0x8269d8). Both set every combination, so nothing is clipped. The reference does not define bits 31:16, which the first site also sets; the grade covers bits 15:0 only. Established.
 - **0x43e0** `SC_SCISSOR0` register (R3xx p. 42; Mesa `r300_reg.h` `R300_SC_SCISSORS_TL`):
   AMD's R3xx 3D register reference (page 42) gives XS0 (left edge) at bits 12:0 and YS0 (top edge) at bits 25:13. The Linux header uses the same fields and says the framebuffer origin for clipping and scissors is at 1440, so this site's zero is an origin the reference does not define.
   `__R300NoGCSetOverrideRendering` writes header 0x10f8 at 0x76d6c8 and the word 0 at 0x76d6cc. The origin of the zero is open, since Linux adds 1440. Established.
@@ -2082,7 +2091,7 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   Observed: a PM4 header is stored by `__R300LoadContext`, `__R300ResolveMultisampledColorBuffer` and `__R300UpdateHWState` (6 sites).
   Established.
 - **0x21dc** `VAP_PSC_SGN_NORM_CNTL` (R3xx p. 77; Mesa `r300_reg.h` `R300_VAP_PSC_SGN_NORM_CNTL`): AMD's R3xx reference (page 77) gives a 2-bit normalisation method for each signed stream element, from bits 1:0 for element 0 upward, with 0 for zero-based normalisation, 1 for zero clamped to minus one and 2 for no-zero. AMD lists elements 0 to 15, which fill bits 31:0. `r300_reg.h` has the same three method values and a macro that sets every 2-bit field from bit 0 to bit 30, which is the same sixteen fields.
-  Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established. The element count differs between the two sources and is not settled here.
+  Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
 - **0x21e0** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` (R3xx p. 76; Mesa `r300_reg.h` `R300_VAP_PROG_STREAM_CNTL_EXT_0`; Linux `R300_VAP_INPUT_ROUTE_1_0`): AMD's R3xx reference (page 76) gives, for each stream element, four 3-bit swizzle selects for x, y, z and w (choose a component, or floating zero or one) and a 4-bit write enable in 15:12, with the same fields for the second element of the pair in 31:16. Mesa's file has the same selects at shifts 0, 3, 6 and 9 and a write enable at shift 12, and the comment that the pattern is set to x, y, z, w in immediate mode. Linux's `r300_reg.h` carries the same comment and layout under the name `R300_VAP_INPUT_ROUTE_1_0` (0x21e4 is `R300_VAP_INPUT_ROUTE_1_1`, on up to 0x21fc).
   Observed: a PM4 header is stored at 0x21e0 by the override-rendering routines (16 sites), and at 0x21e4 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the observed entry 1.
 - **0x21e4** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` entry 1 (R3xx p. 76): the swizzle word for the second pair of stream elements.
@@ -2227,7 +2236,7 @@ The registers from 0x2300 to 0x24ac are the immediate-vertex ports. AMD's descri
   Observed: `fglrx_dri.so` builds the one-word header 0x917 for it at 0x7aa47c in the glEdgeFlag handler and at 0x7b4f14 in the wireframe triangle routine. Inferred.
 - **0x2460** `VAP_VTX_ST_USR_CLR_R` register (R3xx p. 91; `r300_reg.h` none):
   Red word of the current colour, the primary colour that glColor sets (AMD calls it the user colour). Colour writes cover 0x2460 to 0x246c in the order R, G, B and A.
-  Observed: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux's `r300_reg.h` (line 367) names 0x2464 `R300_VAP_VTX_COLOR_R`, one word later than the driver's red.
+  Observed: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux's `r300_reg.h` (line 367) names 0x2464 `R300_VAP_VTX_COLOR_R`, one word later than the driver's red; AMD's table puts red at 0x2460, so the Linux name is the shifted one.
 - **0x2464** `VAP_VTX_ST_USR_CLR_G` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_R`):
   Green word of the current colour, the second float of a colour write.
   Observed: the three-word header 0x20918 starts at 0x2460, so green is its second word (0x77afd8 in `fglrx_dri.so`). Inferred.
