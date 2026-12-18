@@ -4,7 +4,7 @@ The fragment shader (US) of the R3xx-class FireGL chips (R300 in the FireGL X1, 
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Instruction word layouts and the fragment arithmetic have their own pages: [shader formats](../../software/opengl/r300-shader-formats.md#fragment-shader-us-words) and [fp24](../../software/linux-sn2/r300-fp24.md). Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md). The units on either side are [rs](../rs/README.md) (inputs) and [tx](../tx/README.md) (texture reads).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 

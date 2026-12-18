@@ -13,7 +13,7 @@ The register map is [registers.toml](registers.toml), with every item graded and
 
 ## Behaviour
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** here means AMD's R3xx 3D Register Reference rev 1.0 states it (page numbers given); a whole IRIX routine read is only a software expectation; the R3xx reference describes the R3xx family, so for these two boards a fact from it is established as AMD text and the registers' reset grade in [registers.toml](registers.toml) stays inferred (the document is not a measurement of these boards). **Software expectation** is public Linux or Mesa code (Mesa at commit cb0e78684ac5, Linux at db2ddb871435).
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** here means AMD's R3xx 3D Register Reference rev 1.0 states it (page numbers given); a whole IRIX routine read establishes what the routine does, and for what the chip does it is only a software expectation; the R3xx reference describes the R3xx family, so for these two boards a fact from it is established as AMD text and the registers' reset grade in [registers.toml](registers.toml) stays inferred (the document is not a measurement of these boards). **Software expectation** is public Linux or Mesa code (Mesa at commit cb0e78684ac5, Linux at db2ddb871435).
 
 ### Pipes and register broadcast
 

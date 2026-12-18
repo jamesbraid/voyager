@@ -28,7 +28,7 @@ No hardware is available. Do not plan, request or wait for measurements. Every q
 
 Running the shipped software under an emulator shows the model's behaviour and the driver's expectations. It is never hardware evidence; label it that way. Write findings in your own words. Never paste vendor source, HDL, firmware or binaries; microcode and option ROM images stay in `root/`, so describe their format and cite offsets.
 
-Use "established" only for what you read in full: the whole function body or table, or the passage in a document. A reading built from call lists, register-store summaries, a sibling chip or a name is "inferred". Never reword an entry to change its grade. An entry written quickly and not yet checked ends with "Unverified." and grades at most `located`. Linux and Mesa describe the public chips and AMD's documents the silicon; they are cross-checks. A fact about what IRIX does on an Onyx4, or about its wiring, needs a shipped binary or an SGI document. Do not assume a PC's AGP or PCI Express arrangement.
+Use "established" only for what you read in full: the whole function body or table, or the passage in a document. A reading built from call lists, register-store summaries, a sibling chip or a name is "inferred". Never reword an entry to change its grade. An entry written quickly and not yet checked ends with "Unverified." and grades at most `located`. Linux and Mesa describe the public chips and AMD's documents the silicon; they are cross-checks. A whole IRIX routine read in full is established as a statement of what that routine does (its constants, order and layouts). A statement of what the chip does or means that rests on it is only a software expectation, and stays one until an AMD document or a measurement confirms it; only AMD text is established for a register's meaning, and for these boards its reset value stays inferred. A fact about what IRIX does on an Onyx4, or about its wiring, needs a shipped binary or an SGI document. Do not assume a PC's AGP or PCI Express arrangement.
 
 When every route is exhausted, label the fact "unknown: no shipped software or published source depends on it" and list the routes tried; an emulator author then chooses a value and documents it. Never write "needs capture". An open question is not a stopping point: record it in `questions/open-questions.md` with the routes tried and the next one, and carry on. When it is answered, move it into the owning page and delete the entry.
 
@@ -36,7 +36,7 @@ When every route is exhausted, label the fact "unknown: no shipped software or p
 
 For a register or behaviour fact, take it from the highest source that states it and grade it by that source:
 
-1. IRIX source (public `irix-657m-src` tree): read it, write the fact in your own words, use its names, never copy source text or name its files. A fact it defines is `established`. The rules: `retools/docs/irix-source.md`.
+1. IRIX source (public `irix-657m-src` tree): read it, write the fact in your own words, use its names, never copy source text or name its files. A fact it defines is `established` as what IRIX does; for the chip itself it is a software expectation (section 5). The rules: `retools/docs/irix-source.md`.
 2. Shipped binaries (PROMs, kernels, libraries): confirm the source matches what shipped, and the release differences (6.5.7 source, 6.5.22 and 6.5.30 binaries).
 3. Public Linux, OpenBSD and NetBSD headers and drivers: `established` once the IRIX source confirms them.
 4. Published SGI and vendor manuals.

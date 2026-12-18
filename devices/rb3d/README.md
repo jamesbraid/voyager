@@ -4,7 +4,7 @@ The 3D colour buffer unit (RB3D, called "CB" in AMD's register reference) of the
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. Colour formats, tiling and write rules have their own pages: [formats, colour buffer](../../software/linux-sn2/r300-formats.md#2-colour-buffer), [tiling](../../software/linux-sn2/r300-tiling.md), [compression, colour mask](../../software/model-contract/r300-engine-facts.md#4-compression-hyper-z-z-mask-and-colour-mask). Shared facts (bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 

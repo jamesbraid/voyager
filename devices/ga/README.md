@@ -4,7 +4,7 @@ The geometry assembly unit (GA) of the R3xx-class FireGL chips (R300 in the Fire
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. `GA_SOFT_RESET` (0x429c) sits in the display unit's tables. Facts every 3D unit shares (access widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. R5xx notes are **inferred** for the R300 and R350 unless R3xx says the same. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only a **software expectation**. R5xx notes are **inferred** for the R300 and R350 unless R3xx says the same. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 

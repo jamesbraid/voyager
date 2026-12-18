@@ -2,7 +2,7 @@
 
 How a pixel at (x, y) of a macro-tiled front buffer maps to a video-memory byte address, and how the first display controller (CRTC) is programmed to scan such a buffer out. The IRIX X server on the Onyx4 programs `CRTC_OFFSET_CNTL` with one of four values chosen by the tiling mode in force ([the table below](#crtc_offset_cntl-0x228)): 0x8e00 (macro tiling, no micro tiling, X/Y start mode) is the case the worked examples use, and `CRTC_TILE_X0_Y0` (0x350) holds the start pixel; this page is what a model of the display controller needs to read that buffer.
 
-Grades, as defined in the repository's evidence rules and the QEMU manual-page convention: **established** (read in full from a published document or public source, or the whole routine in a shipped binary), **observed** (seen on hardware; none here, no hardware is available), **software expectation** (what shipped or public software assumes; not proof of the silicon), **inferred**, **approximation**, **unknown**. Every fact below carries one.
+Grades, as defined in the repository's evidence rules and the QEMU manual-page convention: **established** (read in full from a published document, or, for a claim about that software itself, the whole routine in a shipped binary or public source; a claim about the silicon that rests on a driver is a software expectation), **observed** (seen on hardware; none here, no hardware is available), **software expectation** (what shipped or public software assumes; not proof of the silicon), **inferred**, **approximation**, **unknown**. Every fact below carries one.
 
 ## Summary
 

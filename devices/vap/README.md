@@ -4,7 +4,7 @@ The vertex assembler and processor (VAP) is the front end of the R3xx-class Fire
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. `VAP_CNTL_STATUS` (0x2140) is carried by the display unit's tables ([layout](../display/bit-layouts.md#vertex-assembly-and-processing-vap)). The programme words and the vertex shader instruction set are on the [shader formats page](../../software/opengl/r300-shader-formats.md#vertex-shader-pvs-instruction-word). Shared facts (bring-up through the ring, interrupts, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 

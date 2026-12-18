@@ -4,7 +4,7 @@ The setup unit (SU) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. `SU_REG_DEST` (0x42c8) is carried by the [pipes](../pipes/README.md) unit; it is described here because the broadcast rule governs every register of this and the neighbouring blocks. Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
 
 ## What the unit does
 
