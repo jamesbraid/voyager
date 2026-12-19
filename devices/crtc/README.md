@@ -53,7 +53,7 @@ The heads read the frame buffer and the cursor images from the card's local memo
 
 - No register here reports an error. A wrong mode shows as a blank or unsynchronised head.
 - The kernel's restart of both heads clears the CRTC enable bit on the first head then the second, then writes the originals back in that order, with a `sync` after every store; the second-head transmitter sync waits 2 or 3 frames on `CRTC_CRNT_FRAME` ([display control](../display/board-attachment.md#display-control)).
-- The overlay and cursor merge points relative to the palette are **unknown** (the overlay routines were not traced to a palette stage); settled by reading the `FIREGL_Overlay*` routines against the DAC registers.
+- The overlay and cursor merge points relative to the palette are **unknown**: the overlay routines program the overlay scaler and its own gamma selection and never the palette, so software shows no order ([display page](../display/README.md#colour-output-chain-and-the-default-gamma)); an AMD display reference for the R3xx (not held), or a scan-out of a non-identity palette with the overlay and cursor over it, would settle it.
 - When a `CRTC_OFFSET` write takes effect (immediately or latched at vertical blank) is **unknown**; no AMD document held lists the register. Settled by an AMD display reference for the R300, or by the order of the X module's offset writes and frame-counter waits in `R200AdjustFrame`.
 
 ## Revision differences, errata and algorithms
