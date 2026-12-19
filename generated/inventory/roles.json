@@ -196,7 +196,7 @@
 "GA_OFFSET":["id where id is the hardware context word at # or # when id or the word it points to at # is below #"],
 "GA_POINT_MINMAX":["id # id # id id id id # four registers"],
 "GB_PIPE_SELECT":["id # id in id is read and bits # # plus one give the number of pipes # to #"],
-"GB_TILE_CONFIG":["id written on both sides of the soft reset at attach reason unknown above"],
+"GB_TILE_CONFIG":["id written on both sides of the soft reset at attach reason unknown an amd r xx reset behaviour note not held would settle it"],
 "GEM_WAIT_IDLE":["id returns when the buffer s reservation fences signal id so one submit costs at least one watchdog tick of guest time"],
 "GEN_INT_CNTL":["bit # value # public linux names bit # of the status word id the first display controller s vertical blank software expectation", "disabled by storing # in id by id # at the ati layer s shutdown and by id # at process exit", "id is at id and id at id in the register aperture", "names are software expectation by offset id # id # in the public radeon headers", "status mask acknowledge enable # # # the table continues with the triplets # # # # # # # # # # # # # # # # # # # # #"],
 "GEN_INT_STATUS":["id bit # write one to clear and with id bit # set an interrupt per first head vertical sync"],
