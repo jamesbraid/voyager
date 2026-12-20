@@ -19,7 +19,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri6
 | Option ROM: 0x55 0xaa signature, PCI-ROM header, init entry at offset 3 (bus, device, function in AX), VBE 0x4f02/0x4f03 | run in an x86 emulator by the PROM and by the kernel before attach | not run (Linux reads the ROM for tables only) | IRIX established ([option-roms.md](../ucode/option-roms.md)) |
 | Legacy VGA windows (I/O 1 KB, memory 0xa0000 for 0x20000 bytes) | mapped on the console pipe | not needed | established |
 | Interrupt: shared line, vendor handler | `pciio_intr_alloc` lines A and B | PCI INTx | established / expectation |
-| Byte lanes: register and ROM windows mapped with the bridge's word-value or byte-stream swap | BARs 0 and 2 word values, BAR 1, ROM, legacy windows byte stream | little-endian host | IRIX established; effect on the card inferred |
+| Byte lanes: register and ROM windows mapped with the bridge's word-value or byte-stream swap | BARs 0 and 2 word values, BAR 1, ROM, legacy windows byte stream | little-endian host | established (IRIX); inferred (effect on the card) |
 | AGP capability and fast-write handshake | not used (aperture parked at 0xffffffff) | `tioca_fastwrite_enable` reads `AGP_STATUS` and writes `AGP_COMMAND` if the capability exists | IRIX inferred, Linux expectation |
 
 ## 2. Registers touched before the first command
@@ -60,7 +60,7 @@ Type-0 (register write, with the one-register-write form), type-2 (NOP padding) 
 |---|---|---|---|---|
 | 0x10 NOP | padding | yes (wrap padding, 0xc0001000 family) | yes | established / expectation |
 | 0x1e SET_SCISSORS | per-submit | yes | not in the checked set | IRIX established (`__R300DRMSubmitPM4`) |
-| 0x26 WAIT_FOR_IDLE | submit | yes | via `WAIT_UNTIL` writes | IRIX established |
+| 0x26 WAIT_FOR_IDLE | submit | yes | via `WAIT_UNTIL` writes | established (IRIX) |
 | 0x28 3D_DRAW_VBUF, 0x34 3D_DRAW_VBUF_2 | draws | yes | yes | IRIX inferred (opcode scan), Linux expectation |
 | 0x29 3D_DRAW_IMMD, 0x35 3D_DRAW_IMMD_2 | inline vertices (PRIM_WALK 3) | 0x35 in R300 routines, 0x29 only in R200 and R100 ones | both | IRIX inferred, Linux expectation |
 | 0x2a 3D_DRAW_INDX, 0x36 3D_DRAW_INDX_2 | indexed draws | 0x36 yes, 0x2a not seen in R300 routines | both | IRIX inferred, Linux expectation |

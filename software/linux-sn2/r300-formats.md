@@ -34,17 +34,17 @@ Register `RB3D_COLORPITCH0` to `RB3D_COLORPITCH3` (0x4e38 to 0x4e44), bits 24:21
 | Value | Name | Bytes | Stored lanes, least significant first | R300 and R350 | R420 | Source | Rating |
 |---|---|---|---|---|---|---|---|
 | 0, 1, 2 | R5xx: ARGB10101010, UV1010, CI8 (2D only) | | | reserved | reserved | R3xx p. 14; R5xx p. 166; Linux refuses (`r300.c:829-832`) | established |
-| 3 | ARGB1555 | 2 | C0 5 bits, C1 5, C2 5, C3 1 (bit 15) | yes | yes | R3xx p. 14 (name); widths from Mesa pairing B5G5R5A1 and the sampler's W1Z5Y5X5 (`r300_texture.c:534-540, 388`) | name established; widths software expectation |
-| 4 | RGB565 | 2 | C0 5, C1 6, C2 5 (bits 4:0, 10:5, 15:11); no alpha lane | yes | yes | R3xx p. 14; Mesa B5G6R5 (`r300_texture.c:531-532`); xf86-video-ati `R300GetDestFormat` (`radeon_exa_render.c:178-180`) | name established; widths software expectation |
+| 3 | ARGB1555 | 2 | C0 5 bits, C1 5, C2 5, C3 1 (bit 15) | yes | yes | R3xx p. 14 (name); widths from Mesa pairing B5G5R5A1 and the sampler's W1Z5Y5X5 (`r300_texture.c:534-540, 388`) | established (name); software expectation (widths) |
+| 4 | RGB565 | 2 | C0 5, C1 6, C2 5 (bits 4:0, 10:5, 15:11); no alpha lane | yes | yes | R3xx p. 14; Mesa B5G6R5 (`r300_texture.c:531-532`); xf86-video-ati `R300GetDestFormat` (`radeon_exa_render.c:178-180`) | established (name); software expectation (widths) |
 | 5 | R5xx: ARGB2101010 | 4 | C0 10, C1 10, C2 10, C3 2 | refused | refused | R5xx p. 166; Linux refuses it for a family before the RV515 (`r300.c:813-818`); Mesa renders to 2101010 on R5xx only (`r300_screen.c:352-353`) | established |
 | 6 | ARGB8888 (the reset value, 0x6) | 4 | C0, C1, C2, C3 at bits 7:0, 15:8, 23:16, 31:24 | yes | yes | R3xx p. 14 (value); lane placement from the drivers | established (value); software expectation (lanes) |
 | 7 | ARGB32323232 | 16 | four 32-bit lanes, C0 first | yes | yes | R3xx p. 14 (value); Linux 16 bytes (`r300.c:826-828`) | established (value); software expectation (size and lane order) |
-| 9 | I8 | 1 | one 8-bit lane, C2 (see 2.3) | yes | yes | R3xx p. 14; Mesa `r300_texture.c:722-728` ("COLORFORMAT_I8 stores the Z component (C2)") | name established; lane software expectation |
+| 9 | I8 | 1 | one 8-bit lane, C2 (see 2.3) | yes | yes | R3xx p. 14; Mesa `r300_texture.c:722-728` ("COLORFORMAT_I8 stores the Z component (C2)") | established (name); software expectation (lane) |
 | 10 | ARGB16161616 | 8 | four 16-bit lanes, C0 first; with `US_OUT_FMT` C2_32_FP two 32-bit values in lanes C0 and C2 | yes | yes | R3xx p. 14; Linux 8 bytes; Mesa R32G32_FLOAT selects C0 and C2 (`r300_texture.c:742-744`) | name established; the lane use is software expectation |
-| 11, 12 | YUV422 packed VYUY, YVYU | 2 (a pair of pixels in 4 bytes) | | yes | yes | R3xx p. 14; Linux counts 1 byte per pixel for these (`r300.c:802-806`), which under-sizes them | name established |
-| 13 | UV88 | 2 | byte 0 from C2, byte 1 from C0 (see 2.3); also a 16-bit lane C0 with C_16 | yes | yes | R3xx p. 14; Mesa maps R8G8, L8A8, R8A8 and the 16-bit single-channel formats to it (`r300_texture.c:512-529, 734-739`) | name established; lane use software expectation |
+| 11, 12 | YUV422 packed VYUY, YVYU | 2 (a pair of pixels in 4 bytes) | | yes | yes | R3xx p. 14; Linux counts 1 byte per pixel for these (`r300.c:802-806`), which under-sizes them | established (name) |
+| 13 | UV88 | 2 | byte 0 from C2, byte 1 from C0 (see 2.3); also a 16-bit lane C0 with C_16 | yes | yes | R3xx p. 14; Mesa maps R8G8, L8A8, R8A8 and the 16-bit single-channel formats to it (`r300_texture.c:512-529, 734-739`) | established (name); software expectation (lane use) |
 | 14 | R5xx: I10 | | | reserved | reserved | R5xx p. 167; Linux refuses (`r300.c:829-832`) | established |
-| 15 | ARGB4444 | 2 | C0 4, C1 4, C2 4, C3 4 (alpha in bits 15:12) | yes | yes | R3xx p. 14; Mesa B4G4R4A4 (`r300_texture.c:542-544`) | name established; widths software expectation |
+| 15 | ARGB4444 | 2 | C0 4, C1 4, C2 4, C3 4 (alpha in bits 15:12) | yes | yes | R3xx p. 14; Mesa B4G4R4A4 (`r300_texture.c:542-544`) | established (name); software expectation (widths) |
 | 8 | reserved | | | refused | refused | R3xx p. 14; Linux refuses | established |
 
 The AMD guide states a name for each value and gives no bit widths or lane positions; those come from how Mesa pairs the value with a Gallium format and from the shader-output register of 2.2. The R5xx guide's different list (value 0, 1, 2, 5, 14) does not apply: a R300, R350 or R420 board has none of them.
@@ -154,14 +154,14 @@ So on the R300, R350 and R420 a Z24S8 texture reads **16 bits of depth**: compon
 | 13 | `TX_FMT_2_10_10_10` | 4 | 10, 10, 10, 2 | B10G10R10A2, R10G10B10A2 | yes | same |
 | 14 | `TX_FMT_16_16_16_16` | 8 | 16, 16, 16, 16 | R16G16B16A16 | yes | same |
 | 15, 16, 17 | reserved in the guide; DXT1, DXT3, DXT5 in Mesa and Linux | 8, 16, 16 per 4 by 4 block | see 4.4 | S3TC | yes | the use is software expectation |
-| 18 | `TX_FMT_Y8` (Mesa and Linux: CxV8U8) | 2 | 8, 8; the third channel is computed by the sampler as sqrt(1 - c0^2 - c1^2) (R8G8Bx_SNORM, `r300_texture.c:320-324`) | R8G8Bx_SNORM | yes | name established; use software expectation |
+| 18 | `TX_FMT_Y8` (Mesa and Linux: CxV8U8) | 2 | 8, 8; the third channel is computed by the sampler as sqrt(1 - c0^2 - c1^2) (R8G8Bx_SNORM, `r300_texture.c:320-324`) | R8G8Bx_SNORM | yes | established (name); software expectation (use) |
 | 19 | `TX_FMT_AVYU444` | | | | refused | established (Linux) |
-| 20, 21 | `TX_FMT_VYUY422`, `TX_FMT_YVYU422` | 2 | pair of pixels in 4 bytes | UYVY, YUYV | yes | name established |
+| 20, 21 | `TX_FMT_VYUY422`, `TX_FMT_YVYU422` | 2 | pair of pixels in 4 bytes | UYVY, YUYV | yes | established (name) |
 | 22 | `TX_FMT_16_MPEG` | | | | refused | established (Linux) |
 | 23 | `TX_FMT_16_16_MPEG` | 4 | | | yes | established (Linux) |
-| 24, 25, 26 | `TX_FMT_16f`, `_16f_16f`, `_16f_16f_16f_16f` | 2, 4, 8 | 16, 32, 64 bits of S10E5 | R16F, R16G16F, R16G16B16A16F | yes | name established |
-| 27, 28, 29 | `TX_FMT_32f`, `_32f_32f`, `_32f_32f_32f_32f` | 4, 8, 16 | S23E8 | R32F, R32G32F, R32G32B32A32F | yes | name established |
-| 30 | `TX_FMT_W24_FP` | 4 | | | yes | name established |
+| 24, 25, 26 | `TX_FMT_16f`, `_16f_16f`, `_16f_16f_16f_16f` | 2, 4, 8 | 16, 32, 64 bits of S10E5 | R16F, R16G16F, R16G16B16A16F | yes | established (name) |
+| 27, 28, 29 | `TX_FMT_32f`, `_32f_32f`, `_32f_32f_32f_32f` | 4, 8, 16 | S23E8 | R32F, R32G32F, R32G32B32A32F | yes | established (name) |
+| 30 | `TX_FMT_W24_FP` | 4 | | | yes | established (name) |
 | 31 | `TX_FMT_ATI2N` | 16 per 4 by 4 block | two 8-byte alpha-style blocks | RGTC2, LATC2 | refused before the R420 (`r300.c:963-970`) | established (Linux); R5xx p. 224 for the name |
 
 The R3xx guide has no entry for 15 to 17 and 31. Mesa defines `R300_TX_FORMAT_DXT1` 0xf, `DXT3` 0x10, `DXT5` 0x11, `ATI2N` 0x1f and Linux accepts the same (`r300_reg.h:1537-1553`, `r300.c:959-973`), so the codes are **software expectation**, and the block layout and sampler decode of an S3TC texture is the public S3TC format, not an AMD statement.
@@ -293,7 +293,7 @@ The shader result reaches the colour buffer as four 8-bit lanes (C4_8) for every
 |---|---|---|---|
 | Shader to 8-bit | the guide names C4_8 and says nothing of rounding; a model rounds to nearest | R3xx p. 67 | unknown |
 | Alpha test | compare the 8-bit shader alpha with `AF_VAL` before the colour buffer, using the 8 bits and not the stored width | R3xx p. 17 | established for the compare; the stage is inferred |
-| Blend | factors and combines per R3xx p. 9 to 11; blends the 8-bit lanes against the stored pixel widened to 8 bits (the widening is unknown; replicating the top bits is the natural stand-in) | R3xx p. 9 to 11 | functions established; the arithmetic unknown |
+| Blend | factors and combines per R3xx p. 9 to 11; blends the 8-bit lanes against the stored pixel widened to 8 bits (the widening is unknown; replicating the top bits is the natural stand-in) | R3xx p. 9 to 11 | established (functions); unknown (the arithmetic) |
 | Narrow to the stored width | `RB3D_DITHER_CTL.DITHER_MODE` for the colour lanes, `ALPHA_DITHER_MODE` for the alpha lane; see 6.2 | R3xx p. 15 | established for the register; the arithmetic unknown |
 | Colour mask | a masked lane keeps the stored bits; a mask of 0 for every used lane discards the quad | R3xx p. 14 | established |
 | Logic op | `RB3D_ROPCNTL` replaces the blender when enabled (the guide says the ROP is a 2D-style code replicated into a ROP3) | R3xx p. 16 | established |
