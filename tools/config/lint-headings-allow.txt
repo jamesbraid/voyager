@@ -1,0 +1,11 @@
+# Old findings of lint-headings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+devices/display/README.md	heading-check-record	1	existing when the check was added
+devices/display/amd-register-match.md	heading-check-record	1	existing when the check was added
+devices/display/interrupts-and-waits.md	heading-check-record	1	existing when the check was added
+devices/display/tiled-scanout.md	heading-check-record	1	existing when the check was added
+questions/open-questions.md	heading-dated	1	existing when the check was added
+software/linux-sn2/r300-points.md	heading-check-record	1	existing when the check was added
+software/model-contract/r300-stream-clip-scissor.md	heading-check-record	1	existing when the check was added
+software/model-contract/r300-stream-pm4-packets.md	heading-check-record	1	existing when the check was added
+software/model-contract/r300-stream-state-loaders.md	heading-check-record	1	existing when the check was added
+software/products/sgi-ati-inventory.md	heading-check-record	1	existing when the check was added

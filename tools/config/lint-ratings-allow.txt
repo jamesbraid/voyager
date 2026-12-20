@@ -1,0 +1,16 @@
+# Old findings of lint-ratings. PATH<TAB>RULE<TAB>COUNT<TAB>REASON; fix the page and lower the count.
+devices/cp/README.md	partial-list	1	existing when the check was added
+devices/crtc/README.md	table-cell	4	existing when the check was added
+devices/display/README.md	partial-list	1	existing when the check was added
+devices/display/bit-layouts.md	table-cell	203	existing when the check was added
+devices/display/board-attachment.md	table-cell	12	existing when the check was added
+devices/display/tiled-scanout.md	partial-list	1	existing when the check was added
+devices/rbbm/README.md	partial-list	1	existing when the check was added
+software/linux-sn2/r300-formats.md	table-cell	15	existing when the check was added
+software/linux-sn2/r300-fp24.md	table-cell	1	existing when the check was added
+software/linux-sn2/r300-inferred-rules.md	table-cell	4	existing when the check was added
+software/linux-sn2/r300-points.md	table-cell	2	existing when the check was added
+software/linux-sn2/r300-tiling.md	table-cell	1	existing when the check was added
+software/linux-sn2/r420-delta.md	table-cell	6	existing when the check was added
+software/model-contract/r300-acceptance-set.md	table-cell	14	existing when the check was added
+software/products/sgi-ati-inventory.md	table-cell	3	existing when the check was added
