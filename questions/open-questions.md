@@ -163,7 +163,7 @@ repository owner's approval first, and its reads must be read-only and exclude r
 - [missing-release-or-binary] **The video test's golden CRC files** (`/usr/diags/SG/data/Simple_Video_Gold_data`, `Vertical_Ramp_Gold_data`, `Horizontal_Ramp_Gold_data`) are not in patch SG0005448 or any held file.
   Next: find the installable product that carries `usr/diags/SG/data` on the 6.5.22 or 6.5.30 media or an Onyx4 diagnostics patch, and read the three files. No hardware is needed.
 
-## Peer audit items with no settled answer (2026-12-09)
+## Peer audit items with no settled answer
 
 - **Bridge topology under the Onyx4.** Partly answered: the PROM's inventory lists the VGA adapter directly under the bridge with no PCI-to-PCI bridge between them, so the card is inferred to be the bridge's own device ([onyx4-bus-attach.md](../software/kernel/onyx4-bus-attach.md)). Still open: whether that placement holds on the hardware. The indirect-buffer jump is written as a type-0 register pair at 0x738 ([r300-stream-kernel-contract.md](../software/model-contract/r300-stream-kernel-contract.md)); the CP packet decode for it is not on a page.
 - **Digital-output source and compositor presence on ImageSync.** Partly answered: the diagnostic takes its selector from bits 11:10 of 0x284 (first digital output) and 0x288 (second) ([olsg-sync-tests.md](../software/diagnostics/olsg-sync-tests.md)). Still open: what those bits select on the card, and whether the compositor is present. The 0x284 in [kernel-bus-objects.md](../software/kernel/kernel-bus-objects.md) is a bridge offset, not a card register. Next route: the card-register writes in the ImageSync driver, `is1.o`, read in full.
