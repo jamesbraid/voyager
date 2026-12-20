@@ -215,10 +215,10 @@ M56 and RS690 are later parts and reach the registers through an indirect port; 
 | enable | the same draw with the card's AGP command bit 8 clear and then set | decode ignores the bit: same pixels both times; decode needs it: nothing in the first |
 | empty window | start above top (Linux's non-AGP value) | board-memory or refused, never through the bridge |
 
-## 10. What changed on the other pages
+## 10. Where the other pages carry these rules
 
-- [Tiled surfaces](r300-tiling.md): sections 4.4, 5.3, 6.2 and 9 now carry the padding rule's scope, the height test's two sources, and the undefined part of a partly covered micro block.
-- [Points](r300-points.md): sections 3 and 8 carry the grades for the top edge, the clamp order, and the discard form (inferred, as before).
+- [Tiled surfaces](r300-tiling.md): sections 4.4, 5.3, 6.2 and 9 carry the padding rule's scope, the height test's two sources, and the undefined part of a partly covered micro block.
+- [Points](r300-points.md): sections 3 and 8 carry the grades for the top edge, the clamp order, and the discard form (inferred).
 - [The R420 delta](r420-delta.md): the location-register row points at the AGP window formula and its grade.
 
 ## 11. Not done

@@ -177,7 +177,7 @@ What IRIX 6.5.30 needs from a card, as expectations of the code read (not hardwa
 
 Nothing here is a published erratum. Driver and ROM behaviour that reads as a workaround:
 
-- `GB_TILE_CONFIG` written on both sides of the soft reset at attach, reason unknown (an AMD R3xx reset-behaviour note, not held, would settle it; [above](#first-register-writes-at-attach)).
+- `GB_TILE_CONFIG` written on both sides of the soft reset at attach, reason unknown (the held R3xx 3D register reference, `graphics/amd-r3xx-r5xx/R3xx_3D_Registers.pdf`, gives the `GB_TILE_CONFIG` fields and the `GA_SOFT_RESET` cycle count but no reset ordering; an AMD reset-behaviour note, not held, would settle it; [above](#first-register-writes-at-attach)).
 - The sg2 ROM sets bit 9 of configuration dword 0x70 on an Intel 0x25528086 PCI-to-AGP bridge at bus 0 device 1; sg3 and sg3a carry no such step ([init-sequence.md](../rom/init-sequence.md), [host-contract.md](../rom/host-contract.md#chipset-bridge-fix)).
 - The R300 microcode IRIX loads is not the public Linux image (66 of 256 pairs match `R300_cp.bin`, 62 `R420_cp.bin`); R200-class codes load a table equal to the public R200 image ([kernel-attach.md](../../software/kernel/kernel-attach.md#command-processor-start-up-x-server-module)).
 - The PIC revision-1 re-arm in the bridge interrupt dispatch is inferred not to apply to the revision 3 part the Onyx4 prints ([r300-kernel-interrupts.md](../../software/kernel/r300-kernel-interrupts.md#delivery-through-the-pic-inta-and-intb)).

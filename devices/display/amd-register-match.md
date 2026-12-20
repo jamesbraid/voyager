@@ -139,6 +139,6 @@ and 36), and the register offsets of that block come only from the public header
 [registers.md](bit-layouts.md) says so: 0x878 to 0x884 are the unnamed gap of the TV-encoder block, 0x294 sits in the flat-panel and TMDS group, and 0x1700
 sits before `FLUSH_1`.
 
-## Which citations were re-checked
+## Which citations were checked
 
 The R3xx guide, the M56 reference and every revision of the R5xx guide held (1.1 to 1.5) were text-searched for 0x294, 0x878 to 0x884, 0x1700, 0x26ac and the 0x4f78 to 0x4f88 range: no hits. The xf86-video-ati `radeon_reg.h` lines cited for the memory-controller indirect index (1127 to 1133: index mask, write-enable bit and `R300_MC_READ_CNTL_CD_mcind`) and for `RADEON_BUS_CNTL` and `RADEON_PCIE_INDEX` at 0x30 (lines 244 and 255) were checked against the pinned 008eb209 tree. The other Linux, Mesa and X.Org line numbers in this page were not re-checked.

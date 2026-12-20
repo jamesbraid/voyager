@@ -1,6 +1,6 @@
 # How the IP35 PROM brings up the PCI graphics card
 
-What the IP35 PROM does to an Onyx4 FireGL card before any kernel code runs, read in the PROM images of IRIX 6.5.22 and IRIX 6.5.30: how it finds the card, which parts of the card's PCI configuration space it touches, the x86 interpreter it runs the card's option ROM in (memory map, port forwarding, interrupt vectors, the two calls it makes), every field of the ROM it reads, what it leaves behind for the text console, and what differs between the two releases. The kernel half of the same story is [Kernel attach path](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg); this page adds the emulator, the console and the 6.5.22 comparison, and corrects two points of that section (see [Corrections](#corrections-to-earlier-pages)). Labels follow `AGENTS.md` section 5, with the two extra grades the brief asks for: **observed** (a published capture), **software expectation** (what public driver code would do).
+What the IP35 PROM does to an Onyx4 FireGL card before any kernel code runs, read in the PROM images of IRIX 6.5.22 and IRIX 6.5.30: how it finds the card, which parts of the card's PCI configuration space it touches, the x86 interpreter it runs the card's option ROM in (memory map, port forwarding, interrupt vectors, the two calls it makes), every field of the ROM it reads, what it leaves behind for the text console, and what differs between the two releases. The kernel half of the same story is [Kernel attach path](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg); this page adds the emulator, the console and the 6.5.22 comparison, and differs from that section on two points (see [the VESA check](#the-proms-vesa-check-against-the-kernels)). Labels follow `AGENTS.md` section 5, with the two extra grades the brief asks for: **observed** (a published capture), **software expectation** (what public driver code would do).
 
 Image hashes (SHA-256, first 16 digits): `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
@@ -222,10 +222,9 @@ The Onyx 4 capture's own console (PROM 6.210; the poster says the display works 
 - One real difference in the neighbourhood: the text console's set-up, which picks a font by the console board's type, treats board types 3 and 5 as their own case in 6.5.30 and lumps them with the default in 6.5.22; the VGA marker path, which overrides the choice, is the same. It does not affect the card.
 - Where the decompilations differ in the emulator core they differ in typing only (byte-sized stores where 6.5.30 shows halfwords); the 0xe6 case builds the same AX in both.
 
-## Corrections to earlier pages
+## The PROM's VESA check against the kernel's
 
-1. [kernel-attach.md](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg) says a result whose AL is not 0x4f after the mode set prints `VESA mode switch failed`. Read again here, **established**: AL not 0x4f after 4f02 prints the "requested VESA mode ... not supported" message and the PROM carries on; `VESA mode switch failed` is printed when the BX returned by 4f03 is zero.
-2. [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom) says "only the return value of the mode set is tested" for a minimal stub. For the PROM the tested value is BX after 4f03 (non-zero), not AL after 4f02. For the kernel's `vga_set_vesa_mode` that page's wording stands; the PROM's tests differ from the kernel's.
+**Established.** After 4f02 an AL other than 0x4f prints the "requested VESA mode ... not supported" message and the PROM carries on; `VESA mode switch failed` is printed when the BX returned by 4f03 is zero. For a minimal option-ROM stub the PROM's tested value is therefore BX after 4f03 (non-zero), not AL after 4f02. The kernel's `vga_set_vesa_mode` tests only the return value of the mode set, so the two differ ([kernel-attach.md](../kernel/kernel-attach.md#the-ip35-proms-vga-bring-up-ip35promimg), [onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md#does-anything-run-without-the-cards-option-rom)).
 
 ## Gaps
 

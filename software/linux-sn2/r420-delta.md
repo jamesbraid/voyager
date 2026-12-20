@@ -6,7 +6,7 @@ What an engine that already runs the R350 streams of Linux `radeon` and Mesa's `
 
 **Sources.**
 
-- Linux `drivers/gpu/drm/radeon/` at mainline commit `b3b75d4f18c4` (a shallow checkout; line numbers are from it). The earlier pages cite `linux-sn2` `eb5ca12536d3`, the kernel of the live Prism image; it was not re-read here, and the functions used (`r420_pipes_init`, `r420_startup`, `r100_cp_init`, `r300_ring_start`, `radeon_agp_init`) have the same names and order in both. Files: `r420.c`, `r420d.h`, `r300.c`, `r100.c`, `radeon_agp.c`, `radeon_asic.c`, `radeon_kms.c`, `radeon_family.h`, `radeon_reg.h`, `r500_reg.h`, `reg_srcs/r300`, `reg_srcs/r420`, `include/drm/drm_pciids.h`, `include/uapi/drm/radeon_drm.h`.
+- Linux `drivers/gpu/drm/radeon/` at mainline commit `b3b75d4f18c4` (a shallow checkout; line numbers are from it). The other pages cite `linux-sn2` `eb5ca12536d3`, the kernel of the live Prism image; it was not re-read here, and the functions used (`r420_pipes_init`, `r420_startup`, `r100_cp_init`, `r300_ring_start`, `radeon_agp_init`) have the same names and order in both. Files: `r420.c`, `r420d.h`, `r300.c`, `r100.c`, `radeon_agp.c`, `radeon_asic.c`, `radeon_kms.c`, `radeon_family.h`, `radeon_reg.h`, `r500_reg.h`, `reg_srcs/r300`, `reg_srcs/r420`, `include/drm/drm_pciids.h`, `include/uapi/drm/radeon_drm.h`.
 - Mesa tag `mesa-26.2.4` (commit `96cb43121031`), `src/gallium/drivers/r300/` (`r300_chipset.c`, `r300_screen.c`, `r300_fs.c`, `r300_emit.c`, `r300_state.c`, `r300_context.c`, `r300_render.c`, `r300_texture_desc.c`, `compiler/r300_fragprog_emit.c`, `compiler/r3xx_vertprog.c`, `r300_reg.h`) and `include/pci_ids/r300_pci_ids.h`; line numbers from it. Mesa `main` commit `9f7b860dd1fe` (2026-12-11) was diffed for the same files: every R400 and RV350 line used here is identical; what differs is listed in section 3.7.
 - AMD *Radeon R3xx 3D Register Reference*, revision 1.0, 25 February 2008 ("R3xx p. N") and *Radeon R5xx Acceleration*, revision 1.5, 8 June 2010 ("R5xx p. N", printed pages). The R5xx guide describes a later generation; where a statement is used for the R420 the row says why it carries over.
 - A public Prism listing: `/proc/cpuinfo`, `lspci` and kernel messages of a six-pipe Prism running Linux 2.4 with fglrx 8.12.1, and `glxinfo` from the same system, posted by its owner (see the document index); and two serial-console boot logs of a Prism running a 3.8 kernel (2019 forum thread, see the document index), which print the base-address assignments of one pipe.
@@ -350,7 +350,7 @@ Yes, for the Prism pipe slot, with the facts below; not for the Onyx4's slots (t
 | Microcode | `R420_cp.bin` | established |
 | Subsystem IDs, ROM contents | | unknown |
 
-The model's `x2` secondary ID `4e6b` is still *inferred*; `4a6d` is the only secondary ID this repository can give as observed. The earlier pages that call `4a6d` inferred (the chips repository's pipe page, and the model's own page) predate the listing and should say observed.
+The model's `x2` secondary ID `4e6b` is still *inferred*; `4a6d` is the only secondary ID this repository can give as observed. 
 
 ## 6. A guest acceptance plan
 
