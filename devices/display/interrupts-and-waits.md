@@ -4,7 +4,7 @@ This page answers one question for an emulator author: after the X server has se
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `fglrx_glx.so` 8cf774b6991de91a, `libfglrxdrm.so` 0ba17b47a0ec2581. An address with no build named is in the 6.5.30 image of that file.
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. Addresses are in the named file. "Observed in an emulator run" is model behaviour, never hardware evidence.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. Addresses are in the named file. A **software expectation** taken from an emulator run of the shipped software is model behaviour, never hardware evidence.
 
 ## What was read
 
@@ -68,7 +68,7 @@ Established, 6.5.30 object re-read at the relocations; the bridge side from [r30
 
 ### Order after the mode set
 
-From the X log of an emulator run (model behaviour, not hardware): the screen is registered, `LoadTiming 1280x1024` is logged, the XAA acceleration, DRI and extensions lines follow, then the input devices, and the last line is "Could not init font path element ... Speedo/, removing from list!". The next steps of the server are generic XFree86 (default font path, root window creation and paint, then the signal to the parent that the server is ready, which is what starts the greeter); I did not read the XFree86 binary for this. Of those steps the first that reaches the card is painting the root window through the acceleration hooks. The hooks installed by `R200CPAccelInitFuncs` queue register-write packets on the command ring (`R200CPSubsequentSolidFillRect` stores two register writes at ring addresses obtained with 0x409f40 and commits with 0x40a1c0, which runs the queue routine at 0x409fc0 and then stores the write index to register 0x714).
+**Software expectation**, from the X log of an emulator run (model behaviour, not hardware): the screen is registered, `LoadTiming 1280x1024` is logged, the XAA acceleration, DRI and extensions lines follow, then the input devices, and the last line is "Could not init font path element ... Speedo/, removing from list!". The next steps of the server are generic XFree86 (default font path, root window creation and paint, then the signal to the parent that the server is ready, which is what starts the greeter); I did not read the XFree86 binary for this. Of those steps the first that reaches the card is painting the root window through the acceleration hooks. The hooks installed by `R200CPAccelInitFuncs` queue register-write packets on the command ring (`R200CPSubsequentSolidFillRect` stores two register writes at ring addresses obtained with 0x409f40 and commits with 0x40a1c0, which runs the queue routine at 0x409fc0 and then stores the write index to register 0x714).
 
 ## Most likely hang point and what releases it
 

@@ -1675,69 +1675,69 @@ this chip or a test on the chip itself; the guide and the Linux header give no m
 
 The roles here are the guide's and the Linux header's. The voyager driver and kernel object are not a source for
 the roles. An entry that cites a packet site uses it only to show that the register is programmed, and its
-grade rests on that too. "Observed" at the start of a sentence means seen in the shipped driver's code, not measured on
+grade rests on that too. "Software expectation:" at the start of a sentence means seen in the shipped driver's code, not measured on
 a board.
 
 ### Colour buffer (CB)
 
 - **0x4e00** `RB3D_CCTL` register (R3xx p. 12; `r300_reg.h` none): unpipelined control.
   `NUM_MULTIWRITES` in bits 6:5 writes a quad to one to four buffers, `CLRCMP_FLIPE_ENABLE` in bit 7 turns on the flipped colour compare, `AA_COMPRESSION_ENABLE` in bit 9 turns on antialias colour compression, and bit 10 is reserved and written as zero.
-  Linux v6.6 names no register at this offset. Observed: `__R300ReadPixels_UseLockUpload` in `fglrx_dri.so` at 0x8271f4 stores header 0x1380 and the constant 0 at 0x8271f8: one buffer, flip and compression off. Established.
+  Linux v6.6 names no register at this offset. Software expectation: `__R300ReadPixels_UseLockUpload` in `fglrx_dri.so` at 0x8271f4 stores header 0x1380 and the constant 0 at 0x8271f8: one buffer, flip and compression off. Established.
 - **0x4e04** `RB3D_BLENDCNTL` register (R3xx p. 8; `r300_reg.h` `R300_RB3D_CBLEND`): colour blend control.
   `ALPHA_BLEND_ENABLE` is bit 0, `SEPARATE_ALPHA_ENABLE` bit 1 selects `RB3D_ABLENDCNTL` for alpha, `READ_ENABLE` bit 2 lets blending read the destination, `DISCARD_SRC_PIXELS` bits 5:3, `COMB_FCN` bits 14:12, `SRCBLEND` bits 21:16 and `DESTBLEND` bits 29:24.
-  The guide's factor codes run from 1 to 13, with 14 to 31 reserved. Observed: `__R300NoGCSetOverrideRendering` in `fglrx_dri.so` at 0x76d74c stores header 0x1381 and the constant 0x20200000 at 0x76d754, so both factors are 0x20 with blending off. v6.6 names 0x20 `R300_BLEND_GL_ZERO`, and the guide's table has no entry for 0x20. Inferred.
+  The guide's factor codes run from 1 to 13, with 14 to 31 reserved. Software expectation: `__R300NoGCSetOverrideRendering` in `fglrx_dri.so` at 0x76d74c stores header 0x1381 and the constant 0x20200000 at 0x76d754, so both factors are 0x20 with blending off. v6.6 names 0x20 `R300_BLEND_GL_ZERO`, and the guide's table has no entry for 0x20. Inferred.
 - **0x4e08** `RB3D_ABLENDCNTL` register (R3xx p. 5; `r300_reg.h` `R300_RB3D_ABLEND`):
   the blend-function fields for the alpha channel, used when `SEPARATE_ALPHA_ENABLE` is set: `COMB_FCN` bits 14:12, `SRCBLEND` bits 21:16 and `DESTBLEND` bits 29:24.
-  Observed: `__R300LoadContext` in `fglrx_dri.so` at 0x787614 stores one header that covers this register and `RB3D_BLENDCNTL` (count 2, 0x11381); the word for 0x4e08 is loaded from the context at +291032, so the site gives no value.
+  Software expectation: `__R300LoadContext` in `fglrx_dri.so` at 0x787614 stores one header that covers this register and `RB3D_BLENDCNTL` (count 2, 0x11381); the word for 0x4e08 is loaded from the context at +291032, so the site gives no value.
   Inferred.
 - **0x4e0c** `RB3D_COLOR_CHANNEL_MASK` (R3xx p. 14; Linux `r300_reg.h` `R300_RB3D_COLORMASK`): one write enable per channel, blue in bit 0, green bit 1, red bit 2 and alpha bit 3, all defaulting to 1. With every channel of the current format off, the colour buffer discards every quad. Established.
 - **0x4e10** `RB3D_CONSTANT_COLOR` register (R3xx p. 15; `r300_reg.h` `R300_RB3D_BLEND_COLOR`): the constant colour the blender uses, one byte each: blue 7:0, green 15:8, red 23:16 and alpha 31:24.
-  Observed: `__R300LoadContext` in `fglrx_dri.so` at 0x78762c stores header 0x1384 and then a context word at +291036; `__R300UpdateHWState` at 0x781b20 does the same. Inferred.
+  Software expectation: `__R300LoadContext` in `fglrx_dri.so` at 0x78762c stores header 0x1384 and then a context word at +291036; `__R300UpdateHWState` at 0x781b20 does the same. Inferred.
 - **0x4e14** `RB3D_COLOR_CLEAR_VALUE` (R3xx p. 15; `r300_reg.h` none): the clear colour written when the colour mask is 00, in the same byte layout as the constant colour (blue 7:0 through alpha 31:24). Linux v6.6 names no register at this offset.
-  Observed: `__R300ClearCMask` in `fglrx_dri.so` at 0x760494 stores header 0x1385 and then a context word at +291040, so the site gives no value. Inferred.
+  Software expectation: `__R300ClearCMask` in `fglrx_dri.so` at 0x760494 stores header 0x1385 and then a context word at +291040, so the site gives no value. Inferred.
 - **0x4e18** `RB3D_ROPCNTL` (R3xx p. 16; `r300_reg.h` none): `ROP_ENABLE` is bit 2, and with it clear the ROP is forced to code 0xC.
   `ROP` in bits 11:8 is the GDI ROP2 code, which is replicated into two nibbles to form the ROP3 code.
-  Observed: `fglrx_dri.so` builds header 0x1386 at 0x76faa4 and reads the word behind it from the context block at +291148, so the driver chooses the ROP code at run time. Inferred.
+  Software expectation: `fglrx_dri.so` builds header 0x1386 at 0x76faa4 and reads the word behind it from the context block at +291148, so the driver chooses the ROP code at run time. Inferred.
 - **0x4e1c** `RB3D_CLRCMP_FLIPE` (R3xx p. 13; `r300_reg.h` none): the flipped colour-compare value, all 32 bits, kept apart from the 2D register. The inventory's scan of packet headers in the driver images finds no write to it. Inferred.
 - **0x4e20** `RB3D_CLRCMP_CLR` (R3xx p. 12; `r300_reg.h` none): the colour-compare colour, all 32 bits, kept apart from the 2D register. The inventory's scan of packet headers in the driver images finds no write to it. Inferred.
 - **0x4e24** `RB3D_CLRCMP_MSK` (R3xx p. 13; `r300_reg.h` none): the colour-compare mask, all 32 bits, kept apart from the 2D register. The inventory's scan of packet headers in the driver images finds no write to it. Inferred.
 - **0x4e28** `RB3D_COLOROFFSET[0-3]` (R3xx p. 13; `r300_reg.h` `R300_RB3D_COLOROFFSET0`): base address of each of four multibuffer targets, bits 31:5, 256-bit aligned. The cache must be empty before a change. Established.
 - **0x4e38** `RB3D_COLORPITCH[0-3]` register (R3xx p. 13; `r300_reg.h` `R300_RB3D_COLORPITCH0`):
   `COLORPITCH` bits 13:1 in units of two pixels, `COLORTILE` bit 16 for macro tiling, `COLORMICROTILE` bits 18:17, `COLORENDIAN` bits 20:19 and `COLORFORMAT` bits 24:21 (default 6, ARGB8888). v6.6 puts the pitch mask at bits 12:3, the endian field at bit 18 and the format field at bit 22, and its own comments mark those names provisional.
-  Observed: `__R300HWBlt_SetupPitchAndOffset` in `fglrx_dri.so` at 0x76e3c8 stores header 0x138e and then a word built from the routine's arguments, so no constant is read. The four-register packet header at 0x82331c in `__R300DrawPixelsBlt` also covers this offset.
+  Software expectation: `__R300HWBlt_SetupPitchAndOffset` in `fglrx_dri.so` at 0x76e3c8 stores header 0x138e and then a word built from the routine's arguments, so no constant is read. The four-register packet header at 0x82331c in `__R300DrawPixelsBlt` also covers this offset.
   Targets 1 to 3 at 0x4e3c, 0x4e40 and 0x4e44 have the same fields.
-  Observed: `__R300HWBlt_SetupPitchAndOffset` stores headers 0x138f, 0x1390 and 0x1391 at 0x76e3bc, 0x76e3d4 and 0x76e3ec, each followed by a word built from the arguments. v6.6 names them `R300_RB3D_COLORPITCH1` to `R300_RB3D_COLORPITCH3` and marks those names provisional too.
+  Software expectation: `__R300HWBlt_SetupPitchAndOffset` stores headers 0x138f, 0x1390 and 0x1391 at 0x76e3bc, 0x76e3d4 and 0x76e3ec, each followed by a word built from the arguments. v6.6 names them `R300_RB3D_COLORPITCH1` to `R300_RB3D_COLORPITCH3` and marks those names provisional too.
   The packet at 0x82331c covers them as well. Inferred.
 - **0x4e4c** `RB3D_DSTCACHE_CTLSTAT` register (R3xx p. 15; `r300_reg.h` none):
   `DC_FLUSH` in bits 1:0 writes dirty 3D data out (2 or 3), `DC_FREE` in bits 3:2 invalidates the 3D tags (2 or 3), and `DC_FINISH` bit 4 sends a finish signal to the command processor. v6.6 has a comment that the register is set to 0x0a before 3D operations and to 0x02 afterwards.
-  Observed: `CopyToSystem` in `fglrx_dri.so` at 0x86e410 stores header 0x1393 and then 3 at 0x86e450 (flush only); `__R300FlushCaches` at 0x8bd544 stores 2 at 0x8bd54c; `__R300ReadPixels_UseLockUpload` at 0x82716c and `__R300ClearCMask` at 0x760484 store 0x0a.
+  Software expectation: `CopyToSystem` in `fglrx_dri.so` at 0x86e410 stores header 0x1393 and then 3 at 0x86e450 (flush only); `__R300FlushCaches` at 0x8bd544 stores 2 at 0x8bd54c; `__R300ReadPixels_UseLockUpload` at 0x82716c and `__R300ClearCMask` at 0x760484 store 0x0a.
   Established.
 - **0x4e50** `RB3D_DITHER_CTL` register (R3xx p. 15; `r300_reg.h` none):
   `DITHER_MODE` in bits 1:0 picks truncate (0), round (1) or lookup-table dither (2) for colour, and `ALPHA_DITHER_MODE` in bits 3:2 uses the same codes for alpha.
-  Observed: `fglrx_dri.so` builds header 0x1394 at 0x786fa0 and reads the dither word behind it from the context block at +291140, so the driver chooses the mode at run time. Inferred.
+  Software expectation: `fglrx_dri.so` builds header 0x1394 at 0x786fa0 and reads the dither word behind it from the context block at +291140, so the driver chooses the mode at run time. Inferred.
 - **0x4e80** `RB3D_AARESOLVE_OFFSET` (R3xx p. 5; `r300_reg.h` `R300_RB3D_AARESOLVE_OFFSET`): the resolve destination address, bits 31:5, 256-bit aligned. Established.
 - **0x4e84** `RB3D_AARESOLVE_PITCH` (R3xx p. 5; `r300_reg.h` `R300_RB3D_AARESOLVE_PITCH`): the resolve destination pitch in bits 13:1, in units of two pixels, with its tiling control. Established.
 - **0x4e88** `RB3D_AARESOLVE_CTL` register (R3xx p. 5; `r300_reg.h` `R300_RB3D_AARESOLVE_CTL`):
   `AARESOLVE_MODE` bit 0 sets resolve (1) or normal (0) operation, and `AARESOLVE_GAMMA` bit 1 picks a 1.0 or 2.2 gamma for the samples before and after filtering. v6.6 names the register only.
-  Observed: `__R300LoadContext` in `fglrx_dri.so` at 0x787190 stores header 0x13a2 and then a context word at +294000; `__R300ResolveMultisampledColorBuffer` at 0x762000 stores the same header with a computed word. No constant is read. Inferred.
+  Software expectation: `__R300LoadContext` in `fglrx_dri.so` at 0x787190 stores header 0x13a2 and then a context word at +294000; `__R300ResolveMultisampledColorBuffer` at 0x762000 stores the same header with a computed word. No constant is read. Inferred.
 
 ### Fog and fragment-stage fog (FG)
 
 - **0x4bc0** `FG_FOG_BLEND` register (R3xx p. 18; Linux `r300_reg.h` `R300_RE_FOG_STATE`):
   `ENABLE` is bit 0 (0 passes the input colour through), and `FN` in bits 2:1 picks linear (0), exponential (1), exponential squared (2) or the constant fog factor (3).
   The `R300_FOG_MODE_*` values in v6.6 match.
-  Observed: `__R300DrawPixelsBlt` in `fglrx_dri.so` at 0x822e04 stores header 0x12f0 and then the constant 0x7 at 0x822e0c, which is ENABLE on with FN 3; the next header writes `FG_FOG_FACTOR`. Established.
+  Software expectation: `__R300DrawPixelsBlt` in `fglrx_dri.so` at 0x822e04 stores header 0x12f0 and then the constant 0x7 at 0x822e0c, which is ENABLE on with FN 3; the next header writes `FG_FOG_FACTOR`. Established.
 - **0x4bc4** `FG_FOG_FACTOR` (R3xx p. 18; `r300_reg.h` none): the constant fog factor, `FACTOR` in bits 9:0 as a (0.9) fixed-point value.
-  Linux v6.6 names no register at this offset. Observed: `__R300DrawPixelsBlt` in `fglrx_dri.so` at 0x822e18 stores header 0x12f1, then the converted fog factor masked with 0x3ff at 0x822e20, which matches the ten-bit field. Established.
+  Linux v6.6 names no register at this offset. Software expectation: `__R300DrawPixelsBlt` in `fglrx_dri.so` at 0x822e18 stores header 0x12f1, then the converted fog factor masked with 0x3ff at 0x822e20, which matches the ten-bit field. Established.
 - **0x4bc8** `FG_FOG_COLOR_R` (R3xx p. 18; Linux `r300_reg.h` `R300_FOG_COLOR_R`): the red component of the fog colour, bits 9:0, (0.9) fixed point. Established.
 - **0x4bcc** `FG_FOG_COLOR_G` (R3xx p. 18; Linux `r300_reg.h` `R300_FOG_COLOR_G`): the green component of the fog colour, bits 9:0, (0.9) fixed point. Established.
 - **0x4bd0** `FG_FOG_COLOR_B` (R3xx p. 18; Linux `r300_reg.h` `R300_FOG_COLOR_B`): the blue component of the fog colour, bits 9:0, (0.9) fixed point. Established.
 - **0x4bd4** `FG_ALPHA_FUNC` register (R3xx p. 17; Linux `r300_reg.h` `R300_PP_ALPHA_TEST`):
   `AF_VAL` bits 7:0 is the reference, `AF_FUNC` bits 10:8 the comparison (0 never, 1 less, 2 equal, 3 less or equal, 4 greater, 5 not equal, 6 greater or equal, 7 always), `AF_EN` bit 11 enables the test, `AM_EN` bit 16 enables alpha-to-mask, `AM_CFG` bit 17 picks 2/4 or 3/6 subsamples, and `DITH_EN` bit 20 enables RGB dithering. v6.6 uses the same comparison codes.
-  Observed: `__R300CompleteOverrideRendering` in `fglrx_dri.so` at 0x76fa74 stores header 0x12f5 and then a word from the context block at +290976, so the site shows no field values. Inferred.
+  Software expectation: `__R300CompleteOverrideRendering` in `fglrx_dri.so` at 0x76fa74 stores header 0x12f5 and then a word from the context block at +290976, so the site shows no field values. Inferred.
 - **0x4bd8** `FG_DEPTH_SRC` (R3xx p. 17; `r300_reg.h` none): `DEPTH_SRC` bit 0 picks where depth comes from, the scan converter's plane equation (0) or the shader's four discrete values (1).
   Linux v6.6 names no register at this offset.
-  Observed: `__R300DPSetOverrideRendering` in `fglrx_dri.so` at 0x820b34 stores header 0x12f6 and the constant 1 at 0x820b38; `__R300FastDPSetOverrideRendering` at 0x8235d0 and `__R300NoGCSetOverrideRendering` at 0x76d6b8 store 0. Established.
+  Software expectation: `__R300DPSetOverrideRendering` in `fglrx_dri.so` at 0x820b34 stores header 0x12f6 and the constant 1 at 0x820b38; `__R300FastDPSetOverrideRendering` at 0x8235d0 and `__R300NoGCSetOverrideRendering` at 0x76d6b8 store 0. Established.
 
 ### Geometry assembly (GA)
 
@@ -1813,12 +1813,12 @@ a board.
 ### Rasterizer (RS)
 
 - **0x4300** `RS_COUNT` (R3xx p. 32; Linux `r300_reg.h` `R300_RS_CNTL_0`): input-packet layout: texture-address count, colour count, w presence and position, and the high-resolution enable.
-  Observed: `__R300LoadCachedPSProgToHwRegs` (read in full) stores header 0x000110c0 at 0x6f9808 (two words, so a run starting at 0x4300), then two words from the program record. The data is a record value, not a literal. Established.
-- **0x4304** `RS_INST_COUNT` (R3xx p. 33; Linux `r300_reg.h` `R300_RS_CNTL_1`): instruction count, w enable and texture offset. Observed: the second word of the same two-word packet at 0x6f9808, stored at 0x6f9834. The value comes from the program record. Established.
+  Software expectation: `__R300LoadCachedPSProgToHwRegs` (read in full) stores header 0x000110c0 at 0x6f9808 (two words, so a run starting at 0x4300), then two words from the program record. The data is a record value, not a literal. Established.
+- **0x4304** `RS_INST_COUNT` (R3xx p. 33; Linux `r300_reg.h` `R300_RS_CNTL_1`): instruction count, w enable and texture offset. Software expectation: the second word of the same two-word packet at 0x6f9808, stored at 0x6f9834. The value comes from the program record. Established.
 - **0x4310** `RS_IP_[0-7]` (R3xx p. 33; Linux `r300_reg.h` `R300_RS_INTERP_0`): one interpolation entry per texture address and colour.
-  Observed: `__R300LoadCachedPSProgToHwRegs` stores header 0x000710c4 at 0x6f98dc, which is eight words from 0x4310 to 0x432c, filled from program-record words. Established.
+  Software expectation: `__R300LoadCachedPSProgToHwRegs` stores header 0x000710c4 at 0x6f98dc, which is eight words from 0x4310 to 0x432c, filled from program-record words. Established.
 - **0x4330** `RS_INST_[0-15]` register (R3xx p. 32; Linux `r300_reg.h` `R300_RS_ROUTE_0`): one routing instruction per row.
-  Observed: `__R300LoadCachedPSProgToHwRegs` builds the header from the record's instruction count (count minus one in bits 31:16, index 0x10cc) at 0x6f9828, then copies that many words in a loop. The words come from the record. Established.
+  Software expectation: `__R300LoadCachedPSProgToHwRegs` builds the header from the record's instruction count (count minus one in bits 31:16, index 0x10cc) at 0x6f9828, then copies that many words in a loop. The words come from the record. Established.
 
 ### Scan converter and clipping (SC)
 
@@ -1856,21 +1856,21 @@ a board.
 
 - **0x4100** `TX_INVALTAGS` (R3xx p. 56; `r300_reg.h` `R300_TX_INVALTAGS`): writing this register invalidates the texture cache tags. Its only field is `RESERVED` in bits 31:0, so the value written does not matter. Established.
 - **0x4104** `TX_ENABLE` (R3xx p. 48; `r300_reg.h` `R300_TX_ENABLE`): one enable bit per texture map, bit 0 for map 0 through bit 15 for map 15.
-  Observed: `__R300DPSetupShaderBasic` stores a type-0 header for index 0x1041 (one word) at 0x821d30 and the literal 1 right after it at 0x821d3c, which enables map 0. Only the window around that store was read, not the whole routine. Inferred.
+  Software expectation: `__R300DPSetupShaderBasic` stores a type-0 header for index 0x1041 (one word) at 0x821d30 and the literal 1 right after it at 0x821d3c, which enables map 0. Only the window around that store was read, not the whole routine. Inferred.
 - **0x4400** `TX_FILTER0_[0-15]` (R3xx p. 50; Linux `r300_reg.h` `R300_TX_FILTER_0`): per-map sampling state.
-  Observed: `__R300SetupPixelMappingTextures` (read in full) writes units 1 to 4 at headers 0x1101 to 0x1104 (0x4404 to 0x4410), with data words 0x10000a90, 0x20000a90, 0x30000a90 and 0x40000a90.
+  Software expectation: `__R300SetupPixelMappingTextures` (read in full) writes units 1 to 4 at headers 0x1101 to 0x1104 (0x4404 to 0x4410), with data words 0x10000a90, 0x20000a90, 0x30000a90 and 0x40000a90.
   The top nibble is the unit number, which matches the logical id field at bits 31:28. The rest decodes to: S wrap (0), T and R clamp to last texel (2), magnify and minify point (1), no mip filter. The guide's field table reads the same way. Established.
 - **0x4440** `TX_FILTER1_[0-15]` (R3xx p. 51; `r300_reg.h` `R300_TX_FILTER1_0`): chroma-key mode, the bilinear rounding bit, the signed LOD bias and the MPEG coordinate truncation bit.
-  Observed: `__R300SetupPixelMappingTextures` writes zero to units 1 to 4 (headers 0x1111 to 0x1114, data at header plus 4). No chroma key, no LOD bias, no truncation. Established.
+  Software expectation: `__R300SetupPixelMappingTextures` writes zero to units 1 to 4 (headers 0x1111 to 0x1114, data at header plus 4). No chroma key, no LOD bias, no truncation. Established.
 - **0x4480** `TX_FORMAT0_[0-15]` (R3xx p. 52; Linux `r300_reg.h` `R300_TX_SIZE_0`): the map's size fields.
-  Observed: `__R300SetupPixelMappingTextures` writes units 1 to 4 (headers 0x1121 to 0x1124). Each data word is the record's first dimension minus one in bits 10:0, with bit 11 set. The result is ANDed with 0x3c3fffff, which clears the depth, projection and pitch bits and leaves the mip count at zero. So the height field is 1 (height 2) and the map has one level. Established.
+  Software expectation: `__R300SetupPixelMappingTextures` writes units 1 to 4 (headers 0x1121 to 0x1124). Each data word is the record's first dimension minus one in bits 10:0, with bit 11 set. The result is ANDed with 0x3c3fffff, which clears the depth, projection and pitch bits and leaves the mip count at zero. So the height field is 1 (height 2) and the map has one level. Established.
 - **0x44c0** `TX_FORMAT1_[0-15]` register (R3xx p. 52; Linux `r300_reg.h` `R300_TX_FORMAT_0`): texel format and component swizzle.
-  Observed: `__R300SetupPixelMappingTextures` writes units 1 to 4 (headers 0x1131, 0x1132, 0x1133, 0x1134).
+  Software expectation: `__R300SetupPixelMappingTextures` writes units 1 to 4 (headers 0x1131, 0x1132, 0x1133, 0x1134).
   The literal data words are 0x0012081b, 0x0010481b, 0x0002481b and 0x0012401b.
   Each has texel format 27 in bits 4:0. The guide lists 27 as TX_FMT_32f, and v6.6 Linux names 0x1b R300_TX_FORMAT_FL_I32. The swizzle and sign fields differ between units. Established.
-- **0x4500** `TX_FORMAT2_[0-15]` (R3xx p. 56; Linux `r300_reg.h` `R300_TX_PITCH_0`): the pitch in bits 13:0, used in place of the width when the pitch-enable bit is set. Observed: none. The mmio inventory lists no packet site at 0x4500 in any routine, so the driver's use of this offset is not seen here. Inferred.
+- **0x4500** `TX_FORMAT2_[0-15]` (R3xx p. 56; Linux `r300_reg.h` `R300_TX_PITCH_0`): the pitch in bits 13:0, used in place of the width when the pitch-enable bit is set. Software expectation: none. The mmio inventory lists no packet site at 0x4500 in any routine, so the driver's use of this offset is not seen here. Inferred.
 - **0x4540** `TX_OFFSET_[0-15]` (R3xx p. 56; `r300_reg.h` `R300_TX_OFFSET_0`): endian swap, macro and micro tile bits, and the base address of the map.
-  Observed: `__R300SetupPixelMappingTextures` writes units 1 to 4 (headers 0x1151, 0x1152, 0x1153, 0x1154).
+  Software expectation: `__R300SetupPixelMappingTextures` writes units 1 to 4 (headers 0x1151, 0x1152, 0x1153, 0x1154).
   Each data word is a base address computed from a record field and a size-scaled term. The tile and endian bits in the low five bits were not traced. The role of the register as a map base address agrees. Established.
 - **0x4580** `TX_CHROMA_KEY_[0-15]` (R3xx p. 48; `r300_reg.h` `R300_TX_CHROMA_KEY_0`): the colour the chroma key compares against, in the map's own texel format, 32 bits. Established.
 - **0x45c0** `TX_BORDER_COLOR_[0-15]` (R3xx p. 48; `r300_reg.h` `R300_TX_BORDER_COLOR_0`): the border colour for clamped samples, 32 bits in the map's texel format. Established.
@@ -1886,13 +1886,13 @@ floats of a matrix record (headers 0x1308 to 0x1314). The words of this program 
 addresses the entries below give. The program's purpose as a pixel-transfer matrix is inferred from the opcodes, the write masks and the loads.
 
 - **0x4600** `US_CONFIG` (R3xx p. 66; Linux `r300_reg.h` `R300_PFS_CNTL_0`): valid indirection levels in bits 2:0 and the first-texture flag in bit 3.
-  Observed: `__R300LoadCachedPSProgToHwRegs` stores a three-word packet with header 0x20001180 at 0x6f94b8, covering 0x4600 to 0x4608. The first data word is the record's value with only its low four bits kept (ANDed with 0xf at 0x6f93a4 before it is stored back). Those four bits are the two fields the guide names. `__R300DPSetupShaderBasic` also writes the literal 8 after header 0x1180 (from the window read), which sets the first-texture flag with zero levels. Established.
-- **0x4604** `US_PIXSIZE` (R3xx p. 68; Linux `r300_reg.h` `R300_PFS_CNTL_1`): size of the pixel stack frame. Observed: the second word of the packet at 0x6f94b8 (index 0x1181), filled from a record word that is not masked. The bit width was not checked. Established.
-- **0x4608** `US_CODE_OFFSET` (R3xx p. 66; Linux `r300_reg.h` `R300_PFS_CNTL_2`): ALU and texture code offsets and sizes. Observed: the third word of the same packet, index 0x1182, filled from a record word. The field widths were not checked. Established.
+  Software expectation: `__R300LoadCachedPSProgToHwRegs` stores a three-word packet with header 0x20001180 at 0x6f94b8, covering 0x4600 to 0x4608. The first data word is the record's value with only its low four bits kept (ANDed with 0xf at 0x6f93a4 before it is stored back). Those four bits are the two fields the guide names. `__R300DPSetupShaderBasic` also writes the literal 8 after header 0x1180 (from the window read), which sets the first-texture flag with zero levels. Established.
+- **0x4604** `US_PIXSIZE` (R3xx p. 68; Linux `r300_reg.h` `R300_PFS_CNTL_1`): size of the pixel stack frame. Software expectation: the second word of the packet at 0x6f94b8 (index 0x1181), filled from a record word that is not masked. The bit width was not checked. Established.
+- **0x4608** `US_CODE_OFFSET` (R3xx p. 66; Linux `r300_reg.h` `R300_PFS_CNTL_2`): ALU and texture code offsets and sizes. Software expectation: the third word of the same packet, index 0x1182, filled from a record word. The field widths were not checked. Established.
 - **0x4610** `US_CODE_ADDR_[0-3]` register (R3xx p. 66; Linux `r300_reg.h` `R300_PFS_NODE_0`): one entry per indirection level.
-  Observed: `__R300LoadCachedPSProgToHwRegs` stores header 0x30001184 at 0x6f94e4, four words from 0x4610 to 0x461c, filled from record words. Established.
+  Software expectation: `__R300LoadCachedPSProgToHwRegs` stores header 0x30001184 at 0x6f94e4, four words from 0x4610 to 0x461c, filled from record words. Established.
 - **0x4620** `US_TEX_INST_[0-31]` register (R3xx p. 68; Linux `r300_reg.h` `R300_PFS_TEXI_0`): one texture instruction per row.
-  Observed: `__R300DPSetupShaderBasic` stores header 0x1188 at 0x821d48 with the literal 0x00008000 after it, which sets the operation field to 1 and the other fields to zero. Only the window around that store was read. Inferred.
+  Software expectation: `__R300DPSetupShaderBasic` stores header 0x1188 at 0x821d48 with the literal 0x00008000 after it, which sets the operation field to 1 and the other fields to zero. Only the window around that store was read. Inferred.
 - **0x462c** `US_TEX_INST_[0-31]` entry 3 (R3xx p. 68): the load that fills stack slot 3 from texture unit 3.
   `__R300DPSetupShaderMapped1_4` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x118b at 0x8214a4
   and the constant 0x98c0 at 0x821428. The fields of 0x4620 give instruction 1 (load), texture id 3, destination slot 3
@@ -1906,12 +1906,12 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   In the same builder the header 0x118c goes into the buffer at 0x821410 and the constant 0xa100 at 0x8214b0; the
   `dli` that makes the constant is at 0x8213d4. The word is again a load with source slot 0, so all five loads share
   one source slot and differ only in texture and destination numbers. Inferred.
-- **0x46a4** `US_OUT_FMT_[0-3]` (R3xx p. 67; `r300_reg.h` none): output format and component selects for up to four targets. Observed: `__R300DPPixelShaderOp` builds a header from 0x11a9 ORed with a register the window does not trace, at 0x822b4c. The data word that follows was not traced.
+- **0x46a4** `US_OUT_FMT_[0-3]` (R3xx p. 67; `r300_reg.h` none): output format and component selects for up to four targets. Software expectation: `__R300DPPixelShaderOp` builds a header from 0x11a9 ORed with a register the window does not trace, at 0x822b4c. The data word that follows was not traced.
   No v6.6 Linux name was found at this offset. Inferred.
-- **0x46b4** `US_W_FMT` (R3xx p. 69; `r300_reg.h` none): depth output format and source. Observed: `__R300LoadCachedPSProgToHwRegs` stores header 0x11ad at 0x6f94d0 with one data word from the record, stored at 0x6f94ec after the header.
+- **0x46b4** `US_W_FMT` (R3xx p. 69; `r300_reg.h` none): depth output format and source. Software expectation: `__R300LoadCachedPSProgToHwRegs` stores header 0x11ad at 0x6f94d0 with one data word from the record, stored at 0x6f94ec after the header.
   No v6.6 Linux name was found. Established.
 - **0x46c0** `US_ALU_RGB_ADDR_[0-63]` (R3xx p. 61; Linux `r300_reg.h` `R300_PFS_INSTR1_0`): colour ALU operand and destination addresses.
-  Observed: `__R300DPSetupShaderBasic` writes header 0x11b0 into the per-shader state records (around 0x821ed8 and 0x821b9c). The data words were not traced. Inferred.
+  Software expectation: `__R300DPSetupShaderBasic` writes header 0x11b0 into the per-shader state records (around 0x821ed8 and 0x821b9c). The data words were not traced. Inferred.
 - **0x46c4** `US_ALU_RGB_ADDR_[0-63]` entry 1 (R3xx p. 61): operand and destination addresses of the first dot product.
   `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x11b1 at 0x821ecc and the word 0x00861880
   at 0x821f24 on its fixed-program path. The fields are source 0 slot 0, source 1 constant 2, source 2 constant 1,
@@ -1930,7 +1930,7 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   Source 1 is constant 5 and the destination is slot 1, but the colour write mask is 0, so no colour channel is written
   and the instruction's result reaches slot 1 through the alpha half. Inferred.
 - **0x47c0** `US_ALU_ALPHA_ADDR_[0-63]` (R3xx p. 58; Linux `r300_reg.h` `R300_PFS_INSTR3_0`): alpha ALU operand and destination addresses.
-  Observed: `__R300DPSetupShaderBasic` writes header 0x11f0 in the same state records. The data words were not traced. Inferred.
+  Software expectation: `__R300DPSetupShaderBasic` writes header 0x11f0 in the same state records. The data words were not traced. Inferred.
 - **0x47c4** `US_ALU_ALPHA_ADDR_[0-63]` entry 1 (R3xx p. 58): the alpha half's addresses for the first dot product.
   In `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) header 0x11f1 is stored at 0x821ebc
   and the word 0x00061880 at 0x821f0c. The address fields repeat the colour half (slot 0, constants 2 and 1,
@@ -1946,7 +1946,7 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5) stores header 0x11f4 at 0x82212c and the word 0x00861940 at 0x822158.
   Source 1 is constant 5, and bit 23 is set, so the fourth dot product's alpha-half result is stored in slot 1. Inferred.
 - **0x48c0** `US_ALU_RGB_INST_[0-63]` register (R3xx p. 62; Linux `r300_reg.h` `R300_PFS_INSTR0_0`): colour ALU operation and operand selects.
-  Observed: `__R300DPSetupShaderBasic` writes header 0x1230 in the same state records. The data words were not traced. Inferred.
+  Software expectation: `__R300DPSetupShaderBasic` writes header 0x1230 in the same state records. The data words were not traced. Inferred.
 - **0x48c4** `US_ALU_RGB_INST_[0-63]` entry 1 (R3xx p. 62): the colour word of the first dot product.
   The packet for it comes from `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5): header 0x1231 at 0x821ed4,
   data word 0x01020200 at 0x821f30. The word of the setup instruction before it is 0x00020200. Only bit 24 differs, which moves the
@@ -1977,7 +1977,7 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   Stores at 0x822138 (header) and 0x822164 (word) in `__R300DPSetupShaderBasic` (`fglrx_dri.so`, sha256 f455f9d5). Only this copy
   has a matching address word with the alpha write bit set, so its dot product becomes the alpha channel. Inferred.
 - **0x4c00** `US_ALU_CONST_R_[0-31]` register (R3xx p. 70; `r300_reg.h` `R300_PFS_PARAM_0_X`):
-  the red component of shader constant 0 in S16E7. Observed: `__R300LoadCachedPSProgToHwRegs` (read in full) builds headers 0x1300 plus four times the constant index, then writes four words per constant. The first word of each group, at offset 0, is the red value; this matches the stride of 16 bytes. Established.
+  the red component of shader constant 0 in S16E7. Software expectation: `__R300LoadCachedPSProgToHwRegs` (read in full) builds headers 0x1300 plus four times the constant index, then writes four words per constant. The first word of each group, at offset 0, is the red value; this matches the stride of 16 bytes. Established.
 - **0x4c04** `US_ALU_CONST_G_[0-31]` (R3xx p. 69; `r300_reg.h` `R300_PFS_PARAM_0_Y`): the green component, the second word of each four-word group in the same routine. Established.
 - **0x4c08** `US_ALU_CONST_B_[0-31]` (R3xx p. 69; `r300_reg.h` `R300_PFS_PARAM_0_Z`): the blue component, the third word of each group. Established.
 - **0x4c0c** `US_ALU_CONST_A_[0-31]` (R3xx p. 69; `r300_reg.h` `R300_PFS_PARAM_0_W`): the alpha component, the fourth word of each group. Established.
@@ -2008,32 +2008,32 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
 
 - **0x4f00** `ZB_CNTL` register (R3xx p. 93; `r300_reg.h` `R300_ZB_CNTL`):
   `STENCIL_ENABLE` bit 0, `Z_ENABLE` bit 1, `ZWRITEENABLE` bit 2, `ZSIGNED_COMPARE` bit 3 (signed Z compare for W-buffering) and `STENCIL_FRONT_BACK` bit 4.
-  Observed: `CopyToSystem` in `fglrx_dri.so` at 0x86e43c stores header 0x13c0 and then the constant 0x30000 at 0x86e478, which sets bits 16 and 17. The guide's table and v6.6 define bits 0 to 4 only. Inferred.
+  Software expectation: `CopyToSystem` in `fglrx_dri.so` at 0x86e43c stores header 0x13c0 and then the constant 0x30000 at 0x86e478, which sets bits 16 and 17. The guide's table and v6.6 define bits 0 to 4 only. Inferred.
 - **0x4f04** `ZB_ZSTENCILCNTL` register (R3xx p. 98; `r300_reg.h` `R300_ZB_ZSTENCILCNTL`):
   the Z function in `ZFUNC` bits 2:0 (0 never through 7 always), then for front faces `STENCILFUNC` in bits 5:3, `STENCILFAIL` 8:6, `STENCILZPASS` 11:9 and `STENCILZFAIL` 14:12, and the same four for back faces at 17:15, 20:18, 23:21 and 26:24. v6.6's `R300_ZS_NEVER` (0) and `R300_ZS_ALWAYS` (7) match.
-  Observed: `BltSrcToIntermediate` in `fglrx_dri.so` at 0x86bb28 stores header 0x13c1 and then 0 or 7 at 0x86bb3c, set on either side of the branch at 0x86bb18: Z function never or always. Established.
+  Software expectation: `BltSrcToIntermediate` in `fglrx_dri.so` at 0x86bb28 stores header 0x13c1 and then 0 or 7 at 0x86bb3c, set on either side of the branch at 0x86bb18: Z function never or always. Established.
 - **0x4f08** `ZB_STENCILREFMASK` (R3xx p. 96; `r300_reg.h` `R300_ZB_STENCILREFMASK`):
   `STENCILREF` bits 7:0 is the reference value, `STENCILMASK` bits 15:8 is ANDed with the reference and the stored value before the test, and `STENCILWRITEMASK` bits 23:16 masks stencil writes. v6.6 uses the same three fields.
-  Observed: `__R300CompleteOverrideRendering` in `fglrx_dri.so` at 0x76fa54 stores header 0x13c2 and then a context word at +291060; no constant is read. Inferred.
+  Software expectation: `__R300CompleteOverrideRendering` in `fglrx_dri.so` at 0x76fa54 stores header 0x13c2 and then a context word at +291060; no constant is read. Inferred.
 - **0x4f10** `ZB_FORMAT` register (R3xx p. 95; `r300_reg.h` `R300_ZB_FORMAT`):
   `DEPTHFORMAT` in bits 3:0 (0 is 16-bit integer Z, 1 is 16-bit 13E3 compressed, 2 is 24-bit integer Z with an 8-bit stencil in the low bits) and `INVERT` bit 4, which picks the leading-zero or leading-one count for 13E3.
-  Observed: `fglrx_dri.so` builds header 0x13c4 at 0x787674 and reads the format word behind it from the context block at +291064, so the depth format is chosen at run time. Inferred.
+  Software expectation: `fglrx_dri.so` builds header 0x13c4 at 0x787674 and reads the format word behind it from the context block at +291064, so the depth format is chosen at run time. Inferred.
 - **0x4f14** `ZB_ZTOP` (R3xx p. 99; `r300_reg.h` `R300_ZB_ZTOP`): bit 0 places the Z test either at the bottom of the pipe, after fog (0), or at the top of the pipe, after the scan unit (1). Established.
 - **0x4f18** `ZB_ZCACHE_CTLSTAT` register (R3xx p. 97; `r300_reg.h` `R300_ZB_ZCACHE_CTLSTAT`):
   `ZC_FLUSH` bit 0 writes dirty Z cache lines out and `ZC_FREE` bit 1 invalidates the tags; both clear themselves when the operation ends. Bit 31 is the busy status, which the guide marks unused.
-  Observed: `__R300ColorBltFuncOV` at 0x769664 stores 1; `__R300FlushCaches` at 0x8bd554 stores 1; `__R300FlushZStencilBuffer` at 0x771e74 and `__R300HWBltFunc` at 0x76ca4c store 3; `__R300LoadContext` at 0x786f28 stores 3 (the word at 0x786f1c).
+  Software expectation: `__R300ColorBltFuncOV` at 0x769664 stores 1; `__R300FlushCaches` at 0x8bd554 stores 1; `__R300FlushZStencilBuffer` at 0x771e74 and `__R300HWBltFunc` at 0x76ca4c store 3; `__R300LoadContext` at 0x786f28 stores 3 (the word at 0x786f1c).
   Value 1 is a flush and 3 is a flush and free, as the two bits describe. v6.6 defines the same two bits. Established.
 - **0x4f1c** `ZB_BW_CNTL` register (R3xx p. 92; `r300_reg.h` `R300_ZB_BW_CNTL`):
   `HIZ_ENABLE` bit 0, `HIZ_MIN` bit 1, `FAST_FILL` bit 2, `RD_COMP_ENABLE` bit 3 and `WR_COMP_ENABLE` bit 4 for compressed Z reads and writes, `ZB_CB_CLEAR` bit 5 and `FORCE_COMPRESSED_STENCIL_VALUE` bit 6.
   The guide and v6.6 disagree on `HIZ_MIN`: the guide reads 1 as minimum, and v6.6 reads 0 as minimum.
-  Observed: `__R300LoadContext` in `fglrx_dri.so` at 0x787694 stores header 0x13c7 and then a context word at +291068; `__R300FastZStencilClear` at 0x771524 stores the same context word. No constant is read. Inferred.
+  Software expectation: `__R300LoadContext` in `fglrx_dri.so` at 0x787694 stores header 0x13c7 and then a context word at +291068; `__R300FastZStencilClear` at 0x771524 stores the same context word. No constant is read. Inferred.
 - **0x4f20** `ZB_DEPTHOFFSET` (R3xx p. 94; `r300_reg.h` `R300_ZB_DEPTHOFFSET`): the base address of the Z buffer, bits 31:5, 2 KB aligned for macro tiles. Established.
 - **0x4f24** `ZB_DEPTHPITCH` register (R3xx p. 94; `r300_reg.h` `R300_ZB_DEPTHPITCH`):
   `DEPTHPITCH` bits 13:2 in units of four pixels, `DEPTHMACROTILE` bit 16, `DEPTHMICROTILE` bits 18:17 and `DEPTHENDIAN` bits 20:19. v6.6 uses the same pitch field, bits 13:2.
-  Observed: `__R300HWBlt_SetupPitchAndOffset` in `fglrx_dri.so` at 0x76e490 stores header 0x13c9 and then a word built from the routine's arguments; no constant is read. Inferred.
+  Software expectation: `__R300HWBlt_SetupPitchAndOffset` in `fglrx_dri.so` at 0x76e490 stores header 0x13c9 and then a word built from the routine's arguments; no constant is read. Inferred.
 - **0x4f28** `ZB_DEPTHCLEARVALUE` (R3xx p. 93; `r300_reg.h` `R300_ZB_DEPTHCLEARVALUE`): the 32-bit value cleared into any block whose Z mask is zero. Established.
 - **0x4f44** `ZB_HIZ_OFFSET` (R3xx p. 95; `r300_reg.h` `R300_ZB_HIZ_OFFSET`):
-  `HIZ_OFFSET` bits 16:2, a DWORD offset into the hierarchical Z RAM, aligned to four 4x4 blocks. Observed: `fglrx_dri.so` builds header 0x13d1 at 0x787424 and reads the offset word behind it from the context block at +291548, so the driver picks the offset at run time. Inferred.
+  `HIZ_OFFSET` bits 16:2, a DWORD offset into the hierarchical Z RAM, aligned to four 4x4 blocks. Software expectation: `fglrx_dri.so` builds header 0x13d1 at 0x787424 and reads the offset word behind it from the context block at +291548, so the driver picks the offset at run time. Inferred.
 - **0x4f48** `ZB_HIZ_WRINDEX` register (R3xx p. 96; `r300_reg.h` `R300_ZB_HIZ_WRINDEX`):
   `HIZ_WRINDEX` bits 16:2, a write index into the hierarchical Z RAM that advances by two DWORDs for each write to `ZB_HIZ_DWORD`, because both pipes receive the data. Linux v6.6 names the register only. No driver site in the inventory. Inferred.
 - **0x4f4c** `ZB_HIZ_DWORD` (R3xx p. 95; `r300_reg.h` `R300_ZB_HIZ_DWORD`): one DWORD of hierarchical Z data, an 8-bit value for each of four 4x4 blocks that form a 2x2 tile. Established.
@@ -2058,42 +2058,42 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
 - **0x2040** `VAP_PORT_IDX[0-15]` (R3xx p. 75; Mesa `r300_reg.h` `R300_VAP_PORT_IDX0`): AMD's R3xx reference (page 75) lists a write-only index port, the first of sixteen dwords, each holding two 16-bit vertex indices (index 0 in bits 15:0, index 1 in 31:16). No driver routine stores a packet header for it. Inferred.
 - **0x2080** `VAP_CNTL` (R3xx p. 71; `r300_reg.h` `R300_VAP_CNTL`): AMD's R3xx reference (page 71) gives the vertex-slot count in bits 3:0, the controller count in 7:4, the FPU count in 11:8, the maximum vertex number in 21:18 (default 9) and the clip-space convention in bit 22.
   `r300_reg.h` gives the same shifts, and its bit 22 values agree (0 for OpenGL clip space, 1 for DirectX).
-  Observed: a PM4 header is stored in `ColorBlt3DFSAAFunc` and two unnamed routines (8 sites).
+  Software expectation: a PM4 header is stored in `ColorBlt3DFSAAFunc` and two unnamed routines (8 sites).
   Established. radeon_reg.h gives an R100 name, `RADEON_SE_VTX_FMT`, for the same offset; the R3xx name is used here.
 - **0x2084** `VAP_VF_CNTL` (R3xx p. 81; `r300_reg.h` `R300_VAP_VF_CNTL`): AMD's R3xx reference (page 81) gives the primitive type in bits 3:0 (0 none, 1 point list up to 15 polygon, with 7 the triangle type that carries a flags word), the primitive walk in bits 5:4 (0 state-based, 1 indices, 2 vertex list, 3 embedded vertex data), and bit 11 as the index size, 32-bit when set. `r300_reg.h` agrees on the primitive, walk and bit 11 fields.
   The two disagree at bit 10: AMD gives bits 10:6 to a reserved field, and `r300_reg.h` names bit 10 `PROG_STREAM_ENA`.
-  Observed: a PM4 header is stored by the TCL draw routines (254 sites, for example `__R300TCLDrawArrayInsertGeneralTIMMO` and `__R300TCLDrawArraysV3DN3F`). Established for the register; the bit 10 name is not settled.
+  Software expectation: a PM4 header is stored by the TCL draw routines (254 sites, for example `__R300TCLDrawArrayInsertGeneralTIMMO` and `__R300TCLDrawArraysV3DN3F`). Established for the register; the bit 10 name is not settled.
 - **0x2090** `VAP_OUT_VTX_FMT_0` (R3xx p. 73; `r300_reg.h` `R300_VAP_OUTPUT_VTX_FMT_0`): which vertex attributes the VAP outputs: the position in bit 0, colours 0 to 3 in bits 1 to 4, and the point size in bit 16. Established.
 - **0x2094** `VAP_OUT_VTX_FMT_1` (R3xx p. 73; `r300_reg.h` `R300_VAP_OUTPUT_VTX_FMT_1`): AMD's R3xx reference (page 73) gives a 3-bit component count for each of the eight texture coordinate sets, from bits 2:0 for set 0 to 23:21 for set 7, with 0 meaning not present and 1 to 4 the component count.
   `r300_reg.h` gives the same shifts (0, 3 and so on up to 21) and the same values.
-  Observed: a PM4 header is stored by the override-rendering and LoadContext routines (26 sites, for example `__R300CompleteOverrideRendering` and `__R300LoadContext`).
+  Software expectation: a PM4 header is stored by the override-rendering and LoadContext routines (26 sites, for example `__R300CompleteOverrideRendering` and `__R300LoadContext`).
   Established.
 - **0x20b0** `VAP_VTE_CNTL` register (R3xx p. 83; Mesa `r300_reg.h` `R300_VAP_VTE_CNTL`):
   AMD's R3xx reference (page 83) gives the six viewport scale and offset enables at bits 0 to 5 (one per X, Y and Z component), and four format and mode bits: X and Y already divided by W0 (bit 8), Z already divided (bit 9), W0 not the reciprocal (bit 10), and serial viewport processing (bit 11). `r300_reg.h` gives the same bits.
-  Observed: a PM4 header is stored by the override-rendering routines and `ColorBlt3DFSAAFunc` (32 sites). Established.
+  Software expectation: a PM4 header is stored by the override-rendering routines and `ColorBlt3DFSAAFunc` (32 sites). Established.
 - **0x20b4** `VAP_VTX_SIZE` (R3xx p. 85; Mesa `r300_reg.h` `R300_VAP_VTX_SIZE`): AMD's R3xx reference (page 85) gives the dword count per vertex in bits 6:0, used only when the primitive walk is embedded vertex data.
-  Observed: a PM4 header is stored by the override-rendering and LoadContext routines (18 sites). Established.
+  Software expectation: a PM4 header is stored by the override-rendering and LoadContext routines (18 sites). Established.
 - **0x20b8** `VAP_PORT_DATA_IDX_128` (R3xx p. 75; `r300_reg.h` none): no public name in the tables read. AMD's R3xx reference (page 75) lists a write-only 128-bit data port for indexed primitives. No driver routine stores a packet header for it. Inferred.
 - **0x20c0** `VAP_VTX_NUM_ARRAYS` (R3xx p. 84; `r300_reg.h` none): no public name in the tables read. AMD's R3xx reference (page 84) gives the number of vertex arrays in bits 4:0, with a force-prefetch bit and a cache-invalidate bit. No driver routine stores a packet header for it. Inferred.
 - **0x20c4** `VAP_VTX_AOS_ATTR[01-1415]` (R3xx p. 84; `r300_reg.h` none): no public name in the tables read. AMD's R3xx reference (page 84) gives, for each pair of arrays in one dword, a count (bits 6:0 and 22:16) and a stride (bits 14:8 and 30:24), in dwords. No driver routine stores a packet header for it. Inferred.
 - **0x20c8** `VAP_VTX_AOS_ADDR[0-15]` (R3xx p. 83; `r300_reg.h` none): no public name in the tables read. AMD's R3xx reference (page 83) gives the base address of an array of structures in bits 31:2. No driver routine stores a packet header for it. Inferred.
 - **0x2134** `VAP_VF_MAX_VTX_INDX` (R3xx p. 82; Mesa `r300_reg.h` `R300_VAP_VF_MAX_VTX_INDX`): AMD's R3xx reference (page 82) gives the clamp value for vertex indices in bits 23:0, default 0xffffff.
-  Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
 - **0x2138** `VAP_VF_MIN_VTX_INDX` (R3xx p. 82; Mesa `r300_reg.h` `R300_VAP_VF_MIN_VTX_INDX`): AMD's R3xx reference (page 82) gives the lower clamp for vertex indices in bits 23:0, default 0.
-  Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
 - **0x2140** `VAP_CNTL_STATUS` (R3xx p. 72; `r300_reg.h` `R300_VAP_CNTL_STATUS`):
   `VC_SWAP` bits 1:0 is the endian swap (0 none, 1 16-bit, 2 32-bit, 3 half-dword), `PVS_BYPASS` bit 8 removes the TCL engine from the path, and the read-only busy flags are `PVS_BUSY` 11, `VS_BUSY` 24, `RCP_BUSY` 25, `VTE_BUSY` 26, `MIU_BUSY` 27, `VC_BUSY` 28, `VF_BUSY` 29, `REGPIPE_BUSY` 30 and `VAP_BUSY` 31.
   Established.
 - **0x2150** `VAP_PROG_STREAM_CNTL_[0-7]` (R3xx p. 75; Mesa `r300_reg.h` `R300_VAP_PROG_STREAM_CNTL_0`): AMD's R3xx reference (page 75) gives, for each stream element, a 4-bit data type in bits 3:0 (one to four floats, the packed byte and short forms, and the 10-bit and 11-bit vector forms), a skip count in 7:4 and a destination vector location in 12:8. `r300_reg.h` gives the same data-type shift and the first two type values.
-  Observed: a PM4 header is stored at 0x2150 by the override-rendering and resolve routines (16 sites), and at 0x2154 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the observed entry 1.
+  Software expectation: a PM4 header is stored at 0x2150 by the override-rendering and resolve routines (16 sites), and at 0x2154 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the entry 1 seen.
 - **0x2180** `VAP_VTX_STATE_CNTL` register (R3xx p. 85; Mesa `r300_reg.h` `R300_VAP_VTX_STATE_CNTL`):
   AMD's R3xx reference (page 85) gives a 2-bit assembly select for each colour, from bits 1:0 for colour 0 upward, with 0 for the vertex colour, 1 for user colour 0 and 2 for user colour 1. `r300_reg.h` gives the colour 0 shift and the same select values.
-  Observed: a PM4 header is stored by `__R300LoadContext`, `__R300ResolveMultisampledColorBuffer` and `__R300UpdateHWState` (6 sites).
+  Software expectation: a PM4 header is stored by `__R300LoadContext`, `__R300ResolveMultisampledColorBuffer` and `__R300UpdateHWState` (6 sites).
   Established.
 - **0x21dc** `VAP_PSC_SGN_NORM_CNTL` (R3xx p. 77; Mesa `r300_reg.h` `R300_VAP_PSC_SGN_NORM_CNTL`): AMD's R3xx reference (page 77) gives a 2-bit normalisation method for each signed stream element, from bits 1:0 for element 0 upward, with 0 for zero-based normalisation, 1 for zero clamped to minus one and 2 for no-zero. AMD lists elements 0 to 15, which fill bits 31:0. `r300_reg.h` has the same three method values and a macro that sets every 2-bit field from bit 0 to bit 30, which is the same sixteen fields.
-  Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300LoadContext` (2 sites). Established.
 - **0x21e0** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` (R3xx p. 76; Mesa `r300_reg.h` `R300_VAP_PROG_STREAM_CNTL_EXT_0`; Linux `R300_VAP_INPUT_ROUTE_1_0`): AMD's R3xx reference (page 76) gives, for each stream element, four 3-bit swizzle selects for x, y, z and w (choose a component, or floating zero or one) and a 4-bit write enable in 15:12, with the same fields for the second element of the pair in 31:16. Mesa's file has the same selects at shifts 0, 3, 6 and 9 and a write enable at shift 12, and the comment that the pattern is set to x, y, z, w in immediate mode. Linux's `r300_reg.h` carries the same comment and layout under the name `R300_VAP_INPUT_ROUTE_1_0` (0x21e4 is `R300_VAP_INPUT_ROUTE_1_1`, on up to 0x21fc).
-  Observed: a PM4 header is stored at 0x21e0 by the override-rendering routines (16 sites), and at 0x21e4 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the observed entry 1.
+  Software expectation: a PM4 header is stored at 0x21e0 by the override-rendering routines (16 sites), and at 0x21e4 (entry 1) by `__R300NoGCSetOverrideRendering` in `fglrx_dri64.so` (1 site). Established for entry 0 and the entry 1 seen.
 - **0x21e4** `VAP_PROG_STREAM_CNTL_EXT_[0-7]` entry 1 (R3xx p. 76): the swizzle word for the second pair of stream elements.
   `__R300NoGCSetOverrideRendering` (`fglrx_dri64.so`, sha256 f3342b45, at 0x7ba780) stores header 0x879 at 0x7ba93c
   and its data word at 0x7ba954, in the block that the flag bit 18 of the word at +24 of its second argument enables
@@ -2103,11 +2103,11 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
   The block's other store, to 0x2154 (header 0x855), carries 0x2702 or 0x2701: type 2 or 1, destination vector 7
   and the last-vector bit, which marks this pair as the end of the vertex stream. Inferred.
 - **0x2200** `VAP_PVS_VECTOR_INDX_REG` (R3xx p. 80; Mesa `r300_reg.h` `R300_VAP_PVS_VECTOR_INDX_REG`): AMD's R3xx reference (page 80) gives the octword offset in vector memory where the next write begins, in bits 10:0. `r300_reg.h` puts the shader code start at 0 and the constant start at 512 in the same index space.
-  Observed: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
 - **0x2204** `VAP_PVS_VECTOR_DATA_REG` (R3xx p. 80; `r300_reg.h` none): no public name in the tables read. AMD's R3xx reference (page 80) gives a 32-bit data word for vector memory, used for shader code and constant writes. No driver routine stores a packet header for it. Inferred.
 - **0x2208** `VAP_PVS_VECTOR_DATA_REG_128` (R3xx p. 80; `r300_reg.h` `R300_VAP_PVS_UPLOAD_DATA`): a write-only 128-bit datapath to vector memory for the same shader code and constant updates. Established.
 - **0x221c** `VAP_CLIP_CNTL` (R3xx p. 71; Mesa `r300_reg.h` `R300_VAP_CLIP_CNTL`): AMD's R3xx reference (page 71) gives six user clip plane enables in bits 5:0, a point-clip mode in 15:14, a clip-disable bit at 16, a cull-only bit at 17 and a boundary-edge highlight bit at 18.
-  Observed: a PM4 header is stored by the override-rendering routines and `__R300LoadContext` (24 sites).
+  Software expectation: a PM4 header is stored by the override-rendering routines and `__R300LoadContext` (24 sites).
   Established. radeon_reg.h gives an R100 material register name for the same offset; the R3xx name is used here.
 - **0x2220** `VAP_GB_VERT_CLIP_ADJ` (R3xx p. 73; Linux `r300_reg.h` `R300_VAP_CLIP_X_0`, a different name at this offset): the vertical guard-band clip adjust, a 32-bit float that should be 1.0 for no guard band. Established.
 - **0x2224** `VAP_GB_VERT_DISC_ADJ` (R3xx p. 73; Linux `r300_reg.h` `R300_VAP_CLIP_X_1`, a different name): the vertical guard-band discard adjust, a 32-bit float that should be 1.0 for no guard band. Established.
@@ -2115,9 +2115,9 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
 - **0x222c** `VAP_GB_HORZ_DISC_ADJ` (R3xx p. 73; `r300_reg.h` none): the horizontal guard-band discard adjust, a 32-bit float that should be 1.0 for no guard band. Established.
 - **0x2230** `VAP_PVS_FLOW_CNTL_ADDRS_[0-15]` (R3xx p. 78; Mesa `r300_reg.h` `R300_VAP_PVS_FLOW_CNTL_ADDRS_0`): AMD's R3xx reference (page 78) gives, for each flow-control entry, an active address in bits 7:0, a loop-count or jump-target field in 15:8 and a last-instruction field in 23:16. Mesa's file gives the same three shifts and a return-instruction field at 24, but defines only entry 0.
   Linux's `r300_reg.h` has no flow-control names: it calls 0x2230 `R300_VAP_CLIP_Y_1` in a block of clip registers that its own comment says was found by experiment alone, and AMD's guide places the guard-band registers at 0x2220 to 0x222c instead. The array bound comes from AMD's guide (page 78), which lists sixteen entries four bytes apart, 0x2230 to 0x226c; neither header gives it.
-  Observed: a PM4 header is stored at 0x2230 and at 0x2234 (entry 1) by `__R300SetCopyTexturePixelShaderNonIL` in `fglrx_dri64.so` (1 site each).
+  Software expectation: a PM4 header is stored at 0x2230 and at 0x2234 (entry 1) by `__R300SetCopyTexturePixelShaderNonIL` in `fglrx_dri64.so` (1 site each).
   Entries 14 and 15 (0x2268 and 0x226c) are stored in `fglrx_dri.so`: 0x2268 by `__deTriangleStrip2SL` and `__deTriangles2SL`, and 0x226c by two unnamed routines (8 sites each for the two offsets).
-  Established for the entries observed.
+  Established for the entries seen.
 - **0x2268** `VAP_PVS_FLOW_CNTL_ADDRS_[0-15]` entry 14 (R3xx p. 78): a cached one-word state update inside two draw loops.
   `__deTriangles2SL` (`fglrx_dri.so`, sha256 f455f9d5) loads header 0x89a at 0x9d5c08 and 0x9d6788, and
   `__deTriangleStrip2SL` at 0x9d71e4 and 0x9d7cf8, and each stores it with a cached word. Before the store the code tests bit 31 of an array
@@ -2135,144 +2135,144 @@ addresses the entries below give. The program's purpose as a pixel-transfer matr
 - **0x2284** `VAP_PVS_STATE_FLUSH_REG` (R3xx p. 80; `r300_reg.h` `R300_VAP_PVS_STATE_FLUSH_REG`): a write-only register whose write forces a flush of the vertex shader's state control for its code and constant memories. Established.
 - **0x2288** `VAP_PVS_VTX_TIMEOUT_REG` (R3xx p. 80; Mesa `r300_reg.h` `VAP_PVS_VTX_TIMEOUT_REG`): AMD's R3xx reference (page 80) gives a 32-bit core-clock count, default 0xffffffff, that bounds how long the input controller waits for the next vertex before it submits what it has.
   `r300_reg.h` gives two chip-specific values, 0x00750000 and 0x0000ffff, which AMD does not list.
-  Observed: a PM4 header is stored by `__R300LoadContext` (2 sites). Established for the register; the value the driver writes is not read.
+  Software expectation: a PM4 header is stored by `__R300LoadContext` (2 sites). Established for the register; the value the driver writes is not read.
 - **0x2290** `VAP_PVS_FLOW_CNTL_LOOP_INDEX_[0-15]` (R3xx p. 79; Mesa `r300_reg.h` `R300_VAP_PVS_FLOW_CNTL_LOOP_INDEX_0`): AMD's R3xx reference (page 79) gives a loop index init value in bits 7:0 and a signed step in bits 15:8. `r300_reg.h` gives the same two shifts. No driver routine stores a packet header for it. Inferred.
 - **0x22d0** `VAP_PVS_CODE_CNTL_0` (R3xx p. 77; Mesa `r300_reg.h` `R300_VAP_PVS_CODE_CNTL_0`): AMD's R3xx reference (page 77) gives the first shader instruction in bits 9:0, the instruction that last writes the clip position in 19:10 and the last instruction in 29:20.
   `r300_reg.h` gives the same three shifts, 0, 10 and 20.
-  Observed: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
 - **0x22d4** `VAP_PVS_CONST_CNTL` (R3xx p. 78; Mesa `r300_reg.h` `R300_VAP_PVS_CONST_CNTL`): AMD's R3xx reference (page 78) gives the constant base offset in bits 7:0 and the maximum constant address in 23:16. `r300_reg.h` gives the same two fields.
-  Observed: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
 - **0x22d8** `VAP_PVS_CODE_CNTL_1` (R3xx p. 78; Mesa `r300_reg.h` `R300_VAP_PVS_CODE_CNTL_1`): AMD's R3xx reference (page 78) gives the last instruction that reads input vertex memory in bits 9:0. `r300_reg.h` gives the same field at shift 0.
-  Observed: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
+  Software expectation: a PM4 header is stored by `__R300ResolveMultisampledColorBuffer` and `__R300TCLFFXProgramNullShader` (4 sites). Established.
 - **0x22dc** `VAP_PVS_FLOW_CNTL_OPC` (R3xx p. 79; Mesa `r300_reg.h` `R300_VAP_PVS_FLOW_CNTL_OPC`): AMD's R3xx reference (page 79) gives a 2-bit opcode for each of sixteen flow-control entries (0 none, 1 jump, 2 loop, 3 subroutine call), and `r300_reg.h` gives the same encodings. No driver routine stores a packet header for it. Inferred.
 The registers from 0x2300 to 0x24ac are the immediate-vertex ports. AMD's description of vertex state control (R5xx section 7.4.6) says this input path is meant for OpenGL immediate mode and display-list processing. The shipped driver feeds it one vertex at a time: it writes the vertex's attributes to the ports in type-0 packets (the packet framing is in the [3D state page](../../software/model-contract/r300-stream-3d-state.md)), position last, and writes zero to the end-of-packet port after the last vertex. The header values below are the type-0 headers the 6.5.30 `fglrx_dri.so` builds, in the form `(words - 1) << 16 | (offset / 4)`. Rows say Inferred where the part of the vertex a port carries rests on AMD's vertex-parameter table and the GL entry point that builds the header, since neither document names the port by its role.
 
 - **0x2300** `VAP_VTX_ST_POS_0_X_4` register (R3xx p. 88; `r300_reg.h` none):
   X word of the four-word position of vertex stream 0. X, Y, Z and W take 0x2300 to 0x230c in order, and AMD's vertex-parameter table (R5xx section 7.2) calls the first of them X0 of Position0.
-  Observed: `fglrx_dri.so` builds the four-word header 0x308c0 at 0x797804, ahead of four floats copied from a vertex array, and the one-word header 0x8c0, a write of this word alone, at 0x795e54. Inferred.
+  Software expectation: `fglrx_dri.so` builds the four-word header 0x308c0 at 0x797804, ahead of four floats copied from a vertex array, and the one-word header 0x8c0, a write of this word alone, at 0x795e54. Inferred.
 - **0x2304** `VAP_VTX_ST_POS_0_Y_4` register (R3xx p. 89; `r300_reg.h` none):
   Y word, the second of the four position floats that follow header 0x308c0. AMD's table names it Y0 of Position0.
-  Observed: `fglrx_dri.so` builds that header at 0x797804. Inferred.
+  Software expectation: `fglrx_dri.so` builds that header at 0x797804. Inferred.
 - **0x2308** `VAP_VTX_ST_POS_0_Z_4` register (R3xx p. 89; `r300_reg.h` none):
   Z word, the third position float behind header 0x308c0; AMD's table names it Z0 of Position0.
-  Observed: the same four-word header is built at 0x797804 in `fglrx_dri.so`. Inferred.
+  Software expectation: the same four-word header is built at 0x797804 in `fglrx_dri.so`. Inferred.
 - **0x230c** `VAP_VTX_ST_POS_0_W_4` register (R3xx p. 88; `r300_reg.h` none):
   W word, the fourth position float behind header 0x308c0. AMD's table describes W0 as either W or the reciprocal of homogeneous W.
-  Observed: the four-word header is built at 0x797804 in `fglrx_dri.so`. Inferred.
+  Software expectation: the four-word header is built at 0x797804 in `fglrx_dri.so`. Inferred.
 - **0x2310** `VAP_VTX_ST_NORM_0_X` register (R3xx p. 87; `r300_reg.h` none):
   X word of the current vertex normal. The three-word normal write covers 0x2310 to 0x2318, and AMD's table names the parts Nx0, Ny0 and Nz0.
-  Observed: `fglrx_dri.so` builds the three-word header 0x208c4 at 0x7ba400, at 0x796990 and, in the glNormal3fv handler, at 0x805358. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x208c4 at 0x7ba400, at 0x796990 and, in the glNormal3fv handler, at 0x805358. Inferred.
 - **0x2314** `VAP_VTX_ST_NORM_0_Y` register (R3xx p. 87; `r300_reg.h` none):
   Y word of the vertex normal, the second float behind header 0x208c4; AMD's table names it Ny0.
-  Observed: that header is built at 0x7ba400 in `fglrx_dri.so`. Inferred.
+  Software expectation: that header is built at 0x7ba400 in `fglrx_dri.so`. Inferred.
 - **0x2318** `VAP_VTX_ST_NORM_0_Z` register (R3xx p. 87; `r300_reg.h` none):
   Z word of the vertex normal, the third float behind header 0x208c4; AMD's table names it Nz0.
-  Observed: that header is built at 0x796990 in `fglrx_dri.so`. Inferred.
+  Software expectation: that header is built at 0x796990 in `fglrx_dri.so`. Inferred.
 - **0x231c** `VAP_VTX_ST_PVMS` register (R3xx p. 89; `r300_reg.h` none):
   Per-vertex matrix select for vertex blending, four 8-bit fixed-point values packed into one word (AMD's table, PVMS, a pre-transform parameter).
-  Observed: no header-shaped constant in `fglrx_dri.so` covers this offset. Inferred.
+  Software expectation: no header-shaped constant in `fglrx_dri.so` covers this offset. Inferred.
 - **0x2320** `VAP_VTX_ST_CLR_[0-7]_R` register (R3xx p. 86; `r300_reg.h` none):
   Red word of colour set n, where set 0 is at 0x2320 and the other seven follow at 16-byte steps up to 0x2390. AMD's table lists eight colours per vertex: colour 0 is typically diffuse, colour 1 specular and colours 2 to 7 carry GL material state per vertex.
-  Observed: `fglrx_dri.so` builds the three-word header 0x208c8 for set 0 at 0x88c858, and the four-word headers 0x308cc to 0x308e4 for sets 1 to 7 at 0x755c2c, 0x755c6c, 0x755c88, 0x755ca4, 0x755cc0, 0x755cdc and 0x755cf8, each beside four floats from the driver's material records. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x208c8 for set 0 at 0x88c858, and the four-word headers 0x308cc to 0x308e4 for sets 1 to 7 at 0x755c2c, 0x755c6c, 0x755c88, 0x755ca4, 0x755cc0, 0x755cdc and 0x755cf8, each beside four floats from the driver's material records. Inferred.
 - **0x2324** `VAP_VTX_ST_CLR_[0-7]_G` register (R3xx p. 86; `r300_reg.h` none):
   Green word of colour set n, the second float of a colour write; set 1 is the secondary colour that the glSecondaryColor3f handlers write behind the three-word header 0x208cc.
-  Observed: `fglrx_dri.so` builds that header at 0x77c458. Inferred.
+  Software expectation: `fglrx_dri.so` builds that header at 0x77c458. Inferred.
 - **0x2328** `VAP_VTX_ST_CLR_[0-7]_B` register (R3xx p. 86; `r300_reg.h` none):
   Blue word of colour set n, the third float of a colour write that starts at the set's red word.
-  Observed: `fglrx_dri.so` builds the three-word header 0x208c8 at 0x88c858 and the four-word headers from 0x755c2c. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x208c8 at 0x88c858 and the four-word headers from 0x755c2c. Inferred.
 - **0x232c** `VAP_VTX_ST_CLR_[0-7]_A` register (R3xx p. 86; `r300_reg.h` none):
   Alpha word of colour set n, the fourth float, which only the four-word colour headers reach.
-  Observed: `fglrx_dri.so` builds the four-word header 0x308d0 for set 2 at 0x755c6c, and no header of set 0 reaches this word. Inferred.
+  Software expectation: `fglrx_dri.so` builds the four-word header 0x308d0 for set 2 at 0x755c6c, and no header of set 0 reaches this word. Inferred.
 - **0x23a0** `VAP_VTX_ST_TEX_[0-7]_S` register (R3xx p. 90; `r300_reg.h` none):
   S word of texture coordinate set n, with set 0 at 0x23a0 and the other seven at 16-byte steps up to 0x2410. Texture coordinates are floats in the order S, T, R, Q (AMD's table, texture sets 0 to 5).
-  Observed: `fglrx_dri.so` builds the three-word header 0x208e8 at 0x78c79c, the two-word header 0x108e8 at 0x7bc0dc and the glMultiTexCoord2fARB handler's copy at 0x7cb75c. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x208e8 at 0x78c79c, the two-word header 0x108e8 at 0x7bc0dc and the glMultiTexCoord2fARB handler's copy at 0x7cb75c. Inferred.
 - **0x23a4** `VAP_VTX_ST_TEX_[0-7]_T` register (R3xx p. 90; `r300_reg.h` none):
   T word of texture coordinate set n, the second float of a coordinate write.
-  Observed: the two-word header 0x108e8 is built at 0x7ca798 in the glTexCoord2f handler of `fglrx_dri.so`. Inferred.
+  Software expectation: the two-word header 0x108e8 is built at 0x7ca798 in the glTexCoord2f handler of `fglrx_dri.so`. Inferred.
 - **0x23a8** `VAP_VTX_ST_TEX_[0-7]_R` register (R3xx p. 90; `r300_reg.h` none):
   R word of texture coordinate set n, the third float; AMD says the third and fourth coordinates have many uses.
-  Observed: `fglrx_dri.so` builds the three-word header 0x208e8 at 0x7cb99c in the glMultiTexCoord3fARB handler. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x208e8 at 0x7cb99c in the glMultiTexCoord3fARB handler. Inferred.
 - **0x23ac** `VAP_VTX_ST_TEX_[0-7]_Q` register (R3xx p. 90; `r300_reg.h` none):
   Q word of texture coordinate set n, the fourth float, written only by four-word coordinate calls.
-  Observed: `fglrx_dri.so` builds the four-word header 0x308e8 at 0x7cbbdc in the glMultiTexCoord4fARB handler. Inferred.
+  Software expectation: `fglrx_dri.so` builds the four-word header 0x308e8 at 0x7cbbdc in the glMultiTexCoord4fARB handler. Inferred.
 - **0x2420** `VAP_VTX_ST_PNT_SPRT_SZ` register (R3xx p. 88; `r300_reg.h` none):
   Point size modifier for point sprites, a float that applies after vertex processing (AMD's table: point size modifier, post-transform only).
-  Observed: `fglrx_dri.so` builds the one-word header 0x908 for it once, at 0x8af638, in a routine that writes blit data. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x908 for it once, at 0x8af638, in a routine that writes blit data. Inferred.
 - **0x2424** `VAP_VTX_ST_DISC_FOG` register (R3xx p. 87; `r300_reg.h` none):
   Discrete fog value of the vertex, a float used after vertex processing (AMD's table: fog value, post-transform only).
-  Observed: `fglrx_dri.so` builds the one-word header 0x909 at 0x79aeb0 in a primitive routine whose vertex format carries a fog term, and in nineteen more. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x909 at 0x79aeb0 in a primitive routine whose vertex format carries a fog term, and in nineteen more. Inferred.
 - **0x2428** `VAP_VTX_ST_SHININESS_0` register (R3xx p. 89; `r300_reg.h` none):
   Front-face shininess exponent for per-vertex GL material support, a float (AMD's table lists Shininess0 and Shininess1 for that).
-  Observed: `fglrx_dri.so` builds the one-word header 0x90a at 0x755d0c beside the word at context offset +3120, which the glMateriali handler fills at 0x88a390 for face 0x404. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x90a at 0x755d0c beside the word at context offset +3120, which the glMateriali handler fills at 0x88a390 for face 0x404. Inferred.
 - **0x242c** `VAP_VTX_ST_SHININESS_1` register (R3xx p. 90; `r300_reg.h` none):
   Back-face shininess exponent, a float, the second of the two shininess words AMD's table lists for per-vertex GL material.
-  Observed: `fglrx_dri.so` builds the one-word header 0x90b at 0x755d50 beside the word at context offset +3212, which the glMateriali handler fills for face 0x405. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x90b at 0x755d50 beside the word at context offset +3212, which the glMateriali handler fills for face 0x405. Inferred.
 - **0x2430** `VAP_VTX_ST_BLND_WT_[0-3]` register (R3xx p. 86; `r300_reg.h` none):
   Vertex blend weight n, a float; the four weights take 0x2430 to 0x243c, and AMD's table lists up to five blend weights per vertex.
-  Observed: `fglrx_dri.so` builds the one-word header 0x90c at 0x7cfff4 in the glWeightfvARB handler and the headers 0x90d to 0x90f beside it at 0x79aebc, 0x79ae9c and 0x79aea4. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x90c at 0x7cfff4 in the glWeightfvARB handler and the headers 0x90d to 0x90f beside it at 0x79aebc, 0x79ae9c and 0x79aea4. Inferred.
 - **0x2440** `VAP_VTX_ST_POS_1_X` register (R3xx p. 89; `r300_reg.h` none):
   X word of the second position, which AMD's table says is the vertex position for blending. The write covers X, Y, Z and W at 0x2440 to 0x244c.
-  Observed: `fglrx_dri.so` builds the four-word header 0x30910 at 0x79aef0 and the two-word and three-word forms in the glVertexStream2dATI and glVertexStream3dATI handlers at 0x81c184 and 0x81cb48. Inferred.
+  Software expectation: `fglrx_dri.so` builds the four-word header 0x30910 at 0x79aef0 and the two-word and three-word forms in the glVertexStream2dATI and glVertexStream3dATI handlers at 0x81c184 and 0x81cb48. Inferred.
 - **0x2444** `VAP_VTX_ST_POS_1_Y` register (R3xx p. 89; `r300_reg.h` none):
   Y word of the second position, the second float behind header 0x30910, 0x20910 or 0x10910.
-  Observed: `fglrx_dri.so` builds the two-word header 0x10910 at 0x81c184. Inferred.
+  Software expectation: `fglrx_dri.so` builds the two-word header 0x10910 at 0x81c184. Inferred.
 - **0x2448** `VAP_VTX_ST_POS_1_Z` register (R3xx p. 89; `r300_reg.h` none):
   Z word of the second position, the third float behind header 0x30910 or 0x20910.
-  Observed: `fglrx_dri.so` builds the three-word header 0x20910 at 0x81cb48. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x20910 at 0x81cb48. Inferred.
 - **0x244c** `VAP_VTX_ST_POS_1_W` register (R3xx p. 89; `r300_reg.h` none):
   W word of the second position, written only by the four-word form.
-  Observed: `fglrx_dri.so` builds the four-word header 0x30910 at 0x79aef0. Inferred.
+  Software expectation: `fglrx_dri.so` builds the four-word header 0x30910 at 0x79aef0. Inferred.
 - **0x2450** `VAP_VTX_ST_NORM_1_X` register (R3xx p. 87; `r300_reg.h` none):
   X word of the second vertex normal (AMD's Nx1, a pre-transform parameter beside Position1); Y and Z follow at 0x2454 and 0x2458.
-  Observed: `fglrx_dri.so` builds the three-word header 0x20914 at 0x81dcc0 in the glNormalStream3dATI handler. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x20914 at 0x81dcc0 in the glNormalStream3dATI handler. Inferred.
 - **0x2454** `VAP_VTX_ST_NORM_1_Y` register (R3xx p. 87; `r300_reg.h` none):
   Y word of the second vertex normal, the second float behind header 0x20914.
-  Observed: that header is built at 0x79d3f8 in `fglrx_dri.so`. Inferred.
+  Software expectation: that header is built at 0x79d3f8 in `fglrx_dri.so`. Inferred.
 - **0x2458** `VAP_VTX_ST_NORM_1_Z` register (R3xx p. 88; `r300_reg.h` none):
   Z word of the second vertex normal, the third float behind header 0x20914.
-  Observed: that header is built at 0x81dcc0 in `fglrx_dri.so`. Inferred.
+  Software expectation: that header is built at 0x81dcc0 in `fglrx_dri.so`. Inferred.
 - **0x245c** `VAP_VTX_ST_EDGE_FLAGS` register (R3xx p. 87; `r300_reg.h` none):
   Edge flag of the vertex: one bit that says whether the edge leaving this vertex is drawn in wireframe fill (AMD's edge-flag description, R5xx section 7.4.3).
-  Observed: `fglrx_dri.so` builds the one-word header 0x917 for it at 0x7aa47c in the glEdgeFlag handler and at 0x7b4f14 in the wireframe triangle routine. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x917 for it at 0x7aa47c in the glEdgeFlag handler and at 0x7b4f14 in the wireframe triangle routine. Inferred.
 - **0x2460** `VAP_VTX_ST_USR_CLR_R` register (R3xx p. 91; `r300_reg.h` none):
   Red word of the current colour, the primary colour that glColor sets (AMD calls it the user colour). Colour writes cover 0x2460 to 0x246c in the order R, G, B and A.
-  Observed: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux's `r300_reg.h` (line 367) names 0x2464 `R300_VAP_VTX_COLOR_R`, one word later than the driver's red; AMD's table puts red at 0x2460, so the Linux name is the shifted one.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x20918 at 0x77afd8 in the glColor3f handler and the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred. Linux's `r300_reg.h` (line 367) names 0x2464 `R300_VAP_VTX_COLOR_R`, one word later than the driver's red; AMD's table puts red at 0x2460, so the Linux name is the shifted one.
 - **0x2464** `VAP_VTX_ST_USR_CLR_G` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_R`):
   Green word of the current colour, the second float of a colour write.
-  Observed: the three-word header 0x20918 starts at 0x2460, so green is its second word (0x77afd8 in `fglrx_dri.so`). Inferred.
+  Software expectation: the three-word header 0x20918 starts at 0x2460, so green is its second word (0x77afd8 in `fglrx_dri.so`). Inferred.
 - **0x2468** `VAP_VTX_ST_USR_CLR_B` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_G`):
   Blue word of the current colour, the third float of a colour write.
-  Observed: the three-word header 0x20918 puts blue third (0x77afd8 in `fglrx_dri.so`). Inferred.
+  Software expectation: the three-word header 0x20918 puts blue third (0x77afd8 in `fglrx_dri.so`). Inferred.
 - **0x246c** `VAP_VTX_ST_USR_CLR_A` register (R3xx p. 90; `r300_reg.h` `R300_VAP_VTX_COLOR_B`):
   Alpha word of the current colour, written only when the call passes four floats.
-  Observed: `fglrx_dri.so` builds the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred.
+  Software expectation: `fglrx_dri.so` builds the four-word header 0x30918 at 0x77b098 in the glColor4f handler. Inferred.
 - **0x2470** `VAP_VTX_ST_CLR_[0-7]_PKD` register (R3xx p. 86; `r300_reg.h` none):
   Packed colour word of colour set n, four 8-bit channels in one word (AMD lists the register as write-only, one per colour set at 4-byte steps from 0x2470 to 0x248c).
-  Observed: no header built in `fglrx_dri.so` reaches set 0's packed word, and the one-word header 0x91d at 0x77c5e0 writes set 1's at 0x2474. Inferred.
+  Software expectation: no header built in `fglrx_dri.so` reaches set 0's packed word, and the one-word header 0x91d at 0x77c5e0 writes set 1's at 0x2474. Inferred.
 - **0x2490** `VAP_VTX_ST_POS_0_X_2` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_X_1`):
   X word of the two-component position, a write-only form that carries X and Y at 0x2490 and 0x2494 (Linux says it serves glVertex2).
-  Observed: `fglrx_dri.so` builds the two-word header 0x10924 at 0x7a8d98 in the glVertex2fv handler. Inferred.
+  Software expectation: `fglrx_dri.so` builds the two-word header 0x10924 at 0x7a8d98 in the glVertex2fv handler. Inferred.
 - **0x2494** `VAP_VTX_ST_POS_0_Y_2` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_Y_1`):
   Y word of the two-component position, the second float behind header 0x10924.
-  Observed: that header is built at 0x7a8d98 in `fglrx_dri.so`. Inferred.
+  Software expectation: that header is built at 0x7a8d98 in `fglrx_dri.so`. Inferred.
 - **0x2498** `VAP_VTX_ST_NORM_0_PKD` register (R3xx p. 87; `r300_reg.h` none):
   Packed normal 0 word: the PKD in its name marks the single-word form of normal 0, as 0x249c does for the colour, and AMD lists it as write-only.
-  Observed: no packet header built in `fglrx_dri.so` reaches this offset. Inferred.
+  Software expectation: no packet header built in `fglrx_dri.so` reaches this offset. Inferred.
 - **0x249c** `VAP_VTX_ST_USR_CLR_PKD` register (R3xx p. 91; `r300_reg.h` `R300_VAP_VTX_COLOR_PKD`):
   Packed current colour, one word of four 8-bit channels written by the glColor ub calls (AMD lists it as write-only).
-  Observed: `fglrx_dri.so` builds the one-word header 0x927 at 0x77b2cc in the glColor3ub handler and at 0x7b97c4 in a vertex-array element routine. Inferred.
+  Software expectation: `fglrx_dri.so` builds the one-word header 0x927 at 0x77b2cc in the glColor3ub handler and at 0x7b97c4 in a vertex-array element routine. Inferred.
 - **0x24a0** `VAP_VTX_ST_POS_0_X_3` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_X_2`):
   X word of the three-component position that glVertex3 writes, a write-only form at 0x24a0 to 0x24a8; Linux also ties it to glVertex3.
-  Observed: `fglrx_dri.so` builds the three-word header 0x20928 at 0x7a8e18 in the glVertex3fv handler and at 0x7b9424 in a vertex-array element routine. Inferred.
+  Software expectation: `fglrx_dri.so` builds the three-word header 0x20928 at 0x7a8e18 in the glVertex3fv handler and at 0x7b9424 in a vertex-array element routine. Inferred.
 - **0x24a4** `VAP_VTX_ST_POS_0_Y_3` register (R3xx p. 88; `r300_reg.h` `R300_VAP_VTX_POS_0_Y_2`):
   Y word of the three-component position, the second float behind header 0x20928.
-  Observed: that header is built at 0x7a8e18 in `fglrx_dri.so`. Inferred.
+  Software expectation: that header is built at 0x7a8e18 in `fglrx_dri.so`. Inferred.
 - **0x24a8** `VAP_VTX_ST_POS_0_Z_3` register (R3xx p. 89; `r300_reg.h` `R300_VAP_VTX_POS_0_Z_2`):
   Z word of the three-component position, the last float behind header 0x20928; the element routines read at 0x7b9400 and 0x7bc080 store it as the final word of the vertex.
-  Observed: `fglrx_dri.so` builds that header at 0x7b9424 and stores its third float at 0x7b9450. Inferred.
+  Software expectation: `fglrx_dri.so` builds that header at 0x7b9424 and stores its third float at 0x7b9450. Inferred.
 - **0x24ac** `VAP_VTX_ST_END_OF_PKT` register (R3xx p. 87; `r300_reg.h` `R300_VAP_VTX_END_OF_PKT`):
   End-of-packet port. Writing 0 after the last vertex of a primitive closes the packet; AMD's vertex-flow text says an end-of-packet flag rides with the last vector.
-  Observed: in `fglrx_dri.so` (sha256 f455f9d53d95b6e421b0c8d6d5305872f423959308f1ca3dc68743c42a020609) one routine builds the one-word header 0x92b at 0x795f6c, stores it at 0x795f70 and stores a zero word after it at 0x795f7c; a draw-arrays routine builds the same header at 0x7c4fc4, stores it at 0x7c5054 and stores the zero word at 0x7c5058 when it finishes. Inferred.
+  Software expectation: in `fglrx_dri.so` (sha256 f455f9d53d95b6e421b0c8d6d5305872f423959308f1ca3dc68743c42a020609) one routine builds the one-word header 0x92b at 0x795f6c, stores it at 0x795f70 and stores a zero word after it at 0x795f7c; a draw-arrays routine builds the same header at 0x7c4fc4, stores it at 0x7c5054 and stores the zero word at 0x7c5058 when it finishes. Inferred.
 
 ### Elements of the register arrays
 

@@ -4,7 +4,7 @@ This unit holds the registers of the R3xx-class FireGL boards (the R300 on the F
 
 Image hashes (SHA-256, first 16 digits): `fglrx_drv.so` 4f9aef0ff9030121. An address with no build named is in the 6.5.30 image of that file.
 
-The register map is [registers.toml](registers.toml). It is the hand-edited source: every register and field carries a grade (established, inferred or unknown) and the document it comes from, which is the public Linux radeon and Mesa R300 register headers and AMD's R3xx and R5xx register and acceleration references. [registers.md](registers.md) is the generated reference table, and the C, Rust, Python, JSON and genxml forms are under [generated/](../../generated/).
+The register map is [registers.toml](registers.toml). It is the hand-edited source: every register and field carries a grade (established, observed, software expectation, inferred, approximation or unknown) and the document it comes from, which is the public Linux radeon and Mesa R300 register headers and AMD's R3xx and R5xx register and acceleration references. [registers.md](registers.md) is the generated reference table, and the C, Rust, Python, JSON and genxml forms are under [generated/](../../generated/).
 
 ## What it covers
 

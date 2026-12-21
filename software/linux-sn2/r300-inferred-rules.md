@@ -119,7 +119,7 @@ Keep the exact rectangle unless a poison fill is wanted for catching guests that
 
 **Second sources.**
 
-- AMD R3xx p. 42, `SC_SCISSOR0` field `YS0` "Upper edge of scissor rectangle" and `SC_SCISSOR1` field `YS1` "Lower edge". The rectangle is inclusive, and the observed 1024 by 768 clear programs `YS0` = 1440 and `YS1` = 1440 + 767, so the upper edge is the smaller y. Mesa's clip-rectangle note, `r300_reg.h:1366`: "the top-left corner of the framebuffer is at (1440, 1440)" for clipping and scissors.
+- AMD R3xx p. 42, `SC_SCISSOR0` field `YS0` "Upper edge of scissor rectangle" and `SC_SCISSOR1` field `YS1` "Lower edge". The rectangle is inclusive, and the dumped 1024 by 768 clear programs `YS0` = 1440 and `YS1` = 1440 + 767, so the upper edge is the smaller y. Mesa's clip-rectangle note, `r300_reg.h:1366`: "the top-left corner of the framebuffer is at (1440, 1440)" for clipping and scissors.
 - R3xx p. 36 to 37, `SC_EDGERULE`: the field text and its table disagree on polarity (the prose says a set bit means "in", the table lists the all-zero value as everything in and entry 1 as "HB-out"). The same value, 0x2da49525, is written by Mesa (`r300_context.c:351`, unchanged since the 2004 classic driver) and by the IRIX 6.5.30 `fglrx_dri64.so` (sha256 `f3342b45...ef2e`, routine at 0x7d81b0, [state loaders](../model-contract/r300-stream-state-loaders.md)), so both drivers set `ER_POINT` = 9.
 
 **Agreement.** The hardware's own scissor vocabulary calls the smaller y "upper", which supports reading "horizontal top" as the smaller y; nothing states that `SC_EDGERULE` uses the same word the same way. The polarity contradiction stays.
