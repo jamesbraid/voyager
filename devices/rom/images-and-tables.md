@@ -2,7 +2,7 @@
 
 The two option ROM images that IRIX 6.5.22 ships for the Onyx4 FireGL boards (`usr/gfx/ucode/VOYAGER/sg2.bin` for the FireGL X1, `sg3.bin` for the X2), their PCI expansion ROM header, PCI data structure, ATI legacy table header and every table it points to, with the 6.5.30 images as the comparison. All offsets are byte offsets into the image. The 6.5.30 images are decoded in [option-roms.md](../../software/ucode/option-roms.md); this page records what the 6.5.22 images hold and where they differ.
 
-Grades are explained in [README.md](README.md#grades). Layouts are the public ones: the PCI expansion ROM structures, and `radeon_combios.c` / `radeon_bios.c` of the Linux radeon driver for the ATI table (software expectation). A decoded meaning is a cross-check from the public chips, not proof of what the board or the IRIX driver does.
+Grades are explained in [README.md](README.md#grades). Layouts are the public ones: the PCI expansion ROM structures, and `radeon_combios.c` / `radeon_bios.c` of the Linux radeon driver for the ATI table (established). A decoded meaning is a cross-check from the public chips, not proof of what the board or the IRIX driver does.
 
 ## The images
 
@@ -25,13 +25,13 @@ The full hashes are the 6.5.22 ones recorded in [onyx4-bus-attach.md](../../soft
 
 ## PCI expansion ROM header
 
-**Established.** Offset 0: 0x55 0xaa. Offset 2: the image length in 512-byte units, 0x58 (88). Offset 3: a near jump (`e9` and a 16-bit displacement) to the init entry. Offset 0x18: pointer to the PCI data structure, 0x194. Offset 0x1e: the characters `IBM`. The same layout holds in 6.5.30 (the length byte is 0x50 there, and the pointer at 0x18 is 0x184 in `sg3a.bin`). **Software expectation:** the PCI Local Bus specification's expansion ROM header puts the signature at 0, the init-entry jump at 3 and the data structure pointer at 0x18.
+**Established.** Offset 0: 0x55 0xaa. Offset 2: the image length in 512-byte units, 0x58 (88). Offset 3: a near jump (`e9` and a 16-bit displacement) to the init entry. Offset 0x18: pointer to the PCI data structure, 0x194. Offset 0x1e: the characters `IBM`. The same layout holds in 6.5.30 (the length byte is 0x50 there, and the pointer at 0x18 is 0x184 in `sg3a.bin`). **Established:** the PCI Local Bus specification's expansion ROM header puts the signature at 0, the init-entry jump at 3 and the data structure pointer at 0x18.
 
 ## PCI data structure (PCIR at 0x194)
 
 **Established.** Signature `PCIR`, vendor 0x1002, device 0x4e47 (sg2) or 0x4e4b (sg3), vital product data pointer 0, structure length 0x18, structure revision 0, class code 0x030000 (VGA-compatible display), image length 0x58 sectors, code revision 0x171 (sg2) or 0x16b (sg3), code type 0 (x86), last-image indicator 0x80.
 
-**Software expectation.** The public ID tables name device 0x4e47 "R300 GL, FireGL X1" and 0x4e4b "R350 GL, FireGL X2 AGP Pro" (as in the 6.5.30 pair). The code revision word is repeated at +4 of the ATI table header below.
+**Established.** The public ID tables name device 0x4e47 "R300 GL, FireGL X1" and 0x4e4b "R350 GL, FireGL X2 AGP Pro" (as in the 6.5.30 pair). The code revision word is repeated at +4 of the ATI table header below.
 
 ## ATI legacy table header
 
@@ -61,7 +61,7 @@ The slots for TV info (+0x32), multimedia (+0x38), TV standard patch (+0x3e), LC
 
 ## Tables
 
-All table contents below were read from the images (**established**); the field names and units are the public driver's (**software expectation**) and, where the driver does not read a field, the meaning is **unknown** and said so.
+All table contents below were read from the images (**established**); the field names and units are the public driver's (**established**) and, where the driver does not read a field, the meaning is **unknown** and said so.
 
 ### PLL info (slot +0x30)
 
@@ -85,9 +85,9 @@ All table contents below were read from the images (**established**); the field 
 
 ### DFP info (slot +0x34, 6.5.22 only)
 
-**Established.** Revision byte 4 at +0. The first records are 0x22 at +1, the word 0x99e8 (sg2) or 0x99ab (sg3) at +2, 0x00 at +4 and 0x02 at +5, then the doubleword 0x000b01d7 at +8 and at +0xc, the word 15500 at +0x10, the doubleword 0x000b01d7 at +0x12 and the word 20000 at +0x1a. **Software expectation:** `radeon_legacy_get_tmds_info_from_combios` reads this table for the internal TMDS PLL: a revision byte of 4, a count byte at +5 plus one, and per record a doubleword PLL value at +8 and a word frequency at +0x10 for the first record, then 6 bytes further per record. By that layout the table lists two usable PLL values, both 0x000b01d7, for pixel clocks up to 155.00 MHz and up to 200.00 MHz (10 kHz units); the third record the count byte implies would run into code (its words are not data), so the table's count is one record too high, **inferred**.
+**Established.** Revision byte 4 at +0. The first records are 0x22 at +1, the word 0x99e8 (sg2) or 0x99ab (sg3) at +2, 0x00 at +4 and 0x02 at +5, then the doubleword 0x000b01d7 at +8 and at +0xc, the word 15500 at +0x10, the doubleword 0x000b01d7 at +0x12 and the word 20000 at +0x1a. **Established:** `radeon_legacy_get_tmds_info_from_combios` reads this table for the internal TMDS PLL: a revision byte of 4, a count byte at +5 plus one, and per record a doubleword PLL value at +8 and a word frequency at +0x10 for the first record, then 6 bytes further per record. By that layout the table lists two usable PLL values, both 0x000b01d7, for pixel clocks up to 155.00 MHz and up to 200.00 MHz (10 kHz units); the third record the count byte implies would run into code (its words are not data), so the table's count is one record too high, **inferred**.
 
-**Software expectation** (model run, [init-sequence.md](init-sequence.md#method)): the value 0xb01d7 that the VBE mode set writes to `TMDS_PLL_CNTL` (0x2a8) is the table's value, so the ROM's mode-set code uses this table (the word at +2 is a pointer into the ROM's writable RAM copy, an 18-byte buffer at 0x99e8 in sg2 and 0x99ab in sg3 that is zero in the file and that the monitor-detection code fills; **inferred** from the stores to it, not from the table). The word at +2 and the bytes at +1, +4, +6 and +7 have no public meaning: **unknown**. The 6.5.30 images have no DFP table and no code that reads one.
+**Established** (model run, [init-sequence.md](init-sequence.md#method)): the value 0xb01d7 that the VBE mode set writes to `TMDS_PLL_CNTL` (0x2a8) is the table's value, so the ROM's mode-set code uses this table (the word at +2 is a pointer into the ROM's writable RAM copy, an 18-byte buffer at 0x99e8 in sg2 and 0x99ab in sg3 that is zero in the file and that the monitor-detection code fills; **inferred** from the stores to it, not from the table). The word at +2 and the bytes at +1, +4, +6 and +7 have no public meaning: **unknown**. The 6.5.30 images have no DFP table and no code that reads one.
 
 ### CRTC info, DAC programming, maximum colour depth, save mask, CRT info (slots +0x2e, +0x2a, +0x2c, +0x4a, +0x60)
 

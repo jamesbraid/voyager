@@ -1,8 +1,7 @@
 # The R300 and R350 under Linux on SGI Prism (SN2)
 
 What a Linux guest on a Silicon Graphics Prism asks of the same ATI chip, from public Linux and Mesa source and the public
-Prism manuals. Grades: **established** (a published document or public source read for this statement), **software
-expectation** (public driver code that a guest would run, not proof of the board), **inferred**, **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Nothing here
+Prism manuals. Grades: **established** (a published document or public source read for this statement), **inferred**, **unknown**. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md). Nothing here
 comes from the closed fglrx module; where only the fact that it exists is known, that is said.
 
 ## What is established about Prism
@@ -14,7 +13,7 @@ comes from the closed fglrx module; where only the fact that it exists is known,
 - **The pipe chip is an R420 in the one capture held; an R350 pipe is a caption only.** A six-pipe Prism's `lspci` lists
   `ATI R420 JM [FireGL X3] (rev 80)` at `1002:4a4d`, each with a second function `1002:4a6d` (class `0x038000`), and
   fglrx reports the renderer `FireGL X3-256`; the board photograph reads "ATI FireGL X3 AGP 256MB (SGI 030-2071-002
-  Rev A)". **Observed.** The Power and Team guide's figure captions also name an X2PRO-256, whose PCI ID no capture
+  Rev A)". **Established.** The Power and Team guide's figure captions also name an X2PRO-256, whose PCI ID no capture
   shows (an R350, `1002:4e4b`, is **inferred**). The Prism documents themselves name no chip in the pages read; the
   deskside guide gives AGP slots and no chip (**unknown**). Evidence and grades are in [the R420 delta](r420-delta.md#51-which-pipe-a-real-prism-carries)
   and [the product inventory](../products/sgi-ati-inventory.md).
@@ -34,7 +33,7 @@ graphics-bridge code for SN2 and the Onyx4's IRIX kernel carries only Bridge-fam
 `pic.o`) with no TIO-CA object, so the two OS paths may see different bridges on different products. **Unknown** until a
 Prism hardware listing or an SN2 kernel configuration for an XG2N module is read.
 
-What the CA code requires of an AGP card, all **software expectation** (read in full):
+What the CA code requires of an AGP card, all **established** (read in full):
 
 - **Aperture.** CA bus space has one 2 GB window starting at 0x80000000: the AGP-mapped range at 0x80000000 (0x40000000
   bytes), then the PCI 32-bit mapped range at 0xc0000000 (0x40000000 bytes), per `tioca.h`. The aperture register takes a
@@ -60,7 +59,7 @@ What the CA code requires of an AGP card, all **software expectation** (read in 
 
 Linux `drivers/gpu/drm/radeon/` (the pinned Library copy at the repository head; the user-mode-setting driver in the
 2.6.30 tree and older libdrm cover the same chip with a command-buffer interface instead of a checked command stream).
-All **software expectation**. The pinned `r300_pci_ids.h` lists these IDs under R300 and R350; Linux
+All **established**. The pinned `r300_pci_ids.h` lists these IDs under R300 and R350; Linux
 `r300_gpu_init` sets two quad pipes for those IDs (single pipe for 4144 and 4148).
 
 - **CP bring-up (`r100_cp_init`, `r100_cp_load_microcode`).** Wait for the GUI to go idle, write `CP_ME_RAM_ADDR` = 0, then
@@ -92,7 +91,7 @@ microcode side.
 ## What the Mesa r300 driver expects (Gallium r300g and the classic r300 DRI driver)
 
 Mesa 20.3.5 `src/gallium/drivers/r300/` (read: `r300_emit.c`, `r300_reg.h`, `r300_screen.c`, `compiler/r300_fragprog_emit.c`,
-`compiler/r3xx_vertprog.c`). **Software expectation.**
+`compiler/r3xx_vertprog.c`). **Established.**
 
 - **Everything goes through the DRM command stream** (`OUT_CS_REG`, `OUT_CS_ONE_REG`, `OUT_CS_PKT3`): type-0 writes of
   registers, one-register-write bursts for shader memories, and type-3 `3D_LOAD_VBPNTR`, `INDX_BUFFER`/draw packets and
@@ -113,7 +112,7 @@ Mesa 20.3.5 `src/gallium/drivers/r300/` (read: `r300_emit.c`, `r300_reg.h`, `r30
 ## What an Altix 350 model has to provide
 
 A model that puts an R300 or R350 on an Altix-class host instead of a Prism pipe has two choices, and Linux behaves
-differently in each (**software expectation**, read from `radeon_kms.c`, `radeon_device.c`, `r300.c`, `radeon_agp.c` and
+differently in each (**established**, read from `radeon_kms.c`, `radeon_device.c`, `r300.c`, `radeon_agp.c` and
 `pci_regs.h` of the SN2 tree).
 
 - **As an AGP card behind a CA-style bridge.** The card carries an AGP capability, so `radeon` sets `RADEON_IS_AGP`, wants

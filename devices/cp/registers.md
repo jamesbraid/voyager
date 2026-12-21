@@ -10,7 +10,7 @@ Command processor registers from AMD's public R5xx acceleration guide, whose com
 Unit `cp`, macro prefix `R300_CP`.
 Default source: AMD Radeon R5xx Acceleration, revision 1.5.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

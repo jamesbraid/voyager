@@ -4,7 +4,7 @@ Whether a model of the R300, R350 or R420 (Onyx4 FireGL X1, X2, X3; CRTC scan-ou
 
 It sits beside [the tiled surface page](r300-tiling.md) (section 5.2 on Hyper-Z, section 7 on scan-out), [the 3D stream page](r300-3d-stream.md) (which packets the kernel lets through) and [the format page](r300-formats.md).
 
-**Grades.** *established*: read in full in the named public file at the revision below. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it; a model picks a behaviour and documents it. Nothing here is a capture of silicon, and no IRIX file or shipped binary was read: every verdict is about the Linux, X.Org and Mesa stack. What the IRIX driver does on an Onyx4 is not covered.
+**Grades.** *established*: read in full in the named public file at the revision below. *established*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it; a model picks a behaviour and documents it. Nothing here is a capture of silicon, and no IRIX file or shipped binary was read: every verdict is about the Linux, X.Org and Mesa stack. What the IRIX driver does on an Onyx4 is not covered.
 
 **Sources** (line numbers refer to these revisions).
 

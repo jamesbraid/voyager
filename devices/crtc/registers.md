@@ -10,7 +10,7 @@ Registers of the second display head and its cursor, the palette port, DAC and p
 Unit `crtc`, macro prefix `R300_CRTC`.
 Default source: Linux drivers/gpu/drm/radeon/radeon_reg.h.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

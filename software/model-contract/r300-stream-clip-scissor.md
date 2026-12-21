@@ -67,7 +67,7 @@ addresses and the packet word values, which are repeated here so the page stands
 - **Negative count.** No rectangles are written; the rule is set to 0xffff and the same flush, jump and 0x4e4c write follow.
 - **Arithmetic (both axes).** TL = (x0 and 0x1fff) | (y0 << 13), plus 0x00b405a0, which adds 1440 to both fields. BR =
   ((x1 - 1) and 0x1fff) | ((y1 - 1) << 13), plus 0x00b405a0, after x1 and y1 are raised to at least 1. So the clip rectangles
-  **always use the bias 1440**, no flip. This matches Mesa and Linux's `R300_CLIPRECT_OFFSET` of 1440 (software expectation).
+  **always use the bias 1440**, no flip. This matches Mesa and Linux's `R300_CLIPRECT_OFFSET` of 1440 (established).
   The unsigned-halfword guard on x0 and y0 never fires.
 - **After the last batch.** The rule is written 0xffff, then the time stamp (see the kernel contract), the optional
   `WAIT_FOR_IDLE` packet 0xc0002600, and the closing group: rule 0xffff and `SET_SCISSORS`.
@@ -123,8 +123,7 @@ copy is clear and 16 when it is set**. **Established.** The +0xac8 word is a **c
 `__R300InitDrawable` (0x75e580, whole tail read) reads it with `__glDRMReadRegister(handle, 0x1006, ...)`, a read at dword index
 0x1006 of the mapped register aperture (byte offset 0x4018), straight into hardware-context +0xac8. **Established.** Bit 16 of
 `GB_TILE_CONFIG` is the subpixel precision select: 0 = 1/12 pixel, 1 = 1/16 pixel (AMD R3xx 3D Register Reference rev 1.0,
-printed page 31, **established**; Mesa and Linux call it `R300_GB_TILE_CONFIG_SUBPIXEL_1_12` / `_1_16`, software
-expectation). So the stored 12 and 16 are the **subpixel denominators**
+printed page 31, **established**; Mesa and Linux call it `R300_GB_TILE_CONFIG_SUBPIXEL_1_12` / `_1_16`, established). So the stored 12 and 16 are the **subpixel denominators**
 (and `__R300AccumClear` uses the stored word to scale the width and height it writes to `GA_POINT_SIZE` for its clear rectangle,
 which only makes sense for a subpixel denominator; **established** in that routine), and the two biases are the two precisions' offsets of
 the framebuffer origin in the scissor and clip coordinate space. (Mesa and Linux 2.6.30 use only the 1/12 precision and bias 1440.)

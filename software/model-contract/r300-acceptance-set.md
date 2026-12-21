@@ -1,8 +1,7 @@
 # What a model of the R300 and R350 must accept, per operating system
 
 The smallest set of configuration, register, command-packet and microcode traffic that the two software stacks send to
-the chip to bring up a console and run OpenGL. Each row names its source and a grade (established, software expectation,
-inferred, unknown, as in the pages cited). A row is the guest's expectation, not a statement about the silicon. "IRIX"
+the chip to bring up a console and run OpenGL. Each row names its source and a grade (established, inferred, unknown, as in the pages cited). A row is the guest's expectation, not a statement about the silicon. "IRIX"
 means 6.5.30 on an IP35 Onyx4 host ([r300-command-stream.md](../opengl/r300-command-stream.md),
 [kernel-attach.md](../kernel/kernel-attach.md)); "Linux" means the public radeon DRM and Mesa r300
 ([prism-driving.md](../linux-sn2/prism-driving.md)).

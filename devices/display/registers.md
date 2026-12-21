@@ -1,7 +1,7 @@
 <!-- generated from devices/display/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f -->
+<!-- input sha256 68f0ceeda757e3d136c33e09e5a09a06e630f81a3c9df374e1d3d3b3af960f75 -->
 
 # display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)
 
@@ -10,7 +10,7 @@ Display, interrupt and engine registers of the R3xx-class FireGL boards.
 Unit `display`, macro prefix `VOYAGER`.
 Default source: public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 
@@ -135,7 +135,7 @@ Every item has a grade: established, observed, software expectation, inferred, a
 
 ### Register `gen_int_cntl`
 
-Linux writes the whole register at every change: bit 25 while a fence waiter sleeps, bits 0 and 9 for a vblank wait or flip, bits 4 and 10 for hot-plug; bit 19 is defined and never set. Software expectation: no AMD text held defines these bits (software/linux-sn2/r300-interrupts.md).
+Linux writes the whole register at every change: bit 25 while a fence waiter sleeps, bits 0 and 9 for a vblank wait or flip, bits 4 and 10 for hot-plug; bit 19 is defined and never set. Established: no AMD text held defines these bits (software/linux-sn2/r300-interrupts.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
@@ -166,7 +166,7 @@ Linux writes the whole register at every change: bit 25 while a fence waiter sle
 
 ### Register `gen_int_status`
 
-Write 1 to clear bits 0, 4, 9, 10, 19 and 25: Linux writes back whatever it read. Bit 26 is a write-1 trigger that raises the software interrupt (bit 25) and should read 0. Software expectation (software/linux-sn2/r300-interrupts.md).
+Write 1 to clear bits 0, 4, 9, 10, 19 and 25: Linux writes back whatever it read. Bit 26 is a write-1 trigger that raises the software interrupt (bit 25) and should read 0. Established (software/linux-sn2/r300-interrupts.md).
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|

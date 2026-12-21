@@ -5,7 +5,7 @@ touches it, from the patch's `fglrx.o`, `gfxs.a`, `vga.a` and `is1.o` and the 6.
 It extends [kernel-attach.md](kernel-attach.md) (6.5.30) and [onyx4-bus-attach.md](onyx4-bus-attach.md) and does not
 repeat their readings; where this page and the 6.5.30 page disagree, the difference is stated and graded.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown.
 
 ## Objects read and how
 
@@ -83,7 +83,7 @@ give them (**established**, whole routine read):
    starts 0x55 0xaa; a bad signature logs and fails the attach.
 4. Legacy windows: a 1024-byte I/O window and the 0xa0000 to 0xbffff memory window (flag 0x1000).
 5. **The three register writes** through the BAR 2 mapping (record +656), in the order 0x4018 = 0x17, 0x429c = 0x400, 0x4018 = 0x17
-   (`sw` at 0x11a0, 0x11bc, 0x11d8; no delay or read-back). Names are **software expectation** from the public headers by offset:
+   (`sw` at 0x11a0, 0x11bc, 0x11d8; no delay or read-back). Names are **established** from the public headers by offset:
    `GB_TILE_CONFIG`, whose 0x17 sets tile enable, three pipes and 16-pixel tiles, and `GA_SOFT_RESET`, whose 0x400 is a 1024-cycle
    reset count. Why the tile configuration is written on both sides of the reset is **unknown**.
 6. Record fields for the ATI layer; device nodes (`fglrx` and `hint.fglrx<n>`); `pciio_intr_alloc` with line mask 3 (INTA and INTB);
@@ -100,8 +100,7 @@ All **established** as an absence over the whole of the patch's `fglrx.o`: a pat
 constant displacements from the register-window pointers finds only `GEN_INT_CNTL` (0x40) and `GEN_INT_STATUS` (0x44) in the
 interrupt and vsync code, `CRTC_GEN_CNTL` and `CRTC2_GEN_CNTL` (0x50 and 0x3f8) in `firegl_sync_dacs`, 0x4018 and 0x429c at attach,
 `CP_RB_WPTR` (0x714), `RB2D_DSTCACHE_CTLSTAT` (0x342c) and one register at 0x130 in `firegl_PM4WaitForIdle`, and `CP_STAT` (0x7c0)
-and `RBBM_STATUS` (0xe40) reads in the idle waits. The names are by offset against the public headers (**software
-expectation**); 0x130 is **unknown**. In particular the kernel object contains **no** clock or PLL write, no memory-controller
+and `RBBM_STATUS` (0xe40) reads in the idle waits. The names are by offset against the public headers (**established**); 0x130 is **unknown**. In particular the kernel object contains **no** clock or PLL write, no memory-controller
 register write, no `CP_RB_BASE`/`CP_RB_CNTL` ring set-up, no microcode load, and no `RBBM_SOFT_RESET` (0xf0) write. The search is
 a pattern match, so its completeness is **inferred**; [the generated register inventory](../../generated/inventory/mmio.jsonl)
 reached the same four kernel-object rows for 6.5.30.

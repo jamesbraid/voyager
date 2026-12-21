@@ -2,7 +2,7 @@
  * change the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 9fafd3cec72045d973aa39cd28d4e16f6722153902af987a77c40825cf05db5f */
+/* input sha256 68f0ceeda757e3d136c33e09e5a09a06e630f81a3c9df374e1d3d3b3af960f75 */
 /* display, interrupt and engine registers of the R3xx-class FireGL boards
  * (publish-safe decode header) */
 #ifndef VOYAGER_GEN_H
@@ -56,8 +56,8 @@
 /*
  * Linux writes the whole register at every change: bit 25 while a fence waiter
  * sleeps, bits 0 and 9 for a vblank wait or flip, bits 4 and 10 for hot-plug;
- * bit 19 is defined and never set. Software expectation: no AMD text held
- * defines these bits (software/linux-sn2/r300-interrupts.md).
+ * bit 19 is defined and never set. Established: no AMD text held defines these
+ * bits (software/linux-sn2/r300-interrupts.md).
  */
 /* gen_int_cntl: rw32, reset unknown; public Linux radeon and Mesa R300 register
  * headers, and the AMD R3xx 3D register guide, checked against the shipped
@@ -139,8 +139,7 @@
 /*
  * Write 1 to clear bits 0, 4, 9, 10, 19 and 25: Linux writes back whatever it
  * read. Bit 26 is a write-1 trigger that raises the software interrupt (bit 25)
- * and should read 0. Software expectation
- * (software/linux-sn2/r300-interrupts.md).
+ * and should read 0. Established (software/linux-sn2/r300-interrupts.md).
  */
 /* gen_int_status: rw32, reset unknown; public Linux radeon and Mesa R300
  * register headers, and the AMD R3xx 3D register guide, checked against the

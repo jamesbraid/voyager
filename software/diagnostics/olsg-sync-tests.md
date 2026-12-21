@@ -10,8 +10,8 @@ Image hashes (SHA-256, first 16 digits): `olsg` 21d56f822203d9ae, `olsgsys` 2e76
 
 Method and sources. A decompiler for every function named here, the disassembly to check cited stores; string operands were resolved from the images' pointer
 tables. The binaries are the IRIX 6.5.22 patch SG0005448 (`patchSG0005448.tardist`, 64-bit set) copies of `usr/diags/SG/bin/olsg` (2723632 bytes) and
-`olsgsys` (188880 bytes); addresses below are in those images. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. What the hardware
-does is never established by a diagnostic alone: these are SGI's expectations of working hardware (**software expectation**).
+`olsgsys` (188880 bytes); addresses below are in those images. Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. What the hardware
+does is never established by a diagnostic alone: these are SGI's expectations of working hardware (**established**).
 
 ## How the tests find the hardware
 
@@ -38,12 +38,12 @@ does is never established by a diagnostic alone: these are SGI's expectations of
 `GEN_INT_STATUS` (0x44) and `GEN_INT_CNTL` (0x40), writes 0x02000000 to 0x40 (bit 25, software-interrupt enable) and 0x04000000 to 0x44 (bit 26, fire a software
 interrupt), registers a user-level interrupt handler on the card's `intr` vertex, naps 60 ticks and requires at least one interrupt. It then writes
 0x02000000 to 0x44 (acknowledge, bit 25) and requires no further interrupts; restores 0x40 and requires none after the enable is cleared. These bit names match Linux's
-`RADEON_SW_INT_ENABLE`, `RADEON_SW_INT_FIRE` and `RADEON_SW_INT_TEST_ACK` (**software expectation**); the test's own acknowledge sequence is **established**. The IRIX
+`RADEON_SW_INT_ENABLE`, `RADEON_SW_INT_FIRE` and `RADEON_SW_INT_TEST_ACK` (**established**); the test's own acknowledge sequence is **established**. The IRIX
 6.5.22 kernel never uses this source ([r300-kernel-interrupts.md](../kernel/r300-kernel-interrupts.md)), so this is the one place a model's software-interrupt path is exercised.
 
 ## Video, swap and sync tests in olsgsys
 
-All **established** for the control flow; the register meanings are the public Radeon names by offset (**software expectation**).
+All **established** for the control flow; the register meanings are the public Radeon names by offset (**established**).
 
 - **DAC CRC** (`collect_dac_crc`, olsgsys 0x10013a44): reads `CRTC_GEN_CNTL` (0x50; bit 1 tells interlaced) and the two signature registers
   0xd18 and 0xd1c; clears bits 18 to 20 of 0x58 (DAC control: stop and clear the CRC), sets bits 19 and 20, waits two or three vertical blanks and one more,

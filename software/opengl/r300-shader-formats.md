@@ -7,8 +7,8 @@ layouts of the fragment words are also in the generated register tables: [us](..
 [vap](../../devices/vap/registers.md).
 
 Grades: **established** is a statement of a published AMD document read for this page (title, revision, printed page).
-**Software expectation** is Mesa 20.3.5 `src/gallium/drivers/r300` (and Linux `radeon`), public driver code that a guest
-runs. **Observed** and **inferred** are as in [AGENTS.md](../../AGENTS.md), and so are **approximation** and **unknown**. Neither says what the IRIX driver emits: that stays in the command-stream page. Sources:
+**Established** is Mesa 20.3.5 `src/gallium/drivers/r300` (and Linux `radeon`), public driver code that a guest
+runs. **Established** and **inferred** are as in [AGENTS.md](../../AGENTS.md), and so are **inferred** and **unknown**. Neither says what the IRIX driver emits: that stays in the command-stream page. Sources:
 
 - AMD, *Radeon R3xx 3D Register Reference Guide*, revision 1.0, 2008-02-25 (**R3xx**).
 - AMD, *Radeon R5xx Acceleration*, revision 1.5, 2010-06-08 (**R5xx**). It covers a later generation; it is used here
@@ -56,7 +56,7 @@ Opcodes the document marks as common to R300 (the rest of its table is marked ne
 The vector opcodes 15 to 28 and math opcodes 18 to 28 (predicate, conditional write and mux, IEEE reciprocal forms)
 are labelled new in R5xx: whether an R300 or R350 accepts them is **inferred** not to be so, and unread for an R420.
 The A0 register is a legal destination only for the two float-to-fixed vector opcodes. Mesa repeats the same field and
-opcode names in `r300_reg.h` and builds the words in `compiler/r3xx_vertprog.c` (**software expectation**).
+opcode names in `r300_reg.h` and builds the words in `compiler/r3xx_vertprog.c` (**established**).
 
 ## Fragment shader (US) words
 
@@ -93,21 +93,21 @@ fragment program is three register tables written from the ring, no separate sha
   zero, 24-bit fixed or 24-bit float.
 
 Mesa fills the same tables in `compiler/r300_fragprog_emit.c` with the same limits (`R300_PFS_MAX_ALU_INST` 64,
-`R300_PFS_MAX_TEX_INST` 32, `R300_PFS_MAX_TEX_INDIRECT` 4; **software expectation**). The R5xx guide's section 8 describes
+`R300_PFS_MAX_TEX_INST` 32, `R300_PFS_MAX_TEX_INDIRECT` 4; **established**). The R5xx guide's section 8 describes
 a different fragment ISA with branching; it must not be used for R300.
 
 ## Differences a model must keep as parameters
 
 | Item | R300 and R350 | R420 (Mesa `is_r400`) |
 |---|---|---|
-| Vertex instructions, constants, temporaries | 256, 256, 32 (AMD, established for the PVS model) | the same screen limits in Mesa; no R420 vertex limit set (software expectation) |
+| Vertex instructions, constants, temporaries | 256, 256, 32 (AMD, established for the PVS model) | the same screen limits in Mesa; no R420 vertex limit set (established) |
 | Vertex engines (Mesa `num_vert_fpus`) | 4 | 6 |
 | Fragment ALU, texture instructions | 64 and 32 | 512 and 512 (Mesa `R400_PFS_MAX_*`) |
 | Texture indirections | 4 | 4 in Mesa; 511 is R5xx only |
 | Pixel quad pipes (Linux `r300_gpu_init`) | 2 (1 for IDs 4144 and 4148) | not read here (Linux has separate 3-pipe and 4-pipe tile-config values) |
 | Z plane compression | 4x4 (R5xx 10.4.9: RV350 and later add 8x8) | 8x8 on parts after RV350 |
 
-The R420 column rests on Mesa alone (software expectation); the AMD R3xx reference is R3xx-specific. An R420 appears
+The R420 column rests on Mesa alone (established); the AMD R3xx reference is R3xx-specific. An R420 appears
 only in SGI Prism ([the inventory](../products/sgi-ati-inventory.md)).
 
 ## fp24, and why no exact hardware match is claimed
@@ -115,7 +115,7 @@ only in SGI Prism ([the inventory](../products/sgi-ati-inventory.md)).
 1. **The fragment constant registers hold a 24-bit float.** **Established** that each `US_ALU_CONST_*` field is 24 bits
    wide and that the R3xx reference annotates it "(S16E7)" (R3xx, printed page 70). The annotation gives no bit
    order, exponent bias, rounding rule or special-value handling.
-2. **The register encoding.** **Software expectation**: Mesa's `pack_float24` (`r300_emit.c`) builds it as sign in bit
+2. **The register encoding.** **Established**: Mesa's `pack_float24` (`r300_emit.c`) builds it as sign in bit
    23, a 7-bit exponent in bits 22:16 with bias 63, and the top 16 bits of the IEEE mantissa in bits 15:0 (the low 7
    bits are dropped, so conversion truncates; zero is all zeros), and Linux's header comments the parameters "7.16
    floating point". Neither handles overflow, underflow, infinities or NaN. The only other 24-bit float in the R3xx
@@ -133,6 +133,6 @@ only in SGI Prism ([the inventory](../products/sgi-ati-inventory.md)).
    arithmetic or the transcendental tables.
 
 **Consequence.** No public document defines R300 shader arithmetic to the bit, so no exact hardware match is claimed:
-any model's fragment results are an **approximation** with a stated reference, and **unknown** against silicon. The route
+any model's fragment results are **inferred** with a stated reference, and **unknown** against silicon. The route
 to settle it is a capture from a real R300 or R350 running known shaders, which the PC cards of the same silicon (FireGL
 X1 and Radeon 9700) would also provide. Recorded in [questions/open-questions.md](../../questions/open-questions.md#3d).

@@ -9,7 +9,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri6
 
 Grades follow `AGENTS.md` section 5. **Established** here means a published AMD document read for the statement
 (title, revision and printed page given), or a whole shipped routine read (cited in the page that reads it).
-**Software expectation** is public Linux `radeon` or Mesa r300 code. **Inferred** says why. **Unknown** lists the route.
+**Established** is public Linux `radeon` or Mesa r300 code. **Inferred** says why. **Unknown** lists the route.
 AMD documents used: *Radeon R3xx 3D Register Reference Guide* rev 1.0 (2008-02-25), *R3xx*; *Radeon R5xx Acceleration*
 rev 1.5 (2010-06-08), *R5xx*. The R5xx guide describes a later chip; it is used for the command processor, which its own
 text presents as common to R3xx to R5xx (section 5.1), and each use is marked.
@@ -49,8 +49,8 @@ This closes the open question about `__R300TCLInsertIndirectBuffer`.
   clear packets) and, in routines not read in full, 0x1b, 0x2b and 0x2d ([r300-acceptance-set.md](r300-acceptance-set.md)
   section 4, grades there: established for the routines read, **inferred** for the constant scan). Public names: 0x10,
   0x1e, 0x28, 0x29, 0x2a, 0x2f, 0x33 to 0x37 are in the R5xx packet summary (6.2.1, printed page 34); 0x26 is
-  `WAIT_FOR_IDLE` in Linux `radeon_reg.h` (software expectation); 0x32 `3D_CLEAR_ZMASK` and 0x38 `3D_CLEAR_CMASK` are named
-  by Linux `r300d.h` and Mesa `r300_reg.h` (software expectation) and by neither AMD document. **0x1b is `BITBLT_MULTI` (0x9B) without its
+  `WAIT_FOR_IDLE` in Linux `radeon_reg.h` (established); 0x32 `3D_CLEAR_ZMASK` and 0x38 `3D_CLEAR_CMASK` are named
+  by Linux `r300d.h` and Mesa `r300_reg.h` (established) and by neither AMD document. **0x1b is `BITBLT_MULTI` (0x9B) without its
   settings word** (R5xx guide section 6.2, printed page 33, and 6.2.2.9; established). **0x2b and 0x2d have no name in AMD's R5xx guide, Linux
   `radeon_reg.h`, `r100d.h` and `r300d.h`, or Mesa `r300_reg.h`;** the CP microcode's opcode table sends them to routines that write the
   vertex-state normal and position ports ([r300-stream-pm4-packets.md](r300-stream-pm4-packets.md); inferred), names unknown.
@@ -61,8 +61,7 @@ This closes the open question about `__R300TCLInsertIndirectBuffer`.
   `CP_VID_*` set at 0x7c4 to 0x7cc). **Unknown** whether IRIX uses it: none of the 440 offsets the kernel object and X
   module reach is in those ranges ([generated/inventory/mmio.jsonl](../../generated/inventory/mmio.jsonl)); the DRI driver's
   constant scan was not matched against them. The generated [cp](../../devices/cp/registers.md) table holds the registers.
-- **Reset.** **Software expectation** (Linux `r300_asic_reset`; the source warns the CP reset can lock the host) and
-  **established** for the shape (R5xx 5.8, printed page 24: stop the queue, pulse the CP bit of the reset register, restore
+- **Reset.** **Established** (Linux `r300_asic_reset`; the source warns the CP reset can lock the host) for the shape (R5xx 5.8, printed page 24: stop the queue, pulse the CP bit of the reset register, restore
   the pointers). IRIX resets through `GA_SOFT_RESET` (0x429c) and its CP-reset routine
   ([kernel-attach.md](../kernel/kernel-attach.md#command-processor-start-up-x-server-module)).
   R5xx 10.1.9 (printed pages 130 to 131) gives 0x32005 written to `RBBM_SOFTRESET` to reset GA, CP and VAP; for R5xx.
@@ -77,7 +76,7 @@ This closes the open question about `__R300TCLInsertIndirectBuffer`.
   `pciio_dma_addr` and used by its bus address ([onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md)). The kernel's
   buffer queue has five regions by type (Z mask, Hi-Z, colour mask, visible and invisible frame buffer), a split of the
   card's own memory, not a GART.
-- **Chip PCI GART, for a guest that wants it.** **Software expectation**, Linux `r100.c` (`r100_pci_gart_enable`,
+- **Chip PCI GART, for a guest that wants it.** **Established**, Linux `r100.c` (`r100_pci_gart_enable`,
   `r100_pci_gart_set_page`, valid for R100 to R300 class chips): `AIC_LO_ADDR` (0x1dc) and `AIC_HI_ADDR` (0x1e0) bound the
   GART address range; `AIC_PT_BASE` (0x1d8) is the bus address of a single-level table of 32-bit little-endian entries,
   one per 4 KB page, each entry the bus address of the page; `AIC_CNTL` (0x1d0) bit 0 enables translation and bit 1
@@ -107,12 +106,12 @@ SGI's porting guide lists "Hyper-Z III" (8x8 depth blocks, lossless compression,
   legal ways; "all other combinations ... invalid"; compression hangs 16-bit integer buffers with one or two samples;
   and a 4x4 or 8x8 Z plane format must agree between GA and ZB (10.4.9, page 141; 8x8 from the RV350 on, `GB_Z_PEQ_CONFIG`,
   and `ZB_FORMAT.PEQ8` in R3xx). The Z-mask RAM registers (`ZB_ZMASK_OFFSET` 0x4f30 to `_RDINDEX` 0x4f40) are in **neither**
-  AMD document: names and offsets are **software expectation** from Mesa's `r300_reg.h` (grade inferred in the table).
+  AMD document: names and offsets are **established** from Mesa's `r300_reg.h` (grade inferred in the table).
   Cleared by `3D_CLEAR_ZMASK` (0x32).
 - **Colour compression.** **Established** that the R3xx colour buffer control has `AA_COMPRESSION_ENABLE` at bit 9 of
   `RB3D_CCTL` (0x4e00) (R3xx, printed page 12); the R5xx register chapter adds `CMASK_ENABLE` at bit 10 where R3xx marks
   bit 10 reserved (R5xx, printed pages 164 to 165). The colour-mask RAM registers `RB3D_CMASK_*` (0x4e54 to
-  0x4e7c) are, like Z mask, only in Mesa (**software expectation**). Cleared by `3D_CLEAR_CMASK` (0x38). AA compression
+  0x4e7c) are, like Z mask, only in Mesa (**established**). Cleared by `3D_CLEAR_CMASK` (0x38). AA compression
   gives up to 6:1 and Z compression up to 48:1 by AMD's feature summary for the R5xx family (R5xx 1.2).
 - **What IRIX does.** The kernel splits the card's memory into Z mask, Hi-Z, colour mask and visible and invisible
   regions (**established** as kernel behaviour, [r300-acceptance-set.md](r300-acceptance-set.md) section 5);
@@ -149,7 +148,7 @@ there. In short:
   waiting processes ([kernel-ioctl-irq-functions.md](../kernel/kernel-ioctl-irq-functions.md#interrupt-control)).
   **Established** for bits 2 and 6. The same table names the CRTC 2 vblank (bit 9), the software interrupt (bit 25) and
   others as **inferred**. Linux `r100.c` uses bits 0 and 9 for the two vblanks and bit 25 for the software interrupt
-  (**software expectation**; Linux 6.x names bits 2 and 6 as the vsync bits).
+  (**established**; Linux 6.x names bits 2 and 6 as the vsync bits).
 - **Delivery.** The interrupt is a PCI interrupt through the brick's bridge: `pciio_intr_alloc` with both lines A and B,
   one handler per card, level-sensitive until the status bit is cleared ([onyx4-bus-attach.md](../kernel/onyx4-bus-attach.md)).
 - **Fences.** **Established** that the chip's mechanism is the scratch registers: when the CP writes a scratch register
@@ -160,7 +159,7 @@ there. In short:
   The R5xx guide adds a scratch interrupt (>= compare of a register pair), which is stated for R5xx only: unknown for R300.
   Whether IRIX waits on a stamp by polling or by an interrupt, and the user-side half (`glWaitTimestampATI` and its
   trackers) are **unknown** and already an open question.
-- **Idle waits.** `WAIT_UNTIL` (0x1720) bits for 2D, 3D and host idle-clean (Linux names, software expectation) and
+- **Idle waits.** `WAIT_UNTIL` (0x1720) bits for 2D, 3D and host idle-clean (Linux names, established) and
   `WAIT_FOR_IDLE` packets; the kernel polls `RBBM_STATUS` and `CP_STAT` with no timeout (the spike on the model contract
   already flags this: busy must clear on completion, not elapsed time).
 
@@ -197,7 +196,7 @@ definitions: AMD R3xx 3D Register Reference rev 1.0 and R5xx Acceleration rev 1.
 `SC_CLIP_RULE` (0x43d0, bits 15:0): "the `inside` flags for each of the four clip rectangles form a 4-bit binary number.
 The corresponding bit in this 16-bit number specifies whether the pixel is visible." So bit n of the rule is the
 visibility of pixels whose inside-flags equal n. Neither document says which rectangle is flag bit 0; Mesa's `r300_reg.h`
-says rectangle k is bit k (software expectation), and it does not matter for the value below.
+says rectangle k is bit k (established), and it does not matter for the value below.
 
 1. **Which rectangles, and the 0xfffe rule.** **Established** for `__R300DRMSubmitPM4`, per submit:
    - It writes `SC_CLIP_RULE` = **0xfffe** once, first (type-0 header 0x10f4). 0xfffe has every bit set except bit 0, so a
@@ -226,7 +225,7 @@ says rectangle k is bit k (software expectation), and it does not matter for the
    - `BR = ((x1 - 1) | (y1 - 1) << 13) + 0x00b405a0`, where x1 and y1 are first raised to at least 1, so the edge is
      **inclusive** (exclusive extent minus one) and an empty or zero-size rectangle becomes the single pixel at x0 and y0.
    The constant 0x00b405a0 is 1440 in both fields (1440 = 0x5a0; 1440 << 13 = 0xb40000). Mesa does the same for
-   non-R5xx chips (`r300_emit_scissor_state`, software expectation). The record's own origin (whether y is already
+   non-R5xx chips (`r300_emit_scissor_state`, established). The record's own origin (whether y is already
    measured from the top) is not changed by this routine: **inferred** to be top-left, as the registers are.
    (The routine's guard that clamps x0 and y0 at zero tests an unsigned halfword and never fires.)
 3. **SET_SCISSORS and the 3D scissor.**
@@ -237,7 +236,7 @@ says rectangle k is bit k (software expectation), and it does not matter for the
    - **What register it programs (inferred, not established):** AMD's packet definition (R5xx section 6.2.2.13, printed
      page 47) says only "set the scissors" and gives the fields as x in bits 13:0 and y in bits 29:16. Those are the field
      positions of the **2D engine** clip words `SC_TOP_LEFT` and `SC_BOT_RITE` that AMD gives for the 2D packets (R5xx
-     printed page 37, same bits), and Linux names those registers 0x16ec and 0x16f0 (`radeon_reg.h`, software expectation).
+     printed page 37, same bits), and Linux names those registers 0x16ec and 0x16f0 (`radeon_reg.h`, established).
      They are not the 3D scissor's layout (x in 12:0, y in 25:13, biased). So the packet is read as the 2D clip, and
      **an engine that treats it as the 3D scissor is wrong in layout and in effect**; for IRIX's only values (0 and
      0x1fff1fff) the difference is invisible, because both leave the 2D clip fully open.

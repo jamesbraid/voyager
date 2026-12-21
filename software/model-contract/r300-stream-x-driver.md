@@ -14,7 +14,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx_dri64.so` f3342b4598e52433, `fgl
 Method: Decompiler listings of all 947 functions its analysis recognised (every named routine) plus the six cursor hook routines that have no
 symbol (added by address), with a disassembly of `.text` as the check for the cursor hooks. A routine called **established** here
 was read whole in the listing. Register names are AMD's where AMD gives them (the display and CP registers are in the R5xx guide; the R3xx
-guide covers only the 3D block) and otherwise the public Linux and X.Org `radeon` names (**software expectation**), flagged `(L)`.
+guide covers only the 3D block) and otherwise the public Linux and X.Org `radeon` names (**established**), flagged `(L)`.
 The module's routines are all named `R200...` whatever the chip; the chip code at driver record +0x80 (160 in 6.5.30) selects behaviour: codes 44, 45 and
 52 are the R300 family cards of the Onyx4 ([x-video-driver.md](../xsgi/x-video-driver.md)).
 

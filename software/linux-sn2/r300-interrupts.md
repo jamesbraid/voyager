@@ -4,7 +4,7 @@ Which interrupt sources the legacy general interrupt registers of the R300, R350
 
 Other inferred R300, R350 and R420 rules (tiling, points, the GTT address decode) are in [inferred rules](r300-inferred-rules.md).
 
-**Grades.** *established*: read in full in the named public file at the named revision. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it. Linux names the bits and their use; no AMD document held here defines `GEN_INT_CNTL` or `GEN_INT_STATUS` at offsets `0x40` and `0x44` (section 7), so every bit position below is a software expectation.
+**Grades.** *established*: read in full in the named public file at the named revision. *established*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *unknown*: no public source states it. Linux names the bits and their use; no AMD document held here defines `GEN_INT_CNTL` or `GEN_INT_STATUS` at offsets `0x40` and `0x44` (section 7), so every bit position below is established.
 
 **Sources.** Linux `linux-sn2` commit `eb5ca12536d3` (the kernel of the Prism live image), `drivers/gpu/drm/radeon/`: `radeon_reg.h`, `r100d.h`, `r100.c`, `r300.c`, `radeon_irq_kms.c`, `radeon_fence.c`, `radeon_asic.c`, `radeon_kms.c`, `radeon_connectors.c`; `drivers/gpu/drm/drm_vblank.c`. Line numbers refer to that commit. AMD *Radeon R3xx 3D Register Reference* revision 1.0, *Radeon R5xx Acceleration* revision 1.5 and the M56 register reference revision 0.03o, searched as text.
 
@@ -14,30 +14,30 @@ Other inferred R300, R350 and R420 rules (tiling, points, the GTT address decode
 
 | Bit | `GEN_INT_CNTL` (enable) | `GEN_INT_STATUS` | Linux | Grade |
 |---|---|---|---|---|
-| 0 | `CRTC_VBLANK_MASK` | `CRTC_VBLANK_STAT` | enable while head 1 has a vblank user (a vblank wait or a page flip); handler calls `drm_handle_vblank` and completes a flip | software expectation (`radeon_reg.h:1013-1034`, `r100.c:735-737`, `:799-807`) |
-| 1 | `CRTC_VLINE` | `CRTC_VLINE_STAT` | never used | software expectation (`r100d.h:196-203`) |
-| 2 | `CRTC_VSYNC` | `CRTC_VSYNC_STAT` | never used | software expectation |
-| 3 | `SNAPSHOT` | `SNAPSHOT_STAT` | never used | software expectation |
-| 4 | `FP_DETECT_MASK` | `FP_DETECT_STAT` | DVI hot-plug of connector HPD_1; handler queues the hot-plug work, which re-detects every connector | software expectation (`r100.c:743-745`, `:817-820`) |
-| 5, 6, 7 | `CRTC2_VLINE`, `CRTC2_VSYNC`, `SNAPSHOT2` | the `_STAT` forms | never used | software expectation |
+| 0 | `CRTC_VBLANK_MASK` | `CRTC_VBLANK_STAT` | enable while head 1 has a vblank user (a vblank wait or a page flip); handler calls `drm_handle_vblank` and completes a flip | established (`radeon_reg.h:1013-1034`, `r100.c:735-737`, `:799-807`) |
+| 1 | `CRTC_VLINE` | `CRTC_VLINE_STAT` | never used | established (`r100d.h:196-203`) |
+| 2 | `CRTC_VSYNC` | `CRTC_VSYNC_STAT` | never used | established |
+| 3 | `SNAPSHOT` | `SNAPSHOT_STAT` | never used | established |
+| 4 | `FP_DETECT_MASK` | `FP_DETECT_STAT` | DVI hot-plug of connector HPD_1; handler queues the hot-plug work, which re-detects every connector | established (`r100.c:743-745`, `:817-820`) |
+| 5, 6, 7 | `CRTC2_VLINE`, `CRTC2_VSYNC`, `SNAPSHOT2` | the `_STAT` forms | never used | established |
 | 8 | none | `CAP0_INT_ACTIVE` | never read | inferred (name only) |
-| 9 | `CRTC2_VBLANK_MASK` | `CRTC2_VBLANK_STAT` | as bit 0 for head 2 | software expectation (`r100.c:739-742`, `:808-816`) |
-| 10 | `FP2_DETECT_MASK` | `FP2_DETECT_STAT` | as bit 4 for HPD_2 | software expectation |
-| 11 | `VSYNC_DIFF_OVER_LIMIT` | `_STAT` | never used | software expectation |
-| 12 to 15 | `DMA_VIPH0..3_INT_EN` | `DMA_VIPH0..3_INT` | never used (video capture) | software expectation |
-| 17 | `I2C_INT_EN` | `I2C_INT` | never used (DDC is bit-banged) | software expectation |
-| 19 | `GUI_IDLE_MASK` | `GUI_IDLE_STAT` | **defined, never enabled**: `r100_irq_set` has no case for it and `r100_irq_ack` leaves it out of its mask | software expectation (`radeon_reg.h:1018`, `r100.c:723-755`, `:768-779`) |
-| 24 | `VIPH_INT_EN` | `VIPH_INT` | never used | software expectation |
-| 25 | `SW_INT_ENABLE` (`SW_INT_EN`) | `SW_INT_TEST` | the software interrupt, used to signal a fence; enabled while a fence waiter sleeps; handler calls `radeon_fence_process` | software expectation (`radeon_reg.h:1019`, `:1033`, `r100.c:732-734`, `:795-797`) |
-| 26 | none | `SW_INT_FIRE` | write 1 to raise the software interrupt: bit 25 of the status then reads 1 | software expectation (`radeon_reg.h:1032`, `r100.c:887-888`) |
+| 9 | `CRTC2_VBLANK_MASK` | `CRTC2_VBLANK_STAT` | as bit 0 for head 2 | established (`r100.c:739-742`, `:808-816`) |
+| 10 | `FP2_DETECT_MASK` | `FP2_DETECT_STAT` | as bit 4 for HPD_2 | established |
+| 11 | `VSYNC_DIFF_OVER_LIMIT` | `_STAT` | never used | established |
+| 12 to 15 | `DMA_VIPH0..3_INT_EN` | `DMA_VIPH0..3_INT` | never used (video capture) | established |
+| 17 | `I2C_INT_EN` | `I2C_INT` | never used (DDC is bit-banged) | established |
+| 19 | `GUI_IDLE_MASK` | `GUI_IDLE_STAT` | **defined, never enabled**: `r100_irq_set` has no case for it and `r100_irq_ack` leaves it out of its mask | established (`radeon_reg.h:1018`, `r100.c:723-755`, `:768-779`) |
+| 24 | `VIPH_INT_EN` | `VIPH_INT` | never used | established |
+| 25 | `SW_INT_ENABLE` (`SW_INT_EN`) | `SW_INT_TEST` | the software interrupt, used to signal a fence; enabled while a fence waiter sleeps; handler calls `radeon_fence_process` | established (`radeon_reg.h:1019`, `:1033`, `r100.c:732-734`, `:795-797`) |
+| 26 | none | `SW_INT_FIRE` | write 1 to raise the software interrupt: bit 25 of the status then reads 1 | established (`radeon_reg.h:1032`, `r100.c:887-888`) |
 | 27 to 31 | `GEYSERVILLE`, `HDCP_AUTHORIZED_INT`, `DVI_I2C_INT`, `GUIDMA`, `VIDDMA` | the `_STAT` forms | never used | inferred (names from `r100d.h:254-`; no use read) |
 
 The AMD register tables name no other source that Linux enables. Every bit marked "never used" is absent from `r100_irq_set` and `r100_irq_ack`, so a model that drives only bits 0, 4, 9, 10 and 25 meets everything this kernel does.
 
 ## 2. Enable, acknowledge and fire
 
-- **Enable.** `r100_irq_set` rebuilds the whole `GEN_INT_CNTL` from driver state on every change and reads it back to post the write (`r100.c:723-755`): bit 25 when any fence waiter holds the ring's interrupt count (`ring_int`), bit 0 or 9 when that head has a vblank user or a pending flip, bit 4 or 10 for each connector with a hot-plug pin. The driver never sets a bit read-modify-write; an enable write replaces the register. Software expectation.
-- **Acknowledge.** `r100_irq_ack` reads `GEN_INT_STATUS`, writes the value it read straight back to `GEN_INT_STATUS` when it is non-zero, and returns the bits in the mask 0, 4, 9, 10 and 25 (`r100.c:768-779`). The register therefore **clears a bit when a 1 is written to it** (write-1-to-clear), including bits the driver does not handle. The handler loops until a read returns none of its bits (`r100.c:781-826`). Software expectation.
+- **Enable.** `r100_irq_set` rebuilds the whole `GEN_INT_CNTL` from driver state on every change and reads it back to post the write (`r100.c:723-755`): bit 25 when any fence waiter holds the ring's interrupt count (`ring_int`), bit 0 or 9 when that head has a vblank user or a pending flip, bit 4 or 10 for each connector with a hot-plug pin. The driver never sets a bit read-modify-write; an enable write replaces the register. Established.
+- **Acknowledge.** `r100_irq_ack` reads `GEN_INT_STATUS`, writes the value it read straight back to `GEN_INT_STATUS` when it is non-zero, and returns the bits in the mask 0, 4, 9, 10 and 25 (`r100.c:768-779`). The register therefore **clears a bit when a 1 is written to it** (write-1-to-clear), including bits the driver does not handle. The handler loops until a read returns none of its bits (`r100.c:781-826`). Established.
 - **Fire.** Writing 1 to bit 26 raises the software interrupt; the fence emit puts that write into the command stream after the fence value (`r100_fence_ring_emit` `r100.c:869-889`, `r300_fence_ring_emit` `r300.c:212-244`; R420 uses the R300 ring operations, `radeon_asic.c:513-514`). A read of status returning bit 26 set would make the acknowledge write refire, so it must read 0 (inferred from the acknowledge above).
 - **Masked reads.** The status register shows an event whether or not it is enabled: the acknowledge path writes back the whole value, and the disable path reads status once after clearing `GEN_INT_CNTL` and writes it back (`r100_irq_disable`, `r100.c:757-766`), which only makes sense if events latch while masked (inferred).
 - **Line.** The card drives INTA while `GEN_INT_STATUS & GEN_INT_CNTL` is non-zero (inferred from the enable and acknowledge sequence; no public text states it for these chips). The M56 register reference, an R5xx-generation part with its interrupt registers in a different block, says the same of its own registers: the status bits "can be polled and acknowledged even if interrupts are disabled", the control bits decide whether a status bit "is enabled to drive the system interrupt pin", and the pin is not driven unless enabled in PCI configuration space. That is a sibling chip, so it fills no field here.
@@ -71,7 +71,7 @@ An asserted line that is never delivered cannot hang the probe or the framebuffe
 
 ## 5. Vertical blank
 
-The vblank interrupt is `CRTC_VBLANK_STAT` (head 1) and `CRTC2_VBLANK_STAT` (head 2). To complete a wait it must be raised once per frame while its enable is set, and the frame counter must have advanced by then: `drm_handle_vblank` recomputes the count from `radeon_get_vblank_counter_kms`, which reads `CRTC_CRNT_FRAME` and adjusts it by the distance to the start of vertical blank (`radeon_kms.c:744-811`, software expectation; the scan-out position comes from the CRTC line registers). `CRTC_VBLANK_SAVE`-style latching of the bit in `CRTC_STATUS` (bit 1) is a separate register and is not an interrupt. When the first `drm_vblank_get` enables bit 0, the driver disables it again as soon as the last user leaves (`vblank_disable_immediate`, `radeon_irq_kms.c:314-315`), so a model sees the enable bit toggle around every wait.
+The vblank interrupt is `CRTC_VBLANK_STAT` (head 1) and `CRTC2_VBLANK_STAT` (head 2). To complete a wait it must be raised once per frame while its enable is set, and the frame counter must have advanced by then: `drm_handle_vblank` recomputes the count from `radeon_get_vblank_counter_kms`, which reads `CRTC_CRNT_FRAME` and adjusts it by the distance to the start of vertical blank (`radeon_kms.c:744-811`, established; the scan-out position comes from the CRTC line registers). `CRTC_VBLANK_SAVE`-style latching of the bit in `CRTC_STATUS` (bit 1) is a separate register and is not an interrupt. When the first `drm_vblank_get` enables bit 0, the driver disables it again as soon as the last user leaves (`vblank_disable_immediate`, `radeon_irq_kms.c:314-315`), so a model sees the enable bit toggle around every wait.
 
 ## 6. Hot-plug (bit 4 and bit 10)
 

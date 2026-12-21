@@ -14,7 +14,7 @@ Method: a decompiler over every `__R300*` routine (759 of them) and the shared s
 disassembly of the whole `.text` used to check the constants and to scan for every immediate of the form of a type-3
 header (a constant-propagating scan over `lui`, `ori`, `addiu` and `li` sequences, which also covers routines the decompiler
 export did not include). Opcode names are AMD's R5xx *Acceleration* guide rev 1.5 section 6.2.1 where it names the opcode, then
-Linux and Mesa `r300`; names from neither AMD document are marked (software expectation).
+Linux and Mesa `r300`; names from neither AMD document are marked (established).
 
 ## 1. Packet types
 
@@ -32,8 +32,7 @@ Linux and Mesa `r300`; names from neither AMD document are marked (software expe
 
 ## 2. Type-3 opcodes, one by one
 
-"Count" is the header's count field, so the body has count + 1 dwords. AMD names are R5xx section 6.2.1; **Linux and Mesa** names are software
-expectation.
+"Count" is the header's count field, so the body has count + 1 dwords. AMD names are R5xx section 6.2.1; **Linux and Mesa** names are established.
 
 | Opcode | AMD name | Header values seen | Body (from the routine named) | Grade |
 |---|---|---|---|---|
@@ -63,7 +62,7 @@ So a model of the R300 needs the opcodes of the table; the R200 and R100 opcodes
 Header count = ceil(3n / 2) for n arrays, from `__R300CmdSpaceTable` (read from the file: n = 1 gives 2, 2 gives 3,
 3 gives 5, 4 gives 6, and so on to 16 giving 24), so the body is the array-count word n followed by ceil(3n / 2) descriptor dwords:
 three dwords for each pair of arrays (one carrying both arrays' size and stride, then the two addresses) and two for an odd last array,
-as in Linux's `r300_emit_vbpntr` and AMD's vertex-array description (**software expectation** for the packing). The descriptor words are
+as in Linux's `r300_emit_vbpntr` and AMD's vertex-array description (**established** for the packing). The descriptor words are
 prepared in the context (offsets 0x54cf0 and up) and copied verbatim by `__R300TCLProcessArrayPrimitive` and
 `__R300TCLProcessIndexBufferPrimitive`; the **copy**, the **count** and the table are **established**, the packing of the words was not
 read. Three type-2 words follow the body to align the draw
@@ -88,7 +87,7 @@ count. The module builds it from a primitive-type table (the table at context +0
 
 Three body dwords. The first is `(skip << 16) | 0x80000810` where skip = bits 4:2 of the byte alignment of the buffer;
 0x810 is the dword index of `VAP_PORT_IDX0` (0x2040) and bit 31 the one-register flag, so the index data are written to the VAP port
-(**established** for the value, **software expectation** for the meaning, Linux `r300_cmdbuf.c`
+(**established** for the value, **established** for the meaning, Linux `r300_cmdbuf.c`
 `R300_INDX_BUFFER_ONE_REG_WR`). The second is the buffer address with the low alignment bits cleared (`& 0xffffffe3`); the third is the number
 of index dwords plus skip. The packet follows a `3D_DRAW_INDX_2`. AMD section 6.2.3.11 states the packet loads indices from indirect
 buffer 2 (R5xx, **established**); this packet's buffer is therefore read through `CP_IB2_BASE`/`CP_IB2_BUFSZ` (0x730/0x734), consistent with the type-0

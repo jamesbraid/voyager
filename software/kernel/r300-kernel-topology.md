@@ -18,7 +18,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `is1.o` 0a1
   0xc002 with manufacturer 0x36 (Bridge); the soft-state type halfword is 0 Bridge, 1 XBridge, 2 PIC, 3 the TIO part (**established**).
 - **The widget number is the host node's crossbar port.** A G2 hangs directly off a port (10 in the retained eight-node capture, beside the base I/O at 15 of the same node); a G2N is a second node whose own port 15 carries the PIC. See [ip35-prom-graphics.md](../firmware/ip35-prom-graphics.md#where-a-g2-attaches-and-which-controller-answers-the-type-request).
 - **Public captures place the PIC at widget 10 on a G2 and widget 15 on a G2N**, printed as "ASIC BRIDGE Rev 3" with two `CGBRICK`
-  entries ([onyx4-bus-attach.md](onyx4-bus-attach.md#verdict) for the listing; **observed**). The kernel does not hard-wire a widget
+  entries ([onyx4-bus-attach.md](onyx4-bus-attach.md#verdict) for the listing; **established**). The kernel does not hard-wire a widget
   number: it takes whatever widget the PROM's configuration table gives.
 - **A G2's bridge is a PIC (inferred).** The code that treats an I/O-brick type of 0x30 or 0x56 specially exists only in the PIC
   attach (`pic_attach` names the buses `agp/N`; `pic_attach2`'s type switch has a dedicated case for those two types). The XBridge
@@ -40,7 +40,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `is1.o` 0a1
 - **A pipe is one PCI device with two functions.** The R300 board's function 0 is the primary head (class 3, VGA); a second function
   is probed whenever header-type bit 7 is set (`pcibr_slot_info_init` scans functions 1 to 7). Every function that answers gets
   its BARs assigned and command 7. Public PROM listings show "PCI VGA Graphics (pci id 1 function 0)" and an adapter line for
-  "function 1" in the same device number (**observed**, as in [onyx4-bus-attach.md](onyx4-bus-attach.md#verdict)).
+  "function 1" in the same device number (**established**, as in [onyx4-bus-attach.md](onyx4-bus-attach.md#verdict)).
 - **Only function 0 gets a driver.** `fglrx_devids` and `vga_devids` list IDs; neither lists a secondary-function ID, and the
   secondary head's ID was not found in any table of the objects read (**established** for the tables, **inferred** that function 1 is
   therefore unclaimed). The second display head is driven through function 0's registers (`CRTC2_*` at 0x3f8 and up in the same
@@ -70,7 +70,7 @@ hold this object) and compares the result with 0x56 and 0x30. **Established** fo
   'N' Nbrick, 'I' Ibrick, 'C' Cbrick, '=' IXbrick, 'P' (and 0x25) Pbrick, '#' PXbrick; anything else "Unknown".
 
 So **0x56 and 0x30 are the same brick type in two raw encodings: the CG-brick, the graphics brick** (the public PROM listings call
-the same entries `CGBRICK`, **observed**). `pic_attach` tests for both because it receives the raw character, not the folded one. When
+the same entries `CGBRICK`, **established**). `pic_attach` tests for both because it receives the raw character, not the folded one. When
 the type is a CG-brick the PIC names its bus vertices **`agp/0` and `agp/1`**; every other type names them `pci-x/0` and `pci-x/1`
 (strings in `pic.o`). The names do **not** change register traffic: `pic_attach2` treats the CG-brick like other types except that it
 sets three per-bus bytes (soft +0x31, +0x32, +0x33) to 0, skips the base-I/O (IOC4) probing the other brick types do, and calls

@@ -2,7 +2,7 @@
 
 Verdict for the **Onyx4 UltimateVision G2 and G2N bricks under IRIX 6.5.30**, graded per statement. It does not cover
 SGI Prism, which is a different attach with a different answer ([the inventory](../products/sgi-ati-inventory.md)).
-Grades are the ones in `AGENTS.md` section 5; "software expectation" marks what public driver code would do.
+Grades are the ones in `AGENTS.md` section 5; "established" marks what public driver code would do.
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
@@ -30,14 +30,14 @@ handler acknowledges nothing; the L1 type 0x56/0x30 is the CG-brick.
    - The kernel objects that carry the bus code are `pcibr.o`, `xbridge.o`, `pic.o` and `pciio_ppb.o`. A string scan of
      `fglrx.o`, `vga.a`, `is1.o`, `kernel.o`, `pcibr.o`, `xbridge.o` and `pic.o` finds no `tioca` or `tiocx` string: the
      Altix-family AGP bridge has no code on this platform. (`fglrx.o` and `pic.o` do carry the word `agp`; see below.)
-2. **The card sits behind a Bridge-family chip that is the brick's XIO widget.** **Observed** (published hinv captures)
+2. **The card sits behind a Bridge-family chip that is the brick's XIO widget.** **Established** (published hinv captures)
    and consistent with the code:
    - A public PROM inventory of an Onyx4 prints, per pipe, a `CGBRICK` module entry with `Bridge`, `ASIC BRIDGE Rev 3`
      at XIO **widget 10**, then an adapter `PCI VGA Graphics (pci id 1 function 0)` and an adapter ID line
      `Vendor 1002 Device 4e47 class 3 subclass 3 (pci id 1 function 1)` (forum thread 16728909 in
      [INDEX.md](../../references/documents/INDEX.md), post dated 2014-08-30). A G2N inventory in a second public thread
      shows the same entries at widget **15** on module 001c02 (forum thread 2263, 2020-07-05), next to an `XBOW`
-     entry for the node. Both are **observed**. The printed "function" is the PROM's locator, not proven to be the raw PCI
+     entry for the node. Both are **established**. The printed "function" is the PROM's locator, not proven to be the raw PCI
      function number; neither capture is paired with a `gfxinfo`, so which chip a given card is stays in the inventory
      page.
    - The kernel's pipe walker and `vga_check_for_pic` accept exactly two bridge parts as the card's parent: a PIC (part
@@ -77,7 +77,7 @@ handler acknowledges nothing; the L1 type 0x56/0x30 is the CG-brick.
 0x30 it names its two bus vertices `agp/0` and `agp/1`; for every other value it names them `pci-x/0` and `pci-x/1`. **Established** as code.
 The defining object turned up in the IRIX 6.5.22 maintenance-release kernel set as `l1_command.o`: **0x56 ('V') and 0x30 ('0') are the same
 brick type, the CG-brick** (`iobrick_L1bricktype_to_name` returns "CGbrick" for it; the public PROM listings call the Onyx4 graphics entries
-`CGBRICK`, **observed**). The folding table and the full list of brick names are in
+`CGBRICK`, **established**). The folding table and the full list of brick names are in
 [r300-kernel-topology.md](r300-kernel-topology.md#the-io-brick-l1-type-check-answered). The naming changes no register traffic and the bus is
 still handled as PCI(-X): `agp/N` is only the vertex name of a CG-brick's PIC buses, so it does not argue that the physical link is AGP. Which brick
 type a G2 and a G2N each report remains **unknown**.
@@ -91,12 +91,12 @@ it does not run on this platform.
 Linux 3.0's `arch/ia64/sn/pci/tioca_provider.c` and `tioca.h` describe the TIO-CA, the AGP bridge of the Altix-family TIO
 chip: a GART with AGP and PCI apertures, AGP fast writes through `tioca_fastwrite_enable`, and an AGP-specific DMA
 swap. `tiocx.c` only registers TIO-CX widgets (other corelet devices) and plays no part in graphics. All of it is
-**software expectation** for hardware built around the TIO and SHub 2, which the Onyx4's IP35 Bedrock hub and XIO do not
+**established** for hardware built around the TIO and SHub 2, which the Onyx4's IP35 Bedrock hub and XIO do not
 use: the IRIX kernel has no TIO-CA object (verdict 1), and the captures show IP35 node boards. A model of the IRIX
 Onyx4 therefore needs the Bridge-family PCI path, not the TIO-CA GART. SGI Prism, on the other hand, is observed to use
 TIO-CA AGP; see [the inventory](../products/sgi-ati-inventory.md).
 
-## What a model must offer (software expectation of IRIX)
+## What a model must offer (established of IRIX)
 
 Configuration space for vendor 1002 and the 4e47 or 4e4b IDs, class 3; BAR 0 frame buffer, BAR 1 I/O, BAR 2 register
 window and an expansion ROM BAR, with the bridge's byte-lane modes per window

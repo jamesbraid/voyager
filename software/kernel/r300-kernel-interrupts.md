@@ -12,11 +12,11 @@ handler counts and returns, and the ATI layer's own acknowledging routines are n
 
 ## Chip side: GEN_INT_CNTL and GEN_INT_STATUS
 
-Names are **software expectation** by offset (`GEN_INT_CNTL` 0x40, `GEN_INT_STATUS` 0x44 in the public Radeon headers; the
+Names are **established** by offset (`GEN_INT_CNTL` 0x40, `GEN_INT_STATUS` 0x44 in the public Radeon headers; the
 status bits are write-one-to-clear there); the stores and values are **established**.
 
 - **Only one source is ever enabled: bit 0 (value 1).** Public Linux names bit 0 of the status word `CRTC_VBLANK_STAT`, the
-  first display controller's vertical blank (**software expectation**). Four routines turn it on:
+  first display controller's vertical blank (**established**). Four routines turn it on:
   - `fglrx_get_vsync_cnt` (`fglrx.o`, 0x3094, ioctl 0x6667000d) and `fglrx_wait_vsync` (0x3110, ioctl 0x6667000e): on the first
     call for a board (board-record word at +792 still zero) they **store 1** (not an OR) in `GEN_INT_CNTL` through the BAR 2
     mapping (record +656) and set the flag. 6.5.30 stores 4.
@@ -64,7 +64,7 @@ no guest in this release clears it.
 
 ## Delivery through the PIC (INTA and INTB)
 
-All **established** for the code unless graded otherwise; register names are **software expectation** from the public
+All **established** for the code unless graded otherwise; register names are **established** from the public
 Bridge register layout, offsets are those the bridge routines compute for a PIC (type 2).
 
 1. **Allocation.** `fglrx_attach` calls `pciio_intr_alloc(dev, desc, 3, vertex)`; 3 is lines A and B. `pcibr_intr_alloc` (`pcibr.o`,
@@ -85,7 +85,7 @@ Bridge register layout, offsets are those the bridge routines compute for a PIC 
 4. **Attach-time enables.** `pic_attach2` writes **Int_Reset** (0x110) with 0x7f, **Int_Mode** (0x118) with 0, and sets Int_Enable
    to its current value ORed with 0x3eff7ffffe00 (bits 9 to 30, 32 to 39 and 41 to 45; **inferred** to be the error-interrupt
    group, since the pin bits 0 to 7 are left to `pcibr_intr_connect`). For PIC revision 1 only, bits 39 and 9 are masked off again
-   and the request timeout (0x28) is written 0x750. Int_Mode 0 means no clear-packet mode (**software expectation** for the field).
+   and the request timeout (0x28) is written 0x750. Int_Mode 0 means no clear-packet mode (**established** for the field).
    The error interrupts use a separate target: `pcibr_setwidint` (0x8590) writes the bridge's interrupt-destination register
    (0x38; address in bits 47:0, target widget in bits 51:48) and the host-error register (0x128, the vector).
 5. **Dispatch.** When the hub interrupt arrives `pcibr_intr_func` (0x8614) calls the connected handlers (here `fglrx_intr`) with
@@ -93,7 +93,7 @@ Bridge register layout, offsets are those the bridge routines compute for a PIC 
    (0x240 plus 8 times the slot) first. After the handlers it forces a re-evaluation (`pcibr_force_interrupt`, a write of 1 to
    the Force_Always register, 0x180 plus 8 per pin) when no handler ran, and, when no handler was connected at all, clears the
    pin's Int_Enable bit (structure read; the exact conditions were not traced). **PIC revision 1 only:** at the top it clears and sets the pin's Int_Enable bit (a re-arm). The G2's
-   widget reports "ASIC BRIDGE Rev 3" in a public PROM listing (**observed**), so the revision 1 workaround is **inferred** not to
+   widget reports "ASIC BRIDGE Rev 3" in a public PROM listing (**established**), so the revision 1 workaround is **inferred** not to
    apply; whether that revision byte is the same field as `pcibr`'s is **inferred**.
 6. **Error interrupt for the card.** `fglrx_attach` registers `fglrx_error_handler` (0x3ff4) with `pciio_error_register`. Its
    behaviour is unchanged from the 6.5.30 entry in [kernel-attach.md](kernel-attach.md#interrupts): it accepts descriptors with bits

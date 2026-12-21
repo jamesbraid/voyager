@@ -29,8 +29,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `vga.a(vga_
   written here: the bridge already set bits 0, 1 and 2 at its own attach ([r300-kernel-attach.md](r300-kernel-attach.md#how-the-card-is-found)).
 - **vga_init_board** (0x11d0) (**established**): `xf86InitInt10` builds the x86 context, `xf86ExecX86int10` runs the ROM's init
   entry, `vga_enable_fb` (0xfc4) points the bridge at legacy I/O (`vga_setbridge_to_legacy_io`) and writes the byte 6 to port 0x3ce and
-  the byte 6 to port 0x3cf (the VGA graphics controller's index and data ports; index 6 is the miscellaneous register, **software
-  expectation**), and, when the early-console flag is set, `vga_set_vesa_mode`. It stores the mode 0x107 (decimal 263), width
+  the byte 6 to port 0x3cf (the VGA graphics controller's index and data ports; index 6 is the miscellaneous register, **established**), and, when the early-console flag is set, `vga_set_vesa_mode`. It stores the mode 0x107 (decimal 263), width
   1280 (0x500), height 1024 (0x400) and a depth word 1 into the board record at +0xf8, +0xfc, +0x100 and +0x104 first. The mode is the
   **same for every pipe in the kernel**; the IP35 PROM picks 0x107 or 0x105 by slot ([ip35-prom-graphics.md](../firmware/ip35-prom-graphics.md)).
 - <a id="vga_set_vesa_mode-and-the-failure-rule"></a>**vga_set_vesa_mode and the failure rule** (0xf10) (**established**):

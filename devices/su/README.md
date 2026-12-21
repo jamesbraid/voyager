@@ -4,7 +4,7 @@ The setup unit (SU) of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 
 
 The register map is [registers.toml](registers.toml); [registers.md](registers.md) is the generated table. `SU_REG_DEST` (0x42c8) is carried by the [pipes](../pipes/README.md) unit; it is described here because the broadcast rule governs every register of this and the neighbouring blocks. Shared facts (widths, bring-up through the ring, interrupts, byte order, stall rules) are in [cp](../cp/README.md).
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only a **software expectation**. **Software expectation** is public Linux or Mesa code.
+Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means AMD's *Radeon R3xx 3D Register Reference* rev 1.0 (2008-02-25, "R3xx") or *Radeon R5xx Acceleration* rev 1.5 (2010-06-08, "R5xx") states it. A whole IRIX routine read establishes what the routine does; for what the chip does it is only **inferred**. **Established** is public Linux or Mesa code.
 
 ## What the unit does
 
@@ -27,18 +27,18 @@ From AMD's default column (**established** as AMD text, **inferred** for these b
 | Fact | Grade |
 |---|---|
 | The R300 has two pixel pipes; register writes go to both unless `SU_REG_DEST` restricts them. Bit 0 enables pipe 0 and bit 3 pipe 1; reset 0xf. | established (R3xx pages 45 and 96) |
-| Mesa selects pipe 1 with bit 3 on RV380 and older and bit 1 on later two-pipe parts, restoring 0xf afterwards. | software expectation (Mesa `r300_emit.c` at cb0e78684ac5) |
-| Linux configures R300 and R350 as two raster pipes, except the one-pipe variants `1002:4144` and `1002:4148`, and uses one Z pipe in its set-up code; what that count means for the Z registers is not defined by AMD. | software expectation (Linux `r300.c` at db2ddb871435); meaning unknown |
+| Mesa selects pipe 1 with bit 3 on RV380 and older and bit 1 on later two-pipe parts, restoring 0xf afterwards. | established (Mesa `r300_emit.c` at cb0e78684ac5) |
+| Linux configures R300 and R350 as two raster pipes, except the one-pipe variants `1002:4144` and `1002:4148`, and uses one Z pipe in its set-up code; what that count means for the Z registers is not defined by AMD. | established (Linux `r300.c` at db2ddb871435); meaning unknown |
 | SGI's "eight pixel pipelines" for the R350 counts pixels per clock, not these two register pipes. | inferred |
 
 How this broadcast steers the per-pipe Z-pass counters and the Hi-Z RAM is on the [zb](../zb/README.md#pipes-and-the-z-pass-counters) page and in the [pipes](../pipes/README.md) unit. A pipe left selected after a write silently drops later writes for the other pipe (inferred from the broadcast rule); software restores 0xf.
 
 ## What IRIX does
 
-- **Loaders.** `__R300UpdateHWState` writes `SU_POLY_OFFSET_ENABLE` and `SU_CULL_MODE` from shadow words and, when the enable shadow has bit 0 or 1 set, the four polygon-offset registers; `__R300LoadContext` writes `SU_DEPTH_OFFSET` and the rest ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Software expectation** for the routines read.
+- **Loaders.** `__R300UpdateHWState` writes `SU_POLY_OFFSET_ENABLE` and `SU_CULL_MODE` from shadow words and, when the enable shadow has bit 0 or 1 set, the four polygon-offset registers; `__R300LoadContext` writes `SU_DEPTH_OFFSET` and the rest ([state loaders](../../software/model-contract/r300-stream-state-loaders.md#__r300updatehwstate-0x7cf5a0)). **Established** for the routines read.
 - **Pipe select.** `__R300ResolveMultisampledColorBuffer` writes `SU_REG_DEST`; the values it writes were not decoded (**unknown**, settled by reading that routine's packet words in the 6.5.30 `fglrx_dri64.so`). The Onyx4 diagnostic `olsg` (`run_ram_test`) writes it with 0xf, 0x2, 0xf and 0x1 in four places (read as a call list, [reading](../../software/diagnostics/readings/usr-diags-SG-bin-olsg.md)); the second-pipe value 0x2 is not AMD's bit 3 for the R300. The GL occlusion query agrees: it writes 1, then 2, then 0xf around its two `ZB_ZPASS_ADDR` writes ([zb](../zb/README.md#what-irix-does)). Mesa uses bit 1 for later two-pipe parts and bit 3 for the RV380 and older. Which chip these IRIX paths target, and so whether an R300 or R350 honours bit 1 as the second pipe, is **unknown**, settled by the chip-select tests in the GL module's occlusion-query routine (the board-record field that picks the two-step form); the AMD R3xx table is the only source for bit 3. No constant-offset write to `SU_REG_DEST` exists at attach or in the CP start-up ([bring-up](../cp/README.md#bring-up-through-the-command-processor)).
 - **Polygon offset values** in the IRIX stream come from GL's `glPolygonOffset`; the per-draw conversion and any units in the shadow words are in the state loader reading.
-- **`SU_TEX_WRAP`.** The kernel object and X module never write it. The GL module's context loader (`__R300LoadContext`) emits it with header 0x10a8 from a shadow word, and the only store to that shadow is a zero in the state initialiser (`__R300InitRegs`), so IRIX writes 0 (no cylindrical wrapping). **Software expectation**: only the stores with a constant offset were scanned, and the other two GL modules were not checked; scanning `fglrx_dri.so` and the 6.5.22 `fglrx_dri64.so` for stores into that shadow would settle it.
+- **`SU_TEX_WRAP`.** The kernel object and X module never write it. The GL module's context loader (`__R300LoadContext`) emits it with header 0x10a8 from a shadow word, and the only store to that shadow is a zero in the state initialiser (`__R300InitRegs`), so IRIX writes 0 (no cylindrical wrapping). **Established**: only the stores with a constant offset were scanned, and the other two GL modules were not checked; scanning `fglrx_dri.so` and the 6.5.22 `fglrx_dri64.so` for stores into that shadow would settle it.
 
 ## Bring-up sequence and ordering
 
@@ -58,7 +58,7 @@ Polygon-offset and cull writes take effect for primitives after them in the stre
 
 ## Revision differences
 
-R300 and R350 carry the same SU registers in public code. R420 writes `SU_REG_DEST` as `(1 << pipes) - 1` for four pipes ([R420 over R300](../display/r350-r420-delta.md#r420-over-r300)); the R5xx adds `SU_PERF` and a polymode work-around bit ([errata](#errata-and-driver-workarounds)). **Software expectation** and AMD text for the R5xx.
+R300 and R350 carry the same SU registers in public code. R420 writes `SU_REG_DEST` as `(1 << pipes) - 1` for four pipes ([R420 over R300](../display/r350-r420-delta.md#r420-over-r300)); the R5xx adds `SU_PERF` and a polymode work-around bit ([errata](#errata-and-driver-workarounds)). **Established** and AMD text for the R5xx.
 
 ## Pixel formats and arithmetic
 

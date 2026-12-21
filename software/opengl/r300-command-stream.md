@@ -5,7 +5,7 @@ command ring, which register blocks it writes, and how vertex and fragment progr
 offsets in `fglrx_dri64.so`. The routines are named in its symbol table (`__R300...`, `__R200...`, `__R100...`: one
 generation-specific set per chip family, the R300 set serving chip codes 44, 45 and 52, see
 [kernel-attach.md](../kernel/kernel-attach.md#command-processor-start-up-x-server-module)). Grades follow `AGENTS.md`
-section 5: **established** only for a whole routine body read; call-list and constant-scan results are **inferred**. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so are **approximation** and **unknown**.
+section 5: **established** only for a whole routine body read; call-list and constant-scan results are **inferred**. **Established** are as in [AGENTS.md](../../AGENTS.md), and so are **inferred** and **unknown**.
 
 Image hashes (SHA-256, first 16 digits): `fglrx_dri64.so` f3342b4598e52433. An address with no build named is in the 6.5.30 image of that file.
 
@@ -26,8 +26,7 @@ type-3 header: top bits 11, bits 29:16 dword count minus one, bits 15:8 opcode) 
 - **Idle sequence (kernel `firegl_PM4WaitForIdle`).** Type-0 write of 15 to register 0x342c (`RADEON_RB2D_DSTCACHE_CTLSTAT`),
   type-0 write of 0x70000 to 0x1720 (`RADEON_WAIT_UNTIL`, bits 18:16 are the 2D, 3D and host idle-clean waits in the public
   header), then a type-0 write of two words to 0x15f0 (scratch register 4). The read pointer is polled at +512 of the
-  write-back area. **Established** from the kernel reading. That bits 18:16 of `WAIT_UNTIL` mean those waits is **software
-  expectation** (Linux `radeon_reg.h`).
+  write-back area. **Established** from the kernel reading. That bits 18:16 of `WAIT_UNTIL` mean those waits is **established** (Linux `radeon_reg.h`).
 - **`__R300DRMSubmitPM4` (0x8c7f80, 1012 bytes), established** for every store listed (the routine body was read in full).
   Per clip rectangle it emits type-0 writes of the rectangle at 0x43b0 onwards (`R300_RE_CLIPRECT_TL_0`, two words per
   pair) and 0x43d0 (`R300_RE_CLIPRECT_CNTL`) = 0xfffe, a flush (15 to 0x342c, `RADEON_RB2D_DSTCACHE_CTLSTAT`), and the

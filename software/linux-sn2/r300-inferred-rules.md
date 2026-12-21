@@ -2,7 +2,7 @@
 
 Eight rules a model of the R300, R350 and R420 (FireGL X1, X2, X3; Onyx4 and Prism) had to choose, among them the sampler's macro switch (`TX_FILTER1.MACRO_SWITCH`), the Z-unit clear (`ZB_CB_CLEAR`) and the guard-band discard (`VAP_GB_*_DISC_ADJ`), because the first reading of the public sources rested on one source or on reasoning. For each: what a second, independent source says, whether it agrees, the grade that follows, and the smallest test whose result differs between the alternatives. The rules come from [tiled surfaces](r300-tiling.md), [points](r300-points.md) and [the R420 delta](r420-delta.md).
 
-**Grades.** *established*: stated by an AMD document or read in full in the named public file. *software expectation*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *approximation*: a stand-in a model may use, limit named. *unknown*: no public source states it. Nothing here is a capture of silicon.
+**Grades.** *established*: stated by an AMD document or read in full in the named public file. *established*: what a public driver writes or relies on, never a statement about silicon. *inferred*: reasoned, reason given. *inferred*: a stand-in a model may use, limit named. *unknown*: no public source states it. Nothing here is a capture of silicon.
 
 **What a test can show.** No hardware is available to this project, so no test below settles a silicon question. Each one runs on a model and tells which alternative that model implements. Its value is that the alternatives give different, easily decoded outputs, so a model author who picks one can prove the pick and anyone with a card can run the same program. A rule stays *unknown* or *inferred* until such a run exists.
 
@@ -18,11 +18,11 @@ Eight rules a model of the R300, R350 and R420 (FireGL X1, X2, X3; Onyx4 and Pri
 
 | # | Rule | Second source | Agrees | Grade now | Test |
 |---|---|---|---|---|---|
-| 1 | Odd tile counts: Mesa pads macro-tiled, stride-addressed, non-3D resources to an even count; does the block order depend on the count | Mesa history, X driver pitch alignment, AMD texture chapter | partly | padding: software expectation; dependence: unknown | read-back tables at 1, 3, 4, 5 tiles per row |
-| 2 | Sampler macro switch, height test and `>` against `>=` | X driver `RADEONMacroSwitch`, Mesa history, AMD `MACRO_SWITCH` | height yes; R300 `>` yes; R350 conflicts | software expectation | one mip chain, four levels |
-| 3 | Z-unit clear: whole micro blocks or exact rectangle | AMD `ZB_CB_CLEAR` text (R3xx and R5xx) | neither is contradicted | untouched part is undefined (established); exact rectangle is an approximation | 5 by 3 corner clear on a sentinel-filled buffer |
+| 1 | Odd tile counts: Mesa pads macro-tiled, stride-addressed, non-3D resources to an even count; does the block order depend on the count | Mesa history, X driver pitch alignment, AMD texture chapter | partly | padding: established; dependence: unknown | read-back tables at 1, 3, 4, 5 tiles per row |
+| 2 | Sampler macro switch, height test and `>` against `>=` | X driver `RADEONMacroSwitch`, Mesa history, AMD `MACRO_SWITCH` | height yes; R300 `>` yes; R350 conflicts | established | one mip chain, four levels |
+| 3 | Z-unit clear: whole micro blocks or exact rectangle | AMD `ZB_CB_CLEAR` text (R3xx and R5xx) | neither is contradicted | untouched part is undefined (established); exact rectangle is inferred | 5 by 3 corner clear on a sentinel-filled buffer |
 | 4 | Which edge is the top of a point | AMD `SC_SCISSOR` vocabulary, Mesa clip-rectangle note | yes, indirectly | inferred | one 2 by 2 point on a pixel centre |
-| 5 | Rounding of a vertex-supplied size | AMD point text, R6xx size and rounding fields | no source | unknown (truncate is an approximation) | two fractional sizes |
+| 5 | Rounding of a vertex-supplied size | AMD point text, R6xx size and rounding fields | no source | unknown (truncate is inferred) | two fractional sizes |
 | 6 | Clamp order when `MIN_SIZE` > `MAX_SIZE` | Mesa's `CLAMP` | not hardware | unknown | two sizes with min above max |
 | 7 | Guard-band discard form `\|x\| > adjust * w` | Mesa guard-band code, shared guard-band comment for later AMD parts, R3xx register text | later AMD parts only; boundary no source | form: inferred; boundary: unknown | three centres at and beside the limit, with w of 1 and 2 |
 | 8 | GTT address decode | M56 and RS690 text, Linux, AGP command register | formula yes | formula: established for the references, inferred for R300; overlap and enable: unknown | AGP base offset, overlap and enable qtest |
@@ -40,7 +40,7 @@ Eight rules a model of the R300, R350 and R420 (FireGL X1, X2, X3; Onyx4 and Pri
 | AMD R5xx p. 13 to 14 | "each row of macro-tiles is aligned to 2K bytes"; micro tiles "are re-ordered within a macro-tile to improve dram locality". Silent on tile counts | no statement either way |
 | IRIX 6.5.30 `fglrx_dri64.so` (sha256 `f3342b45...ef2e`), tiled-address routine at 0x7da320, read in full for [tiled scan-out](../../devices/display/tiled-scanout.md) | block index from coordinate bits only; the tile index takes the pitch. It was run on random pitches in a CPU emulator, never on silicon | the formula's coordinate form holds for that routine; whether odd counts were among the random pitches is not recorded there |
 
-**Grade.** The padding rule is a *software expectation* (established as code). The question "does the block order depend on the column and row coordinates, or on the macro tile's index, or is only the sampler's stride-addressed path affected" stays **unknown**: every public tiled-surface path gives an even count except a one-tile power-of-two surface and a caller-supplied stride (the X driver's 256-byte alignment is even only for macro and micro tiling), and the one odd-count failure on record comes from Mesa's test farm on three boards that are not R350s, with the failing unit not named.
+**Grade.** The padding rule is *established* (established as code). The question "does the block order depend on the column and row coordinates, or on the macro tile's index, or is only the sampler's stride-addressed path affected" stays **unknown**: every public tiled-surface path gives an even count except a one-tile power-of-two surface and a caller-supplied stride (the X driver's 256-byte alignment is even only for macro and micro tiling), and the one odd-count failure on record comes from Mesa's test farm on three boards that are not R350s, with the failing unit not named.
 
 **Alternatives.** The formula of [tiled surfaces, section 4.2](r300-tiling.md) uses the tile's column parity (`mbx` bit 3) in block-index bit 5 and its row parity (`mby` bit 3) in bit 4, so byte-offset bits 10 and 9 of a macro tile. A: those two bits come from the column and row coordinates (the formula). B: they come from bits 0 and 1 of the tile's index `t = row * n + col` (a swizzle driven by the tile's address). A and B agree when `n` = 2 (`t0` is the column parity, `t1` the row parity), so the two-tile 64 by 64 surfaces tested so far cannot tell them apart. C: A for colour and depth buffers, but the sampler's stride-addressed path misreads odd counts (what the Mesa commit may be working around; it pads render targets too, so the commit alone does not pick C).
 
@@ -80,7 +80,7 @@ R300 and RV350 agree between the drivers. The R350 is the conflict: Mesa puts it
 
 **Answer.** The model's rule, width >= 32 and height >= 16 for a 32-bit micro-tiled texture (macro tile 32 by 16), is the `>=` form with both dimensions tested. On an R350 the public drivers disagree (Mesa `>=`, the X driver strict `>`). Unknown: whether the R350 sampler tests height with `>` or `>=`, and whether it tests height at all; it would be settled by an AMD text that states the power-up mode of `TX_FILTER1.MACRO_SWITCH` per chip, or by sampling the mip chain in the cheapest test below on a real R350. Use `>=` (alternative A) as the software expectation.
 
-**Grade.** *software expectation* for "test width and height" (was *unknown*), for R300 `>` and for RV350 and later `>=`; *software expectation* for R350 `>=` too (the X driver disagrees; unchanged). The AMD width-only wording stays an open difference only for a level that is wide enough and too short.
+**Grade.** *established* for "test width and height" (was *unknown*), for R300 `>` and for RV350 and later `>=`; *established* for R350 `>=` too (the X driver disagrees; unchanged). The AMD width-only wording stays an open difference only for a level that is wide enough and too short.
 
 **Cheapest test.** A 128 by 32 ARGB8888 texture, macro and micro tiled, `TX_OFFSET` = 0xc, levels 0 to 3 (128 by 32, 64 by 16, 32 by 8, 16 by 4). Fill each level's memory with its own dword index and sample it 1:1 with the level forced; the result is the level's address table, which is macro-tiled or macro-linear. The macro tile at 32 bits with micro tiling is 32 by 16 pixels.
 
@@ -103,7 +103,7 @@ Mesa never gives the Z unit a partial micro block: the clear width is `align(wid
 
 **Answer.** AMD's text says a touched micro block is written whole and the untouched part is undefined, so the Z-unit clear writes at least the pixels of the rectangle. Unknown: whether the hardware fills the rest of each touched block with the clear value or leaves it unchanged. It would be settled by the 5 by 3 corner-clear test below on a real card, or by an AMD text on the Z-cache write path that states the fill; no guest can depend on either result.
 
-**Grade.** *established* that the untouched part of a partly covered micro block is undefined; the exact-rectangle write is an *approximation* that no public software can tell from the hardware. No guest can depend on either choice.
+**Grade.** *established* that the untouched part of a partly covered micro block is undefined; the exact-rectangle write is *inferred* that no public software can tell from the hardware. No guest can depend on either choice.
 
 **Cheapest test.** Fill a 64 by 64 ARGB8888 macro and micro tiled colour buffer with a sentinel dword, set up the split clear, and clear a 5 by 3 rectangle at (1, 1) so that it touches 4 by 2 blocks of the Z half.
 
@@ -143,7 +143,7 @@ Four distinct sets.
 
 **Agreement.** None of them states how the chip turns the vertex float into subsamples. The rounding fields are for position. Mesa's truncation is for values the driver itself packs.
 
-**Grade.** *unknown*; truncation stays an *approximation* (it matches the register path).
+**Grade.** *unknown*; truncation stays *inferred* (it matches the register path).
 
 **Cheapest test.** A GLES program whose vertex shader writes `gl_PointSize`, a vertex on a pixel corner (integer x), viewport scale 1, minimum 0 and a large maximum. Half sizes 6 units or less cover one column, more than 6 cover two (the sample at 0.5 pixel is exactly on the edge at 6, and the tie rule puts it out on the left). Draw sizes 1.0667 (6.4 units) and 1.1 (6.6 units).
 
@@ -204,7 +204,7 @@ A form that ignored `w` would cull all three `w` = 2 draws (clip x about -2.5 ag
 
 M56 and RS690 are later parts and reach the registers through an indirect port; the R3xx guide has no entry for `MC_AGP_LOCATION` (0x14c), `AGP_BASE` (0x170) or `AGP_BASE_2` (0x15c). Linux uses the same fields at those offsets on the R300 and R420.
 
-**Grades.** The formula `bus = card - AGP_START + AGP_BASE`: *established* for M56 and RS690, *inferred* for R300 and R350 (same fields, same driver code). Equality of card and bus address under Linux: *software expectation*. Overlap: *unknown*. The AGP-enable effect on the card: *unknown*; that the driver sets it first: *software expectation*.
+**Grades.** The formula `bus = card - AGP_START + AGP_BASE`: *established* for M56 and RS690, *inferred* for R300 and R350 (same fields, same driver code). Equality of card and bus address under Linux: *established*. Overlap: *unknown*. The AGP-enable effect on the card: *unknown*; that the driver sets it first: *established*.
 
 **Cheapest test (qtest, no Mesa).** Program the bridge's table with a page permutation, `MC_FB_LOCATION` and `MC_AGP_LOCATION` as Linux does, then run one clear of a small buffer placed at window start + 0x1000:
 

@@ -88,7 +88,7 @@ Names of fields are offsets because the shipped structures have no names a reade
 - **Slow path.** `firegl_LockHardware` issues ioctl 0x8008642a (input, 8 bytes: context id and a flag word) and retries
   until it returns success, giving up with the process exit code `-errno` only for errno 12, 19 or 22 (the values 0xc, 0x13,
   0x16). `firegl_UnlockHardware` issues 0x8008642b. **Established** (the numbers are in the DRM lock/unlock slots of the
-  public Linux `drm.h`, `DRM_IOCTL_LOCK` and `DRM_IOCTL_UNLOCK`, software expectation).
+  public Linux `drm.h`, `DRM_IOCTL_LOCK` and `DRM_IOCTL_UNLOCK`, established).
 - On taking the lock the module checks the drawable's change counter (the word the X server bumps) and, if it moved,
   calls `fglX11UpdateDrawable`, which refetches the drawable's clip list. **Established** for the call; the layout of the
   drawable record is **inferred** from loads (clip-rectangle count at +0xb0 and pointer at +0xb8, a second pair at +0xc0 and
@@ -98,7 +98,7 @@ Names of fields are offsets because the shipped structures have no names a reade
 
 Numbers are IRIX values: bit 31 = copy in, bit 30 = copy out, bit 29 = no data, bits 28:16 the argument size, bits 15:8
 the group byte 0x64, bits 7:0 the command. The low byte numbering for the standard slots equals Linux `drm.h`
-(software expectation, Linux `drivers/gpu/drm/radeon` era `drm.h`); the 0x40 and up slots are ATI's private set and have no
+(established, Linux `drivers/gpu/drm/radeon` era `drm.h`); the 0x40 and up slots are ATI's private set and have no
 public name, so the wrapper name is the shipped symbol. **Established** for every number below (each is an immediate in the
 wrapper named; every wrapper was read in full). What the kernel does with each is in the kernel pages.
 

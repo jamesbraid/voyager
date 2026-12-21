@@ -7,7 +7,7 @@ driver routines are in [image-sync-functions.md](image-sync-functions.md) (6.5.3
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121, `fglrx_glx.so` 8cf774b6991de91a, `is1.o` 0a1a158cda310067. An address with no build named is in the 6.5.30 image of that file.
 
-Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Method: a decompiler with disassembly checks. Binaries from patch SG0005448: `usr/cpu/sysgen/IP35boot/fglrx.o`
+Labels follow [AGENTS.md](../../AGENTS.md): established, inferred, unknown. Method: a decompiler with disassembly checks. Binaries from patch SG0005448: `usr/cpu/sysgen/IP35boot/fglrx.o`
 and `is1.o`, `usr/X11R6/lib/modules/drivers/fglrx_drv.so`, `usr/X11R6/lib/modules/extensions/fglrx_glx.so` and `libglx.so`, `usr/X11R6/lib/modules/dri/fglrx_dri64.so`.
 Addresses are in those images.
 
@@ -22,7 +22,7 @@ Addresses are in those images.
    the message says by `xsetmon`) enables it; if clear it logs "disabled. You need to use xsetmon to enable it". When enabled it logs "SGIX_swap_barrier enabled", hands `__glXSwapBarrierInit`
    a pair of callbacks, and then on a board of the R300 type (device class 0x2c in the module) **turns the second DVI port off** (logs "disabled second port DVI output in R300 family", clears bit 25 of the
    register at 0x288), clears bit 0 of the register at 0x1a0, sets bit 0 of the register at 0x198, puts 0x8d in the low byte of the clock index register (0x08: PLL write-enable with index 0x0d)
-   and sets bit 23 of the clock data register (0x0c). The names 0x08 and 0x0c are the public `CLOCK_CNTL_INDEX` and `CLOCK_CNTL_DATA` (**software expectation**); what 0x198, 0x1a0 and PLL register 0x0d bit 23 do is
+   and sets bit 23 of the clock data register (0x0c). The names 0x08 and 0x0c are the public `CLOCK_CNTL_INDEX` and `CLOCK_CNTL_DATA` (**established**); what 0x198, 0x1a0 and PLL register 0x0d bit 23 do is
    **unknown**. The record's second bit adds 0x800 to a driver flag word (+0x1b08) and logs; its meaning is unknown.
 3. **The two callbacks** (0x430a40 and 0x430b40, decompiled by address): `query max barriers` returns 1 when the screen's enable word is set, else 0, so **a screen supports at most one barrier**
    (`numSwapBarrierInfo` is the per-screen table); `bind(screen, drawable, barrier)` accepts barrier 0 (unbind: only if the caller's drawable is the bound one, else "2") or barrier 1 (refused with

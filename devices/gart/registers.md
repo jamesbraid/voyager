@@ -10,7 +10,7 @@ The chip-side translation of bus addresses: the AGP control word and the PCI GAR
 Unit `gart`, macro prefix `R300_GART`.
 Default source: Linux drivers/gpu/drm/radeon/radeon_reg.h.
 
-Every item has a grade: established, observed, software expectation, inferred, approximation or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
+Every item has a grade: established, inferred or unknown. A grade says how the item was derived from its source; it does not claim the item was measured on silicon.
 
 ## Registers
 

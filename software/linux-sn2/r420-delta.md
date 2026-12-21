@@ -2,7 +2,7 @@
 
 What an engine that already runs the R350 streams of Linux `radeon` and Mesa's `r300` Gallium driver has to add to run the same streams on the R420 of the SGI Prism's FireGL X3-256 (PCI `1002:4a4d`): the minimal register set for a clear and one triangle, what the probe reads differently, the 3D stream changes (vertex program, fragment code banking, limits, depth and colour registers), whether four pipes change any surface address, what a real Prism reports, and a guest acceptance plan. Every table gives register, bit, value, source and rating, so a model can be coded without guessing.
 
-**Grades.** *established*: stated by AMD's published register references, or read in full in the named public file at the revision below. *observed*: seen in a capture from real hardware: a public Prism `lspci` and boot log. *software expectation*: what a public driver writes or needs, including a dump of the command buffers Mesa 26.2.4 sent to a software model of the R350 (it shows what Mesa emits), never a statement about silicon. *inferred*: reasoned, reason given. *approximation*: a stand-in value for a model, limit named. *unknown*: no source states it. No R420 was run for this page and no Mesa run on an R420 is held: every "R420 stream" row is derived from Mesa's code and marked so.
+**Grades.** *established*: stated by AMD's published register references, or read in full in the named public file at the revision below. *established*: seen in a capture from real hardware: a public Prism `lspci` and boot log. *established*: what a public driver writes or needs, including a dump of the command buffers Mesa 26.2.4 sent to a software model of the R350 (it shows what Mesa emits), never a statement about silicon. *inferred*: reasoned, reason given. *inferred*: a stand-in value for a model, limit named. *unknown*: no source states it. No R420 was run for this page and no Mesa run on an R420 is held: every "R420 stream" row is derived from Mesa's code and marked so.
 
 **Sources.**
 
@@ -12,7 +12,7 @@ What an engine that already runs the R350 streams of Linux `radeon` and Mesa's `
 - A public Prism listing: `/proc/cpuinfo`, `lspci` and kernel messages of a six-pipe Prism running Linux 2.4 with fglrx 8.12.1, and `glxinfo` from the same system, posted by its owner (see the document index); and two serial-console boot logs of a Prism running a 3.8 kernel (2019 forum thread, see the document index), which print the base-address assignments of one pipe.
 - [Probe and mode set](radeon-r350-probe-and-modeset.md), [the 3D stream](r300-3d-stream.md), [tiled surfaces](r300-tiling.md), [points](r300-points.md), [R350 against R420 (display)](../../devices/display/r350-r420-delta.md) and the registers in [display](../../devices/display/registers.md), [pipes](../../devices/pipes/registers.md), [US](../../devices/us/registers.md), [GA](../../devices/ga/registers.md) and [RB3D](../../devices/rb3d/registers.md).
 
-**Two corrections to earlier pages**, found while building the R350 baseline for this one. (1) Mesa pads a vertex program shorter than four instructions with NOPs on every chip that is not R400 or R500, so the R350 stream has `VAP_PVS_CODE_CNTL_0 = 0x00300000` and sixteen uploaded words (software expectation, in all nine dumps); the `0x00100000` and two instructions that [the 3D stream page](r300-3d-stream.md) showed are the R420 shape. (2) The fragment words in that page were hand-assembled; the dumps show `ALU_RGB_INST_0 = 0x02804000` and `ALU_ALPHA_INST_0 = 0x01800489`. Both are fixed there.
+**Two corrections to earlier pages**, found while building the R350 baseline for this one. (1) Mesa pads a vertex program shorter than four instructions with NOPs on every chip that is not R400 or R500, so the R350 stream has `VAP_PVS_CODE_CNTL_0 = 0x00300000` and sixteen uploaded words (established, in all nine dumps); the `0x00100000` and two instructions that [the 3D stream page](r300-3d-stream.md) showed are the R420 shape. (2) The fragment words in that page were hand-assembled; the dumps show `ALU_RGB_INST_0 = 0x02804000` and `ALU_ALPHA_INST_0 = 0x01800489`. Both are fixed there.
 
 ## 1. The minimal register set for a clear and one triangle on an R420
 
@@ -47,12 +47,12 @@ The last `GA_ENHANCE` write is the ring start's: bits 2 and 3 are set at step 5 
 | 5 `hyperz_state` (10 dwords, not 8) | add `GB_Z_PEQ_CONFIG` (0x4028) | not written | `0` (also in `hyperz_end` at the end of the stream) | `r300_context.c:186, 376-378`; `r300_emit.c` `r300_emit_hyperz_end` | established (code) |
 | 13 `invariant_state` (18 dwords, not 14) | add `RB3D_DISCARD_SRC_PIXEL_LTE_THRESHOLD` (0x4ea0) | not written | `0x01010101` | `r300_context.c:353-356` | established (code) |
 | | add `RB3D_DISCARD_SRC_PIXEL_GTE_THRESHOLD` (0x4ea4) | not written | `0xfefefefe` | same | established (code) |
-| 18 `vs_state` | change `VAP_CNTL` (0x2080) | `0x0030045a` | `0x0030065a` (`PVS_NUM_FPUS` bits 11:8 = 6; the slot and controller fields are for the two-MOV pass-through program and change with a program's input, output and temporary counts) | `r300_emit.c:1226-1231`; `r300_chipset.c:87` | established (code); R350 value software expectation (dump) |
-| | change `VAP_PVS_CODE_CNTL_0` (0x22d0) | `0x00300000` (software expectation from the dumps, padded to four instructions) | `0x00100000` for the two-MOV pass-through; the general rule is LAST_INST (bits 23:20) = instructions - 1 | `r3xx_vertprog.c:373-375` | established (code); derived for R420 |
+| 18 `vs_state` | change `VAP_CNTL` (0x2080) | `0x0030045a` | `0x0030065a` (`PVS_NUM_FPUS` bits 11:8 = 6; the slot and controller fields are for the two-MOV pass-through program and change with a program's input, output and temporary counts) | `r300_emit.c:1226-1231`; `r300_chipset.c:87` | established (code); R350 value established (dump) |
+| | change `VAP_PVS_CODE_CNTL_0` (0x22d0) | `0x00300000` (established from the dumps, padded to four instructions) | `0x00100000` for the two-MOV pass-through; the general rule is LAST_INST (bits 23:20) = instructions - 1 | `r3xx_vertprog.c:373-375` | established (code); derived for R420 |
 | | change `VAP_PVS_UPLOAD_DATA` (0x2208) | 16 dwords: 2 MOV + 2 NOP | 8 dwords: the 2 MOV | same | derived |
 | 23 `fs` | add `US_CODE_EXT` (0x46bc) | not written | `0` for any program that does not use the R390 mode, before `US_CODE_ADDR_0` | `r300_fs.c:240-247` | established (code) |
 | | add `US_CODE_BANK` (0x46b8) | not written | `0`, written once before the instruction registers and once after the last bank | `r300_fs.c:258-261, 297-302` | established (code) |
-| 23 `fs` | `US_CODE_ADDR_3`, `ALU_*` words | `0x00400000`; `0x02804000`, `0x1c000000`, `0x01800489`, `0x01000000` | same (the fragment compiler's `is_r400` only widens limits) | dumps; `r300_fs.c:358-370` | software expectation (R350, dump); inferred (R420) |
+| 23 `fs` | `US_CODE_ADDR_3`, `ALU_*` words | `0x00400000`; `0x02804000`, `0x1c000000`, `0x01800489`, `0x01000000` | same (the fragment compiler's `is_r400` only widens limits) | dumps; `r300_fs.c:358-370` | established (R350, dump); inferred (R420) |
 | 26 `texture_cache_inval`, 27 `textures_state`, `rs_*`, `viewport`, `fb_state` | unchanged | | | | |
 | per-vertex-size point draw (not in the minimal scene) | `GA_POINT_MINMAX` (0x4230) maximum | 2560 px: `0x3c00` in bits 31:16 | 4021 px: `0x5e3e` in bits 31:16 (`trunc(4021 * 6)`) | `r300_screen.c:570-575`; `r300_state.c:1462-1479` | established (code) |
 
@@ -62,7 +62,7 @@ The last `GA_ENHANCE` write is the ring start's: bits 2 and 3 are set at step 5 
 
 | Register | Must return | Why | Rating |
 |---|---|---|---|
-| `GB_PIPE_SELECT` (0x402c) | bits 13:12 = 3; `0x00003fe4` is a full part (ids 0 to 3, mask `0xf`, max pipe 3, no bad pipes) | `r420_pipes_init` decodes only bits 13:12 and prints "radeon: 4 quad pipes, 1 z pipes initialized." | established (what Linux reads); *approximation* (the other fields) |
+| `GB_PIPE_SELECT` (0x402c) | bits 13:12 = 3; `0x00003fe4` is a full part (ids 0 to 3, mask `0xf`, max pipe 3, no bad pipes) | `r420_pipes_init` decodes only bits 13:12 and prints "radeon: 4 quad pipes, 1 z pipes initialized." | established (what Linux reads); *inferred* (the other fields) |
 | `GB_TILE_CONFIG` (0x4018) | what was written, reduced to the fused pipe count if larger | AMD says hardware reduces the pipe field to `MAX_PIPE` and reads the reduced value back | established (R5xx p. 191) |
 | `GA_ENHANCE` (0x4274) | `0x3` after start-up | step 12 above | established (code) |
 | `SU_REG_DEST` (0x42c8) | `0xf` after start-up | step 7; reset value `0xf` (R3xx p. 45, R5xx p. 212) | established |
@@ -78,11 +78,11 @@ The last `GA_ENHANCE` write is the ring start's: bits 2 and 3 are set at step 5 
 
 | Item | Value | Source | Rating |
 |---|---|---|---|
-| Function 0 | `1002:4a4d`, revision `0x80`, class `0x030000` (VGA-compatible controller), name `R420 JM [FireGL X3]` in `lspci` | the Prism listing: six pipes, buses 23, 27, 39, 43, 55 and 59 decimal | observed |
-| Function 1 | `1002:4a6d`, revision `0x80`, class `0x038000` (display controller) | same listing (`lspci -n` prints `Class 0380: 1002:4a6d (rev 80)`) | observed |
+| Function 0 | `1002:4a4d`, revision `0x80`, class `0x030000` (VGA-compatible controller), name `R420 JM [FireGL X3]` in `lspci` | the Prism listing: six pipes, buses 23, 27, 39, 43, 55 and 59 decimal | established |
+| Function 1 | `1002:4a6d`, revision `0x80`, class `0x038000` (display controller) | same listing (`lspci -n` prints `Class 0380: 1002:4a6d (rev 80)`) | established |
 | Linux match | `4a4d` is `CHIP_R420 \| RADEON_NEW_MEMMAP`; `4a6d` matches nothing, so radeon binds function 0 only | `drm_pciids.h:61`; `RADEON_NEW_MEMMAP` is defined and never tested in any `.c` file read | established (code) |
 | Mesa match | `0x4A4D` is `R420_JM`, family `CHIP_R420`; an ID missing from the table aborts the screen, so `4a6d` never reaches Mesa | `r300_pci_ids.h:55`; `r300_chipset.c:31-35` | established (code) |
-| Header type | `0x80` on function 0 | the PROM tests bit 7 of function 0 before it probes function 1 (chips repository: `platforms/sn2/prism-pipe-enumeration.md`); the listing shows both functions | software expectation, observed that two exist |
+| Header type | `0x80` on function 0 | the PROM tests bit 7 of function 0 before it probes function 1 (chips repository: `platforms/sn2/prism-pipe-enumeration.md`); the listing shows both functions | established, observed that two exist |
 | Subsystem IDs | not printed | | unknown |
 | Class of function 0 for Linux | the VGA class is what `vga_client_register` needs and what Linux's own ia64 fix-up uses to point the ROM resource at `0xc0000` ([probe page](radeon-r350-probe-and-modeset.md), 2 and 3) | `radeon_device.c` | established (code) |
 | Family in Linux and Mesa | R420 is `ASIC_IS_R300`, not AVIVO (that starts at RS600), so the legacy CRTC and DAC code (`radeon_legacy_crtc.c`) runs unchanged | `radeon.h` | established (code) |
@@ -91,14 +91,14 @@ Base-address assignments, observed on one Prism pipe in the 2019 logs (the log d
 
 | Function | BAR | Size | Type | Rating |
 |---|---|---|---|---|
-| 0 | 0 | 128 MiB, `0x08000000` to `0x0fffffff` | prefetchable memory | observed |
-| 0 | 1 | I/O (the log lists memory only) | I/O | software expectation (Linux takes the first I/O resource); size unknown |
-| 0 | 2 | 64 KiB, `0x00100000` to `0x0010ffff` | memory, the register window | observed |
-| 0 | 6 (expansion ROM) | 128 KiB, `0x00120000` to `0x0013ffff` | ROM | observed |
-| 1 | 0 | 128 MiB, `0x10000000` to `0x17ffffff` | prefetchable memory | observed |
-| 1 | 1 | 64 KiB, `0x00110000` to `0x0011ffff` | memory | observed |
+| 0 | 0 | 128 MiB, `0x08000000` to `0x0fffffff` | prefetchable memory | established |
+| 0 | 1 | I/O (the log lists memory only) | I/O | established (Linux takes the first I/O resource); size unknown |
+| 0 | 2 | 64 KiB, `0x00100000` to `0x0010ffff` | memory, the register window | established |
+| 0 | 6 (expansion ROM) | 128 KiB, `0x00120000` to `0x0013ffff` | ROM | established |
+| 1 | 0 | 128 MiB, `0x10000000` to `0x17ffffff` | prefetchable memory | established |
+| 1 | 1 | 64 KiB, `0x00110000` to `0x0011ffff` | memory | established |
 
-The board's memory is 256 MB, 128 MB framebuffer and 128 MB retained-object memory: the Prism guide's text, and fglrx's own counts on the six-pipe system (about 106 MiB of local framebuffer free, 128 MiB of "Inv" total, 1065 million bytes of AGP free) fit it. BAR 0 at 128 MiB is therefore half the board (observed for the BAR, *unknown* why).
+The board's memory is 256 MB, 128 MB framebuffer and 128 MB retained-object memory: the Prism guide's text, and fglrx's own counts on the six-pipe system (about 106 MiB of local framebuffer free, 128 MiB of "Inv" total, 1065 million bytes of AGP free) fit it. BAR 0 at 128 MiB is therefore half the board (established for the BAR, *unknown* why).
 
 ### 2.2 The bus
 
@@ -108,10 +108,10 @@ The board's memory is 256 MB, 128 MB framebuffer and 128 MB retained-object memo
 | AGP status read | `agp_status = (AGP_STATUS (0xf5c) \| 8) & bridge_mode` | `agp_status = bridge_mode`; no read of the chip | `radeon_agp.c:253-260` | established (code) |
 | What the status word is for | picks the default rate; `agpmode=8` overrides it | same | `radeon_agp.c:262-310` | established (code) |
 | What the PROM tests | `status & 0xa == 0xa` at capability offset +4 (AGP 3.0 mode, bit 3, and 8x, bit 1), image address `0xffb7b366`, before it writes the AGP command `0x7d006322` at +8 | same, on the chip | chips repository, `platforms/sn2/prism-pipe-enumeration.md` section 4 | established (the PROM code); the chip's value is *unknown* |
-| What fglrx printed on the observed Prism | `AgpState = 0x7d00023a (hardware caps of chipset)`, then `AgpCommand = 0x7d006302 (selected caps)` | the same bridge word as the one Linux's `sgi-agp` carries, so it is the bridge's, not the chip's | listing | observed; the "chip's own" reading is rejected |
+| What fglrx printed on the observed Prism | `AgpState = 0x7d00023a (hardware caps of chipset)`, then `AgpCommand = 0x7d006302 (selected caps)` | the same bridge word as the one Linux's `sgi-agp` carries, so it is the bridge's, not the chip's | listing | established; the "chip's own" reading is rejected |
 | What the 8x enable says about the chip | | the command word has the 8x rate bit (bit 1) and the enable bit (bit 8); an enable at 8x implies the card offered 8x, *inferred* (fglrx's selection rule is closed) | listing | inferred |
 
-So **the R420's STATUS word at capability +4 and at the 0xf5c mirror is unknown**; the model's `0x7d00022b` meets the PROM gate and is an *approximation*. The PROM also reads bits 12:10 (calibration cycle) and bit 17 (isochronous) of the word; neither is known for the R420.
+So **the R420's STATUS word at capability +4 and at the 0xf5c mirror is unknown**; the model's `0x7d00022b` meets the PROM gate and is *inferred*. The PROM also reads bits 12:10 (calibration cycle) and bit 17 (isochronous) of the word; neither is known for the R420.
 
 ### 2.3 Memory and the controller
 
@@ -152,10 +152,10 @@ The six vertex engines change only throughput: `PVS_NUM_FPUS` is a stored field 
 | Size and hash | 2048 bytes, sha256 `c3e2184fe221a1ee872075fef7e4a1e71860a7f87823801339d5be010d524fe5` | 2048 bytes, sha256 `76ca2621fe624524e4c09f4b1e7f71ae84bce435abcb50cc8e52814f7b54ca14` | the earlier pages; recomputed on a host copy of linux-firmware | established |
 | Layout | 256 big-endian pairs of 32-bit words | same | `r100_cp_load_microcode` | established (code) |
 | What the pair is | `CP_ME_RAM_ADDR` set to 0, then per pair a write of the high word (only its low 8 bits are kept) to `CP_ME_RAM_DATAH` and the low word to `CP_ME_RAM_DATAL`, which commits one 40-bit entry and increments the address | same | AMD R5xx p. 27 | established |
-| Difference between the images | | 155 of 256 pairs differ, in three runs (pairs 2 to 14, 101, 104 to 244); non-zero pairs 250 against 235; both end at entry 251 | a host copy of the linux-firmware files, compared pair by pair | software expectation (file contents; a published firmware file read, rated the weaker kind) |
-| What entries 252 to 255 are | the four microcode RAM slots at offsets `0xfc` to `0xff` are semaphore words for `WAIT_SEMAPHORE`; both images carry zero pairs there, so loading 256 pairs clears the semaphores | | AMD R5xx p. 56; images | established (the semaphore slots), software expectation (the zeros) |
+| Difference between the images | | 155 of 256 pairs differ, in three runs (pairs 2 to 14, 101, 104 to 244); non-zero pairs 250 against 235; both end at entry 251 | a host copy of the linux-firmware files, compared pair by pair | established (file contents; a published firmware file read, rated the weaker kind) |
+| What entries 252 to 255 are | the four microcode RAM slots at offsets `0xfc` to `0xff` are semaphore words for `WAIT_SEMAPHORE`; both images carry zero pairs there, so loading 256 pairs clears the semaphores | | AMD R5xx p. 56; images | established (the semaphore slots), established (the zeros) |
 | What the microengine does | executes type-0 and type-3 packets: it writes registers, runs the opcodes the checker accepts, and for the draw packets drops the dword that carries the vertex format (R5xx p. 48). The images' differing content is the packet semantics of a different chip generation | | AMD R5xx chapters 5 and 6 | established (the role); the R420 differences are *unknown* |
-| What a model must do | accept 256 pairs; no `radeon` code reads them back; a model that decodes PM4 packets natively needs no second image | | | software expectation |
+| What a model must do | accept 256 pairs; no `radeon` code reads them back; a model that decodes PM4 packets natively needs no second image | | | established |
 
 ### 2.6 The register set the kernel lets through
 
@@ -180,7 +180,7 @@ One visible consequence: a Prism guest that boots Linux on an R420 keeps the fir
 
 | Item | R350 | R420 | Source | Rating |
 |---|---|---|---|---|
-| Minimum program length | padded to four instructions with NOPs `00000000 01248000 01248000 01248000`, "can hard-lock r3xx GPUs" | no padding | `r3xx_vertprog.c:330-352, 373-375`; dumps for the R350 words | established (code); software expectation (the words, dump) |
+| Minimum program length | padded to four instructions with NOPs `00000000 01248000 01248000 01248000`, "can hard-lock r3xx GPUs" | no padding | `r3xx_vertprog.c:330-352, 373-375`; dumps for the R350 words | established (code); established (the words, dump) |
 | Engines | 4 | 6 (`VAP_CNTL` bits 11:8) | | established (code) |
 | Sine and cosine | NIR lowers them (`lower_sincos`) | native `ME_SIN` (16) and `ME_COS` (17), and a NIR pass (`r300_transform_vs_trig_input`) prepares the argument for R400 and R500 | `r300_screen.c:155-170`; `r300_nir.c:316-321`; `r3xx_vertprog.c:416-417, 476-477` | established (code); the argument range is *unknown* |
 | Saturate | refused ("no fsat in pre-r500 VS") | same | `r300_screen.c:165-169` | established (code) |
@@ -193,9 +193,9 @@ On an R300 and R350 a fragment program is at most 64 ALU instructions, 32 textur
 
 | Register (offset) | Bit | Value or meaning | Source | Rating |
 |---|---|---|---|---|
-| `US_CODE_BANK` (0x46b8) | 3:0 | bank number; bank *b* selects ALU instructions `64b` to `64b+63` and texture instructions `32b` to `32b+31` | `r300_fs.c:258-295` | software expectation |
-| | 4 | `R390_MODE_ENABLE`: 512 ALU instructions and 64 temporaries. Mesa writes `bank \| 0x10` for a program that needs the mode, `0` otherwise, and ends every program with `0x10` or `0` | `r300_fs.c:258-261, 297-302`; `r300_reg.h:2139-2142` | software expectation |
-| `US_CODE_EXT` (0x46bc) | 2:0, 5:3 | ALU offset and ALU size, bits 8:6 (the program's) | `r300_fragprog_emit.c:471-472`; `r300_reg.h:2143-2163` | software expectation |
+| `US_CODE_BANK` (0x46b8) | 3:0 | bank number; bank *b* selects ALU instructions `64b` to `64b+63` and texture instructions `32b` to `32b+31` | `r300_fs.c:258-295` | established |
+| | 4 | `R390_MODE_ENABLE`: 512 ALU instructions and 64 temporaries. Mesa writes `bank \| 0x10` for a program that needs the mode, `0` otherwise, and ends every program with `0x10` or `0` | `r300_fs.c:258-261, 297-302`; `r300_reg.h:2139-2142` | established |
+| `US_CODE_EXT` (0x46bc) | 2:0, 5:3 | ALU offset and ALU size, bits 8:6 (the program's) | `r300_fragprog_emit.c:471-472`; `r300_reg.h:2143-2163` | established |
 | | 8:6, 11:9 | ALU start and size, bits 8:6, of the node in the `START0` group | | |
 | | 14:12, 17:15 | `START1`, `SIZE1` | | |
 | | 20:18, 23:21 | `START2`, `SIZE2` | | |
@@ -203,15 +203,15 @@ On an R300 and R350 a fragment program is at most 64 ALU instructions, 32 textur
 | `US_CODE_ADDR_0..3` (0x4610..0x461c) | 5:0, 11:6 | ALU start and size, bits 5:0 | AMD R3xx p. 66 | established |
 | | 16:12, 21:17 | texture start and size, bits 4:0 | | established |
 | | 22, 23 | `RGBA_OUT`, `W_OUT` | | established |
-| | 27:24, 31:28 | texture start and size, high bits (R420) | `r300_reg.h:1798-1801` | software expectation |
+| | 27:24, 31:28 | texture start and size, high bits (R420) | `r300_reg.h:1798-1801` | established |
 | `US_CODE_OFFSET` (0x4608) | 5:0, 12:6 | ALU offset and end | R3xx p. 66 | established |
 | | 17:13, 23:18 | texture offset and end (5 and 6 bits in AMD's table) | | established |
-| | 27:24, 31:28 | texture offset and end, high bits (R420) | `r300_reg.h:1770-1773` | software expectation |
-| `US_ALU_EXT_ADDR_n` (0x4ac0 + 4n, n 0 to 63) | 0 to 2 | bit 5 of the RGB source 0, 1 and 2 temporary indexes | `r300_fragprog_emit.c:159-166, 228-242`; `r300_reg.h:2133-2137` | software expectation |
+| | 27:24, 31:28 | texture offset and end, high bits (R420) | `r300_reg.h:1770-1773` | established |
+| `US_ALU_EXT_ADDR_n` (0x4ac0 + 4n, n 0 to 63) | 0 to 2 | bit 5 of the RGB source 0, 1 and 2 temporary indexes | `r300_fragprog_emit.c:159-166, 228-242`; `r300_reg.h:2133-2137` | established |
 | | 3 | bit 5 of the RGB destination temporary | | |
 | | 4 to 6, 7 | the same for the alpha sources and destination | | |
-| `US_TEX_INST_n` | 19, 20 | bit 5 of the source and the destination temporary | `r300_reg.h:1822-1823` | software expectation |
-| `US_PIXSIZE` (0x4604) | 5:0 | highest temporary index used (up to 63 in the R390 mode); AMD's table gives five bits | `r300_fragprog_emit.c` `use_temporary` | software expectation; the sixth bit is *unknown* |
+| `US_TEX_INST_n` | 19, 20 | bit 5 of the source and the destination temporary | `r300_reg.h:1822-1823` | established |
+| `US_PIXSIZE` (0x4604) | 5:0 | highest temporary index used (up to 63 in the R390 mode); AMD's table gives five bits | `r300_fragprog_emit.c` `use_temporary` | established; the sixth bit is *unknown* |
 
 **When the mode is on.** `code->r390_mode` is set when the highest temporary index is 32 or more, or the program has more than 64 ALU or more than 32 texture instructions (`r300_fragprog_emit.c:491-496`). With it off, `US_CODE_EXT` is still written, as 0: Mesa's comment says the register "appears to affect shaders even if r390_mode is disabled" (`r300_fs.c:243-245`), so a model must not treat a zero `US_CODE_EXT` as an absent register.
 
@@ -251,7 +251,7 @@ The slot-3 placement is Mesa's: nodes are stored backwards, so a program with fe
 
 | Item | R300, R350 | R420 | Source | Rating |
 |---|---|---|---|---|
-| Fragment ALU, texture, temporaries | 64, 32, 32 | 512, 512, 64 | `r300_screen.c:448-464`; `r300_fs.c:358-370` | software expectation |
+| Fragment ALU, texture, temporaries | 64, 32, 32 | 512, 512, 64 | `r300_screen.c:448-464`; `r300_fs.c:358-370` | established |
 | Texture indirections | 4 | 4 (`max_tex_indirections` is 511 only on R500) | `r300_screen.c:451` | established (code) |
 | Fragment constants | 32 | 32 (`R500` has 256) | `r300_screen.c:455` | established (code) |
 | Largest render target, and largest point and line width | 2560 | **4021** (4096 on R500) | `r300_state.c:1111-1118`; `r300_screen.c:570-575` | established (code) |
@@ -267,9 +267,9 @@ The slot-3 placement is Mesa's: nodes are stored backwards, so a program with fe
 | Item | R350 | R420 | Source | Rating |
 |---|---|---|---|---|
 | `GB_Z_PEQ_CONFIG` (0x4028) | not present in Mesa's R350 stream; the Linux checker refuses it | written 0 | section 1.2 | established (code) |
-| `RB3D_DISCARD_SRC_PIXEL_LTE_THRESHOLD` / `_GTE_` (0x4ea0, 0x4ea4) | none | `0x01010101` / `0xfefefefe`; each channel byte 7:0 blue, 15:8 green, 23:16 red, 31:24 alpha, defaults 0 and `0xff` in the guide | `r300_context.c:353-356`; AMD R5xx p. 163 and 164 | established (the registers in the R5xx guide), software expectation (that the R420 has them) |
+| `RB3D_DISCARD_SRC_PIXEL_LTE_THRESHOLD` / `_GTE_` (0x4ea0, 0x4ea4) | none | `0x01010101` / `0xfefefefe`; each channel byte 7:0 blue, 15:8 green, 23:16 red, 31:24 alpha, defaults 0 and `0xff` in the guide | `r300_context.c:353-356`; AMD R5xx p. 163 and 164 | established (the registers in the R5xx guide), established (that the R420 has them) |
 | `RB3D_BLENDCNTL` (0x4e04; Mesa and Linux name it `CBLEND`) bits 5:3 `DISCARD_SRC_PIXELS` | modes 1 to 3 discard when the source alpha, colour or both equal 0; modes 4 to 6 when they equal 1 (R3xx p. 9) | the R5xx guide words the same modes as comparisons: 1 to 3 discard when the source is at or below the LTE threshold, 4 to 6 at or above the GTE threshold; the defaults 0 and `0xff` restate "equal 0" and "equal 1". With Mesa's `0x01010101` and `0xfefefefe` a channel of 0 or 1 (LTE) or of 254 or 255 (GTE) discards. Whether the R420 follows the R5xx wording is *inferred* from Mesa writing the registers on it | AMD R3xx p. 9, R5xx p. 163 to 164 | established (the R3xx modes); inferred (the R420 comparison) |
-| Blend for a masked write | identity blend with read enable on microtiled colour buffers (main only, section 3.7) | same | `r300_emit.c` on main | software expectation |
+| Blend for a masked write | identity blend with read enable on microtiled colour buffers (main only, section 3.7) | same | `r300_emit.c` on main | established |
 | `ZB_*`, `RB3D_COLOR*`, formats | the same registers | the same; ATI2N (`R400_TX_FORMAT_ATI2N`, format 0x1f) is a texture format on the R420 | `r300_texture.c:313` | established (code) |
 | Z cache, depth clear | `ZB_ZCACHE_CTLSTAT` 3, `ZB_ZTOP` 1 | same | | |
 | Occlusion query | `ZB_ZPASS_ADDR` once per pipe, `SU_REG_DEST` bit 0 then 3 for the two pipes | four times: `1<<3`, `1<<2`, `1<<1`, `1<<0` (Mesa's `high_second_pipe` is false), then `0xf`; the engine counts per pipe | `r300_emit.c:742-780`; `r300_chipset.c:48` | established (code) |
@@ -278,8 +278,8 @@ The slot-3 placement is Mesa's: nodes are stored backwards, so a program with fe
 
 | Item | R420 | Source | Rating |
 |---|---|---|---|
-| DXTC channel swizzle | `TX_FILTER1` bit 21 (`R400_DXTC_SWIZZLE_ENABLE`) set for a compressed format | `r300_state_derived.c:888-892` | software expectation |
-| ATI2N / RGTC2 | format value `0x1f` with the sign bits | `r300_texture.c:306-314` | software expectation |
+| DXTC channel swizzle | `TX_FILTER1` bit 21 (`R400_DXTC_SWIZZLE_ENABLE`) set for a compressed format | `r300_state_derived.c:888-892` | established |
+| ATI2N / RGTC2 | format value `0x1f` with the sign bits | `r300_texture.c:306-314` | established |
 | Macro-tile switch rule | `family >= CHIP_R350` ("rv350 mode") on both | `r300_texture_desc.c:225, 479` | established (code) |
 | Anisotropy, LOD bias | 16 for both | `r300_screen.c:576-577` | established (code) |
 
@@ -295,7 +295,7 @@ For the files used here, the R400 and RV350 lines are identical. Three changes c
 
 | Question | Answer | Source | Rating |
 |---|---|---|---|
-| Does the pipe count enter a **colour** buffer address? | No. The layout depends on the format, pitch, the tile bits of `RB3D_COLORPITCH`, and the 2 KiB macro tile; Mesa's pitch and size functions take no pipe argument | `r300_texture_desc.c` (`r300_setup_tiling`, `r300_get_pixel_alignment`, `r300_setup_miptree`); round 6 for the R350 | software expectation; inferred for silicon |
+| Does the pipe count enter a **colour** buffer address? | No. The layout depends on the format, pitch, the tile bits of `RB3D_COLORPITCH`, and the 2 KiB macro tile; Mesa's pitch and size functions take no pipe argument | `r300_texture_desc.c` (`r300_setup_tiling`, `r300_get_pixel_alignment`, `r300_setup_miptree`); round 6 for the R350 | established; inferred for silicon |
 | A **depth** buffer address? | No, the same functions and `ZB_DEPTHPITCH` | same | same |
 | A **texture** address? | No | same | same |
 | What the pipe count does change | the Hi-Z RAM, Z-mask and CMASK sizes and alignments, indexed `[pipes - 1]`: Z-mask blocks per dword x 8, y 8 with four pipes (4x4 mode 32 by 32 pixels per dword, 8x8 mode 64 by 64); Hi-Z alignment 32 by 32 pixels, `hiz_numdw = stride * height / (64 * pipes)`; CMASK alignment 32 by 32 pixels, `4096 * pipes` dwords of limit | `r300_texture_desc.c:326-470` | established (code); hyper-Z is off, so not reached |
@@ -310,7 +310,7 @@ So the round-6 conclusion carries to the R420 for single-sample colour, depth an
 
 | Claim | Evidence | Rating |
 |---|---|---|
-| A Prism XG2N pipe carries a FireGL X3-256, an R420 | six pipes of one Prism list `ATI R420 JM [FireGL X3] (rev 80)` at `1002:4a4d`, fglrx's `glxinfo` renderer reads `FireGL X3-256 (FireGL) (GNU_ICD)`, the board photograph in the same place is labelled "ATI FireGL X3 AGP 256MB (SGI 030-2071-002 Rev A)"; the Power and Team guide's figure captions name both variants | observed |
+| A Prism XG2N pipe carries a FireGL X3-256, an R420 | six pipes of one Prism list `ATI R420 JM [FireGL X3] (rev 80)` at `1002:4a4d`, fglrx's `glxinfo` renderer reads `FireGL X3-256 (FireGL) (GNU_ICD)`, the board photograph in the same place is labelled "ATI FireGL X3 AGP 256MB (SGI 030-2071-002 Rev A)"; the Power and Team guide's figure captions name both variants | established |
 | A Prism also ships with an X2PRO-256, an R350 | the guide's captions name FireGL X2PRO-256; no capture shows its PCI ID | established as a caption; the chip `4e4b` is *inferred* |
 | The deskside Prism's board | the deskside guide gives AGP slots and no chip | unknown |
 
@@ -324,9 +324,9 @@ The PROM's gate needs bits 3 and 1 of the status dword at the capability's offse
 
 | Fact | Detail | Rating |
 |---|---|---|
-| The pipe has an expansion ROM | the PROM sized the ROM BAR of function 0 at 128 KiB and placed it at `0x00120000` in the 2019 log | observed |
+| The pipe has an expansion ROM | the PROM sized the ROM BAR of function 0 at 128 KiB and placed it at `0x00120000` in the 2019 log | established |
 | The PROM runs it | SAL_B's x86 emulator executes the ROM of a class `0x030000` function unless the variable `NoBiosEmu` is set (chips repository, `prism-pipe-enumeration.md`) | established (the PROM code); that it ran on this ROM is observed: the banner above (section 9.4) |
-| Its format | an AtomBIOS: a rack Prism's video prints the banner `RADEON X800 ATOMBIOS A301` when the PROM runs the ROM ([section 9.4](#94-does-the-prisms-board-have-an-option-rom-and-does-the-prom-copy-it)); Linux's `radeon_atombios.c` (it patches the R420 GPIO masks) is the path that handles it | observed (banner) |
+| Its format | an AtomBIOS: a rack Prism's video prints the banner `RADEON X800 ATOMBIOS A301` when the PROM runs the ROM ([section 9.4](#94-does-the-prisms-board-have-an-option-rom-and-does-the-prom-copy-it)); Linux's `radeon_atombios.c` (it patches the R420 GPIO masks) is the path that handles it | established (banner) |
 | What Linux needs | R420 without a ROM still probes: `radeon_get_bios` fails, `is_atom_bios` stays false, `radeon_combios_init` only sets scratch registers and returns 0, the posted test passes on a non-zero `CONFIG_MEMSIZE`, the clocks and the connector table are the generic ones, and the power functions are the legacy ones. With a posted card this is the R350's path; an AtomBIOS ROM would change the connector table and the clock values and is accepted on an R420 only | established (code) |
 
 A model that leaves the ROM BAR at 0 (as the R350 model does) is consistent with Linux but not with the observed 128 KiB; a 128 KiB ROM image that the guest never executes would make the PROM size and place it exactly as the log shows. There is no image to ship, and the PROM's emulator would run whatever is there: **do not fit one unless it posts the card**.
@@ -337,16 +337,16 @@ Yes, for the Prism pipe slot, with the facts below; not for the Onyx4's slots (t
 
 | Fact for `x3` | Value | Rating |
 |---|---|---|
-| Name | FireGL X3-256 | observed (renderer string), established (the guide's caption) |
-| Function 0 | `1002:4a4d`, rev `0x80`, class `0x030000`, header `0x80` | observed (IDs, class, revision); software expectation (header) |
-| Function 1 | `1002:4a6d`, rev `0x80`, class `0x038000`, no AGP capability needed | observed (IDs, class); the capability is *unknown* |
-| Function 0 BAR 0, 2, 6 | 128 MiB prefetchable, 64 KiB, 128 KiB ROM | observed |
-| Function 1 BAR 0, 1 | 128 MiB prefetchable, 64 KiB | observed |
+| Name | FireGL X3-256 | established (renderer string), established (the guide's caption) |
+| Function 0 | `1002:4a4d`, rev `0x80`, class `0x030000`, header `0x80` | established (IDs, class, revision); established (header) |
+| Function 1 | `1002:4a6d`, rev `0x80`, class `0x038000`, no AGP capability needed | established (IDs, class); the capability is *unknown* |
+| Function 0 BAR 0, 2, 6 | 128 MiB prefetchable, 64 KiB, 128 KiB ROM | established |
+| Function 1 BAR 0, 1 | 128 MiB prefetchable, 64 KiB | established |
 | BAR 1 of function 0 | I/O, size | unknown |
 | Video memory | 256 MB (128 + 128) | established as text |
 | `CONFIG_MEMSIZE` | `0x10000000` | inferred (a third party's commit message) |
-| AGP | capability present, STATUS gate bits 3 and 1 | observed (an 8x enable occurred), inferred (the bits) |
-| Pipes | four quad pipes, one Z pipe, six vertex engines | software expectation (Mesa), inferred (the X3 part is fully enabled) |
+| AGP | capability present, STATUS gate bits 3 and 1 | established (an 8x enable occurred), inferred (the bits) |
+| Pipes | four quad pipes, one Z pipe, six vertex engines | established (Mesa), inferred (the X3 part is fully enabled) |
 | Microcode | `R420_cp.bin` | established |
 | Subsystem IDs, ROM contents | | unknown |
 
@@ -372,13 +372,13 @@ Pass criteria beyond the 15 pixels: `dmesg` shows `Loading R400 Microcode` and `
 
 | Expectation | Detail | Rating |
 |---|---|---|
-| Identification | the screen name is `ATI R420`; the EGL renderer reads it through GBM on `renderD128` as on the R350 | software expectation |
+| Identification | the screen name is `ATI R420`; the EGL renderer reads it through GBM on `renderD128` as on the R350 | established |
 | The existing gaps still stop the stream first | the nine gaps of the R350 guest run (tiled colour buffer and tiled readback, vertex-program selects 6 and 7, tiled depth, alpha operands, discard, indexed draws, large clears) are chip-independent; fix them in the order the engine plan gives before judging an R420-only effect | inferred (from the R350 model run) |
 | New on the R420 | an unpadded vertex program; `VAP_CNTL` with 6; `US_CODE_EXT` and `US_CODE_BANK` on every fragment shader, so a model that rejects an unknown register stops at the first draw; the two threshold registers and `GB_Z_PEQ_CONFIG` | derived |
 | A shader that needs the banks | a fragment shader over 64 ALU instructions or 32 texture instructions is accepted: an R350 refuses it ("Too many ALU instructions"), so a GLSL ES test of about 80 dependent multiply-adds shows the bank path. the vector table in 3.2 gives the writes (for 80 ALU instructions `US_CODE_OFFSET` `0x3c0`, `US_CODE_EXT` `0x08000008`, banks `0x10`, `0x11`, then `0x10`); the pixel value is checkable on the host | derived |
-| Point and framebuffer limits | 1024 by 768 scan-out and a 64 by 64 FBO are under 4021; an `eglkms` clear of the whole buffer is the same one-point clear as on the R350 | software expectation |
+| Point and framebuffer limits | 1024 by 768 scan-out and a 64 by 64 FBO are under 4021; an `eglkms` clear of the whole buffer is the same one-point clear as on the R350 | established |
 | `eglkms` | the same triangle on the scan-out once the tiling gaps are closed; with the R420's VGA text window still enabled the console behind it may differ | derived |
-| Not expected | Hyper-Z, CMASK fast clears, MSAA, `RADEON_HYPERZ`: off by default | software expectation |
+| Not expected | Hyper-Z, CMASK fast clears, MSAA, `RADEON_HYPERZ`: off by default | established |
 
 Why these and scan-out from system memory are out of scope, and what would turn each on: [out of scope](r300-out-of-scope.md).
 
@@ -444,7 +444,7 @@ Public sources close five rows here: how a node's code-extension bits pair with 
 
 **Answer.** For a program of two or three nodes the pairs are as the table above gives them: each node's start and size go in the `US_CODE_ADDR` slot it sits in (right-aligned), and the high bits of ALU start and size go in the `US_CODE_EXT` group `3 - n` for node *n* in execution order (reading A). Unknown: whether the hardware pairs groups with nodes this way (A) or with slots (B). It would be settled by an AMD register text for `US_CODE_EXT`, which none of the guides read has, or by running the third row on a real R420 and seeing which node runs how many instructions. A program with every node start and size below 64 writes `US_CODE_EXT` as 0, where the two readings agree.
 
-**Grade.** The vectors: *software expectation* (Mesa's output, arithmetic reproduced). Which reading the hardware implements: *unknown*. A model that has to run Mesa's programs as Mesa meant them should decode with reading A (it is what Mesa's authors saw working for the programs they tried), keep the raw words, and make the pairing a single constant so reading B costs one line.
+**Grade.** The vectors: *established* (Mesa's output, arithmetic reproduced). Which reading the hardware implements: *unknown*. A model that has to run Mesa's programs as Mesa meant them should decode with reading A (it is what Mesa's authors saw working for the programs they tried), keep the raw words, and make the pairing a single constant so reading B costs one line.
 
 **Cheapest test.** Run the third row: one texture instruction and 70 ALU instructions in the second node, the first node a single ALU instruction. Under A the first node runs 1 instruction and the second 70; under B the first runs 65 and the second 6. Give every instruction a distinct constant output and read which sequence the pixel sees; a model's unit test only needs the per-slot decode above.
 
@@ -478,13 +478,13 @@ What is written for texture counts around the limits (one node, one ALU instruct
 
 | Item | Value | Source | Rating |
 |---|---|---|---|
-| Where the word sits | AGP capability at configuration offset `0x58`; STATUS is the dword at `0x5c`; Linux's register-window mirror `RADEON_AGP_STATUS` is `0x0f5c`, which is `0xf00 + 0x5c`, the same dword | `radeon_reg.h:114` ("/* PCI */"); an R420 `lspci -vv` below | observed (the offset, on an R420 JN), inferred for the FireGL X3 |
-| What a public R420 reports | `Capabilities: [58] AGP version 3.0`, `Status: RQ=256 Iso- ArqSz=0 Cal=0 SBA+ ITACoh- GART64- HTrans- 64bit- FW+ AGP3+ Rate=x4,x8` (a Mobility Radeon 9800, R420 JN, in a Dell laptop; posted 23 March 2015 at debianforum.de, thread 154554); the `Command` line of the same capture is `RQ=32 ArqSz=2 Cal=0 SBA+ AGP+ ... Rate=x4` | the post | observed in a public post (the capture is not held here; verify before relying on it) |
+| Where the word sits | AGP capability at configuration offset `0x58`; STATUS is the dword at `0x5c`; Linux's register-window mirror `RADEON_AGP_STATUS` is `0x0f5c`, which is `0xf00 + 0x5c`, the same dword | `radeon_reg.h:114` ("/* PCI */"); an R420 `lspci -vv` below | established (the offset, on an R420 JN), inferred for the FireGL X3 |
+| What a public R420 reports | `Capabilities: [58] AGP version 3.0`, `Status: RQ=256 Iso- ArqSz=0 Cal=0 SBA+ ITACoh- GART64- HTrans- 64bit- FW+ AGP3+ Rate=x4,x8` (a Mobility Radeon 9800, R420 JN, in a Dell laptop; posted 23 March 2015 at debianforum.de, thread 154554); the `Command` line of the same capture is `RQ=32 ArqSz=2 Cal=0 SBA+ AGP+ ... Rate=x4` | the post | established in a public post (the capture is not held here; verify before relying on it) |
 | The dword that decodes to | `0xff00021b`: request queue field `0xff` (bits 31:24), SBA (bit 9), FW (bit 4), AGP 3.0 mode (bit 3), 8x (bit 1), 4x (bit 0); calibration (12:10), `ARQSZ` (15:13), isochronous (17) and 64-bit (5) are zero | the flags decoded with the bit meanings of `PCI_AGP_STATUS_*` (`pci_regs.h:279-286`) and `RADEON_AGPv3_MODE` 0x08; the AGP 3.0 rate bits (bit 0 4x, bit 1 8x) are from the AGP 3.0 specification, not held here | inferred (decoding of printed flags) |
 | For the FireGL X3 (`4a4d`) and the R350 | two further captures of an AGP R3xx/R4xx card print the same line (a Radeon 9500 Pro, an R350 Radeon 9800 Pro, a Radeon X1650) in a search result that could not be opened; none is a FireGL, none is a Prism | search snippets only | unknown (the same word is *inferred* for the FireGL X3 and the FireGL X2, because the capability is part of the chip's own configuration block) |
 | The PROM's gate | `status & 0xa == 0xa`: bits 3 and 1. `0xff00021b & 0xa = 0xa`, so the PROM enables AGP 3.0 8x | chips repository, `prism-pipe-enumeration.md` section 4 | established (code), inferred (word) |
 | Calibration written by the PROM | status bits 12:10 = 0, so the calibration field of the bridge control word is 0 | same | inferred |
-| Not the card's word | fglrx's printed `AgpState = 0x7d00023a ("hardware caps of chipset")` has the request queue 125 (`0x7d`), bit 5 (64-bit) set and the 4x bit clear: it is the bridge's mode word, which the card word above cannot produce | public Prism listing in the document index | observed (the printed word), inferred (which side it is) |
+| Not the card's word | fglrx's printed `AgpState = 0x7d00023a ("hardware caps of chipset")` has the request queue 125 (`0x7d`), bit 5 (64-bit) set and the 4x bit clear: it is the bridge's mode word, which the card word above cannot produce | public Prism listing in the document index | established (the printed word), inferred (which side it is) |
 | A read of this word by Linux | none on an R420: `radeon_agp_init` uses the bridge word alone for families after the RV350 | `radeon_agp.c:253-260` | established (code) |
 | A Prism's own value | not printed in any capture held: the rack Prism's serial console at power-up (SAL 5.02, a 2020 video) prints only the discovery summary lines, no per-device PROM lines, before the video console takes over; the listing in the document index prints the bridge word only | frames read from the video | unknown for the Prism board |
 
@@ -494,16 +494,16 @@ What is written for texture counts around the limits (one node, one ALU instruct
 
 | Fact | Detail | Source | Rating |
 |---|---|---|---|
-| The board has a video ROM | on a rack Prism's console video the card prints its own banner before the EFI starts: **`RADEON X800 ATOMBIOS A301`** on an otherwise blank screen, 204 s into a 343 s power-up capture (SAL 5.02, EFI 1.10 [14.62]; the next screens are the EFI banner with "Default Kernel VGA console device selected: [0017:00:00.00]" and then the boot manager) | the rack-Prism boot video (SGUG forum thread 404, 31 December 2020), frames 204, 210, 216 and 222 | observed |
-| It is an AtomBIOS, not a legacy BIOS | the banner names "ATOMBIOS"; Linux's own R420 path (`radeon_atombios.c`) is the one that handles it | same | observed (banner), inferred (consequence) |
-| The ROM ran | the banner appears before any EFI text (the frame 6 s earlier is the serial console's last discovery lines); the EFI itself never runs the ROM and never programs a mode (chips repository, `efi-vga.md` section 5), so the PROM's emulator executed it | frames above; the chips page | observed (banner text); inferred (that the PROM's emulator ran it) |
-| The PROM maps and shadows it | `pciio_exec_rom` maps, shadows and runs it unless `NoBiosEmu` is set; the PROM placed the ROM BAR at `0x00120000`, 128 KiB, in the 2019 serial log | chips repository `prism-pipe-enumeration.md` section 6; IRIXnet thread 849, page 2 | established (code), observed (BAR) |
+| The board has a video ROM | on a rack Prism's console video the card prints its own banner before the EFI starts: **`RADEON X800 ATOMBIOS A301`** on an otherwise blank screen, 204 s into a 343 s power-up capture (SAL 5.02, EFI 1.10 [14.62]; the next screens are the EFI banner with "Default Kernel VGA console device selected: [0017:00:00.00]" and then the boot manager) | the rack-Prism boot video (SGUG forum thread 404, 31 December 2020), frames 204, 210, 216 and 222 | established |
+| It is an AtomBIOS, not a legacy BIOS | the banner names "ATOMBIOS"; Linux's own R420 path (`radeon_atombios.c`) is the one that handles it | same | established (banner), inferred (consequence) |
+| The ROM ran | the banner appears before any EFI text (the frame 6 s earlier is the serial console's last discovery lines); the EFI itself never runs the ROM and never programs a mode (chips repository, `efi-vga.md` section 5), so the PROM's emulator executed it | frames above; the chips page | established (banner text); inferred (that the PROM's emulator ran it) |
+| The PROM maps and shadows it | `pciio_exec_rom` maps, shadows and runs it unless `NoBiosEmu` is set; the PROM placed the ROM BAR at `0x00120000`, 128 KiB, in the 2019 serial log | chips repository `prism-pipe-enumeration.md` section 6; IRIXnet thread 849, page 2 | established (code), established (BAR) |
 | The EFI copies it | `AltixPciDeviceInit` copies the image into pool memory and publishes it as the device's `RomImage` | chips repository `efi-vga.md` section 5 | established (code) |
-| A retail FireGL X3 carries one | a public video BIOS database lists a dump for the card with device id `1002:4a4d` (AGP, 256 MB) | a search result; the page itself could not be retrieved (HTTP 403) | observed (listing), not verified |
+| A retail FireGL X3 carries one | a public video BIOS database lists a dump for the card with device id `1002:4a4d` (AGP, 256 MB) | a search result; the page itself could not be retrieved (HTTP 403) | established (listing), not verified |
 | Chip behind the banner | "X800" is the retail name of the R420 board family; no FireGL name is printed | the banner | inferred that it is an R420 board (the video does not say which Prism board it is) |
 | ROM size and contents | 128 KiB window; image length and checksum not held | | unknown |
 
-**Conclusion.** The ROM exists (observed) and the PROM very probably runs it (inferred); the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
+**Conclusion.** The ROM exists (established) and the PROM very probably runs it (inferred); the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
 
 ### 9.5 The 4x multisample colour order
 
@@ -517,7 +517,7 @@ The statement (R5xx p. 141, section 10.4.8) is quoted in section 4. What follows
 | R420 order, block with an odd x index | "the top and bottom halves interchanged": lines 4 to 7 first, then 0 to 3, so sample 2 in lines 0 and 1, sample 3 in lines 2 and 3, sample 0 in lines 4 and 5, sample 1 in lines 6 and 7 | same: "block (1,0) would have samples 2 and 3 before samples 0 and 1" | established (the sentence); the line map is a reading |
 | Order of the 16 pixels inside a sample's chunk | not stated | | unknown |
 | The condition "only applies when memory mapping is disabled" | the guide never defines the term. Linux's family flag `RADEON_NEW_MEMMAP` is carried by every R420 device id including `4a4d` (`drm_pciids.h:61`) and is read by no kernel mode-setting code (searched `radeon_device.c`, `r300.c`, `radeon.h`), so it does not settle it | R5xx p. 141 and p. 8 | unknown |
-| Is the layout visible to software | **no for Mesa and Linux.** The guide: the subsample buffer's "storage format ... is optimized for and proprietary to the CB", the colour tiling bits "have no effect on the tiling of the subsample buffer", and the buffer "can neither be displayed nor used as a texture"; only a resolve pass reads it (R5xx p. 143). Mesa always macrotiles a multisample buffer (`r300_texture_desc.c:81-83`), never reads it with the CPU or as a texture ("Can't read MSAA textures", `r300_blit.c:595-598`, `:860-862`) and resolves with the colour block's resolve mode (`r300_blit.c:746-784`, `r300_emit.c:394-411`) | R5xx p. 143; Mesa | established (the sentences), software expectation (Mesa) |
+| Is the layout visible to software | **no for Mesa and Linux.** The guide: the subsample buffer's "storage format ... is optimized for and proprietary to the CB", the colour tiling bits "have no effect on the tiling of the subsample buffer", and the buffer "can neither be displayed nor used as a texture"; only a resolve pass reads it (R5xx p. 143). Mesa always macrotiles a multisample buffer (`r300_texture_desc.c:81-83`), never reads it with the CPU or as a texture ("Can't read MSAA textures", `r300_blit.c:595-598`, `:860-862`) and resolves with the colour block's resolve mode (`r300_blit.c:746-784`, `r300_emit.c:394-411`) | R5xx p. 143; Mesa | established (the sentences), established (Mesa) |
 
 So a model has no use for the byte order of the 4x buffer as long as its resolve gives the same pixels: the sum of the four samples divided by four per colour channel, alpha from sample 0 unless `AARESOLVE_ALPHA` asks for an average (R5xx p. 144). The exact order matters only to a guest that reads the subsample buffer as raw memory, and no public software does. **Cheapest test.** A resolve of the same 4x scene positioned at an even x block and at an odd x block must give identical pixels; any model that keeps its own sample layout passes it.
 

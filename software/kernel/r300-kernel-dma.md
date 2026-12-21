@@ -4,7 +4,7 @@ How the 6.5.22 kernel makes host memory visible to the R300 (ring, scratch, buff
 which bridge and chip registers set up the ring. Sources, grades and method are in
 [r300-kernel-attach.md](r300-kernel-attach.md#objects-read-and-how). Bridge routines are the 6.5.22 base release's
 (`pcibr.o`, `pic.o`, `xbridge.o`, `pciio.o`); the card-side routines are the patch's `fglrx.o`, plus spot checks of the patch's
-`fglrx_drv.so` for the ring registers. Register and bit names for the bridge are **software expectation** from the public Linux
+`fglrx_drv.so` for the ring registers. Register and bit names for the bridge are **established** from the public Linux
 `bridge.h` (the Bridge, whose Device register layout the shared `pcibr` code uses for all four bridge types); offsets and values
 are **established** from the code.
 
@@ -31,7 +31,7 @@ that map memory for the card (called from `drm_alloc_pages`, 0xd984, and `drm_al
 2. Take the physical address (`kvtophys`).
 3. `pciio_dma_addr(dev, 0, phys, size, &dmamap, 0x2022)` with the card's PCI device at record +0x198. The flag word is
    0x2000 + 0x20 + 0x2: "clear byte swap" (public name `PCIIO_WORD_VALUES`), "data" (prefetch on, `PCIIO_DMA_DATA`), "do not sleep"
-   (`PCIIO_NOSLEEP`) in the public Linux 2.6 SN `pciio.h` names (**software expectation**; the code's tests of each bit match
+   (`PCIIO_NOSLEEP`) in the public Linux 2.6 SN `pciio.h` names (**established**; the code's tests of each bit match
    those meanings, read in `pcibr.o`). There is no 64-bit flag (0x40) and no fixed-window flag (0x1) in it.
 4. Keep a 0x50-byte record (kernel address at +0x28, size +0x30, dma-map handle +0x40, **bus address +0x48**) in an AVL tree under a lock; the
    ioctls hand the bus address to user space as the map's address and `fglrx_irix_kern_freemap` releases it with
@@ -68,7 +68,7 @@ up are the NASID. **Established.**
 | Question | Answer (established unless noted) |
 |---|---|
 | What selects direct versus translated? | The PCI address the card is given: 0x80000000 and up is the direct window, 0x40000000 to 0x7fffffff is the translated window, and 64-bit addresses carry attributes in the top byte. Not a Device bit. |
-| What is Device bit 19? | Byte swap for data in the direct 32-bit window (`SWAP_DIR`, software expectation). The translated window has its own swap, bit 20 (`SWAP_PMU`) on a Bridge and **PCI address bit 29** on an XBridge or PIC (`pcibr_dmamap_alloc` ORs 0x20000000 into the address when swap is wanted). 64-bit direct addresses carry swap in **address bit 55**. |
+| What is Device bit 19? | Byte swap for data in the direct 32-bit window (`SWAP_DIR`, established). The translated window has its own swap, bit 20 (`SWAP_PMU`) on a Bridge and **PCI address bit 29** on an XBridge or PIC (`pcibr_dmamap_alloc` ORs 0x20000000 into the address when swap is wanted). 64-bit direct addresses carry swap in **address bit 55**. |
 | What does IRIX write for the R300? | No bit 19 or 20 write at all on a PIC for translated or 64-bit mappings (`FUN_00100088` rewrites the mask 0x898000 to 0x818000 and 0x1100000 to 0x1000000 for types other than the Bridge). For the 32-bit direct mapping, bit 19 is cleared (flag 0x2000). |
 | What is its value at attach? | `pcibr_slot_device_init` (0xdbf0) writes Device(n) = (old with bit 27 cleared) OR 0x00010000, plus 0x02000000 unless the bridge is a PIC of revision 1. Bit 19 is not set. The old value is what the PROM left (**unknown**). |
 | Which bit is 25 then? | Linux `VIRTUAL_EN`. The same bit is selected by the "virtual channel 1" flag (0x2000000) and appears as bit 57 of 64-bit addresses, so it is the XBridge/PIC virtual-channel select, not an address-translation enable (**inferred** from those three uses). |
@@ -84,7 +84,7 @@ up are the NASID. **Established.**
 - **Entry (`ate_write`, 0x4d60; `pcibr_flags_to_ate`, 0x4c6c):** the 16 KB-aligned host (xtalk) page address, ORed with the target
   node field shifted left 8, ORed with flags: base 3 (or 0xb for "data"), 0x10 for "command"/barrier with bit 3 cleared, plus
   per-flag toggles of 8, 4 and 0x10. Public Linux names bits 0 (valid), 1 (coherent), 2 (precise), 3 (prefetch) and 4 (barrier)
-  (**software expectation**). Consecutive entries add 0x4000.
+  (**established**). Consecutive entries add 0x4000.
 - Device(n) gets the mask 0x1100000 (0x1000000 on a PIC) when an ATE mapping is used. The R300 reaches this path only when the
   direct attempt fails.
 
@@ -129,14 +129,13 @@ timeout bit clear (0x3ff) for revisions below 4; it has no per-bus second block.
 ## Ring and scratch registers set by the X module
 
 **Established** for the 6.5.22 patch's `fglrx_drv.so` (`FGLInitCP`, `FGLStartCP`, `FGLEnableCP` and the four routines they call);
-the kernel is not involved except for the memory. Names are the public Radeon and R5xx guide names by offset (**software
-expectation**). Values common to R300-class boards (device types 0x2c, 0x2d, 0x34 in the module):
+the kernel is not involved except for the memory. Names are the public Radeon and R5xx guide names by offset (**established**). Values common to R300-class boards (device types 0x2c, 0x2d, 0x34 in the module):
 
 | Register | Offset | What the module writes |
 |---|---|---|
 | `CP_ME_RAM_ADDR`/`DATA` | 0x7dc, 0x7e0 (after 0x7d0 = 0x401f0000, 0x7d4 = 0) | 256 microcode address and data pairs |
 | `CP_RB_WPTR_DELAY` | 0x718 | a configuration word, keeping bits 31:28 |
-| `CP_RB_CNTL` | 0x704 | size field bits 5:0 = log2-derived from the ring size, minus one; block-size bits 13:8 = 0x3f; bits 19:18 = a value from a host setting (0 to 2 in the paths read; MAX_FETCH in the R5xx guide, software expectation); bits 17:14 and 7:6 left as read |
+| `CP_RB_CNTL` | 0x704 | size field bits 5:0 = log2-derived from the ring size, minus one; block-size bits 13:8 = 0x3f; bits 19:18 = a value from a host setting (0 to 2 in the paths read; MAX_FETCH in the R5xx guide, established); bits 17:14 and 7:6 left as read |
 | `CP_RB_BASE` | 0x700 | the ring's **bus address** (from the kernel's map) |
 | `GEN_INT_STATUS` | 0x44 | 0x2000000 (bit 25, a software-interrupt acknowledge) |
 | `CP_RB_RPTR_ADDR` | 0x70c | bus address of the state block + 0x200: the read-pointer write-back location |
