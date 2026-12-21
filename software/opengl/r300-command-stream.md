@@ -5,7 +5,7 @@ command ring, which register blocks it writes, and how vertex and fragment progr
 offsets in `fglrx_dri64.so`. The routines are named in its symbol table (`__R300...`, `__R200...`, `__R100...`: one
 generation-specific set per chip family, the R300 set serving chip codes 44, 45 and 52, see
 [kernel-attach.md](../kernel/kernel-attach.md#command-processor-start-up-x-server-module)). Grades follow `AGENTS.md`
-section 5: **established** only for a whole routine body read; call-list and constant-scan results are **inferred**.
+section 5: **established** only for a whole routine body read; call-list and constant-scan results are **inferred**. **Observed** and **software expectation** are as in [AGENTS.md](../../AGENTS.md), and so are **approximation** and **unknown**.
 
 Image hashes (SHA-256, first 16 digits): `fglrx_dri64.so` f3342b4598e52433. An address with no build named is in the 6.5.30 image of that file.
 

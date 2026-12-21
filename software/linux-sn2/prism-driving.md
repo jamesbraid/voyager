@@ -2,7 +2,7 @@
 
 What a Linux guest on a Silicon Graphics Prism asks of the same ATI chip, from public Linux and Mesa source and the public
 Prism manuals. Grades: **established** (a published document or public source read for this statement), **software
-expectation** (public driver code that a guest would run, not proof of the board), **inferred**, **unknown**. Nothing here
+expectation** (public driver code that a guest would run, not proof of the board), **inferred**, **unknown**. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Nothing here
 comes from the closed fglrx module; where only the fact that it exists is known, that is said.
 
 ## What is established about Prism

@@ -5,9 +5,7 @@ touches it, from the patch's `fglrx.o`, `gfxs.a`, `vga.a` and `is1.o` and the 6.
 It extends [kernel-attach.md](kernel-attach.md) (6.5.30) and [onyx4-bus-attach.md](onyx4-bus-attach.md) and does not
 repeat their readings; where this page and the 6.5.30 page disagree, the difference is stated and graded.
 
-Grades: **established** (the whole routine or table was read), **observed** (a published capture), **software
-expectation** (a public Linux or AMD document says it for the public chip or bridge), **inferred** (reasoned, reasoning
-given), **unknown**.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 
 ## Objects read and how
 

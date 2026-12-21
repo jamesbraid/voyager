@@ -2,7 +2,7 @@
 
 The Prism's FireGL X3-256 board is an R420 (device `4A4D` in the fglrx 8.12.1 chip table; **observed** on a Prism in a public `lspci` listing, see [the R420 delta](../../software/linux-sn2/r420-delta.md)), and the X2PRO-256 an R350. This page lists, from public sources only, how far R350 and R420 sit from the R300 this repository documents. Nothing here comes from a shipped binary except the chip table.
 
-Sources: Linux `drivers/gpu/drm/radeon/` (`r300.c`, `r420.c`, `r420d.h`, `r100.c`, `radeon_asic.c`, `r300_reg.h`, `r500_reg.h`, `reg_srcs/r300`, `reg_srcs/r420`, `include/drm/drm_pciids.h`) at v7.2-rc7, and Mesa `src/gallium/drivers/r300/` (`r300_chipset.c`, `r300_fs.c`, `r300_texture_desc.c`) at 26.2-dev. Both are the Library copies. The radeon code for these chips has been stable since the 2.6.3x kernels, so the fglrx-era kernel behaves the same unless noted. Grades: **established** (read in the file named), **inferred**, **unknown**. A public driver says what software expects, not what the silicon does.
+Sources: Linux `drivers/gpu/drm/radeon/` (`r300.c`, `r420.c`, `r420d.h`, `r100.c`, `radeon_asic.c`, `r300_reg.h`, `r500_reg.h`, `reg_srcs/r300`, `reg_srcs/r420`, `include/drm/drm_pciids.h`) at v7.2-rc7, and Mesa `src/gallium/drivers/r300/` (`r300_chipset.c`, `r300_fs.c`, `r300_texture_desc.c`) at 26.2-dev. Both are the Library copies. The radeon code for these chips has been stable since the 2.6.3x kernels, so the fglrx-era kernel behaves the same unless noted. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. A public driver says what software expects, not what the silicon does.
 
 ## Verdict on the working view
 

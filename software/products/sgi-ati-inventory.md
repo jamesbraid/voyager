@@ -2,9 +2,7 @@
 
 Which SGI systems carried an ATI R300, R350 or R420 part, how each attaches, and what each is graded on. The attach is
 **not one answer for the family**: the Onyx4 under IRIX is a PCI function behind a Bridge-family chip with the AGP
-aperture parked, while the Prism under Linux is an AGP card behind a TIO-CA bridge. Grades: **established** (a published
-document or public source read for the statement), **software expectation** (public driver code a guest runs),
-**observed** (a published capture, read as posted), **inferred** (reasoning stated), **unknown** (routes tried listed).
+aperture parked, while the Prism under Linux is an AGP card behind a TIO-CA bridge. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown.
 Sources are in [INDEX.md](../../references/documents/INDEX.md); a capture is cited by thread and date.
 
 ## Summary

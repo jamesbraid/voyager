@@ -4,7 +4,7 @@ The 6.5.22 images (45056 bytes) and their comparison with these are in [devices/
 
 Image hashes (SHA-256, first 16 digits): `biosemu` 589569f016c63086, `fglrx.o` 072451083d188a26, `sg2flash` e5b75230221c1d7e, `vga.a(vga_init.o)` 97e6d38797999733. An address with no build named is in the 6.5.30 image of that file.
 
-Labels: **established** (read in the image, or in the whole body of a routine), **inferred** (a reading, with its reasoning), **unknown**. The layouts come from public sources, so a decoded meaning is a cross-check from the public chips, not proof of what the board or the IRIX driver does: the PCI Local Bus Specification's expansion ROM structures as written in EDK2 the Radeon driver stack header 3, the Linux radeon driver's `radeon_combios.c` and `radeon_bios.c` (the ATI table header and tables), and Linux `uapi/video/uvesafb.h` (the VESA information block); see [sources/INDEX.md](../../references/documents/INDEX.md). No part of an image is copied into this repository.
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. The layouts come from public sources, so a decoded meaning is a cross-check from the public chips, not proof of what the board or the IRIX driver does: the PCI Local Bus Specification's expansion ROM structures as written in EDK2 the Radeon driver stack header 3, the Linux radeon driver's `radeon_combios.c` and `radeon_bios.c` (the ATI table header and tables), and Linux `uapi/video/uvesafb.h` (the VESA information block); see [sources/INDEX.md](../../references/documents/INDEX.md). No part of an image is copied into this repository.
 
 ## The three images
 

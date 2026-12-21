@@ -2,7 +2,7 @@
 
 The register-initialisation tables the 6.5.22 `sg2.bin` and `sg3.bin` hand to the ROM's script interpreters, decoded entry by entry, and what changed against the 6.5.30 images. The order in which the init code runs these tables is in [init-sequence.md](init-sequence.md); the image layout is in [images-and-tables.md](images-and-tables.md).
 
-Grades: **established** is read from the image bytes; **software expectation** is a name or layout taken from the public Linux radeon driver (`drivers/gpu/drm/radeon/radeon_reg.h` at the pinned commit of `references/code/linux`); **inferred** and **unknown** are as in [README.md](README.md#grades).
+Grades: **established** is read from the image bytes; **software expectation** is a name or layout taken from the public Linux radeon driver (`drivers/gpu/drm/radeon/radeon_reg.h` at the pinned commit of `references/code/linux`); **inferred** and **unknown** are as in [README.md](README.md#grades). **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md).
 
 ## How the tables are read
 

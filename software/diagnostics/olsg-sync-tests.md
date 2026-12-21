@@ -10,7 +10,7 @@ Image hashes (SHA-256, first 16 digits): `olsg` 21d56f822203d9ae, `olsgsys` 2e76
 
 Method and sources. A decompiler for every function named here, the disassembly to check cited stores; string operands were resolved from the images' pointer
 tables. The binaries are the IRIX 6.5.22 patch SG0005448 (`patchSG0005448.tardist`, 64-bit set) copies of `usr/diags/SG/bin/olsg` (2723632 bytes) and
-`olsgsys` (188880 bytes); addresses below are in those images. Grades: **established** (the whole function or table read), **inferred**, **unknown**. What the hardware
+`olsgsys` (188880 bytes); addresses below are in those images. Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. What the hardware
 does is never established by a diagnostic alone: these are SGI's expectations of working hardware (**software expectation**).
 
 ## How the tests find the hardware

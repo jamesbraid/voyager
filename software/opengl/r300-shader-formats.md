@@ -8,7 +8,7 @@ layouts of the fragment words are also in the generated register tables: [us](..
 
 Grades: **established** is a statement of a published AMD document read for this page (title, revision, printed page).
 **Software expectation** is Mesa 20.3.5 `src/gallium/drivers/r300` (and Linux `radeon`), public driver code that a guest
-runs. Neither says what the IRIX driver emits: that stays in the command-stream page. Sources:
+runs. **Observed** and **inferred** are as in [AGENTS.md](../../AGENTS.md), and so are **approximation** and **unknown**. Neither says what the IRIX driver emits: that stays in the command-stream page. Sources:
 
 - AMD, *Radeon R3xx 3D Register Reference Guide*, revision 1.0, 2008-02-25 (**R3xx**).
 - AMD, *Radeon R5xx Acceleration*, revision 1.5, 2010-06-08 (**R5xx**). It covers a later generation; it is used here

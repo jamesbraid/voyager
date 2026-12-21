@@ -4,7 +4,7 @@ What the shipped IRIX 6.5.30 driver set (kernel object `fglrx.o`, early console 
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_drv.so` 4f9aef0ff9030121. An address with no build named is in the 6.5.30 image of that file.
 
-Grades follow [AGENTS.md](../../AGENTS.md) section 5, with one tightening on this page: **established** is kept for what a published hardware document states (AMD reference, document, revision and page named), **software expectation** is what a driver, firmware, kernel, X module or public Linux or Mesa code writes, reads or expects (read in full or not; it says what the software does, not what the silicon does), **inferred** is reasoning stated, **unknown** names the route that would settle it. Register names are public names by offset ([amd-register-match.md](amd-register-match.md)).
+Grades follow [AGENTS.md](../../AGENTS.md) section 5, with one tightening on this page: **established** is kept for what a published hardware document states (AMD reference, document, revision and page named), **software expectation** is what a driver, firmware, kernel, X module or public Linux or Mesa code writes, reads or expects (read in full or not; it says what the software does, not what the silicon does), **inferred** is reasoning stated, **unknown** names the route that would settle it. **Observed** and **approximation** are as in [AGENTS.md](../../AGENTS.md). Register names are public names by offset ([amd-register-match.md](amd-register-match.md)).
 
 ## Board identity
 

@@ -7,7 +7,7 @@ driver routines are in [image-sync-functions.md](image-sync-functions.md) (6.5.3
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121, `fglrx_glx.so` 8cf774b6991de91a, `is1.o` 0a1a158cda310067. An address with no build named is in the 6.5.30 image of that file.
 
-Grades: **established** (whole routine read), **inferred**, **unknown**. Method: a decompiler with disassembly checks. Binaries from patch SG0005448: `usr/cpu/sysgen/IP35boot/fglrx.o`
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Method: a decompiler with disassembly checks. Binaries from patch SG0005448: `usr/cpu/sysgen/IP35boot/fglrx.o`
 and `is1.o`, `usr/X11R6/lib/modules/drivers/fglrx_drv.so`, `usr/X11R6/lib/modules/extensions/fglrx_glx.so` and `libglx.so`, `usr/X11R6/lib/modules/dri/fglrx_dri64.so`.
 Addresses are in those images.
 

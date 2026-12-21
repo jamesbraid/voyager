@@ -9,8 +9,7 @@ sits in a host PCI slot of an Onyx4 and synchronises the graphics pipes. The per
 
 Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri64.so` f3342b4598e52433, `fglrx_drv.so` 4f9aef0ff9030121, `is1.o` 0a1a158cda310067, `olsg` 21d56f822203d9ae. An address with no build named is in the 6.5.30 image of that file.
 
-Grades: **established** (a whole routine or table read in a shipped binary), **software expectation** (public Linux or AMD
-document for the public chip), **inferred**, **unknown**. Method: a decompiler for every function, the disassembly to check each cited store and
+Ratings follow [AGENTS.md](../../AGENTS.md): established, observed, software expectation, inferred, approximation, unknown. Method: a decompiler for every function, the disassembly to check each cited store and
 value. Binaries: IRIX 6.5.22 patch SG0005448 (`patchSG0005448.tardist`, 64-bit set): `usr/cpu/sysgen/IP35boot/is1.o`
 (SHA-256 `71c003e2...6221`), `usr/diags/SG/bin/olsg` (2723632 bytes) and `olsgsys` (188880 bytes). Addresses are in those
 images; the 6.5.30 readings elsewhere use the 6.5.30 builds' addresses, which differ.
