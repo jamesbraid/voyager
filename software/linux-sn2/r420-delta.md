@@ -87,7 +87,7 @@ The last `GA_ENHANCE` write is the ring start's: bits 2 and 3 are set at step 5 
 | Class of function 0 for Linux | the VGA class is what `vga_client_register` needs and what Linux's own ia64 fix-up uses to point the ROM resource at `0xc0000` ([probe page](radeon-r350-probe-and-modeset.md), 2 and 3) | `radeon_device.c` | established (code) |
 | Family in Linux and Mesa | R420 is `ASIC_IS_R300`, not AVIVO (that starts at RS600), so the legacy CRTC and DAC code (`radeon_legacy_crtc.c`) runs unchanged | `radeon.h` | established (code) |
 
-Base-address assignments, observed on one Prism pipe in the 2019 logs (the log does not print which chip it is; the same PROM and driver family, and the X3-256 as the only board photographed in a Prism, make the R420 likely, *inferred*):
+Base-address assignments, observed on one Prism pipe in the 2019 logs (the log does not print which chip it is; the same PROM and driver family, and the X3-256 as the only board photographed in a Prism, make it an R420, *inferred*):
 
 | Function | BAR | Size | Type | Rating |
 |---|---|---|---|---|
@@ -503,7 +503,7 @@ What is written for texture counts around the limits (one node, one ALU instruct
 | Chip behind the banner | "X800" is the retail name of the R420 board family; no FireGL name is printed | the banner | inferred that it is an R420 board (the video does not say which Prism board it is) |
 | ROM size and contents | 128 KiB window; image length and checksum not held | | unknown |
 
-**Conclusion.** The ROM exists (established) and the PROM very probably runs it (inferred); the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
+**Conclusion.** The ROM exists (established) and the PROM runs it (inferred); the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
 
 ### 9.5 The 4x multisample colour order
 
