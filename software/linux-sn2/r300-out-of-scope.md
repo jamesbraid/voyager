@@ -48,7 +48,24 @@ The R300 to R420 family takes the legacy CRTC path: `ASIC_IS_AVIVO` is `family >
 
 The legacy CRTC address is the sum of two registers: `DISPLAY_BASE_ADDR`, which the driver sets to the start of video memory in the card's address space (`radeon_legacy_crtc.c:461, 536`; `r100.c:3840-3842`), and `CRTC_OFFSET`, an offset from it (`radeon_legacy_crtc.c:463, 545`; the pin limit of `1 << 27` above implies a 128 MB window, inferred). The driver comment on the first says "if scanout was in GTT this really wouldn't work" (`radeon_legacy_crtc.c:459`). The GTT is a separate window of the card's address space, placed by `MC_AGP_LOCATION` (see [the GTT address decode](r300-inferred-rules.md)).
 
-**Short answer.** The Linux kernel never scans out from the GTT: every display buffer is pinned in video memory (2.1), and a buffer created in the GTT domain is moved to video memory first (2.3). Unknown: whether the display controller on these chips can fetch through the GTT window. It would be settled by an AMD register reference that lists `DISPLAY_BASE_ADDR` and says what an address outside the video memory window does, or by a shipped driver that programs the CRTC base into the AGP window (the IRIX driver is not read for this page). Reasons it is open: the two AMD references matched in [amd-register-match.tsv](../../devices/display/amd-register-match.tsv) (the R3xx 3D guide and the M56 register reference) do not list `DISPLAY_BASE_ADDR` (row 0x23c, "neither document lists this offset"), so no public source states the display fetch path. No public software depends on it either, which is why the answer is "not needed" and not "no".
+**The hardware adds the two** (*established* from software). The kernel subtracts `DISPLAY_BASE_ADDR`'s value from the buffer's card address before writing `CRTC_OFFSET`, with the comment that the offset counts from the display base and not from the frame-buffer location (`radeon_legacy_crtc.c:459-463`). `radeonfb` writes the start of the frame-buffer aperture to it on PowerPC (`radeonfb` `radeon_base.c:2068`, a build option; the other branch writes 0 and parks the frame buffer), and the X.Org `radeon` driver writes the frame buffer's card address (`radeon_driver.c:1408, 4201`). No public AMD text states the sum.
+
+**IRIX does the same** (*established* from software; 6.5.30 `fglrx_drv.so`, SHA-256 `4f9aef0ff9030121`):
+
+| Step | Site |
+|---|---|
+| The adapter record's frame-buffer address is BAR 0 ANDed with 0xfc000000, or a configured override | `R200PreInitConfig`: store to record +0x80 at 0x415138 or 0x415168, copied to +0xb0 at 0x4151a0 |
+| The driver keeps that address (plus the second head's offset on a second screen) | `R200ScreenInit`: +0x2450 built at 0x41aacc to 0x41aae4, stored to driver +0x20 at 0x41ab2c |
+| `DISPLAY_BASE_ADDR` (0x23c) and `CRTC2_DISPLAY_BASE_ADDR` (0x33c) get the low word of driver +0x20, first screen only | `R200EngineInit`: stores at 0x40ab98 and 0x40aba8 |
+| `MC_FB_LOCATION` then starts at the same address (record +0x80) | `R200EngineInit`: store at 0x40abec |
+| The first mode set writes `CRTC_OFFSET` = 0 | `R200InitCrtcRegisters`: zero at 0x41e544; `R200RestoreCrtcRegisters`: store at 0x41bd5c |
+| Panning writes an offset counted from the frame-buffer start | `R200AdjustFrame`, store at 0x42299c |
+
+So the value is the card address where video memory starts, and `CRTC_OFFSET` is an offset into video memory. These two sites are the module's only stores to 0x23c and 0x33c with a constant offset, and `fglrx.o` has none. The numeric value depends on the bus address IRIX assigns to BAR 0, which is not fixed by the driver. Writes by the option ROM, if the X server runs it, were not traced. The Prism runs Linux, and no Prism X module was traced here; its open-source path is the kernel above.
+
+A model should scan out from `DISPLAY_BASE_ADDR + CRTC_OFFSET`, decoded through `MC_FB_LOCATION`. Using `CRTC_OFFSET` alone as a video-memory offset gives the same pixels for these drivers only because they put both bases at the same address.
+
+**Short answer on the GTT.** The Linux kernel never scans out from the GTT: every display buffer is pinned in video memory (2.1), and a buffer created in the GTT domain is moved to video memory first (2.3). Unknown: whether the display controller on these chips can fetch through the GTT window. It would be settled by an AMD register reference that lists `DISPLAY_BASE_ADDR` and says what an address outside the video memory window does, or by a shipped driver that programs the CRTC base into the AGP window. The IRIX X module does not: its base is the frame buffer's own address. Reasons it is open: the two AMD references matched in [amd-register-match.tsv](../../devices/display/amd-register-match.tsv) (the R3xx 3D guide and the M56 register reference) do not list `DISPLAY_BASE_ADDR` (row 0x23c, "neither document lists this offset"), so no public source states the display fetch path. No public software depends on it either, which is why the answer is "not needed" and not "no".
 
 ### 2.3 What the kernel does with a buffer that is not in video memory
 
@@ -70,7 +87,7 @@ So the model never sees a `CRTC_OFFSET` that is outside the board's memory, unle
 
 If a client put a frame buffer in the GTT (it cannot through the code above, but a guest that writes `DISPLAY_BASE_ADDR` and `CRTC_OFFSET` directly could), a model that fetches only from its own video memory would show whatever it holds at that offset, or nothing, and no error would reach the guest. A model should treat a `DISPLAY_BASE_ADDR` or `CRTC_OFFSET` that points outside the board's memory as unsupported and make the access observable, not fabricate a fetch (the hardware behaviour is unknown, 2.2).
 
-**Becomes needed when** a guest driver other than Linux `radeon`, the X.Org `radeon` driver and Mesa programs the CRTC base into the AGP window. The IRIX driver is the one to check; it was not read for this page.
+**Becomes needed when** a guest driver programs the CRTC base into the AGP window. None of Linux `radeon`, the X.Org `radeon` driver, Mesa or the IRIX X module does.
 
 ## 3. MSAA, Hyper-Z, CMASK and the Z-mask tables
 

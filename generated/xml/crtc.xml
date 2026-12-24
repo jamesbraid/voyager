@@ -2,7 +2,7 @@
 <!-- generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4dc77da664482437dfc5e3e1e30f6accd6cec3081227a83d4a42dc8f3b07c18e -->
+<!-- input sha256 7bc12af80f36c7bd96d3aa11885e6095c907e68ff86d17ac0e53b53231e0e5df -->
 <genxml unit="crtc" prefix="R300_CRTC" title="second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards" from="Linux drivers/gpu/drm/radeon/radeon_reg.h">
   <doc>Registers of the second display head and its cursor, the palette port, DAC and panel-link registers beyond those the display unit holds. Names and offsets come from the public Linux radeon header, so the grade is inferred; the only bit layouts carried are the two cursor offset words. Whether IRIX programs each one is read in the display notes where it does.</doc>
   <struct name="PALETTE_INDEX" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_PALETTE_INDEX" register="yes" offset="0xb0" access="rw" reset="unknown">
@@ -71,7 +71,7 @@
   <struct name="CRTC2_PITCH" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CRTC2_PITCH" register="yes" offset="0x32c" access="rw" reset="unknown">
   </struct>
   <struct name="CRTC2_DISPLAY_BASE_ADDR" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/r100d.h, R_00033C_CRTC2_DISPLAY_BASE_ADDR" register="yes" offset="0x33c" access="rw" reset="unknown">
-    <doc>The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. IRIX stores a driver word to it in its engine start-up. What the register bases is by the name only.</doc>
+    <doc>The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. The IRIX X module stores the frame buffer's card address to it in its engine start-up, and software counts CRTC2_OFFSET from it.</doc>
   </struct>
   <struct name="CUR2_OFFSET" size="4" grade="inferred" from="Linux drivers/gpu/drm/radeon/radeon_reg.h, RADEON_CUR2_OFFSET" register="yes" offset="0x360" access="rw" reset="unknown">
     <doc>The second head's counterpart of CUR_OFFSET, with the same layout.</doc>

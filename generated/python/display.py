@@ -1,7 +1,7 @@
 """generated from devices/display/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 68f0ceeda757e3d136c33e09e5a09a06e630f81a3c9df374e1d3d3b3af960f75
+input sha256 c622da03279bdb88f0e672c91a245df7b1a9ac5daa74171579ac30b88f97645a
 display, interrupt and engine registers of the R3xx-class FireGL boards (publish-safe decode header)"""
 
 UNIT = 'display'

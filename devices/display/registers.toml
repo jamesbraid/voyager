@@ -402,7 +402,7 @@ offset = 0x23c
 access = "rw"
 width = 32
 grade = "inferred"
-doc = "Linux writes 0 here at each mode set, which is the VRAM start on SN2."
+doc = "Card address of the start of video memory; CRTC_OFFSET counts from it (established from software). Linux writes the video memory start, 0 on SN2, and the IRIX X module the BAR 0 address."
 
 [registers.crtc_more_cntl]
 offset = 0x27c

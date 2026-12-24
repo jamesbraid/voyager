@@ -125,7 +125,7 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "Linux drivers/gpu/drm/radeon/r100d.h, R_00033C_CRTC2_DISPLAY_BASE_ADDR"
-doc = "The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. IRIX stores a driver word to it in its engine start-up. What the register bases is by the name only."
+doc = "The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. The IRIX X module stores the frame buffer's card address to it in its engine start-up, and software counts CRTC2_OFFSET from it."
 
 [registers.crtc2_status]
 offset = 0x3fc

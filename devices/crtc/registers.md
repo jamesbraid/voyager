@@ -1,7 +1,7 @@
 <!-- generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 4dc77da664482437dfc5e3e1e30f6accd6cec3081227a83d4a42dc8f3b07c18e -->
+<!-- input sha256 7bc12af80f36c7bd96d3aa11885e6095c907e68ff86d17ac0e53b53231e0e5df -->
 
 # second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards
 
@@ -131,7 +131,7 @@ Linux reads bit 8 (FP_DETECT_SENSE) as the DVI hot-plug level and sets interrupt
 
 ### Register `crtc2_display_base_addr`
 
-The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. IRIX stores a driver word to it in its engine start-up. What the register bases is by the name only.
+The second head's twin of DISPLAY_BASE_ADDR (display unit): Linux writes the start of video memory to both while it restarts the memory controller. The IRIX X module stores the frame buffer's card address to it in its engine start-up, and software counts CRTC2_OFFSET from it.
 
 ### Register `cur2_offset`
 

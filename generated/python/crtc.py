@@ -1,7 +1,7 @@
 """generated from devices/crtc/registers.toml by defs-gen - do not edit, change the source
 SPDX-License-Identifier: BSD-3-Clause
 defs-gen 5
-input sha256 4dc77da664482437dfc5e3e1e30f6accd6cec3081227a83d4a42dc8f3b07c18e
+input sha256 7bc12af80f36c7bd96d3aa11885e6095c907e68ff86d17ac0e53b53231e0e5df
 second CRTC, cursor, palette and DAC registers of the R3xx-class FireGL boards"""
 
 UNIT = 'crtc'
