@@ -89,3 +89,20 @@ Not applicable: the unit is inside the chip and has no pins.
 | board wiring | [Board wiring](../cp/README.md#board-wiring) (the unit is inside the chip and has no pins of its own) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at af708b447d60 on 2026-12-24: 0 gaps fixed, 0 hardware-only, 12 model approximations listed below.
+
+- Reserved values: the model refuses the draw for colour opcodes 6 and 11 to 15, alpha opcodes 4 and 12 to 15, output modifier 7, alpha selects 19 to 31, NLEVEL 4 to 7 and INST 5 to 7. R3xx (pp. 59 to 69) marks colour opcode 6, alpha opcode 4 and modifier 7 reserved and defines none of the others.
+- NOP: the model ignores bit 31 of `US_ALU_RGB_INST` and runs the slot. R3xx (p. 66) says it inserts a NOP instruction after this one for pre-subtract dependencies. Partial: what a programme that needs the NOP and omits it computes.
+- W output: the model never reads `US_W_FMT`, and discards a shader depth output in favour of the interpolated depth (it logs a note). The page gives the formats and the shader or rasterizer source.
+- `PIX_SIZE`: the model keeps 32 temporaries (64 in the R420's large mode) and never reads `US_PIXSIZE`. Partial: what a temporary above `PIX_SIZE` does.
+- Code sizes: the model takes ALU and texture segment sizes from `US_CODE_ADDR` and ignores `ALU_SIZE` and `TEX_SIZE` in `US_CODE_OFFSET`, which R3xx (p. 66) calls the totals for all levels without saying what the chip does with them. Partial: their effect.
+- R300 and R350 bank registers: the model has `US_CODE_BANK`, `US_CODE_EXT` and `US_ALU_EXT_ADDR` only on the R420. On these boards it drops and logs writes to them, so each of IRIX's chunks overwrites the same 64 ALU and 32 texture slots. Partial: what bit 4 means on an R300 or R350.
+- Unwritten instruction and constant entries read as zero. Partial: the power-on contents (R3xx gives only a default column of 0x0).
+- Alpha selects 0 to 8 read the colour half's source addresses. R3xx (pp. 59 to 61) names them `src0.r` to `src2.b` and gives the RGB operands to `US_ALU_RGB_ADDR`, without stating the link outright.
+- Cross-half values: the model takes `srcp` RGB from the colour `SRCP_OP` and `srcp` alpha from the alpha `SRCP_OP`, and passes `DP` and `SOP` results across before the producing half's output modifier and clamp. Partial: whether the chip does the same.
+- Dot products: the model sums left to right, truncating each product. Partial: the chip's order and rounding.
+- Render targets: the model stores only target A's output; writes to targets B to D have no effect.
+- R420 `US_CODE_EXT` pairing (not these boards): the model uses Mesa's pairing for programmes of two or three nodes; the page calls the chip's pairing unknown.
