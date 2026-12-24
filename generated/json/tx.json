@@ -1,7 +1,7 @@
 {
  "license": "BSD-3-Clause",
  "generator": "defs-gen 5",
- "input_sha256": "640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901",
+ "input_sha256": "d97ee7197234a59095e5c2d30aa8a79535ae7bea6ded9669c05560cdb99bceba",
  "schema": "defs-flat/1",
  "source": "devices/tx/registers.toml",
  "profile": "public",
@@ -191,6 +191,38 @@
    "reset": "unknown",
    "grade": "inferred",
    "from": "AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule)"
+  },
+  {
+   "unit": "tx",
+   "kind": "field",
+   "name": "tx_perf.perf3_sel",
+   "hi": 19,
+   "lo": 15,
+   "grade": "inferred"
+  },
+  {
+   "unit": "tx",
+   "kind": "field",
+   "name": "tx_perf.perf2_sel",
+   "hi": 14,
+   "lo": 10,
+   "grade": "inferred"
+  },
+  {
+   "unit": "tx",
+   "kind": "field",
+   "name": "tx_perf.perf1_sel",
+   "hi": 9,
+   "lo": 5,
+   "grade": "inferred"
+  },
+  {
+   "unit": "tx",
+   "kind": "field",
+   "name": "tx_perf.perf0_sel",
+   "hi": 4,
+   "lo": 0,
+   "grade": "inferred"
   },
   {
    "unit": "tx",

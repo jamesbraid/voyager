@@ -1,7 +1,7 @@
 // @generated from devices/tx/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901
+// input sha256 d97ee7197234a59095e5c2d30aa8a79535ae7bea6ded9669c05560cdb99bceba
 // texture unit registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -177,10 +177,50 @@ pub mod enable {
         }
     }
 }
-/// The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unk (inferred)
+/// The R3xx guide has no entry. A shipped diagnostic tool writes this offset with four 5-bit performance counter event selects; the tx page lists the eve (inferred)
 pub mod tx_perf {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x4108;
+    pub mod perf3_sel { // bits 19:15, inferred
+        pub const SHIFT: u32 = 15;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod perf2_sel { // bits 14:10, inferred
+        pub const SHIFT: u32 = 10;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod perf1_sel { // bits 9:5, inferred
+        pub const SHIFT: u32 = 5;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
+    pub mod perf0_sel { // bits 4:0, inferred
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0x1f;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod filter0 {

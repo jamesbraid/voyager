@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901 */
+/* input sha256 d97ee7197234a59095e5c2d30aa8a79535ae7bea6ded9669c05560cdb99bceba */
 /* texture unit registers of the R300 and R350 3D engine */
 #ifndef R300_TX_GEN_H
 #define R300_TX_GEN_H
@@ -67,13 +67,25 @@
 #define R300_TX_ENABLE_TEX_0_ENABLE_INPLACE (R300_TX_ENABLE_TEX_0_ENABLE_MASK << R300_TX_ENABLE_TEX_0_ENABLE_SHIFT)
 
 /*
- * The R3xx guide has no entry. The offset is the one a shipped diagnostic tool
- * writes for its texture performance counter; what the fields select is
- * unknown.
+ * The R3xx guide has no entry. A shipped diagnostic tool writes this offset
+ * with four 5-bit performance counter event selects; the tx page lists the
+ * events.
  */
 /* tx_perf: rw32, reset unknown; AMD Radeon R5xx Acceleration, revision 1.5,
  * 10.3.2.3 (the name and the global-register stall rule) */
 #define R300_TX_TX_PERF_OFFSET                       0x4108u /* inferred */
+#define R300_TX_TX_PERF_PERF3_SEL_SHIFT              15 /* inferred */
+#define R300_TX_TX_PERF_PERF3_SEL_MASK               0x1fu
+#define R300_TX_TX_PERF_PERF3_SEL_INPLACE (R300_TX_TX_PERF_PERF3_SEL_MASK << R300_TX_TX_PERF_PERF3_SEL_SHIFT)
+#define R300_TX_TX_PERF_PERF2_SEL_SHIFT              10 /* inferred */
+#define R300_TX_TX_PERF_PERF2_SEL_MASK               0x1fu
+#define R300_TX_TX_PERF_PERF2_SEL_INPLACE (R300_TX_TX_PERF_PERF2_SEL_MASK << R300_TX_TX_PERF_PERF2_SEL_SHIFT)
+#define R300_TX_TX_PERF_PERF1_SEL_SHIFT              5 /* inferred */
+#define R300_TX_TX_PERF_PERF1_SEL_MASK               0x1fu
+#define R300_TX_TX_PERF_PERF1_SEL_INPLACE (R300_TX_TX_PERF_PERF1_SEL_MASK << R300_TX_TX_PERF_PERF1_SEL_SHIFT)
+#define R300_TX_TX_PERF_PERF0_SEL_SHIFT              0 /* inferred */
+#define R300_TX_TX_PERF_PERF0_SEL_MASK               0x1fu
+#define R300_TX_TX_PERF_PERF0_SEL_INPLACE (R300_TX_TX_PERF_PERF0_SEL_MASK << R300_TX_TX_PERF_PERF0_SEL_SHIFT)
 
 /* filter0: rw32, reset unknown; AMD Radeon R3xx 3D Register Reference, revision
  * 1.0, p. 50 */

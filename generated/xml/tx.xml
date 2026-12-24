@@ -2,7 +2,7 @@
 <!-- generated from devices/tx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901 -->
+<!-- input sha256 d97ee7197234a59095e5c2d30aa8a79535ae7bea6ded9669c05560cdb99bceba -->
 <genxml unit="tx" prefix="R300_TX" title="texture unit registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <enum name="format1_sel_blue">
@@ -107,7 +107,11 @@
     <field name="tex_0_enable" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="TX_PERF" size="4" grade="inferred" from="AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule)" register="yes" offset="0x4108" access="rw" reset="unknown">
-    <doc>The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unknown.</doc>
+    <doc>The R3xx guide has no entry. A shipped diagnostic tool writes this offset with four 5-bit performance counter event selects; the tx page lists the events.</doc>
+    <field name="perf3_sel" start="15" size="5" type="uint" grade="inferred"/>
+    <field name="perf2_sel" start="10" size="5" type="uint" grade="inferred"/>
+    <field name="perf1_sel" start="5" size="5" type="uint" grade="inferred"/>
+    <field name="perf0_sel" start="0" size="5" type="uint" grade="inferred"/>
   </struct>
   <struct name="FILTER0" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 50" register="yes" offset="0x4400" access="rw" count="16" stride="4" reset="unknown">
     <field name="id" start="28" size="4" type="uint" grade="established"/>
