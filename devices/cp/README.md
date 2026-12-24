@@ -11,7 +11,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** means a pu
 ## Register map and access widths
 
 - **Offsets.** CP registers sit at 0x700 to 0x7fc; three push apertures at 0x1000 (primary, 128 dwords), 0x1200 (second indirect, 64) and 0x1300 (first indirect, 64); the 3D blocks start at 0x2000 (vertex), 0x4000 (raster pipe) and run to 0x4fff, with colour buffer registers from 0x4e00 and Z buffer from 0x4f00. Each unit's own map is on its page.
-- **Width and access.** The R3xx guide lists every colour buffer, fog, setup, scan converter, rasterizer, texture, shader and Z register as read/write with 8, 16 or 32-bit access, and every vertex assembler (VAP) register as 32-bit only (70 read/write, 13 write-only ports). **Established** as AMD text. The R5xx guide gives 8, 16 or 32-bit access for the CP registers. Read-only: `CP_STAT`, the `CP_CSQ_STAT`, `CP_CSQ2_STAT` and `CP_CSQ_DATA` debug reads, and the read pointer field of `CP_RB_CNTL`; write-only: `CP_CSQ_ADDR`, the data apertures, and `ME_STEP`.
+- **Width and access.** The R3xx guide lists every colour buffer, fog, setup, scan converter, rasterizer, texture, shader and Z register as read/write with 8, 16 or 32-bit access, and every vertex assembler (VAP) register as 32-bit only (70 read/write, 13 write-only ports). **Established** as AMD text. The R5xx guide gives 8, 16 or 32-bit access for the CP registers. Read-only: `CP_STAT`, the `CP_CSQ_STAT`, `CP_CSQ2_STAT` and `CP_CSQ_DATA` debug reads, and the read pointer field of `CP_RB_CNTL`; write-only: `CP_CSQ_ADDR`, `ME_STEP` and the three push apertures. For the apertures AMD's register table (R5xx printed pages 147 and 148) heads each register R/W, as [registers.md](registers.md) lists it, but marks its only field "Access: W"; what a read of an aperture returns is **unknown**, settled by an AMD text that resolves the two marks or by a read on a real chip.
 - **What IRIX uses.** Only 32-bit accesses, apart from two single-byte stores of a clock index ([byte order](../display/board-attachment.md#byte-order)). **Established** for the kernel object and X module access tables ([bit-layouts.md](../display/bit-layouts.md#access-tables)).
 - **Registers beyond the AMD documents.** The Z mask and colour mask RAM ports and the R420 additions carry Linux or Mesa names only; each unit page says so.
 
@@ -187,3 +187,14 @@ Checklist: complete
 ## Used by
 
 - [ga](../ga/README.md), [su](../su/README.md), [sc](../sc/README.md), [rs](../rs/README.md), [us](../us/README.md), [vap](../vap/README.md), [tx](../tx/README.md), [zb](../zb/README.md), [rb3d](../rb3d/README.md): link here for the shared facts above.
+
+## Cold read
+
+Last read at af708b447d60 on 2026-12-24: 1 gaps fixed, 3 hardware-only, 6 model approximations listed below.
+
+- In the model a set CP_CSQ_MODE enable bit overrides CP_CSQ_CNTL for that stream, its mode bit choosing bus-master or push; the page calls their relation unknown.
+- Reserved CP_CSQ_CNTL modes 9 to 14 leave the CP off in the model; the page gives no behaviour.
+- RB_BLKSZ 0x3f is clamped to 40 for the read-pointer write-back cadence; the page calls the field width unknown.
+- An unknown type-3 opcode is refused, its body skipped and the stream continues; the page says the microcode behaviour is unknown.
+- A packet longer than the ring stops the CP until reset; the page says overrunning counts are unknown.
+- Push mode is not modelled: writes to the apertures are dropped and host writes to the IB size registers do not start a fetch.
