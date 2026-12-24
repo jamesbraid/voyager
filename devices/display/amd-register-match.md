@@ -95,12 +95,11 @@ them. It does not show the R300 or R350 has identical reset values or reserved b
   A11, 1 for A12 and 2 for A13 (what the driver expects, not an AMD statement), and `r300.c` tests for A11. That the incremented value IRIX
   forms is a revision number on an R300 or R350 is inferred from those names; no AMD R3xx-era document defines the field.
 - **0xe4 `CONFIG_XSTRAP`**: `fglrx.o` tests bit 27. M56 defines only bits 9:1.
-- **0x30**: M56 calls it `PCIE_INDEX` (a PCI Express indirect index, 10:0). The X.Org `radeon_reg.h` gives the same offset
-  both `RADEON_BUS_CNTL` (the AGP-era register) and `RADEON_PCIE_INDEX`. M56 is a PCI Express part, so it cannot choose for an
-  R300 or R350. The entry in [bit-layouts.md](bit-layouts.md) reads it as `BUS_CNTL` (inferred), and the DMA notes in
-  [board-attachment.md](board-attachment.md) follow it. Unknown: whether the word the shipped code writes is an index in bits 10:0
-  or an AGP-era control word. Next route: the layout of the word against how the X module uses the value. No REG line until
-  the name is settled.
+- **0x30**: M56 calls it `PCIE_INDEX` (a PCI Express indirect index, 10:0), and the X.Org `radeon_reg.h` gives the same offset
+  both `RADEON_BUS_CNTL` and `RADEON_PCIE_INDEX`. On the R300 and R350 it is `BUS_CNTL` (**inferred** from public code):
+  Linux (read at commit db2ddb871435) clears bus-master-disable (bit 6) in `RADEON_BUS_CNTL` from `r300_startup` for those two families
+  (`r300.c`, calling `r100_enable_bm`) and uses 0x30 as an index only in the PCI Express accessors (`rv370_pcie_rreg`,
+  `rv370_pcie_wreg`). M56 is a later PCI Express part.
 - **0x3c4, 0x3c8**: M56 lists `SEQ8_IDX` and `DAC_W_INDEX`, 8-bit VGA ports. IRIX moves them as 32-bit words in the same
   save and restore group as `FP2_GEN_CNTL` (0x288) and `CRTC2_GEN_CNTL` (0x3f8). M56's names conflict with
   `FP_H2_SYNC_STRT_WID` and `FP_V2_SYNC_STRT_WID`. The 8-bit and 3-bit fields fit poorly with whole-word

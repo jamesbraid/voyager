@@ -637,7 +637,7 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   described under 0x230. Inferred.
 - **0x30** in `fglrx_drv.so`: the public `BUS_CNTL` (`RADEON_BUS_CNTL` in `radeon_reg.h`; the PCI Express tables name
   the same offset `PCIE_INDEX`). The static routine at 0x41bc00 copies the word at +48 of its argument record to it,
-  unchanged, at 0x41bc6c. The aperture pointer comes from the driver record's +48 at 0x41bc14. Inferred. The M56 Register Reference Guide (RRG-216M56-03oOEM, a later part) lists `PCIE_INDEX` at HIDEC 0x30 (page 2-106, 10:0) and `BUS_CNTL` at HIDEC 0x4c; it is a PCI Express part and cannot choose between the names for an R300 or R350.
+  unchanged, at 0x41bc6c. The aperture pointer comes from the driver record's +48 at 0x41bc14. Inferred. On the R300 and R350 the name is `BUS_CNTL`: Linux calls `r100_enable_bm` on 0x30 from `r300_startup` for both and uses the offset as `PCIE_INDEX` only for PCI Express parts ([amd-register-match.md](amd-register-match.md)). The M56 Register Reference Guide (RRG-216M56-03oOEM, a later part) lists `PCIE_INDEX` at HIDEC 0x30 (page 2-106, 10:0) and `BUS_CNTL` at HIDEC 0x4c; it is a PCI Express part and cannot choose between the names for an R300 or R350.
 - **0x342c** in `fglrx_drv.so`: the public `RB2D_DSTCACHE_CTLSTAT` (exact; `RADEON_RB2D_DSTCACHE_CTLSTAT` in
   `radeon_reg.h`, where `RADEON_RB2D_DC_FLUSH_ALL` is 0xf and `RADEON_RB2D_DC_BUSY` is bit 31).
   `R200EngineFlush` at 0x40a540 (92 bytes) reads it through the aperture in a5, ORs in 0xf and writes it back at
@@ -1527,9 +1527,8 @@ Setup engine soft reset. Code access: write 4.
 ### Registers listed without a full layout
 
 These registers have a register line in the header because the shipped code reaches them at the sites the access
-table and the option ROM chapter cite. Only `mc_agp_location` and `surface_cntl` carry fields. The name of 0x30 is
-disputed between the older `BUS_CNTL` and a later part's `PCIE_INDEX`, so it has no register line yet
-([the register match](amd-register-match.md) names the test). The 0xf18 word is not listed either.
+table and the option ROM chapter cite. Only `mc_agp_location` and `surface_cntl` carry fields. 0x30 is `BUS_CNTL` on these chips
+([the register match](amd-register-match.md), inferred) but has no register line yet. The 0xf18 word is not listed either.
 
 | Register | Offset | Access | Public name |
 |---|---|---|---|
