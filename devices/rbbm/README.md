@@ -7,7 +7,7 @@ The register map is [registers.toml](registers.toml), graded inferred because na
 ## What IRIX does
 
 - **`ISYNC_CNTL` (0x1724).** **Established** as a store (the whole of `FGLInitCP` is read, and the write is a constant-offset one in the inventory, [mmio.jsonl](../../generated/inventory/mmio.jsonl)): the X module's command-processor initialisation (`FGLInitCP`, 0x42c4c0) writes the value 3 (`li` at 0x42c660, store at 0x42c664) with a register write, not a ring packet ([bit-layouts.md](../display/bit-layouts.md#registers-read-in-full), the 0x1724 entry). Nothing reads it back or changes it. The two bits set are, by the public names, `ANY2D_IDLE3D` (bit 0) and `ANY3D_IDLE2D` (bit 1) (**established**); that they make 3D work wait for 2D idle and the reverse is **inferred** from the names only.
-- **`RBBM_GUICNTL` (0x172c).** No routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches it by a constant offset (**established** for the constant-offset scan). The only computed-offset route to any register is the X module's register get and set requests of the vendor protocol extension (`ProcFGLGetRegisterValue` 0x42f400 and `ProcFGLSetRegisterValue` 0x42f500, requests 7 and 8): they take the offset from the request body, check only the screen number and bound nothing, so an X client could reach this register, but no shipped IRIX software was found that sends one (the remaining computed offsets, the display-detection GPIO routines, reach only 0x60 to 0x6c and the surface registers, 0xb04 to 0xb7c). **Established** for the routines; the absence of a caller is a search of the shipped binaries, not a proof. Linux defines the register and does not use it.
+- **`RBBM_GUICNTL` (0x172c).** No routine of the kernel object (`fglrx.o`) or the X module (`fglrx_drv.so`) reaches it by a constant offset (**established** for the constant-offset scan). The only computed-offset route to any register is the X module's register get and set requests of the vendor protocol extension (`ProcFGLGetRegisterValue` 0x42f400 and `ProcFGLSetRegisterValue` 0x42f500, requests 7 and 8): they take the offset from the request body, check only the screen number and bound nothing, so an X client could reach this register, but no shipped IRIX software was found that sends one (the remaining computed offsets, the display-detection GPIO routines, reach only 0x60 to 0x6c and the surface registers, 0xb04 to 0xb7c). **Established** for the routines; the absence of a caller is a search of the shipped binaries, not a proof. Linux defines the register (`radeon_reg.h`). A search of the `linux` tree at db2ddb871435 finds it only in header definitions and register lists, with no write, but the 2.4-era DRM in the `linux-mips` tree (8ef7d46c94d5) writes `RADEON_HOST_DATA_SWAP_32BIT` to it through the ring on big-endian hosts before a texture upload (`drivers/char/drm/radeon_state.c`, line 1097): **established** for those trees.
 - **Status and reset registers the unit leaves to the display unit.** `RBBM_STATUS` (0xe40) and `RBBM_SOFT_RESET` (0xf0): [layouts](../display/bit-layouts.md#voyagerrbbm_status-at-0xe40) and [reset sequence](../display/board-attachment.md#display-control).
 
 ## Register map
@@ -31,7 +31,7 @@ Both registers are 32-bit and little-endian; IRIX stores them as plain words ([b
 
 ## Error behaviour
 
-No register here signals an error. The only failure shape is a wait that never ends: the X module's idle and FIFO waits give up after 2,000,000 reads, then reset the engine and loop again, and the kernel waits on `RBBM_STATUS` bit 31 have no bound ([polled waits](../display/interrupts-and-waits.md#polled-waits)).
+No register here signals an error; a stuck engine shows up only in the waits ([polled waits](../display/interrupts-and-waits.md#polled-waits)). In the X module, `R200WaitForFifoFunction` and `R200WaitForIdle` reset the engine after every 2,000,000 reads and loop again, `R200EngineFlush` gives up silently after 2,000,000 reads, and `R200EngineReset` and `r200_SetPm4OperationMode` (loop at 0x42c150 to 0x42c198) poll `RBBM_STATUS` with no bound. The kernel's `_r6x_resetPM4` waits on `RBBM_STATUS` bit 31 with no bound, and the free-space loop of `firegl_PM4Alloc` in `libfglrxdrm` waits on the ring read pointer in memory with no limit.
 
 ## Revision differences and errata
 
@@ -57,3 +57,11 @@ R300 and R350 carry the same registers in the public code. The R5xx headers keep
 Not applicable (algorithms, pixel formats and arithmetic): the registers synchronise and swap data and compute nothing.
 
 Checklist: complete
+
+## Cold read
+
+Last read at af708b447d60 on 2026-12-24: 2 gaps fixed, 5 hardware-only, 3 model approximations listed below.
+
+- Reset values of `ISYNC_CNTL` and `RBBM_GUICNTL` are 0 in the model, where the page says unknown. Partial: both reset values, which need an AMD default column or an idle-chip register dump.
+- `ISYNC_CNTL` is a stored word with no 2D/3D idle wait, so bits 0 and 1 have no effect in the model. Partial: whether bits 0 and 1 make 3D wait for 2D idle, and what bits 2 to 5 do on R300.
+- `RBBM_GUICNTL` `HOST_DATA_SWAP` is stored with no effect on host data. Partial: which host data the swap applies to.
