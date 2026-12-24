@@ -25,11 +25,12 @@ The images themselves are not in this repository, and no byte dump of them is: o
 
 ## Grades
 
-Every fact on these pages carries one of the three labels of [AGENTS.md](../../AGENTS.md) section 5, read as follows.
+Every fact on these pages carries one of the three labels of the [evidence section of AGENTS.md](../../AGENTS.md#5-evidence-software-only-any-source), read as follows.
 
 - **established**: read in the image bytes (a table, a field, or the whole body of a routine), or counted from a measurement of the images (routine counts, byte comparisons).
-- **established**: what a shipped or public program does or needs, not what the silicon does. Two sources. (1) A name, layout or meaning taken from a public source: the PCI Local Bus specification, the VESA BIOS Extension, and the Linux radeon driver (`drivers/gpu/drm/radeon/radeon_reg.h`, `radeon_combios.c`) at the pinned commit of `references/code/linux`; a register name from there is a cross-check, not proof of what this board does. (2) What was seen in a run of the ROM's own x86 code under a CPU emulation, with a small model standing in for the chip (a register file that returns what was last written; the PCI configuration mechanism, the BIOS time-of-day timer and interrupt 0x1a answered by the model; I2C status registers reading as ready; every other detection read returning zero). It says what the ROM writes, and in what order, given those answers. It is model behaviour and never hardware evidence. The harness is not committed, so the model-run results cannot be reproduced from this repository; the same sequences read statically from the images are established as what the code does (see [init-sequence.md](init-sequence.md#method)).
-- **established**: none here. It would be a capture from real hardware, and none was read.
+- **established**: what a shipped or public program does or needs, not what the silicon does. A name, layout or meaning taken from a public source: the PCI Local Bus specification, the VESA BIOS Extension, and the Linux radeon driver (`drivers/gpu/drm/radeon/radeon_reg.h`, `radeon_combios.c`) at the pinned commit of `references/code/linux`; a register name from there is a cross-check, not proof of what this board does.
+- **inferred**: a run of the ROM's own x86 code under a CPU emulation, with a small model standing in for the chip (a register file that returns what was last written; the PCI configuration mechanism, the BIOS time-of-day timer and interrupt 0x1a answered by the model; I2C status registers reading as ready; every other detection read returning zero). It shows what the ROM writes, and in what order, given those answers. It is model behaviour and never hardware evidence, so these results stay inferred. The harness is not committed, so they cannot be reproduced from this repository; the same sequences read statically from the images are established as what the code does (see [init-sequence.md](init-sequence.md#method)).
+- **established**: none here. No hardware was read.
 - **inferred**: a reading with its reasoning stated.
 - **inferred**: none here. A model that differs from the source states the difference; the pages describe none.
 - **unknown**: nothing read supports a value or meaning; the routes tried are named, and the entry is in [questions/open-questions.md](../../questions/open-questions.md#option-rom).
@@ -53,7 +54,7 @@ Register names in the "Linux name" columns are the public Linux names; names mar
 | pixel formats and arithmetic | [Mode information for mode 0x107 and neighbours](int10-vesa-services.md#mode-information-for-mode-0x107-and-neighbours) |
 | algorithms | [How the tables are read](init-scripts.md#how-the-tables-are-read) |
 | errata and driver workarounds | [Revision differences and errata](host-contract.md#revision-differences-and-errata) |
-| board wiring | [Connector info and hardware config](images-and-tables.md#connector-info-slot-0x50-and-hardware-config-slot-0x36) |
+| board wiring | [Connector info and hardware config](images-and-tables.md#connector-info-slot-0x50-and-hardware-config-slot-0x36) gives the two connectors. Unknown: the DDC pin bits in the GPIO records at 0x5d03 and 0x5d1d (sg2 6.5.22) are not decoded, and the strap that feeds the X2 selector pads (`GPIOPAD_Y` bits 7:6) is not known; would be settled by decoding those records, from the 6.5.22 images or the 6.5.30 DDC transport, and by the board's strap wiring in a published board description |
 
 Checklist: complete
 
@@ -62,3 +63,17 @@ Checklist: complete
 The images were extracted from the patch's inst archive with the project's own extraction code and checked against the hashes recorded in [onyx4-bus-attach.md](../../software/kernel/onyx4-bus-attach.md). Tables were decoded with a table decoder kept in the shared tools checkout. Code was disassembled as 16-bit x86 in the analysis container and walked with a recursive-descent disassembler (Capstone, 16-bit mode); a decompiler was not used. The ROM's own code was run under a CPU emulation to log the real order of register accesses (see [init-sequence.md](init-sequence.md#method)); that harness is not committed here, since tools live in the shared tools checkout, and the open questions list it as a follow-up.
 
 Limits: no hardware was read; the monitor-dependent branches, the DDC transfers and the I2C results are not reproduced by the model, and the model run of the 6.5.22 sg3 image returned one default mode record for every mode, for a cause not found ([mode information](int10-vesa-services.md#mode-information-for-mode-0x107-and-neighbours)); the mode list and records in the file are the same bytes as sg2's (established), so the mode information the file holds is not in doubt and the gap is only why the harness run diverged. That is a harness result, not a hardware fact: it would be settled by a static read of the sg3 6.5.22 init for the stores that set the BIOS data area fields at 0x484 and 0x485 (this image is in patch SG0005448, not in the shared binary store, which holds the 6.5.30 images only) or by a rerun against a model that answers the DDC probes as the sg2 run did. The outcome of each monitor-dependent DDC branch depends on the attached monitor's EDID bytes, so only a rerun with the I2C engine answering as an EDID EEPROM, or a published trace of a real board's probe, shows which branch a given monitor takes. Routines that no handler or init path reaches (for example the bodies behind unread callees) were not read.
+
+## Cold read
+
+Last read at af708b447d60 on 2026-12-24: 9 gaps fixed, 4 hardware-only, 9 model approximations listed below. Partial: why the model run of the sg3 6.5.22 image returned one default mode record for every mode, which needs a static read of that image (patch SG0005448, not in the shared binary store); the DDC pin bits in the GPIO records at 0x5d03 and 0x5d1d, readable from the image and not yet decoded.
+
+- CONFIG_MEMSIZE reads 128 MB for the X1 from reset in the QEMU model; this page leaves the X1 size unknown, and the ROM writes 256 MB only during init.
+- Registers 0xec, 0x118, 0x168, 0x184, 0x188, 0x18c, 0x2f4, 0x3e8, 0xaa0 and 0xd10 are store-only in QEMU with no effect; their meanings are unknown here too. 0x180 is store-only and unnamed there as well, though [init-scripts.md](init-scripts.md) names it R300_MC_INIT_MISC_LAT_TIMER from the xf86 header.
+- QEMU's I2C_CNTL_0 (0x90) and DVI_I2C_CNTL_0 (0x2e0) never report done, where this page's harness reported ready. Partial: whether the sg3 6.5.22 status poll (routine 0x5ce7) ends on its own bound in QEMU.
+- QEMU's I2C_CNTL_1 (0x94) and I2C_DATA (0x98) do nothing, so the sg3 external transmitter writes to address 0x70 go nowhere; the part behind 0x70 is unknown.
+- QEMU's MC_STATUS (0x150) reads 0x1f at once (power-up and idle); whether a real chip's bit 4 is set under load is unknown.
+- QEMU's PPLL_REF_DIV bit 15 (atomic update) clears at once; the real update latency is unknown.
+- With monitor=vga, QEMU serves one 1024 by 768 test EDID; this page leaves the monitor-dependent branch unknown, so the model fixes one case.
+- With no monitor, QEMU's DDC pads read back stored values. Partial: whether the sg2 6.5.22 bit-bang DDC transfer completes with no monitor in QEMU, which the page's own run did not reach.
+- QEMU's VGA core starts all-zero (vga-posted off) and CONFIG_CNTL reads 0, which reports revision A11; the chip's power-on state is unknown.
