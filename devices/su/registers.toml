@@ -45,6 +45,9 @@ reset_from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43 (defaul
 grade = "established"
 from = "AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43"
 
+[registers.depth_scale.fields]
+scale = { bits = [31, 0], grade = "established" }
+
 [registers.poly_offset_back_offset]
 offset = 0x42b0
 access = "rw"
