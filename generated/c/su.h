@@ -2,7 +2,7 @@
  * the source */
 /* SPDX-License-Identifier: BSD-3-Clause */
 /* defs-gen 5 */
-/* input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770 */
+/* input sha256 5c4fe6561a553b96e238cfa827740a7dfb219662e070814ff4e3f47f1432600c */
 /* setup unit registers of the R300 and R350 3D engine */
 #ifndef R300_SU_GEN_H
 #define R300_SU_GEN_H
@@ -167,6 +167,9 @@
 /* depth_scale: rw32, reset 0x3f800000; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 43 */
 #define R300_SU_DEPTH_SCALE_OFFSET                   0x42c0u /* established */
+#define R300_SU_DEPTH_SCALE_SCALE_SHIFT              0 /* established */
+#define R300_SU_DEPTH_SCALE_SCALE_MASK               0xffffffffu
+#define R300_SU_DEPTH_SCALE_SCALE_INPLACE (R300_SU_DEPTH_SCALE_SCALE_MASK << R300_SU_DEPTH_SCALE_SCALE_SHIFT)
 
 /* depth_offset: rw32, reset 0x0; AMD Radeon R3xx 3D Register Reference,
  * revision 1.0, p. 43 */

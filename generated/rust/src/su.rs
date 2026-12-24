@@ -1,7 +1,7 @@
 // @generated from devices/su/registers.toml by defs-gen - do not edit, change the source
 // SPDX-License-Identifier: BSD-3-Clause
 // defs-gen 5
-// input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770
+// input sha256 5c4fe6561a553b96e238cfa827740a7dfb219662e070814ff4e3f47f1432600c
 // setup unit registers of the R300 and R350 3D engine
 #![allow(dead_code)]
 #![allow(clippy::doc_markdown)]
@@ -466,6 +466,16 @@ pub mod cull_mode {
 pub mod depth_scale {
     pub const WIDTH: u32 = 32;
     pub const OFFSET: u64 = 0x42c0;
+    pub mod scale { // bits 31:0, established
+        pub const SHIFT: u32 = 0;
+        pub const MASK: u32 = 0xffffffff;
+        pub const fn get(v: u32) -> u32 {
+            (v >> SHIFT) & MASK
+        }
+        pub const fn set(v: u32, x: u32) -> u32 {
+            (v & !(MASK << SHIFT)) | ((x & MASK) << SHIFT)
+        }
+    }
 }
 /// (established)
 pub mod depth_offset {

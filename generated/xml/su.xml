@@ -2,7 +2,7 @@
 <!-- generated from devices/su/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 a9b949673f14a6725b3b15afd1c58a4c1b42404c68fe3f558d4d97941e1de770 -->
+<!-- input sha256 5c4fe6561a553b96e238cfa827740a7dfb219662e070814ff4e3f47f1432600c -->
 <genxml unit="su" prefix="R300_SU" title="setup unit registers of the R300 and R350 3D engine" from="AMD Radeon R3xx 3D Register Reference, revision 1.0">
   <doc>Layout of the block from AMD's public register reference; the chip is documented as the R3xx family, which includes the R300 and R350. Registers already defined in the display or pipes unit are not repeated.</doc>
   <struct name="TEX_WRAP" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 45" register="yes" offset="0x42a0" access="rw" reset="0x0">
@@ -62,6 +62,7 @@
     <field name="cull_front" start="0" size="1" type="uint" grade="established"/>
   </struct>
   <struct name="DEPTH_SCALE" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42c0" access="rw" reset="0x3f800000">
+    <field name="scale" start="0" size="32" type="uint" grade="established"/>
   </struct>
   <struct name="DEPTH_OFFSET" size="4" grade="established" from="AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 43" register="yes" offset="0x42c4" access="rw" reset="0x0">
     <field name="offset" start="0" size="32" type="uint" grade="established"/>
