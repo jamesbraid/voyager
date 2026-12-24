@@ -28,6 +28,8 @@ The map is [registers.toml](registers.toml). Roles by the public names (establis
 
 **Unknown** for every register in the unit: none of the six AMD documents held (R3xx 3D, R5xx Acceleration, M56, RV630, RS690, M76) lists any register of this unit's [map](registers.toml) ([amd-register-match.tsv](../display/amd-register-match.tsv), which compares R3xx and M56, finds at most unrelated M56 VGA registers at some of these offsets), and IRIX never relies on one (the kernel clears the enable and cursor bits of both `CRTC_GEN_CNTL` words at attach and the X module programs the rest from the mode, [attach writes](../display/board-attachment.md#first-register-writes-at-attach)). What the option ROM leaves is the VESA mode 0x107 state described in [int10-vesa-services.md](../rom/int10-vesa-services.md#the-irix-vga-layers-mode-0x107) and is not a reset value. M56 lists only `CRTC_EXT_CNTL` at another offset and layout (DISPDEC 0xE054, page 2-196, VGA fields, default 0), a later part, so it settles nothing here. Would be settled by an AMD reference for the R300 display block with default columns or a published register dump of a freshly reset chip.
 
+The QEMU R300 model returns every register of this unit to zero at a device reset (**established** for the model, an approximation of the chip: QEMU `sgi-origami` d21ddde88792, `Cp::reset` in `rust/ati-r300/src/cp.rs` rebuilds the register state, and no `crtc` entry in `regdefs.rs` carries a reset value).
+
 ## Bring-up sequence
 
 1. The kernel, at attach and again before it connects its interrupt, clears bit 25 (CRTC enable) and bit 16 (cursor enable) of the first head's `CRTC_GEN_CNTL` (0x50) and the second head's `CRTC2_GEN_CNTL` (0x3f8) ([first register writes](../display/board-attachment.md#first-register-writes-at-attach)). By the public bit names (established) both heads are then off after attach.
@@ -87,9 +89,14 @@ Checklist: complete
 
 ## Cold read
 
-Last read at af708b447d60 on 2026-12-24: 2 gaps fixed, 6 hardware-only, 4 model approximations listed below. Partial: whether the R300 model (`hw/display/ati-r300.c` and its shared engine) at 632d1149b12c resets the `CRTC2_*` and cursor registers to zero, which the page leaves unknown (the engine's reset path was not read).
+Last read at cdb1b6d60947 on 2026-12-24: 1 gaps fixed, 6 hardware-only, 7 model approximations listed below.
 
-- Offset writes take effect at once, not at the next blank line; the page leaves the latch timing unknown (`docs/system/mips/sgi/hardware/ati-r300.rst`).
-- The cursor image is not drawn; the model shows a pointer at the image's top-left corner, while the page leaves the plane meaning unknown.
-- Panel-link registers (`FP_*`, `FP2_GEN_CNTL`) are stored without effect; the page leaves which head drives which connector unknown.
-- `CRTC_VBLANK_SAVE` (bit 1 of `CRTC_STATUS` and `CRTC2_STATUS`) is not modelled, though the page grades it established by its Linux name.
+- Every register of this unit reads zero after a device reset; the chip's reset values are unknown (`rust/ati-r300/src/cp.rs`, `Cp::reset`).
+- Offset writes take effect at once, not at the next blank line; the page leaves the latch timing unknown.
+- The cursor image is not drawn; a viewer is given only the position of its top-left corner.
+- The right-eye offset, overlay, TV and panel-link registers (`FP_*`, `FP2_GEN_CNTL`) are stored without effect; a head whose offset-control word selects flip control, stereo or a right-eye surface is refused by name and not composed (`rust/ati-r300/src/scanout.rs`).
+- `CRTC_VBLANK_SAVE` (bit 1 of `CRTC_STATUS` and `CRTC2_STATUS`) is not modelled.
+- The status bit and line and frame counters run at a fixed 60 Hz from device time, not from the pixel clock.
+- `PALETTE_30_DATA` exists only with the model's `monitor` option (without it a write is dropped), where it loads the top 8 bits of each component into the table `PALETTE_DATA` uses; whether the chip shares a table is unknown.
+
+The model statements are from `docs/system/mips/sgi/hardware/ati-r300.rst` at QEMU `sgi-origami` d21ddde88792 unless a file is named.
