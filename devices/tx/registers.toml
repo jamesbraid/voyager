@@ -201,4 +201,10 @@ access = "rw"
 width = 32
 grade = "inferred"
 from = "AMD Radeon R5xx Acceleration, revision 1.5, 10.3.2.3 (the name and the global-register stall rule)"
-doc = "The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unknown."
+doc = "The R3xx guide has no entry. A shipped diagnostic tool writes this offset with four 5-bit performance counter event selects; the tx page lists the events."
+
+[registers.tx_perf.fields]
+perf0_sel = { bits = [4, 0], grade = "inferred", from = "IRIX olsg, routine at 0x100cc65c" }
+perf1_sel = { bits = [9, 5], grade = "inferred", from = "IRIX olsg, routine at 0x100cc65c" }
+perf2_sel = { bits = [14, 10], grade = "inferred", from = "IRIX olsg, routine at 0x100cc65c" }
+perf3_sel = { bits = [19, 15], grade = "inferred", from = "IRIX olsg, routine at 0x100cc65c" }

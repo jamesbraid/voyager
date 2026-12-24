@@ -1,7 +1,7 @@
 <!-- generated from devices/tx/registers.toml by defs-gen - do not edit, change the source -->
 <!-- SPDX-License-Identifier: BSD-3-Clause -->
 <!-- defs-gen 5 -->
-<!-- input sha256 640858b20f9cd74e4b0eeb81f8cd96d64ddc584a19706acf14a9949c8d86a901 -->
+<!-- input sha256 d97ee7197234a59095e5c2d30aa8a79535ae7bea6ded9669c05560cdb99bceba -->
 
 # texture unit registers of the R300 and R350 3D engine
 
@@ -53,7 +53,14 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 
 ### Register `tx_perf`
 
-The R3xx guide has no entry. The offset is the one a shipped diagnostic tool writes for its texture performance counter; what the fields select is unknown.
+The R3xx guide has no entry. A shipped diagnostic tool writes this offset with four 5-bit performance counter event selects; the tx page lists the events.
+
+| Bits | Field | Grade | Values | Source | Description |
+|---|---|---|---|---|---|
+| 19:15 | `perf3_sel` | inferred |  |  |  |
+| 14:10 | `perf2_sel` | inferred |  |  |  |
+| 9:5 | `perf1_sel` | inferred |  |  |  |
+| 4:0 | `perf0_sel` | inferred |  |  |  |
 
 ### Register `filter0`
 
