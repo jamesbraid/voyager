@@ -207,8 +207,6 @@ so.
 | 0x3f8 | `CRTC2_GEN_CNTL` | exact | read 4, write 4 | 95 | `R6TMDSTransmitLinux` at 0x445480 | 6 | see below |
 | 0x400 | `OV0_Y_X_START` | common | write 4 | 2 | `FIREGL_ShowOverlay` at 0x43df00 | 1 | see below |
 | 0x404 | `OV0_Y_X_END` | common | write 4 | 4 | `FIREGL_ShowOverlay` at 0x43df00 | 1 | see below |
-| 0x3c4 | `SEQ8_IDX` | saved +204 written back | CRTC register reload | VGA sequencer index put back | at 0x41bde0 | Inferred |
-| 0x3c8 | `DAC_W_INDEX` | saved +220 written back | CRTC register reload, palette | VGA DAC write index put back | at 0x41bdec | Inferred |
 | 0x410 | `OV0_REG_LOAD_CNTL` | common | read 4, write 4 | 6 | static code at 0x437c3c | 0 | unknown |
 | 0x420 | `OV0_SCALE_CNTL` | exact | read 4, write 4 | 12 | `FIREGL_HideOverlay` at 0x43db80 | 2 | see below |
 | 0x424 | `OV0_V_INC` | common | write 4 | 2 | `FIREGL_ShowOverlay` at 0x43df00 | 1 | see below |
@@ -312,9 +310,6 @@ so.
 | 0x1704 | `FLUSH_1` | common | write 4 | 1 | static code at 0x40ac40 | 0 | unknown |
 | 0x1724 | `CACHE_CNTL` | common | write 4 | 1 | `FGLInitCP` at 0x42c4c0 | 0 | see below |
 | 0x1c3c | `RB3D_CNTL` | common | write 4 | 1 | `R200EngineInit` at 0x40aa40 | 0 | unknown |
-| 0x20 | `TV_PLL_FINE_CNTL` | read | saved with TV state | TV clock fine adjust | at 0x41d7fc | Inferred |
-| 0x840 | `TV_HOST_READ_DATA` | read | encoder RAM read | returns one encoder RAM word | at 0x4400a8 | Inferred |
-| 0xf08 | `REVISION_ID` | read | pre-init configuration | chip revision number | at 0x414e50 | Inferred |
 | 0x2140 | `VAP_CNTL_STATUS` or `SE_CNTL_STATUS` | conflict | write 4 | 1 | `FGLInitCP` at 0x42c4c0 | 0 | see below |
 | 0x26ac | none | none | read 4, write 4 | 2 | `FGLInitCP` at 0x42c4c0 | 0 | unknown |
 | 0x3428 | `RB2D_DSTCACHE_MODE` | common | write 4 | 1 | `R200EngineRestore` at 0x40a780 | 0 | see below |
@@ -371,8 +366,8 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   value ORed with the entry's second word (1) back, so it tests and acknowledges bit 0 only (`CRTC_VBLANK_STAT` and its acknowledge in `r100d.h`). Established.
 - **0x50** in `fglrx.o`: the public `CRTC_GEN_CNTL` (exact). `fglrx_attach` at 0xbdc reads it, ANDs it with
   0xfdfeffff and writes it back, which clears bit 25 (the CRTC enable) and bit 16 (the cursor enable) in `r100d.h`.
-  `firegl_sync_dacs` at 0x1f5e8 reads and writes it too, with a mask that is not read. Established for
-  `fglrx_attach`.
+  `firegl_sync_dacs` at 0x1f5e8 reads and writes it too: it clears bit 25 (mask 0xfdffffff) here and then in 0x3f8, and
+  writes the original values back in the same order, with a `sync` after each store (0x1f654 to 0x1f6a4). Established.
 - **0xe4** in `fglrx.o`: a read of the public `CONFIG_XSTRAP` (common). `_r6x_CheckWSBoard` at 0x13aa8 tests bit 27
   of it and sets flag 0x10 in the board record at +16 when it is set. Established. The M56 Register Reference Guide (RRG-216M56-03oOEM, a later part) lists `CONFIG_XSTRAP` at VIPDEC 0xe4 (page 2-144) with fields only in bits 9:1; it defines no bit 27, so it neither confirms nor contradicts the test.
 - **0x294** in `fglrx.o`: no public table has it. `_r6x_EnableStereo` at 0x13b4c sets bits 13 and 12 (0x3000)
@@ -380,7 +375,8 @@ public headers it names. The entries for `fglrx.o` come first, then those for `f
   them with the mask 0xffffcfff when the argument is zero, and issues a `sync` after each store. Established. The register's name is open.
 - **0x3f8** in `fglrx.o`: the public `CRTC2_GEN_CNTL` (exact). `fglrx_attach` at 0xbdc applies the same 0xfdfeffff
   mask to it as to the first CRTC's register, clearing bit 25 (the second CRTC enable) and bit 16 (its cursor
-  enable) in `r100d.h`; `firegl_sync_dacs` at 0x1f5e8 also reads and writes it. Established for `fglrx_attach`.
+  enable) in `r100d.h`; `firegl_sync_dacs` at 0x1f5e8 also
+  clears bit 25 and restores it (see 0x50). Established.
 - **0x7c0** in `fglrx.o`: the public `CP_STAT` (exact). `_r6x_resetPM4` at 0x135fc re-reads it until bit 30
   clears (`CMDSTRM_BUSY` in `r300d.h`) before it touches the engine. Established.
 - **0xe40** in `fglrx.o`: the public `RBBM_STATUS` (exact). `_r6x_resetPM4` at 0x135fc reads it five times and
@@ -1071,7 +1067,7 @@ How the layouts were derived and graded:
   chips. They show what a public R3xx does, not what this board does.
 - The shipped objects were then read at the sites listed in the sections above. Where the code touches a bit and the
   mask or value it uses agrees with the public layout, the field is **established** as what the code does with that
-  bit; what the bit means in this chip is established unless an AMD document for the chip lists it. Where
+  bit; what the bit means in this chip is **inferred** unless an AMD document for the chip lists it. Where
   only the public layout describes a field, it is **inferred**. Fields that neither source describes are not listed, and are called out as
   unknown below.
 - Every register here is a 32-bit word in the 64 KB register aperture. Reset values were not observed. The AMD R3xx
@@ -1087,7 +1083,7 @@ How the layouts were derived and graded:
   `VAP_CNTL_STATUS`. It is also established, as a statement of what the code does, for the ten registers the shipped
   code only copies whole between a saved record and the register, with both routines read in full and no bit tested:
   0x200, 0x204, 0x208, 0x20c, 0x27c, 0x540, 0x950, 0x9c0, 0xc40 and 0xd60. For those ten the name is the public header's
-  and what the register means in this chip is established. Every other register line is **inferred**: the
+  and what the register means in this chip is **inferred**. Every other register line is **inferred**: the
   name comes from public headers of other chips, or from the offset alone.
 - The 0x294 word has no public name. The block name `unnamed_0294` is a label chosen here.
 - Where `r100d.h` and `r300d.h` disagree on a bit name (bit 2 of the soft-reset and bit 20 of the engine status are
@@ -1602,8 +1598,9 @@ Four values that this page already records are decoded by the header and checked
 - **What the value 1024 written to `ga_soft_reset` is for.** AMD's R3xx reference defines the field (bits 15:0, default
   256), so the width is established. Why the driver picks 1024 is inferred: it is above the 0x200 that AMD's R5xx
   guide gives for resetting the 3D pipe, and the code writes no other value.
-- **Pipe-count values other than 3** (`rv350`, `r420_3p`, `r420`) and **tile sizes other than 16** are inferred from the public
-  headers (the R3xx guide lists values 0 and 3, the R5xx guide adds 6 and 7); the code writes only 0x17.
+- **Pipe-count values 6 and 7** (`r420_3p`, `r420`) are **inferred** from the R5xx guide and the public headers; 0
+  (`rv350`) and 3 are listed by the R3xx guide and so **established**. **Tile sizes other than 16** are inferred from the
+  public headers. The code writes only 0x17.
 - **Words written by the loop path of the shader builders.** The fixed program's words are literal (the entries from
   0x462c to 0x49d0). The loop path of `__R300DPSetupShaderBasic` computes its address words per instruction from a mask
   word at +0xee4 of the context (the instruction count is the bit length of the mask), the render target (the counter
@@ -2331,10 +2328,11 @@ The next table covers the interpolator, code-address, output-format and render-t
 
 ### Display and engine registers written by the X module
 
-These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's, except 0x3c4 and 0x3c8, where Linux has two names and the M56 reference's VGA port names (a later chip) are used. The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores the word at +44 of its second argument plus 512 as the read-pointer address (what that word holds is not established) and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
+These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff903012100fa6cafbd7a3123e5b987a2984acb1beb8a968dd5903416) that the access tables list as read or written with no role, plus the four ring-buffer registers its helper routines write. The names are Linux's `radeon_reg.h` names for the offset and the bit meanings are that header's, except 0x3c4 and 0x3c8, where Linux has two names and the M56 reference's VGA port names (a later chip) are kept in the table, although the save-record slots make the flat-panel names the likelier ones ([amd-register-match.md](amd-register-match.md)). The routines carry the names and structure of the public Radeon X driver, so Linux's bit meanings are used as the working reading. Each row gives the value or mask the code stores, the routine's purpose and the address of one store. The ring-buffer helpers write through their first argument, the register base, and the others through the driver record's aperture pointer. At 0x42bfac the ring-registration helper keeps bits 31:28 of the write-pointer delay register and ORs in a configured word. At 0x42bfe4 it clears the size, block-size and fetch fields of the ring control register (mask 0xfff3c0c0), sets the size field to the result of a helper call minus one (six bits), the block-size field to 0x3f and the fetch field from a configuration word shifted left by 18. The writeback helper at 0x42c1c0 stores the word at +44 of its second argument plus 512 as the read-pointer address (what that word holds is not established) and clears bit 27 of the ring control register, which is the update-disable bit in Linux.
 
 | Offset | Name | Value | Use | Effect | Site | Rating |
 |---|---|---|---|---|---|---|
+| 0x20 | `TV_PLL_FINE_CNTL` | read | saved with TV state | TV clock fine adjust | at 0x41d7fc | Inferred |
 | 0x54 | `CRTC_EXT_CNTL` | `0x400` and `0x8000` ORed | blank path, CRT probe | display off, CRT on | at 0x41104c and 0x4117e4 | Inferred |
 | 0xb4 | `PALETTE_DATA` | one word per entry | palette load loop | writes colour table entries | at 0x4196c8 | Inferred |
 | 0x1a8 | `MDGPIO_MASK` | saved copy written back | console mode restore | puts the GPIO mask back | at 0x41de60 | Inferred |
@@ -2349,6 +2347,8 @@ These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff9030121
 | 0x2d0 | `LVDS_GEN_CNTL` | `0x2` ORed | display blank | LVDS display disable | at 0x41103c | Inferred |
 | 0x324 | `CRTC2_OFFSET` | frame offset | second head adjust | second scan-out start | at 0x422770 | Inferred |
 | 0x328 | `CRTC2_OFFSET_CNTL` | field update in place | second head offset | second offset control | at 0x42277c | Inferred |
+| 0x3c4 | `SEQ8_IDX` | saved +204 written back | CRTC register reload | VGA sequencer index put back | at 0x41bde0 | Inferred |
+| 0x3c8 | `DAC_W_INDEX` | saved +220 written back | CRTC register reload, palette | VGA DAC write index put back | at 0x41bdec | Inferred |
 | 0x410 | `OV0_REG_LOAD_CNTL` | `0x1` ORed | overlay update lock | locks overlay register load | at 0x43a4d8 | Inferred |
 | 0x428 | `OV0_P1_V_ACCUM_INIT` | set per frame | overlay show | vertical accumulator start | at 0x43e298 | Inferred |
 | 0x440 | `OV0_VID_BUF0_BASE_ADRS` | buffer address | overlay show or move | overlay buffer 0 base | at 0x43e49c | Inferred |
@@ -2363,6 +2363,7 @@ These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff9030121
 | 0x834 | `TV_FRESTART` | saved +316 written back | TV timing restore | frame restart position | at 0x41c104 | Inferred |
 | 0x838 | `TV_HRESTART` | saved +312 written back | TV timing reload | line restart position | at 0x41c0f4 | Inferred |
 | 0x83c | `TV_VRESTART` | saved +308 written back | TV restart restore | vertical restart position | at 0x41c0fc | Inferred |
+| 0x840 | `TV_HOST_READ_DATA` | read | encoder RAM read | returns one encoder RAM word | at 0x4400a8 | Inferred |
 | 0x844 | `TV_HOST_WRITE_DATA` | one word per store | encoder RAM write | data for encoder RAM | at 0x43ffd4 | Inferred |
 | 0x848 | `TV_HOST_RD_WT_CNTL` | `0x0` stored to idle | encoder RAM access | starts host read or write | at 0x4400a0 | Inferred |
 | 0x85c | `TV_Y_RISE_CNTL` | saved +368 written back | TV luma restore | luma rise control | at 0x41c274 | Inferred |
@@ -2373,6 +2374,7 @@ These rows cover registers of the 6.5.30 `fglrx_drv.so` (sha256 4f9aef0ff9030121
 | 0xd14 | `DISP_HW_DEBUG` | saved +132 written back | CRTC register reload | display debug word | at 0x41bdc8 | Inferred |
 | 0xd64 | `DISP_OUTPUT_CNTL` | saved +144 written back | CRTC output reload | display output routing | at 0x41bdac | Inferred |
 | 0xd6c | `DISP_TV_OUT_CNTL` | saved +148 written back | TV output reload | TV output routing | at 0x41c0dc | Inferred |
+| 0xf08 | `REVISION_ID` | read | pre-init configuration | chip revision number | at 0x414e50 | Inferred |
 | 0x16c0 | `DP_CNTL` | `0x3` | solid fill setup | left to right, top to bottom | at 0x40acfc | Inferred |
 | 0x16e0 | `DEFAULT_OFFSET` | default offset routine result | buffer select | 2D destination base | at 0x40ccf8 | Inferred |
 | 0x1704 | `FLUSH_1` | `0x1` | screen copy setup | 2D engine flush | at 0x40b28c | Inferred |

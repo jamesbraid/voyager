@@ -50,7 +50,7 @@ Notes on the formula:
 - The formula is bijective over a tile, so every address is used once.
 - The older 256-byte-row layout (address = tile * 2048 + (y % 8) * 256 + (x * B) % 256, with the tile index counted over the 2 KB rows) is what the public X driver writes for the pre-R300 chips (R100 and R200 families). It is not the R300 layout: for 32 bits per pixel it puts (0, 1) at +0x100 where the R300 routine puts it at +0x40. The IRIX X driver contains the same older arithmetic but does not use it for the chip codes it assigns to the R300 and R350.
 
-Grade of the formula: **established**. Source: the shipped GL driver's software tiled-address routine (below). It is the only published statement of the exact block order: the AMD reference says only that micro tiles are "re-ordered within a Macro-Tile to improve dram locality", and Linux, Mesa and the X driver leave the reorder to hardware (they never compute CPU-side addresses for macro-tiled R300 surfaces; they let the memory-controller surface registers or a blit do it). It was not checked against a scan-out, a DMA or any silicon, so it is not established. That the display controller uses the same order as the 3D pipe and the host surface aperture is inferred: the GL driver's software drawing to the front buffer with this routine would corrupt the picture otherwise.
+Grade of the formula: **established** as what the shipped GL driver's code computes. Source: the shipped GL driver's software tiled-address routine (below). It is the only published statement of the exact block order: the AMD reference says only that micro tiles are "re-ordered within a Macro-Tile to improve dram locality", and Linux, Mesa and the X driver leave the reorder to hardware (they never compute CPU-side addresses for macro-tiled R300 surfaces; they let the memory-controller surface registers or a blit do it). It was not checked against a scan-out, a DMA or any silicon, so as a claim about the chip it is inferred, from what the software expects. That the display controller uses the same order as the 3D pipe and the host surface aperture is inferred: the GL driver's software drawing to the front buffer with this routine would corrupt the picture otherwise.
 
 ### Where the formula comes from (shipped binary)
 
@@ -94,7 +94,7 @@ Reading the micro-linear column by hand for (100, 37): `mbx = 12`, `mby = 37`; `
 
 ### `CRTC_OFFSET_CNTL` (0x228)
 
-Bit meanings are the public names (`R300_CRTC_*` in Linux `drivers/gpu/drm/radeon/radeon_reg.h`, v6.6, lines 506 to 528, and xf86-video-ati 6.14.6 `src/radeon_reg.h`): **established** as names and positions, **established** as behaviour.
+Bit meanings are the public names (`R300_CRTC_*` in Linux `drivers/gpu/drm/radeon/radeon_reg.h`, v6.6, lines 506 to 528, and xf86-video-ati 6.14.6 `src/radeon_reg.h`): **established** as public names and positions; what each bit does in the display controller is what the software expects, not a measurement.
 
 | Bit | Name | In 0x8e00 | Meaning |
 |---|---|---|---|
@@ -127,7 +127,7 @@ Established. Evidence: `fglrx_drv.so` (`usr/X11R6/lib/modules/drivers/`), the st
 
 - `CRTC_OFFSET`: byte address of the start of the surface in the frame buffer, relative to `DISPLAY_BASE_ADDR`; with X/Y mode on it is the surface base and carries no x or y. Established: Linux sets it to the buffer address with the low 11 bits masked off for macro tiling, then clears the low 3 bits (`base &= ~7`); the IRIX X driver writes the buffer's offset (its helper at 0x422540, called with x = y = 0 for the codes above, from `R200AdjustFrame` at 0x422680).
 - `CRTC_TILE_X0_Y0` (0x350; the second CRTC's is 0x358): x in bits 15:0, y in bits 31:16 (`x | (y << 16)`). Established. Linux writes it in `radeon_crtc_do_set_base` and xf86-video-ati in `RADEONDoAdjustFrame` (`src/radeon_driver.c`, lines 6122 to 6130, 6.14.6), both from the panning origin; the IRIX driver builds the same word from the frame position at 0x422760 to 0x42276c and writes it at 0x4229f4 (first head; the stereo right-eye copy at 0x354 is inferred, [bit-layouts.md](bit-layouts.md)). Public comment, in xf86-video-ati: "the x/y offsets are handled by the X_Y tile reg for each crtc". Field widths (x 14 or 16 bits) are unknown; the AMD R3xx display reference's field table for `CRTC_TILE_X0_Y0` (not held) would settle them.
-- `CRTC_PITCH` (0x22c): the public drivers write the pitch in units of 8 pixels (pitch in pixels / 8) into both 16-bit halves of the register. Established (public only). The IRIX driver restores a saved word to this register at 0x41bd6c (`sw` of the word at record +0x70); how that saved word is computed was not traced, so the IRIX unit is not read.
+- `CRTC_PITCH` (0x22c): the public drivers write the pitch in units of 8 pixels (pitch in pixels / 8) into both 16-bit halves of the register. Established (public only). The IRIX X module uses the same unit (**established** as code): the code at 0x41e720 to 0x41e754 computes (displayWidth x bpp + 8 x bpp - 1) / (8 x bpp), ORs the result shifted left by 16 into itself and stores it at record +0x70, which is restored to the register at 0x41bd6c. When the driver word at +0x23f8 is non-zero (the overlay flag, 0x41e548 to 0x41e568) the stored word is built from the driver words at +0x1b78 (shifted right by 5) and +0x1c98 (shifted left by 11) instead; what those hold is **unknown** (tracing their writers settles it). Linux `radeon_reg.h` names the fields `CRTC_PITCH` at bit 0 and a right-eye pitch at bit 16.
 - Pixel size comes from `CRTC_GEN_CNTL` bits 11:8 (public: 2 = 8, 3 = 15, 4 = 16, 5 = 24, 6 = 32 bits per pixel); with the 0x8e00 case at 32 bits per pixel the micro block is 8 by 1 pixels, tile 64 by 8.
 
 ### Scan-out algorithm for a model
@@ -135,7 +135,7 @@ Established. Evidence: `fglrx_drv.so` (`usr/X11R6/lib/modules/drivers/`), the st
 For display pixel (cx, cy) with `x0 = TILE_X0_Y0[15:0]`, `y0 = TILE_X0_Y0[31:16]`:
 
 1. surface pixel `(x, y) = (x0 + cx, y0 + cy)`;
-2. byte address `= CRTC_OFFSET (with the low 11 bits cleared) + tiled(x, y)` using the formula above with `pitch_px = CRTC_PITCH * 8`;
+2. byte address `= CRTC_OFFSET (with the low 11 bits cleared) + tiled(x, y)` using the formula above with `pitch_px = (low 16-bit half of CRTC_PITCH) * 8`;
 3. in practice read each 8-pixel (32-bit case) run as one 32-byte chunk.
 
 Established as a whole: step 1 and the use of the pitch in step 2 follow the public drivers' intent, the order inside the tile follows the shipped GL driver. No source states hardware behaviour for a surface that wraps the pitch, goes beyond the surface, or pans so that `x0 + cx` passes `pitch_px`.
@@ -146,7 +146,6 @@ Established as a whole: step 1 and the use of the pitch in step 2 follow the pub
 |---|---|---|
 | Whether the CRTC's scan-out order is the same as the order the GL driver's routine computes | The model's picture depends on it. Inferred from the GL driver drawing to the displayed buffer with it. | A scan-out capture of a tiled buffer with known contents, or a published AMD description of the R3xx display fetch (the R5xx display chapter describes the macro-tiled micro-linear mode but not the order). |
 | Whether pipe count or the R350 differs from the R300 | The routine takes no pipe parameter; one routine serves all codes. | The same capture on a FireGL X2, or the AMD R3xx/R350 memory-controller chapter. |
-| `CRTC_PITCH` unit in the IRIX driver | Public unit is 8 pixels. | Trace the mode-set routine that fills the saved record (+0x70 of the record restored at 0x41bd00). Software-only step, not done here. |
 | Low 11 bits of `CRTC_OFFSET` with macro tiling (and the tile base they would select); panning past the surface; widths of the `TILE_X0_Y0` fields; 24 bits per pixel | Model corner cases. | An AMD register reference for the R3xx display controller (`CRTC_OFFSET`, `CRTC_TILE_X0_Y0` field descriptions; the AMD R3xx and R5xx guides held cover the 3D and command blocks only), or a scan-out capture with a base whose low 11 bits are set. |
 | Square micro tile (flag bit 2) mapping in the CRTC | The CRTC supports macro, micro and neither in its public bits only. AMD's R5xx table lists the 4 by 4 16-bit micro tile as supported by texture, colour buffer, depth and host path but not display (the 8 by 2 form and the 4 by 2 32-bit form are the display-supported ones). | Same capture. |
 | Micro-tile line buffer behaviour (bits 11:10) | The model can ignore it for 0x8e00 (disabled). | AMD display chapter. |

@@ -1,7 +1,7 @@
 # Register offsets against AMD's published references
 
 Every register offset that `fglrx.o` and `fglrx_drv.so` reach through the register aperture
-([registers.md](bit-layouts.md), [inventory/mmio.jsonl](../../generated/inventory/mmio.jsonl)), looked up in two AMD documents. The
+([bit-layouts.md](bit-layouts.md), [inventory/mmio.jsonl](../../generated/inventory/mmio.jsonl)), looked up in two AMD documents. The
 full result, one row per offset, is [amd-register-match.tsv](amd-register-match.tsv): the name used here (column `earlier_name`), the AMD
 register, its offset and aperture, width, access, field layout, page, and a verdict.
 
@@ -25,7 +25,7 @@ Both are listed in [sources/INDEX.md](../../references/documents/INDEX.md).
 The offset of each of the 201 rows of `mmio.jsonl` was looked up in the R3xx document (an offset inside one of its
 register ranges) and in the M56 document (a register at the same offset in `HIDEC`, `VIPDEC`, `DISPDEC`,
 `MCDEC` or `CGDEC`), and the name used here was looked up by name in both. The access sites were then read against
-the field layout in the disassembly of `fglrx_drv.so`, with the routines named in [registers.md](bit-layouts.md).
+the field layout in the disassembly of `fglrx_drv.so`, with the routines named in [bit-layouts.md](bit-layouts.md).
 
 M56 is not the R300 or R350. The same offset can hold a different register in it, and a register the R3xx kept at
 one offset can live elsewhere. So an M56 entry counts for a row only when its name and offset both agree with the
@@ -91,29 +91,29 @@ them. It does not show the R300 or R350 has identical reset values or reserved b
 ## Matched but not promoted
 
 - **0xe0 `CONFIG_CNTL`**: IRIX reads bits 19:16 and increments them. M56 lists those bits as reserved, so the document
-  gives the read no meaning. Unknown: no R3xx-era document or public R3xx header names the field, and the increment
-  is established only as a code fact. Routes tried: the R3xx and M56 references and the Linux and X.Org register tables.
-  The register has no REG line, since no field can be grounded.
+  gives the read no meaning. Linux's `radeon_reg.h` (lines 381 to 388) names bits 19:16 as the ATI revision, with 0 for
+  A11, 1 for A12 and 2 for A13 (what the driver expects, not an AMD statement), and `r300.c` tests for A11. That the incremented value IRIX
+  forms is a revision number on an R300 or R350 is inferred from those names; no AMD R3xx-era document defines the field.
 - **0xe4 `CONFIG_XSTRAP`**: `fglrx.o` tests bit 27. M56 defines only bits 9:1.
 - **0x30**: M56 calls it `PCIE_INDEX` (a PCI Express indirect index, 10:0). The X.Org `radeon_reg.h` gives the same offset
   both `RADEON_BUS_CNTL` (the AGP-era register) and `RADEON_PCIE_INDEX`. M56 is a PCI Express part, so it cannot choose for an
-  R300 or R350. The entry in [registers.md](bit-layouts.md) reads it as `BUS_CNTL` (inferred), and the DMA notes in
+  R300 or R350. The entry in [bit-layouts.md](bit-layouts.md) reads it as `BUS_CNTL` (inferred), and the DMA notes in
   [board-attachment.md](board-attachment.md) follow it. Unknown: whether the word the shipped code writes is an index in bits 10:0
   or an AGP-era control word. Next route: the layout of the word against how the X module uses the value. No REG line until
   the name is settled.
 - **0x3c4, 0x3c8**: M56 lists `SEQ8_IDX` and `DAC_W_INDEX`, 8-bit VGA ports. IRIX moves them as 32-bit words in the same
-  save and restore group as `FP2_GEN_CNTL` (0x288) and `CRTC2_GEN_CNTL` (0x3f8). The conflict between
-  these and `FP_H2_SYNC_STRT_WID`, `FP_V2_SYNC_STRT_WID` stays open. The 8-bit and 3-bit fields fit poorly with whole-word
+  save and restore group as `FP2_GEN_CNTL` (0x288) and `CRTC2_GEN_CNTL` (0x3f8). M56's names conflict with
+  `FP_H2_SYNC_STRT_WID` and `FP_V2_SYNC_STRT_WID`. The 8-bit and 3-bit fields fit poorly with whole-word
   moves, so M56's names are less likely here; the row stays `located`. Inferred: the X.Org `radeon_reg.h` (pin of
   the `references/code/xf86-video-ati-6.8.2` submodule) defines `FP_H2_SYNC_STRT_WID` at 0x3c4 and `FP_V2_SYNC_STRT_WID` at 0x3c8
   as ordinary 32-bit registers, and defines the VGA names at the same offsets as 8-bit ports. The shipped code reads and
   writes all four bytes (the access table's `read 4, write 4`) in the save and restore routines that also move the
   second-head flat-panel registers, so the flat-panel names are the better fit; no source states it. A REG line stays
-  unwritten because no field layout is grounded. The test that would raise the grade is to read the save and restore
-  routine for the second head in full and show that the record slots for 0x3c4 and 0x3c8 sit beside those of
-  `FP2_GEN_CNTL` and the other second-head words in the same order as the first-head `FP_H_SYNC_STRT_WID` and
-  `FP_V_SYNC_STRT_WID` slots. The offsets are established as touched.
-- **0x194** has `GPIO_STRENGTH` in M56 (SN 3:0, SP 7:4, page 2-147). [registers.md](bit-layouts.md) infers that name from the
+  unwritten because no field layout is grounded. The save routine puts 0x2c4 and 0x3c4 in record slots +200 and +204,
+  and 0x2c8 and 0x3c8 in +216 and +220 (0x41d460 to 0x41d474, 0x41d520 to 0x41d52c; restored at 0x41bf20, 0x41bddc and
+  0x41bed4), so each second-head word sits beside a first-head flat-panel sync register, as the second-head sync registers
+  would (inferred: `FP_H2_SYNC_STRT_WID`, `FP_V2_SYNC_STRT_WID`). The offsets are established as touched.
+- **0x194** has `GPIO_STRENGTH` in M56 (SN 3:0, SP 7:4, page 2-147). [bit-layouts.md](bit-layouts.md) infers that name from the
   neighbouring GPIO pad registers and two access sites it traces to the aperture; the layout is a later part's, so the
   name is not proved for the R300 or R350. The row is not counted as promoted here. Inferred, unproved: no REG line
   for 0x194.
@@ -136,7 +136,7 @@ for the packet opcodes and found the same), and the Linux, Mesa, xf86-video-ati 
 `MMReg` offsets only for the CP, 3D and related blocks, so the 2D engine and cache registers in `mmio.jsonl` (0x1404 to 0x16e8, 0x3428, 0x342c) and 0x1c3c
 are not in it either: it describes the 2D engine through the type-3 packet fields (for example `GUI_CONTROL`, which sets `DP_GUI_MASTER_CNTL`, printed pages 35
 and 36), and the register offsets of that block come only from the public headers. Where those placed an unnamed offset beside named ones the entry in
-[registers.md](bit-layouts.md) says so: 0x878 to 0x884 are the unnamed gap of the TV-encoder block, 0x294 sits in the flat-panel and TMDS group, and 0x1700
+[bit-layouts.md](bit-layouts.md) says so: 0x878 to 0x884 are the unnamed gap of the TV-encoder block, 0x294 sits in the flat-panel and TMDS group, and 0x1700
 sits before `FLUSH_1`.
 
 ## Which citations were checked
