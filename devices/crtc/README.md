@@ -2,7 +2,7 @@
 
 The registers of the R3xx-class FireGL chips (R300 in the FireGL X1, R350 in the X2) that run the two display heads beyond what the [display](../display/README.md) unit holds: the second CRTC's timing, offset and pitch (CRTC2), the line and frame counters, the two hardware cursors, the palette index port, the DAC and display-output controls and the flat-panel (DVI, "FP") timing and stretch registers. Other names: second head, head 2, CRTC2, "dual-head", the RAMDAC palette (look-up table), the digital output (TMDS or DVI transmitter side), the `RADEON_CRTC2_*`, `RADEON_CUR*`, `RADEON_PALETTE_*` and `RADEON_FP_*` names of the public Linux header, and in the IRIX X module the routines `R200SaveCrtc2Registers`, `R200RestoreCrtc2Registers`, `R200SetCursorPosition`, `R200SetCursorColors`, `R200LoadCursorImage`, `FGLSetGammaData`, `R200SaveFPRegisters` and `R200RestoreFPRegisters`.
 
-The register map is [registers.toml](registers.toml). Every item is graded inferred because names and offsets come only from the public Linux radeon header (`PALETTE_30_DATA` alone is named by the public X driver's header, as the palette paragraph below says) and the only bit layouts carried are the two cursor offset words, from Linux `r100d.h`; [registers.md](registers.md) is the generated table. Bit layouts of the registers IRIX reads in full (`CRTC_GEN_CNTL`, `CRTC2_GEN_CNTL`, `CRTC_OFFSET_CNTL`, `CRTC_STATUS`, `DAC_CNTL`, `FP2_GEN_CNTL`) are in the [display](../display/bit-layouts.md#bit-layouts) unit. Grades follow [AGENTS.md](../../AGENTS.md) section 5; public Linux code (pinned commit db2ddb871435) is a cross-check, not proof of what IRIX or the silicon does. Which registers IRIX reaches comes from the constant-offset inventory ([mmio.jsonl](../../generated/inventory/mmio.jsonl)); an access through a computed offset would not appear there.
+The register map is [registers.toml](registers.toml). Every item is graded inferred because names and offsets come only from the public Linux radeon header (`PALETTE_30_DATA` alone is named by the public X driver's header, as the palette paragraph below says) and the bit layouts carried here are the two cursor offset words (Linux `r100d.h`) plus fields graded on their own where they appear, such as the palette word, pitch, current-line counter and status bits; [registers.md](registers.md) is the generated table. Bit layouts of the registers IRIX reads in full (`CRTC_GEN_CNTL`, `CRTC2_GEN_CNTL`, `CRTC_OFFSET_CNTL`, `CRTC_STATUS`, `DAC_CNTL`, `FP2_GEN_CNTL`) are in the [display](../display/bit-layouts.md#bit-layouts) unit. Grades follow [AGENTS.md](../../AGENTS.md) section 5; public Linux code (pinned commit db2ddb871435) is a cross-check, not proof of what IRIX or the silicon does. Which registers IRIX reaches comes from the constant-offset inventory ([mmio.jsonl](../../generated/inventory/mmio.jsonl)); an access through a computed offset would not appear there.
 
 ## What IRIX does with each group
 
@@ -26,7 +26,7 @@ The map is [registers.toml](registers.toml). Roles by the public names (establis
 
 ## Reset values
 
-**Unknown** for every register in the unit: none of the three AMD documents held (R3xx, R5xx Acceleration, M56) lists these legacy display registers (no `CRTC2_*`, `CUR_*`, `PALETTE_*`, `FP_*` or `DISP_*` entry; [amd-register-match.tsv](../display/amd-register-match.tsv) shows 0x200 to 0x3fc as not listed), and IRIX never relies on one (the kernel clears the enable and cursor bits of both `CRTC_GEN_CNTL` words at attach and the X module programs the rest from the mode, [attach writes](../display/board-attachment.md#first-register-writes-at-attach)). What the option ROM leaves is the VESA mode 0x107 state described in [int10-vesa-services.md](../rom/int10-vesa-services.md#the-irix-vga-layers-mode-0x107) and is not a reset value. M56 lists only `CRTC_EXT_CNTL` at another offset and layout (DISPDEC 0xE054, page 2-196, VGA fields, default 0), a later part, so it settles nothing here. Would be settled by an AMD reference for the R300 display block with default columns or a published register dump of a freshly reset chip.
+**Unknown** for every register in the unit: none of the six AMD documents held (R3xx 3D, R5xx Acceleration, M56, RV630, RS690, M76) lists any register of this unit's [map](registers.toml) ([amd-register-match.tsv](../display/amd-register-match.tsv), which compares R3xx and M56, finds at most unrelated M56 VGA registers at some of these offsets), and IRIX never relies on one (the kernel clears the enable and cursor bits of both `CRTC_GEN_CNTL` words at attach and the X module programs the rest from the mode, [attach writes](../display/board-attachment.md#first-register-writes-at-attach)). What the option ROM leaves is the VESA mode 0x107 state described in [int10-vesa-services.md](../rom/int10-vesa-services.md#the-irix-vga-layers-mode-0x107) and is not a reset value. M56 lists only `CRTC_EXT_CNTL` at another offset and layout (DISPDEC 0xE054, page 2-196, VGA fields, default 0), a later part, so it settles nothing here. Would be settled by an AMD reference for the R300 display block with default columns or a published register dump of a freshly reset chip.
 
 ## Bring-up sequence
 
@@ -69,7 +69,7 @@ Two DVI-I connectors per card with DDC lines and DAC assignments from the option
 | Section | Answer |
 |---|---|
 | register map | [Register map](#register-map) |
-| reset values | Unknown: none of the six held AMD references (R3xx 3D, R5xx acceleration, M56, RV630, RS690, M76) lists these legacy display registers (no `CRTC2_*`, `CUR_*`, `PALETTE_*`, `FP_*` or `DISP_*` entry; the RV630 and later guides use the later display-controller block) and IRIX relies on no default; would be settled by an AMD reference for the R300 display block with default columns, or a published register dump of a freshly reset chip. See [Reset values](#reset-values) |
+| reset values | Unknown: none of the six held AMD references (R3xx 3D, R5xx, M56, RV630, RS690, M76) lists any register of this unit's [map](registers.toml) (the RV630 and later guides use the later display-controller block) and IRIX relies on no default; would be settled by an AMD reference for the R300 display block with default columns, or a published register dump of a freshly reset chip. See [Reset values](#reset-values) |
 | bring-up sequence | [Bring-up sequence](#bring-up-sequence) |
 | interrupts | [Interrupts](#interrupts) |
 | DMA and descriptor formats | [DMA and byte order](#dma-and-byte-order) |
@@ -84,3 +84,12 @@ Two DVI-I connectors per card with DDC lines and DAC assignments from the option
 | board wiring | [Board wiring](#board-wiring) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at af708b447d60 on 2026-12-24: 2 gaps fixed, 6 hardware-only, 4 model approximations listed below. Partial: whether the R300 model (`hw/display/ati-r300.c` and its shared engine) at 632d1149b12c resets the `CRTC2_*` and cursor registers to zero, which the page leaves unknown (the engine's reset path was not read).
+
+- Offset writes take effect at once, not at the next blank line; the page leaves the latch timing unknown (`docs/system/mips/sgi/hardware/ati-r300.rst`).
+- The cursor image is not drawn; the model shows a pointer at the image's top-left corner, while the page leaves the plane meaning unknown.
+- Panel-link registers (`FP_*`, `FP2_GEN_CNTL`) are stored without effect; the page leaves which head drives which connector unknown.
+- `CRTC_VBLANK_SAVE` (bit 1 of `CRTC_STATUS` and `CRTC2_STATUS`) is not modelled, though the page grades it established by its Linux name.
