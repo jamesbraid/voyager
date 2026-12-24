@@ -1,7 +1,7 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":0,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":1,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":2,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":3,"section":"`fglrx_drv.so`","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":3,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":4,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":5,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":6,"section":"Registers read in full","state":"Done"}
@@ -84,8 +84,8 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":83,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":84,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":85,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":86,"section":"`fglrx_drv.so`","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":87,"section":"`fglrx_drv.so`","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":86,"section":"Display and engine registers written by the X module","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":87,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":88,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":89,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":90,"section":"Registers read in full","state":"Done"}
@@ -137,7 +137,7 @@
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":136,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":137,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":138,"section":"Display and engine registers written by the X module","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":139,"section":"`fglrx_drv.so`","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":139,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":140,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":141,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":142,"section":"Registers read in full","state":"Done"}
@@ -171,7 +171,7 @@
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":170,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":171,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":172,"section":"Registers read in full","state":"Done"}
-{"doc":"devices/display/bit-layouts.md#fglrx_drvso","grade":"understood","row":173,"section":"`fglrx_drv.so`","state":"Done"}
+{"doc":"devices/display/bit-layouts.md#display-and-engine-registers-written-by-the-x-module","grade":"understood","row":173,"section":"Display and engine registers written by the X module","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":174,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":175,"section":"Registers read in full","state":"Done"}
 {"doc":"devices/display/bit-layouts.md#registers-read-in-full","grade":"understood","row":176,"section":"Registers read in full","state":"Done"}

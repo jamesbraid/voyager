@@ -26,7 +26,7 @@ Done is a role written, graded and cited; Partial is located but not yet explain
 | ucode | 0 | 0 | 0 | 0 | 0.0 | - |
 | spec-registers | 207 | 0 | 0 | 207 | 100.0 | - |
 
-Checklist key `1929436768e0` (84 files in scope); cross-workspace check: kona 4f7b988ce39e, odsy 5d2837251a1c.
+Checklist key `a7fcae22e977` (84 files in scope); cross-workspace check: kona 4f7b988ce39e, odsy 5d2837251a1c.
 <!-- re-status:end -->
 
 It's a PC graphics chip in an SGI, so the open radeon drivers cover a lot of the chip and none of the IRIX side.
