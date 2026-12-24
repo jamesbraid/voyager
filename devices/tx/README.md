@@ -95,15 +95,22 @@ Checklist: complete
 
 ## Cold read
 
-Last read at cdb1b6d60947 on 2026-12-24: 2 gaps fixed, 4 hardware-only, 10 model approximations listed below. Partial: trilinear fraction precision on R300 and R350, the LOD formula from coordinates, the reset values of the TX registers, the reaction to reserved `TX_FILTER0`, `TX_FORMAT1` and other field values.
+Last read at 74a043a7744a on 2026-12-24: 0 gaps fixed, 4 hardware-only, 17 model approximations listed below. Partial: whether the DXT1, DXT3, DXT5 and ATI2N codes (15, 16, 17, 31) should be graded established, as the formats page does, rather than inferred as here and in the register file.
 
-- Reset: the model zeroes every TX register at power-on and on 3D reset (a guest read after a 3D reset still returns the old value); the page calls reset values unknown.
-- Reserved values: `TX_FORMAT1` 15 to 17 and 31, `TEX_COORD_TYPE` 1 to 3, mipmap filter 3, mag or min filter 0 or 3, and micro tile 3 stop the draw with a reason; the page calls the reaction unknown.
-- Wrap modes 3, 4, 5 and 7 are documented here but refused by the model, which does repeat, mirror, clamp and border only.
-- The model samples only formats 0 to 14: DXT, ATI2N, Y and YUV, MPEG and float formats (15 and up) are refused.
-- Bilinear weights and the trilinear fraction use 8 bits; the page gives no R300 precision.
-- LOD is the log2 of the larger screen-space texel step, with no correction beyond `LOD_BIAS`; the page has no formula.
-- The macro-tile switch uses `>=` for every product; the page gives `>` for the R300.
-- A border clamp on a non-square mip chain is refused; the page gives no R300 behaviour.
-- `TX_INVALTAGS` and `TX_PERF` have no handler; there is no texture cache and no flush stall.
-- Endian swap, chroma key, anisotropy, projected, volume, cube, signed components, gamma, YUV, MPEG rounding, `TRI_PERF`, differing mag and min filters and explicit-pitch mip chains are refused as unsupported.
+- Reset values: the model zeroes every TX register at power-on and on a 3D reset; the page calls them unknown.
+- Reserved values: TX_FORMAT1 15 to 17, TEX_COORD_TYPE 3, channel selects 6 and 7, mipmap filter 3, mag or min filter 0 or 3, and micro tile 3 refuse the draw with a reason; the page calls the reaction unknown.
+- Wrap modes 3, 4, 5 and 7 are refused; the model does repeat, mirror, clamp and border only.
+- Formats 15 and up (DXT, ATI2N, Y and YUV, MPEG, float) are refused; formats 0 to 14 are sampled.
+- Filter arithmetic: bilinear weights and the trilinear fraction use 8 bits, with nearest rounding; the page gives no R300 or R350 precision.
+- LOD is log2 of the larger screen-space texel step, from the neighbouring pixels, with no correction beyond LOD_BIAS; the page has no formula.
+- MIP_FILTER 1 (point) rounds the LOD to the nearest level; the page does not say which level point filtering picks.
+- MIP_FILTER 0 reads MAX_MIP_LEVEL and ignores the LOD; the page does not say.
+- The macro-tile switch uses >= for every product; the page gives > for the R300.
+- Under clamp to border a tap outside the texture takes TX_BORDER_COLOR as its texel, so linear filtering blends toward it; the page only infers blend or replace from the mode names.
+- A border clamp on a non-square mipmap chain, or on a texel wider than 32 bits, is refused; the page gives no R300 behaviour.
+- Sides that are not powers of two are accepted with one level under repeat or mirror; the page says a power of two when wrapping or mirroring.
+- Linear taps sit on texel centres (coordinate less half a texel); the page does not state the convention.
+- TX_PERF (0x4108) is not defined: writes are dropped and reads return zero with a log note; the page lists its event selects.
+- TX_INVALTAGS stores the written value and reads it back; no cache is flushed and no stall is modelled.
+- Timing: draws run synchronously, so the global flush and the per-map idle waits are not modelled.
+- Unsupported and refused: explicit-pitch mip chains, byte-swapped textures, chroma key, anisotropy, projected, volume, cube, signed components, gamma, YUV, MPEG rounding and coordinate truncation, TRI_PERF, and differing mag and min filters.
