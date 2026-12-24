@@ -12,7 +12,7 @@ Grades follow [AGENTS.md](../../AGENTS.md) section 5. **Established** marks what
 
 ## Enabling the PCI GART
 
-**Established** (`r100_pci_gart_enable`, valid for R100 to R300-class parts): in order, read-modify-write `AIC_CNTL` to set bit 1 (`DIS_OUT_OF_PCI_GART_ACCESS`, discard requests outside the configured range); write `AIC_LO_ADDR` with the first address of the translated range and `AIC_HI_ADDR` with the last; write `AIC_PT_BASE` with the bus address of the table; read-modify-write `AIC_CNTL` to set bit 0 (`PCIGART_TRANSLATE_EN`). Disable (`r100_pci_gart_disable`) sets bit 1, clears bit 0 and zeroes both range registers. `AGP_CNTL` bits 5:0 select the AGP aperture size in a public encoding (0x00 256 MB, 0x20 128 MB, 0x30 64 MB, 0x38 32 MB, 0x3c 16 MB, 0x3e 8 MB, 0x3f 4 MB; established from `radeon_reg.h`).
+**Established** (`r100_pci_gart_enable`, valid for R100 to R300-class parts): in order, read-modify-write `AIC_CNTL` to set bit 1 (`DIS_OUT_OF_PCI_GART_ACCESS`, discard requests outside the configured range); write `AIC_LO_ADDR` with the first address of the translated range and `AIC_HI_ADDR` with the last; write `AIC_PT_BASE` with the bus address of the table; read-modify-write `AIC_CNTL` to set bit 0 (`PCIGART_TRANSLATE_EN`). Disable (`r100_pci_gart_disable`) sets bit 1, clears bit 0 and zeroes both range registers. `AGP_CNTL` bits 5:0 select the AGP aperture size in a public encoding (0x00 256 MB, 0x20 128 MB, 0x30 64 MB, 0x38 32 MB, 0x3c 16 MB, 0x3e 8 MB, 0x3f 4 MB; inferred from `radeon_reg.h`, as the register file grades it).
 
 ## Table format and address translation
 
@@ -32,12 +32,12 @@ The table is read by the chip as a bus master. The R300 and R350 translate card 
 
 ## Byte order
 
-**Established**: table entries are little-endian words (Linux stores them with `cpu_to_le32`). On a big-endian host such as the IP35 the guest must store them byte-swapped, or the bridge's swap for the page the table lives in must undo the swap; which of the two the Onyx4 path would use is **unknown** because IRIX never builds a table (the card's DMA, including the ring and write-back page, runs with no byte swap chosen in the address or in the bridge's slot value, **inferred**: [byte order](../display/board-attachment.md#byte-order)). Would be settled by the bridge's DMA swap rules for the direct window against the entry layout, as in [r300-kernel-dma.md](../../software/kernel/r300-kernel-dma.md#the-bit-19-answer-in-full).
+**Established** as what Linux does: it stores table entries with `cpu_to_le32`. That the chip reads them little-endian is **inferred** from that. On a big-endian host such as the IP35 the guest must store them byte-swapped, or the bridge's swap for the page the table lives in must undo the swap; which of the two the Onyx4 path would use is **unknown** because IRIX never builds a table (the card's DMA, including the ring and write-back page, runs with no byte swap chosen in the address or in the bridge's slot value, **inferred**: [byte order](../display/board-attachment.md#byte-order)). Would be settled by the bridge's DMA swap rules for the direct window against the entry layout, as in [r300-kernel-dma.md](../../software/kernel/r300-kernel-dma.md#the-bit-19-answer-in-full).
 
 ## Error behaviour and timing
 
 - With bit 1 of `AIC_CNTL` set, requests outside the configured range are discarded (**established**, the Linux comment on that bit). What a translated request to an entry that was never written does, and whether a discarded read returns data, are **unknown**; Linux fills every entry before enabling, so no public code depends on it. Would be settled by an AMD register reference for the unit.
-- Linux flushes nothing after changing an entry: its TLB flush is an empty routine whose comment says the hardware seems to cache only one entry, which could hit a stale mapping if the first GART read matched it. **Established**; whether the cached entry is invalidated by a write to `AIC_PT_BASE` or `AIC_CNTL` is **unknown**; an AMD statement for the unit or a measurement would settle it.
+- Linux flushes nothing after changing an entry: its TLB flush, which it calls after binding or unbinding entries and at the end of the enable path, is an empty routine for this unit whose comment says the hardware seems to cache only one entry, which could hit a stale mapping if the first GART read matched it. **Established**; whether the cached entry is invalidated by a write to `AIC_PT_BASE` or `AIC_CNTL` is **unknown**; an AMD statement for the unit or a measurement would settle it.
 
 ## Revision differences and errata
 
@@ -65,3 +65,14 @@ The table is read by the chip as a bus master. The R300 and R350 translate card 
 | board wiring | [Board wiring](../cp/README.md#board-wiring) (the registers are inside the chip and have no pins of their own; the bus the chip faces is in [board-attachment.md](../display/board-attachment.md#bus-attachment)) |
 
 Checklist: complete
+
+## Cold read
+
+Last read at af708b447d60 on 2026-12-24: 3 gaps fixed, 8 hardware-only, 6 model approximations listed below.
+
+- Model keeps `AIC_*` as plain storage and never translates card requests through the table, which the page says R300 and R350 do.
+- Model accepts any 64 KiB-aligned AGP window start; the page leaves a start off a 4 MB boundary unknown on R300.
+- Model refuses a surface in the window when the window does not start at `AGP_BASE`, where the page infers an offset formula for R300, or when a stored `AGP_BASE_2` is nonzero, whose part the page leaves unknown; without its monitor option the model drops the `AGP_BASE_2` write and does not see the value.
+- An AGP window overlapping the frame-buffer range resolves to board memory; the page leaves the rule unknown.
+- Model does not read the AGP command enable; a programmed window and nonzero `AGP_BASE` stand for it.
+- `AGP_CNTL` aperture bits do not size the model's window; placement reads only `MC_AGP_LOCATION`, `AGP_BASE` and `AGP_BASE_2`.
