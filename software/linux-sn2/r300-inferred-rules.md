@@ -19,7 +19,7 @@ Eight rules a model of the R300, R350 and R420 (FireGL X1, X2, X3; Onyx4 and Pri
 | # | Rule | Second source | Agrees | Grade now | Test |
 |---|---|---|---|---|---|
 | 1 | Odd tile counts: Mesa pads macro-tiled, stride-addressed, non-3D resources to an even count; does the block order depend on the count | Mesa history, X driver pitch alignment, AMD texture chapter | partly | padding: established; dependence: unknown | read-back tables at 1, 3, 4, 5 tiles per row |
-| 2 | Sampler macro switch, height test and `>` against `>=` | X driver `RADEONMacroSwitch`, Mesa history, AMD `MACRO_SWITCH` | height yes; R300 `>` yes; R350 conflicts | established | one mip chain, four levels |
+| 2 | Sampler macro switch, height test and `>` against `>=` | X driver `RADEONMacroSwitch`, Mesa history, AMD `MACRO_SWITCH` | height yes; R300 `>` yes; R350 conflicts | established from software, except R350 (inferred from software) | one mip chain, four levels |
 | 3 | Z-unit clear: whole micro blocks or exact rectangle | AMD `ZB_CB_CLEAR` text (R3xx and R5xx) | neither is contradicted | untouched part is undefined (established); exact rectangle is inferred | 5 by 3 corner clear on a sentinel-filled buffer |
 | 4 | Which edge is the top of a point | AMD `SC_SCISSOR` vocabulary, Mesa clip-rectangle note | yes, indirectly | inferred | one 2 by 2 point on a pixel centre |
 | 5 | Rounding of a vertex-supplied size | AMD point text, R6xx size and rounding fields | no source | unknown (truncate is inferred) | two fractional sizes |
@@ -80,7 +80,7 @@ R300 and RV350 agree between the drivers. The R350 is the conflict: Mesa puts it
 
 **Answer.** The model's rule, width >= 32 and height >= 16 for a 32-bit micro-tiled texture (macro tile 32 by 16), is the `>=` form with both dimensions tested. On an R350 the public drivers disagree (Mesa `>=`, the X driver strict `>`). Unknown: whether the R350 sampler tests height with `>` or `>=`, and whether it tests height at all; it would be settled by an AMD text that states the power-up mode of `TX_FILTER1.MACRO_SWITCH` per chip, or by sampling the mip chain in the cheapest test below on a real R350. Use `>=` (alternative A) as the software expectation.
 
-**Grade.** *established* for "test width and height" (was *unknown*), for R300 `>` and for RV350 and later `>=`; *established* for R350 `>=` too (the X driver disagrees; unchanged). The AMD width-only wording stays an open difference only for a level that is wide enough and too short.
+**Grade.** *established* from software for "test width and height", for R300 `>` and for RV350 and later (R420 included) `>=`; R350 `>=` is *inferred* from software, since the two public drivers disagree. The AMD width-only wording stays an open difference only for a level that is wide enough and too short.
 
 **Cheapest test.** A 128 by 32 ARGB8888 texture, macro and micro tiled, `TX_OFFSET` = 0xc, levels 0 to 3 (128 by 32, 64 by 16, 32 by 8, 16 by 4). Fill each level's memory with its own dword index and sample it 1:1 with the level forced; the result is the level's address table, which is macro-tiled or macro-linear. The macro tile at 32 bits with micro tiling is 32 by 16 pixels.
 
