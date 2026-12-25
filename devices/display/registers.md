@@ -32,7 +32,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `config_xstrap` | 0xe4 | r | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `rbbm_soft_reset` | 0xf0 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `config_memsize` | 0xf8 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `host_path_cntl` | 0x130 | rw | 32 |  |  | unknown | inferred |  |
+| `host_path_cntl` | 0x130 | rw | 32 |  |  | unknown | inferred | Linux radeon drm driver, radeon_reg.h (RADEON_HOST_PATH_CNTL) and r100_get_accessible_vram |
 | `mem_cntl` | 0x140 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `mc_fb_location` | 0x148 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `mc_agp_location` | 0x14c | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
@@ -47,8 +47,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `unnamed_01a8` | 0x1a8 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `mdgpio_a` | 0x1ac | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `mdgpio_en` | 0x1b0 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `mc_ind_index` | 0x1f8 | rw | 32 |  |  | unknown | inferred |  |
-| `mc_ind_data` | 0x1fc | rw | 32 |  |  | unknown | inferred |  |
+| `mc_ind_index` | 0x1f8 | rw | 32 |  |  | unknown | inferred | Linux radeon drm driver, r420d.h (R_0001F8_MC_IND_INDEX) and r420_mc_rreg, r420_mc_wreg |
+| `mc_ind_data` | 0x1fc | rw | 32 |  |  | unknown | inferred | Linux radeon drm driver, r420d.h (R_0001FC_MC_IND_DATA) |
 | `crtc_h_total_disp` | 0x200 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `crtc_h_sync_strt_wid` | 0x204 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `crtc_v_total_disp` | 0x208 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
@@ -68,7 +68,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `cp_rb_base` | 0x700 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_rb_cntl` | 0x704 | rw | 32 |  |  | 0x0 | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_rb_rptr_addr` | 0x70c | rw | 32 |  |  | 0x0 | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `cp_rb_rptr` | 0x710 | r | 32 |  |  | unknown | inferred |  |
+| `cp_rb_rptr` | 0x710 | r | 32 |  |  | unknown | inferred | IRIX X module CP start routine (see software/kernel/kernel-attach.md); read-only access from AMD R5xx Acceleration rev 1.5, p. 148-153 |
 | `cp_rb_wptr` | 0x714 | rw | 32 |  |  | 0x0 | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_rb_wptr_delay` | 0x718 | rw | 32 |  |  | 0x0 | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `cp_csq_cntl` | 0x740 | rw | 32 |  |  | 0x0 | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
@@ -87,8 +87,8 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `disp_merge_cntl` | 0xd60 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `rbbm_status` | 0xe40 | r | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `unnamed_0f10` | 0xf10 | r | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `agp_status` | 0xf5c | r | 32 |  |  | unknown | inferred |  |
-| `agp_command` | 0xf60 | rw | 32 |  |  | unknown | inferred |  |
+| `agp_status` | 0xf5c | r | 32 |  |  | unknown | inferred | Linux radeon drm driver, radeon_reg.h (RADEON_AGP_STATUS, a mirror of the AGP capability status word) and radeon_agp_init |
+| `agp_command` | 0xf60 | rw | 32 |  |  | unknown | inferred | Linux radeon drm driver, radeon_reg.h (RADEON_AGP_COMMAND) |
 | `dst_offset` | 0x1404 | w | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `dst_pitch` | 0x1408 | w | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `dst_pitch_offset` | 0x142c | w | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
@@ -103,7 +103,7 @@ Every item has a grade: established, inferred or unknown. A grade says how the i
 | `dstcache_ctlstat` | 0x1714 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `wait_until` | 0x1720 | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `vap_cntl_status` | 0x2140 | rw | 32 |  |  | unknown | established | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
-| `rb2d_dstcache_mode` | 0x3428 | rw | 32 |  |  | unknown | inferred |  |
+| `rb2d_dstcache_mode` | 0x3428 | rw | 32 |  |  | unknown | inferred | Linux radeon drm driver, r500_reg.h (R300_RB2D_DSTCACHE_MODE) and r420_pipes_init |
 | `rb2d_dstcache_ctlstat` | 0x342c | rw | 32 |  |  | unknown | inferred | public Linux radeon and Mesa R300 register headers, and the AMD R3xx 3D register guide, checked against the shipped graphics driver |
 | `gb_enable` | 0x4008 | rw | 32 |  |  | 0x0 (AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 (default column)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 25 to 27 |
 | `gb_mspos0` | 0x4010 | rw | 32 |  |  | 0x0 (AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 (default column)) | established | AMD Radeon R3xx 3D Register Reference, revision 1.0, p. 28 to 29 |
@@ -288,8 +288,8 @@ Host data path control. On the R350 and later Linux sets bit 23 at probe so the 
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 27 | `hdp_read_buffer_invalidate` | inferred |  |  |  |
-| 23 | `hdp_aper_cntl` | inferred |  |  |  |
+| 27 | `hdp_read_buffer_invalidate` | inferred |  | Linux radeon drm driver, radeon_reg.h (RADEON_HOST_PATH_CNTL) and r100_get_accessible_vram |  |
+| 23 | `hdp_aper_cntl` | inferred |  | Linux radeon drm driver, radeon_reg.h (RADEON_HOST_PATH_CNTL) and r100_get_accessible_vram |  |
 
 ### Register `mem_cntl`
 
@@ -354,8 +354,8 @@ Memory controller indirect index of the R420 and later. Linux installs it as the
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 8 | `mc_ind_wr_en` | inferred |  |  |  |
-| 6:0 | `mc_ind_addr` | inferred |  |  |  |
+| 8 | `mc_ind_wr_en` | inferred |  | Linux radeon drm driver, r420d.h (R_0001F8_MC_IND_INDEX) and r420_mc_rreg, r420_mc_wreg |  |
+| 6:0 | `mc_ind_addr` | inferred |  | Linux radeon drm driver, r420d.h (R_0001F8_MC_IND_INDEX) and r420_mc_rreg, r420_mc_wreg |  |
 
 ### Register `mc_ind_data`
 
@@ -679,8 +679,8 @@ Register-window mirror of the AGP capability command word at configuration offse
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 17 | `dc_disable_ignore_pe` | inferred |  |  |  |
-| 8 | `dc_autoflush_enable` | inferred |  |  |  |
+| 17 | `dc_disable_ignore_pe` | inferred |  | Linux radeon drm driver, r500_reg.h (R300_RB2D_DSTCACHE_MODE) and r420_pipes_init |  |
+| 8 | `dc_autoflush_enable` | inferred |  | Linux radeon drm driver, r500_reg.h (R300_RB2D_DSTCACHE_MODE) and r420_pipes_init |  |
 
 ### Register `rb2d_dstcache_ctlstat`
 

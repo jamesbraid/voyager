@@ -57,10 +57,10 @@ The R3xx guide has no entry. A shipped diagnostic tool writes this offset with f
 
 | Bits | Field | Grade | Values | Source | Description |
 |---|---|---|---|---|---|
-| 19:15 | `perf3_sel` | inferred |  |  |  |
-| 14:10 | `perf2_sel` | inferred |  |  |  |
-| 9:5 | `perf1_sel` | inferred |  |  |  |
-| 4:0 | `perf0_sel` | inferred |  |  |  |
+| 19:15 | `perf3_sel` | inferred |  | IRIX olsg, routine at 0x100cc65c |  |
+| 14:10 | `perf2_sel` | inferred |  | IRIX olsg, routine at 0x100cc65c |  |
+| 9:5 | `perf1_sel` | inferred |  | IRIX olsg, routine at 0x100cc65c |  |
+| 4:0 | `perf0_sel` | inferred |  | IRIX olsg, routine at 0x100cc65c |  |
 
 ### Register `filter0`
 
