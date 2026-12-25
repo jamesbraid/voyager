@@ -355,6 +355,27 @@ The 2 ms and 10 ms values are the timer-tick counts above; no routine reads the 
 
 The VESA information block, mode list and `PMID` block are decoded above. The handlers behind these tables are **located** only; see [open-questions.md](../../questions/open-questions.md#option-rom).
 
+### Text mode 3: what the mode set writes to the display controller
+
+Read from 6.5.30 `sg3.bin` (sha256 prefix `3510a7f26b9c`, 1002:4e4b), offsets in the image. `sg2.bin` and `sg3a.bin` were not reread for this. Video function 0 with al = 3 is at `0x1cf8`; the init reaches it through `int 0x6d` (`0x481f`, from the colour text step of the main set-up). `P` is the I/O BAR.
+
+**Established** (the code), in execution order:
+
+| Step | Writes |
+|---|---|
+| `0x1d0d`, `0x64b9` | combines the display bits in the `BIOS_5_SCRATCH` bytes into `P+0x23`; `0x1d43` leaves the mode set without doing anything when `P+0x23` AND 0xab is 0 |
+| `0x1dc5`, `0x7f43` | reads 0x3da, writes 0 to 0x3c0: screen blank |
+| `0x1dc8`, `0x726a` | `DAC_CNTL` (0x58): byte 3 = 0xff (DAC mask), bit 8 cleared (6-bit DAC) |
+| `0x1dcb`, `0x22b0` | clears bit 7 of `BIOS_0_SCRATCH` (0x10); while that bit is clear the two chip-register routines below run |
+| `0x1e6c`, `0x708a` | indexed register 0x224 = 0; turns both display outputs off (`0x64ef`: clears `CRTC_EXT_CNTL` bit 15, CRT on, and bit 7 of `CRTC2_GEN_CNTL`); clears `CRTC_EXT_CNTL` (0x54) bits 3, 5, 6 and 19; clears `CRTC_GEN_CNTL` (0x50) bits 1:0 and bit 25 (CRTC enable) |
+| `0x1e6f` to `0x1e7d` | standard VGA: sequencer and miscellaneous output (0x3c4, 0x3c2), CRTC (`0x1e85`, at 0x3d4), graphics controller (0x3ce), attribute registers 0 to 0x14 (`0x1ecd`), DAC palette (`0x2490`) |
+| `0x1e81`, `0x70cd` | `CRTC_GEN_CNTL` low word AND 0xf0fd OR 0x0200 (pixel width field = 2), then bit 25 set and bit 24 (`CRTC_EXT_DISP_EN`) cleared; `0x715a`, `0x652d` turns outputs on again: for a CRT in `P+0x23` (bit 1), `0x6280` sets `CRTC_EXT_CNTL` bit 15, and `0x6552` clears `CRTC_EXT_CNTL` bits 11:10 |
+| `0x1e50`, `0x7f3a` | reads 0x3da, writes 0x20 to 0x3c0: palette address source set, screen unblanked |
+
+**Inferred:** with the init's earlier writes (`CRTC_GEN_CNTL` = 0x04000000 by the ASIC init 1 table, bit 26 cleared again by the memory-size step; `DAC_CNTL` = 0xff000002) and a CRT recorded, a card is left in text mode with `CRTC_GEN_CNTL` = 0x02000200, `DAC_CNTL` = 0xff000002, `CRTC_EXT_CNTL` bit 15 set, and the attribute index at 0x20. Bit 1 of `CRTC_GEN_CNTL` stays clear if the mode table's sequencer register 3 has bit 6 clear, as standard mode 3 does. `CRTC_EXT_CNTL`'s other bits keep what they had.
+
+**Unknown:** the values on a Prism board. These images are Onyx4 cards' ROMs; no Prism card ROM is held.
+
 ## What the IRIX software does with the images (cross-reference)
 
 The kernel attach path has its own reader; these are only pointers from the strings and short routines.
