@@ -83,7 +83,7 @@ The last `GA_ENHANCE` write is the ring start's: bits 2 and 3 are set at step 5 
 | Linux match | `4a4d` is `CHIP_R420 \| RADEON_NEW_MEMMAP`; `4a6d` matches nothing, so radeon binds function 0 only | `drm_pciids.h:61`; `RADEON_NEW_MEMMAP` is defined and never tested in any `.c` file read | established (code) |
 | Mesa match | `0x4A4D` is `R420_JM`, family `CHIP_R420`; an ID missing from the table aborts the screen, so `4a6d` never reaches Mesa | `r300_pci_ids.h:55`; `r300_chipset.c:31-35` | established (code) |
 | Header type | `0x80` on function 0 | the PROM tests bit 7 of function 0 before it probes function 1 (chips repository: `platforms/sn2/prism-pipe-enumeration.md`); the listing shows both functions | established, observed that two exist |
-| Subsystem IDs | not printed | | unknown |
+| Subsystem IDs | not printed by any capture; SGI's ROM for the board names `1002:4a4d` | [the video ROM](#96-the-video-rom-and-its-connector-table) | inferred |
 | Class of function 0 for Linux | the VGA class is what `vga_client_register` needs and what Linux's own ia64 fix-up uses to point the ROM resource at `0xc0000` ([probe page](radeon-r350-probe-and-modeset.md), 2 and 3) | `radeon_device.c` | established (code) |
 | Family in Linux and Mesa | R420 is `ASIC_IS_R300`, not AVIVO (that starts at RS600), so the legacy CRTC and DAC code (`radeon_legacy_crtc.c`) runs unchanged | `radeon.h` | established (code) |
 
@@ -329,7 +329,7 @@ The PROM's gate needs bits 3 and 1 of the status dword at the capability's offse
 | Its format | an AtomBIOS: a rack Prism's video prints the banner `RADEON X800 ATOMBIOS A301` when the PROM runs the ROM ([section 9.4](#94-does-the-prisms-board-have-an-option-rom-and-does-the-prom-copy-it)); Linux's `radeon_atombios.c` (it patches the R420 GPIO masks) is the path that handles it | established (banner) |
 | What Linux needs | R420 without a ROM still probes: `radeon_get_bios` fails, `is_atom_bios` stays false, `radeon_combios_init` only sets scratch registers and returns 0, the posted test passes on a non-zero `CONFIG_MEMSIZE`, the clocks and the connector table are the generic ones, and the power functions are the legacy ones. With a posted card this is the R350's path; an AtomBIOS ROM would change the connector table and the clock values and is accepted on an R420 only | established (code) |
 
-A model that leaves the ROM BAR at 0 (as the R350 model does) is consistent with Linux but not with the observed 128 KiB; a 128 KiB ROM image that the guest never executes would make the PROM size and place it exactly as the log shows. There is no image to ship, and the PROM's emulator would run whatever is there: **do not fit one unless it posts the card**.
+A model that leaves the ROM BAR at 0 (as the R350 model does) is consistent with Linux but not with the observed 128 KiB; a 128 KiB ROM image that the guest never executes would make the PROM size and place it exactly as the log shows. SGI's image ([section 9.6](#96-the-video-rom-and-its-connector-table)) is not ours to ship, and the PROM's emulator would run whatever is there: **do not fit one unless it posts the card**.
 
 ### 5.4 Is a catalogue product "x3" justified?
 
@@ -348,7 +348,7 @@ Yes, for the Prism pipe slot, with the facts below; not for the Onyx4's slots (t
 | AGP | capability present, STATUS gate bits 3 and 1 | established (an 8x enable occurred), inferred (the bits) |
 | Pipes | four quad pipes, one Z pipe, six vertex engines | established (Mesa), inferred (the X3 part is fully enabled) |
 | Microcode | `R420_cp.bin` | established |
-| Subsystem IDs, ROM contents | | unknown |
+| Subsystem IDs, ROM contents | `1002:4a4d`, a 56832-byte AtomBIOS ([section 9.6](#96-the-video-rom-and-its-connector-table)) | inferred |
 
 The model's `x2` secondary ID `4e6b` is still *inferred*; `4a6d` is the only secondary ID this repository can give as observed. 
 
@@ -501,7 +501,7 @@ What is written for texture counts around the limits (one node, one ALU instruct
 | The EFI copies it | `AltixPciDeviceInit` copies the image into pool memory and publishes it as the device's `RomImage` | chips repository `efi-vga.md` section 5 | established (code) |
 | A retail FireGL X3 carries one | a public video BIOS database lists a dump for the card with device id `1002:4a4d` (AGP, 256 MB) | a search result; the page itself could not be retrieved (HTTP 403) | established (listing), not verified |
 | Chip behind the banner | "X800" is the retail name of the R420 board family; no FireGL name is printed | the banner | inferred that it is an R420 board (the video does not say which Prism board it is) |
-| ROM size and contents | 128 KiB window; image length and checksum not held | | unknown |
+| ROM size and contents | 128 KiB window; SGI's image for the board is 56832 bytes ([section 9.6](#96-the-video-rom-and-its-connector-table)) | SGI's flash tool package | established |
 
 **Conclusion.** The ROM exists (established) and the PROM runs it (inferred); the earlier "do not fit one unless it posts the card" advice stands, and the banner says what a guest-visible stand-in has to be: an image the PROM's x86 interpreter can run that identifies itself as an AtomBIOS and leaves the card in 80 by 25 colour text. A model that leaves the ROM BAR at 0 loses the banner and the PROM's call; the EFI text console then depends on the model's own VGA core coming up in text mode (section 5.3). **Cheapest test.** With the ROM BAR sized at 128 KiB and holding a ROM whose first bytes are the signature `55 aa`, the PROM executes the image and the text console shows its banner; with no image the BAR must read 0 on the sizing write.
 
@@ -520,6 +520,29 @@ The statement (R5xx p. 141, section 10.4.8) is quoted in section 4. What follows
 | Is the layout visible to software | **no for Mesa and Linux.** The guide: the subsample buffer's "storage format ... is optimized for and proprietary to the CB", the colour tiling bits "have no effect on the tiling of the subsample buffer", and the buffer "can neither be displayed nor used as a texture"; only a resolve pass reads it (R5xx p. 143). Mesa always macrotiles a multisample buffer (`r300_texture_desc.c:81-83`), never reads it with the CPU or as a texture ("Can't read MSAA textures", `r300_blit.c:595-598`, `:860-862`) and resolves with the colour block's resolve mode (`r300_blit.c:746-784`, `r300_emit.c:394-411`) | R5xx p. 143; Mesa | established (the sentences), established (Mesa) |
 
 So a model has no use for the byte order of the 4x buffer as long as its resolve gives the same pixels: the sum of the four samples divided by four per colour channel, alpha from sample 0 unless `AARESOLVE_ALPHA` asks for an average (R5xx p. 144). The exact order matters only to a guest that reads the subsample buffer as raw memory, and no public software does. **Cheapest test.** A resolve of the same 4x scene positioned at an even x block and at an odd x block must give identical pixels; any model that keeps its own sample layout passes it.
+
+### 9.6 The video ROM and its connector table
+
+SGI ships the board's video ROM in its flash tool package, `sg2flash-0.1.0-sgi306rp2.0.1.0.ia64.rpm` (SGI ProPack 3 SP6 proprietary software CD), as `usr/share/gfx/sg4.bin`: 56832 bytes, sha256 `e6e740a024ebde3998fc2d05af7468fe8dad4a846505e64c47b9557910be8f12`. Its PCI data structure names `1002:4a4d`, its ATOM header subsystem `1002:4a4d`, its banner is `RADEON X800 ATOMBIOS A301`, the one the rack Prism prints, and its checksum is good. That it is the image a shipped X3-256 carries is **inferred** from those matches.
+
+The connectors come from the ATOM `SupportedDevicesInfo` table (ROM offset 0xb504, format 1.1) and `GPIO_I2C_Info` (0xb51c), read as Linux's `radeon_get_atom_connector_info_from_supported_devices_table` reads them. The table version has no object table and no interrupt-source map.
+
+| Connector (Linux name) | Devices | DAC | TMDS | DDC | Hot-plug |
+|---|---|---|---|---|---|
+| DVI-I-1 | CRT1, DFP1 | primary (DAC 1) | internal | line ID 0x91: `GPIO_DVI_DDC` (0x64) | `HPD1` |
+| DVI-I-2 | CRT2, DFP2 | TV DAC (DAC 2) | external, on the DVO port | line ID 0x92: `GPIO_MONID` (0x68) | `HPD2` |
+| S-video | TV1 | TV DAC (DAC 2) | none | none | none |
+
+| Fact | Rating |
+|---|---|
+| Devices, DACs and DDC line IDs | established (the ROM's tables) |
+| DDC pins, as clock and data bit numbers: drive 1 and 0, read 9 and 8, enable 17 and 16 | established (the ROM's GPIO table) |
+| Internal and external TMDS, and `HPD1` and `HPD2`: Linux assigns them by device number (DFP1, DFP2); the ROM states neither | inferred |
+| The bracket carries two DVI-I connectors with a round StereoSync connector between them, and no S-video jack: the ROM declares a TV output that the board does not bring out | established (SGI 007-4701-004, Figure 1-3), inferred (no other S-video path) |
+| The console monitor goes on the left connector of pipe 0; `MonitorLayout` channel 1 is the left connector and channel 2 the right (007-4701-004, "Connecting a Monitor" and "Configuring Monitor Types") | established (the guide) |
+| The left connector is DVI-I-1, the primary DAC, internal TMDS one: channel 1 is taken to be the primary output. No source read ties a bracket position to a DDC line; a card photograph with traces, or the driver's channel setup, would | inferred |
+
+**For a model.** Hang the console monitor on DVI-I-1: analogue on the primary DAC, EDID on `GPIO_DVI_DDC`. Linux only finds these connectors when it finds an AtomBIOS; with no ROM it uses its generic table, whose VGA-1 the board does not have.
 
 ## Where the numbers come from
 
