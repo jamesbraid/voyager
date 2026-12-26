@@ -43,10 +43,13 @@ What the drivers write is a state after start-up, not a reset value:
 | The pitch-offset word holds the offset in 1 KiB units (bits 21:0), the pitch in 64-byte units (29:22), macro tiling (30) and micro tiling (31), for source and destination alike (R5xx packet `SETUP_BODY`; Linux `radeon_reg.h`) | established |
 | A macro-tiled 2D surface has the same layout as a colour buffer and the scan-out ([tiled surfaces](../../software/linux-sn2/r300-tiling.md)): the drivers render and scan out surfaces that the 2D engine copies with bit 30 set | inferred |
 | A micro-tiled destination uses the same 32-byte micro block (4 by 2 pixels at 32 bits): R5xx defines one micro layout for memory, but its list of micro-tile users names no 2D engine | inferred |
-| A micro-tiled source: Linux refuses it (`r100_reloc_pitch_offset`, "Cannot src blit from microtiled surface"), while R5xx gives the source word the same bit 31. Whether the silicon reads one correctly | unknown |
+| IRIX and Prism `fglrx` read the screen back to system memory with `BITBLT_MULTI` (control word `0x52cc30f3`), a source pitch-offset word with bits 30 and 31 both set and a linear staging destination. Both bits are set when the stereo word of the driver record is zero and a second word is nonzero (`R200CPReadPixmap` in both drivers, `R200CPReadDisplay` in the [IRIX readings](../../software/xsgi/fglrx-drv-functions.md)) | established for the words stored |
+| So the silicon reads a micro- and macro-tiled source, in the layout of the screen buffer itself: the driver hands the staging rows to the client as screen pixels | inferred |
+| Linux refuses a micro-tiled source (`r100_reloc_pitch_offset`, "Cannot src blit from microtiled surface"); R5xx gives the source word the same bit 31 (R5xx Acceleration v1.5, PDF page 37) | established |
+| A micro-tiled source layout particular to blits: the R3xx register reference, R5xx Acceleration v1.1 to v1.5, M56 and RV630 guides describe none. The micro-block table of R5xx v1.5 (PDF page 9) names its users and lists no 2D engine | unknown |
 | Which 16-bit micro block (8 by 2 or 4 by 4) the single micro bit selects | unknown |
 
-**Model rule.** Use one tile address function for 2D, colour buffer and scan-out; log a micro-tiled source, which no driver read produces.
+**Model rule.** Use one tile address function for 2D, colour buffer and scan-out, micro-tiled sources included; bits 30 and 31 of the source word mean what they mean for the destination.
 
 ## Split offset and pitch registers
 
@@ -55,11 +58,14 @@ What the drivers write is a state after start-up, not a reset value:
 | Fact | Rating |
 |---|---|
 | IRIX `fglrx` writes `DST_OFFSET` with the frame buffer's card address (the word it also writes to `DISPLAY_BASE_ADDR`) and `DST_PITCH` with the display width times bits per pixel shifted right 3: both in bytes, not the 1 KiB and 64-byte units of the word. `SRC_OFFSET` and `SRC_PITCH` get the same two values | inferred (the fields are read from record offsets) |
-| Tiling goes with them in `DP_CNTL` bits 4:3 (1 macro, 2 micro, 3 both), which the same routines set | inferred |
+| `DP_CNTL` bits 4:3 are named for the destination only (`RADEON_DP_DST_TILE_*` in Linux `radeon_reg.h`); no public header read names a source field, and no held AMD document (R3xx, R5xx, M56, RV630, RV670, RS690) describes `DP_CNTL` at all | established for the names |
+| Both `fglrx` drivers, on a tiled screen, set bits 4:3 to the screen's tile mode (1 macro, 2 micro, 3 both), write that same number to the unnamed register 0x1700, then give source and destination through the split registers (`R200CPSetupForScreenToScreenCopy`) | established for the words stored |
+| No path traced gives split source and destination different tiling: `R200CPSetupForScreenToScreenCopy` and the Prism `R200CPSetupForMono8x8PatternFill` point both at one surface, and the sources traced as tiled apart from their destination are given by pitch-offset words | inferred |
+| So a split source on a tiled screen is read tiled. Whether `DP_CNTL` bits 4:3, register 0x1700 or both do that | unknown |
 | The split registers and the pitch-offset word load the same engine state, so the last write wins: IRIX sets the pitch-offset control bits of `DP_GUI_MASTER_CNTL` and then writes only the split registers | inferred |
 | Alignment the split registers require | unknown |
 
-**Model rule.** A pitch-offset write sets offset = bits 21:0 << 10, pitch = bits 29:22 * 64, tile = bits 31:30; a split write sets the byte offset or byte pitch directly. A `DP_GUI_MASTER_CNTL` write with a pitch-offset control bit clear loads that side from `DEFAULT_OFFSET`.
+**Model rule.** A pitch-offset write sets offset = bits 21:0 << 10, pitch = bits 29:22 * 64 and that side's tile = bits 31:30; a split write sets the byte offset or byte pitch and leaves tiling alone. A `DP_CNTL` write sets both sides' tile from bits 4:3, so a later pitch-offset word replaces its own side. The source half of that is the model's choice. A `DP_GUI_MASTER_CNTL` write with a pitch-offset control bit clear loads that side from `DEFAULT_OFFSET`.
 
 ## Copy direction
 

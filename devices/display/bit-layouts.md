@@ -345,7 +345,7 @@ because the header lists only what it can ground to a name or a field layout. Th
 | 0x350, 0x358 | inferred | public tile-origin names (`common`), same value shape as the public driver writes |
 | 0x354 | inferred | right-eye counterpart of 0x350 by pairing and by the stereo guard; no public name |
 | 0x878, 0x87c, 0x880, 0x884 | inferred (block and per-standard values) | in the unnamed gap of the TV-encoder block (0x840 to 0x88c); no AMD guide or public header names the four; the stored constants follow the TV standard number |
-| 0x1700 | inferred (neighbourhood) | unnamed flush-style slot before `FLUSH_1` (0x1704); written 0 beside `FLUSH_1` in `__R300BltData` and in a 2D-engine packet of `fglrx_dri.so`; no source names it |
+| 0x1700 | unknown | unnamed slot before `FLUSH_1` (0x1704); written 0 by the GL modules and the screen's tile mode by the X driver; no source names it |
 | 0x26ac | no dependency for these boards | only chip codes 8, 47 and 49 run the write, not the codes 44, 45 and 52 of the R300 and R350; no source names it |
 
 ## Registers read in full
@@ -1027,7 +1027,7 @@ r300 headers and the xf86-video-ati 6.14.6 `radeon_reg.h` were searched for the 
   of the driver record. The name `extSECAM_K` at 0x1700 in the Radeon driver stack header 6 belongs to the
   video-input register set, not this aperture, so it is not a match. Established.
   The 64-bit GL module also writes 0x1700, with the value 0, in `__R300BltData` (`fglrx_dri64.so` at 0x901660), in the same set-up as a zero write to `FLUSH_1` (0x1704); the public header names `FLUSH_1` to `FLUSH_7` (0x1704 to 0x171c) and nothing at 0x1700.
-  The 32-bit GL module (`fglrx_dri.so`, sha256 f455f9d5) has the header 0x5c0 for this offset at 30 sites; at 0x8a2390 the zero data word is at 0x8a238c, inside a 2D-engine packet that also carries the `DST_OFFSET` and `DP_GUI_MASTER_CNTL` headers (0x501 and 0x51b). So 0x1700 is a flush-style trigger slot written with zero ahead of `FLUSH_1`. Inferred.
+  The 32-bit GL module (`fglrx_dri.so`, sha256 f455f9d5) has the header 0x5c0 for this offset at 30 sites; at 0x8a2390 the zero data word is at 0x8a238c, inside a 2D-engine packet that also carries the `DST_OFFSET` and `DP_GUI_MASTER_CNTL` headers (0x501 and 0x51b). `fglrx_drv.so` also writes it, with the screen's tile mode, beside split source and destination offsets ([2D engine](engine-2d.md#split-offset-and-pitch-registers)), so what the slot does is unknown.
 - **0x26ac** in `fglrx_drv.so` (sha256 4f9aef0f): no shipped software or published source depends on this register for the
   R300 or R350 boards. `FGLInitCP` at 0x42c4c0 (720 bytes) reads the word at 0x42c640, ORs 0x110 into it (bits 8 and 4)
   and writes it back at 0x42c648, then runs a sync, only when the word at +160 of the record in s3 equals 8, 47 or 49
