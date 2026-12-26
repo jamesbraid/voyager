@@ -6,7 +6,7 @@ Image hashes (SHA-256, first 16 digits): `fglrx.o` 072451083d188a26, `fglrx_dri6
 
 ## Triage
 
-Of the 44 entries below, 39 are `software-now`, three are `missing-release-or-binary` and two are `hardware-only` (the ImageSync capture proposals). Six of them also carry a hardware-only residue, marked in the entry and recorded, not scheduled: the PCI bus clock, the display output, the ROM select, whether the SG2 board has an AGP-to-PCI bridge chip, R300 shader arithmetic against silicon, and the display controller's tiled fetch order.
+Of the 45 entries below, 40 are `software-now`, three are `missing-release-or-binary` and two are `hardware-only` (the ImageSync capture proposals). Six of them also carry a hardware-only residue, marked in the entry and recorded, not scheduled: the PCI bus clock, the display output, the ROM select, whether the SG2 board has an AGP-to-PCI bridge chip, R300 shader arithmetic against silicon, and the display controller's tiled fetch order.
 
 The tags:
 
@@ -145,6 +145,7 @@ Added from the IRIX and Linux command-stream pass ([r300-command-stream.md](../s
 - [software-now] **Which CRTC drives which channel of a pipe, and which output is which.** Two CRTCs and two channels per pipe are established; the mapping to DAC 1, DAC 2 and the panel link, and to the SG2 and SG2.1 connector sets, is not ([r300-engine-facts.md](../software/model-contract/r300-engine-facts.md#5-display-crtc-dac-dual-head-set-up)). Next: the X module's output-detect routines (`R200CrtIsPhysicallyConnected` and its neighbours) and the option ROM connector tables.
 - [software-now] **The compositor's registers and the ImageSync register block.** The kernel reaches the compositor through a serial bus on the board and reads its tile and identity registers; its register layout, and the ImageSync registers at offsets 0x1c to 0x74, are not decoded ([r300-engine-facts.md](../software/model-contract/r300-engine-facts.md#7-what-imagesync-and-the-compositor-connect-to)). Next: read the callers of `fglrxCompositorI2cRegRead` and the ImageSync set-up routines for register meanings.
 - [software-now] **Where SET_SCISSORS lands.** The scissor bias is settled: 1440 for both the 3D scissor and the clip rectangles on an Onyx4, because the stack clears bit 16 of its copy of `GB_TILE_CONFIG` ([r300-stream-clip-scissor.md](../software/model-contract/r300-stream-clip-scissor.md)). Still open: which register `SET_SCISSORS` (0xc0011e00 with 0 and 0x1fff1fff, once per submit) programs (inferred to be the 2D clip). Routes tried: AMD R5xx 6.2.2.13 and printed page 37, Linux and Mesa, whole reads of every `SC_CLIP_RULE` and scissor writer in the 6.5.22 R300 stack. Next: find a 2D-engine routine in the shipped stack that relies on the clip after a submit.
+- [software-now] **R420 2D engine reset values, micro-tiled source and the smear of a wrong-direction copy.** Tried: AMD's R3xx, R5xx, M56 and RV630 references, Linux, xf86-video-ati, both `fglrx` drivers ([engine-2d.md](../devices/display/engine-2d.md)); Next: read the option ROM's init tables for writes to these registers; the micro-tiled source and the smear have no software route left.
 
 ## ImageSync capture proposals
 
